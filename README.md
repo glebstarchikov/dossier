@@ -120,3 +120,10 @@ pnpm --dir web exec tsx scripts/policy.ts restore-open
 - **Memory only.** Sign-offs, the activity log and the outbox live in memory and are gone after a restart. A real deployment would store them.
 - **One policy for two countries.** BRANE holds one policy per team, so Germany and the Netherlands share the settings; the law shown for each rule differs by country.
 - **BRANE's own gaps** that we met are written down rule by rule in `policy/policy.json` under "productGap".
+
+## Licence
+
+Our own code and documents are under the [MIT licence](LICENSE). Two things in the repo are not ours and keep their own terms:
+
+- `vendor/az-kit/` is the organisers' starter kit and brief (AI-Z Group), included unchanged for reference.
+- `web/src/components/ui/` and `web/src/components/ai-elements/` are copied from shadcn/ui and AI Elements under those projects' own open-source licences.
