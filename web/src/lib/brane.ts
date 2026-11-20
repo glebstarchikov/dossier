@@ -120,7 +120,7 @@ function loadEnvOnce(): void {
   if (process.env.BRANE_BASE_URL && process.env.BRANE_API_KEY) return;
   for (const candidate of [".env", "../.env"]) {
     try {
-      process.loadEnvFile(path.resolve(process.cwd(), candidate));
+      process.loadEnvFile(path.resolve(/* turbopackIgnore: true */ process.cwd(), candidate));
     } catch {
       // No file there. The check in config() reports what is missing.
     }

@@ -55,6 +55,22 @@ pnpm --dir web dev --port 3210
 
 Open http://localhost:3210, pick an application and press "Read this application". A read takes about half a minute, because every passage is a separate request through BRANE.
 
+## Check the code
+
+```bash
+pnpm --dir web lint
+```
+
+```bash
+pnpm --dir web typecheck
+```
+
+```bash
+pnpm --dir web build
+```
+
+None of the three needs the BRANE key.
+
 ## Run the tests
 
 The tests call the live BRANE with the team key. They never change the policy and refuse to run if the live policy is not the one they expect.
