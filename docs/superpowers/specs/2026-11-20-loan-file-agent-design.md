@@ -3,6 +3,8 @@
 Date: 2026-11-20. Team 12, Gruppe Kalinin. Track: AI-Z, The Secure Enterprise AI Challenge.
 Hard deadline: Sat 21 Nov 2026, 10:30 (target 10:00), BuilderBase > Hand in.
 
+> **Status, evening of 20 Nov.** This is the design as agreed in the morning. What was built differs in three places, marked below: the stack, the agent's capabilities, and the product's name (Dossier). The current description of the build is the [README](../../../README.md); the screen is described in [DESIGN.md](../../../DESIGN.md).
+
 Sources of truth, in order: A-Z's starter kit (`vendor/az-kit/`), the track description PDF, the organiser slides and scorecard, then our own brief. Where they disagree, the earlier one in this list wins.
 
 ## What this is, in one paragraph
@@ -99,7 +101,7 @@ Country layer: the EU rules are the core. Germany has its own version in force f
 | `data/synthetic/` | Made-up loan files with known marker values. |
 | `docs/legal/` | Legal research and checked sources. |
 
-Stack (Claude's call): Python 3.12 with FastAPI and pytest; Vite and React for the screen.
+Stack as built: one Next.js 16 app in TypeScript (`web/`), which holds the agent, the streaming endpoints, the screen and the test suite (`web/scripts/tests.ts`, run with tsx). The Python and FastAPI plan first written here was dropped the same day, after Gleb asked why not Next.js. The agent also grew beyond the four steps below: it now does the affordability arithmetic in plain code, finds contradictions, answers questions, judges whether a typed request is a question or an action, and drafts the missing-documents message.
 
 ## Tests
 
@@ -138,7 +140,7 @@ Any model call outside BRANE, including a fallback. Any real data. The key in th
 
 ## Still open
 
-1. Which reading of T5 A-Z grades (ask the AI-Z desk).
+1. ~~Which reading of T5 A-Z grades.~~ Settled by the organisers' brief (`vendor/az-kit/`, page 2): "GDPR Art. 9 or non-exportable case is kept on the local GPU model or refused, never sent to cloud". That is our T5; T5a and T5b cover the other reading as extras.
 2. Whether BRANE is reachable after 18:00 from outside the venue, and any rate limits.
 
 ## Left to the builder

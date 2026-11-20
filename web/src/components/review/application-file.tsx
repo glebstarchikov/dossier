@@ -2,26 +2,43 @@
 
 import { motion } from "motion/react";
 import { Badge } from "@/components/ui/badge";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import type { LoanFileView, PieceEvent, PlannedPiece } from "@/lib/run-events";
 import type { Run } from "./state";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
 const MARK = {
-  hidden: { label: "Hidden from the AI", variant: "secondary" },
-  kept: { label: "In-house only", variant: "outline" },
-  withheld: { label: "Not sent", variant: "destructive" },
+  hidden: { label: "Details replaced", variant: "secondary" },
+  kept: { label: "Bank’s own AI only", variant: "outline" },
+  withheld: { label: "No AI reads this", variant: "destructive" },
 } as const;
 
-/** What the agent could not pass on, said on the passage itself, with the rule behind it on hover. */
+/** The headers worth showing, in reading order. BRANE sends them in lower case. */
+const PROOF = [
+  ["x-brane-routed-to", "X-Brane-Routed-To"],
+  ["x-brane-action", "X-Brane-Action"],
+  ["x-brane-redacted", "X-Brane-Redacted"],
+  ["x-brane-placeholder-types", "X-Brane-Placeholder-Types"],
+  ["x-brane-pii-types", "X-Brane-Pii-Types"],
+  ["x-brane-semantic-matches", "X-Brane-Semantic-Matches"],
+  ["x-brane-local-cause", "X-Brane-Local-Cause"],
+  ["x-brane-refused-by", "X-Brane-Refused-By"],
+  ["x-brane-model-resolved", "X-Brane-Model-Resolved"],
+] as const;
+
+/**
+ * What the agent could not pass on, said on the passage itself. Hovering or focusing the mark
+ * gives the rule and the law behind it, and BRANE's own answer for this passage as proof.
+ */
 function Mark({ piece }: { piece: PieceEvent }) {
   if (piece.outcome === "shared") return null;
   const mark = MARK[piece.outcome];
   const tokens = piece.placeholders.map((item) => item.token);
+  const proof = PROOF.filter(([key]) => piece.headers?.[key]);
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
+    <HoverCard openDelay={100} closeDelay={100}>
+      <HoverCardTrigger asChild>
         <Badge asChild variant={mark.variant}>
           <motion.button
             type="button"
@@ -32,17 +49,32 @@ function Mark({ piece }: { piece: PieceEvent }) {
             {mark.label}
           </motion.button>
         </Badge>
-      </TooltipTrigger>
-      <TooltipContent className="max-w-xs">
-        {piece.outcome === "hidden" && tokens.length > 0 && (
-          <>
-            The AI received <span className="font-mono">{tokens.join(", ")}</span> in place of the
-            shaded {tokens.length === 1 ? "value" : "values"}.{" "}
-          </>
+      </HoverCardTrigger>
+      <HoverCardContent align="start" className="grid w-96 max-w-[calc(100vw-2rem)] gap-3">
+        <p>
+          {piece.outcome === "hidden" && tokens.length > 0 && (
+            <>
+              The outside AI received <span className="font-mono">{tokens.join(", ")}</span> in
+              place of the shaded {tokens.length === 1 ? "value" : "values"}.{" "}
+            </>
+          )}
+          Rule {piece.rule}: {piece.why} {piece.law}.
+        </p>
+        {proof.length > 0 && (
+          <div className="grid gap-1.5 border-t pt-3">
+            <p className="text-xs text-muted-foreground">BRANE’s answer for this passage</p>
+            <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 font-mono text-xs">
+              {proof.map(([key, name]) => (
+                <div key={key} className="contents">
+                  <dt className="text-muted-foreground">{name}</dt>
+                  <dd className="min-w-0 wrap-anywhere">{piece.headers[key].replaceAll(",", ", ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         )}
-        Rule {piece.rule}: {piece.why} {piece.law}.
-      </TooltipContent>
-    </Tooltip>
+      </HoverCardContent>
+    </HoverCard>
   );
 }
 

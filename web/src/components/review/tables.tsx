@@ -59,7 +59,7 @@ export function RulesTable({ rules }: { rules: RuleInfo[] }) {
 export function ActivityTable({ log }: { log: LogEntry[] }) {
   return (
     <div className="flex flex-col gap-4">
-      <Intro>Every step the agent and the reviewers took, newest first. The log keeps what was decided and why, never the protected values.</Intro>
+      <Intro>Every step the agent and the reviewers took, newest first. The log shows what was decided and why, never the protected values.</Intro>
       <div className="overflow-hidden rounded-xl border">
         <Table>
           <TableHeader>

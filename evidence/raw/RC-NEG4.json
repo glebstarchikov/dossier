@@ -2,11 +2,11 @@
   "test": "RC-NEG4",
   "verdict": "PASS",
   "summary": "dry run: route=cloud | HTTP 200 | triggers: none",
-  "teamPolicyVersion": "Team-12 / policy-v3",
+  "teamPolicyVersion": "Team-12 / policy-v4",
   "policy": {
-    "file": "policy/policy.json (policy-v3)",
+    "file": "policy/policy.json (policy-v4)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T19:34:36.282Z",
+    "updatedAt": "2026-11-20T20:02:42.972Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -14,18 +14,19 @@
       "placeholder": 13,
       "local": 1,
       "refuse": 11,
-      "activeSemanticCategories": 5,
+      "activeSemanticCategories": 6,
       "isOpenBaseline": false
     },
     "semanticCategories": [
       "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "SPECIAL_CATEGORY_PAYMENT=refuse",
       "CRIMINAL_CONVICTION=refuse",
       "AUTOMATED_CREDIT_DECISION=refuse",
       "NATIONAL_ID_NUMBER=refuse",
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T19:38:13.089Z",
+  "ranAt": "2026-11-20T20:20:58.574Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R4 and R8 must not fire",
   "input": "Health insurance €148",

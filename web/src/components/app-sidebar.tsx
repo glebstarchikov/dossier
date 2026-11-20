@@ -3,6 +3,7 @@
 import { HistoryIcon, ScaleIcon } from "lucide-react";
 import { LayoutGroup, motion } from "motion/react";
 import type { ComponentProps } from "react";
+import { Logo } from "@/components/logo";
 import { statusOf, type AppState, type Status } from "@/components/review/state";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -18,7 +19,7 @@ import {
   SidebarMenuItem,
   SidebarSeparator,
 } from "@/components/ui/sidebar";
-import { BANK, REVIEWER } from "@/lib/bank";
+import { BANK, PRODUCT, REVIEWER } from "@/lib/bank";
 import type { LoanFileView } from "@/lib/run-events";
 
 /** What the main area shows: one application, or one of the two reference screens. */
@@ -48,9 +49,12 @@ export function AppSidebar({
   return (
     <Sidebar variant="inset" {...props}>
       <SidebarHeader>
-        <div className="grid px-2 py-1.5 text-sm leading-tight">
-          <span className="truncate font-medium">{BANK.name}</span>
-          <span className="truncate text-xs text-muted-foreground">Loan applications</span>
+        <div className="flex items-center gap-2 px-2 py-1.5">
+          <Logo className="size-8 shrink-0" />
+          <div className="grid text-sm leading-tight">
+            <span className="truncate font-medium">{PRODUCT.name}</span>
+            <span className="truncate text-xs text-muted-foreground">{BANK.name}</span>
+          </div>
         </div>
       </SidebarHeader>
 

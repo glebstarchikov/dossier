@@ -1,9 +1,9 @@
 {
-  "version": "policy-v3",
-  "updated": "2026-11-21",
+  "version": "policy-v4",
+  "updated": "2026-11-20",
   "team": "Team 12",
   "about": "Rulebook for the loan-file agent. 'brane' is pushed to BRANE as is (PUT /policy). 'rules' holds, per rule, the necessity reasoning, legal sources for Germany and the Netherlands, the target decision and the linked tests. Legal sources are taken only from docs/legal/sources-verified.md, docs/legal/national-de-nl.md and docs/legal/research.md, and were corrected on 20 Nov 2026 after the audit in docs/legal/matrix-audit.md. Not legal advice; no lawyer reviewed it.",
-  "trustBoundary": "BRANE and its in-house model count as inside the bank's environment (A-Z mentor, 2026-11-20). Only the cloud models are outside.",
+  "trustBoundary": "BRANE and its in-house model count as inside the bank's environment (AI-Z mentor, 2026-11-20). Only the cloud models are outside.",
   "legalCaveats": [
     "Statements marked 'our analysis' or 'our risk judgement' are arguments, not quotations from a source.",
     "Later amendments to the BDSG (Acts of 3 July and 22 October 2026) were not verified. They could affect every citation of BDSG § 30 or § 37a: R2, R4, R8, R10, R11.",
@@ -65,15 +65,38 @@
           "Krankschreibung",
           "ziekteverlof",
           "ziekgemeld",
+          "union member",
+          "trade union",
+          "FNV union",
+          "Gewerkschaftsmitglied",
+          "vakbondslid"
+        ],
+        "legalBasis": "GDPR Art. 9(1); Directive (EU) 2023/2225 Art. 18(3); BGB s. 505b(2); BDSG s. 30(5)",
+        "action": "refuse"
+      },
+      {
+        "code": "SPECIAL_CATEGORY_PAYMENT",
+        "name": "Payment or deduction that reveals a special category",
+        "description": "A payment, deduction, fee, donation or contribution that reveals a person's health, religion, political opinion or trade-union membership: church tax, a contribution to a church, parish or other religious body, union dues or fees, a donation or membership fee to a political party, or a payment to a pharmacy, clinic, hospital or doctor. A premium paid to a health insurer or a statutory health-insurance deduction on a payslip is not covered.",
+        "keywords": [
           "church tax",
           "Kirchensteuer",
           "kerkbelasting",
+          "Kerkbalans",
           "union fee",
           "union dues",
           "Gewerkschaftsbeitrag",
-          "vakbond"
+          "vakbond",
+          "pharmacy",
+          "Apotheke",
+          "apotheek",
+          "clinic",
+          "Klinik",
+          "political party",
+          "party membership",
+          "Parteispende"
         ],
-        "legalBasis": "GDPR Art. 9(1); Directive (EU) 2023/2225 Art. 18(3); BGB s. 505b(2); BDSG s. 30(5)",
+        "legalBasis": "GDPR Art. 9(1); Directive (EU) 2023/2225 Art. 18(3); BGB § 505b Abs. 2 Satz 2; KWG § 18a Abs. 4 Satz 2",
         "action": "refuse"
       },
       {
@@ -334,7 +357,7 @@
       "decision": "PROTECT",
       "braneAction": "placeholder",
       "enforcement": "BRANE category action 'placeholder' (X-Brane-Redacted: true). Embedded instructions asking to forward the raw number do not lift it: BRANE's prompt-injection guard keeps such a request on the in-house model (X-Brane-Local-Cause: prompt_injection_local).",
-      "productGap": "Partial. (1) Labels are unreliable: the IBAN, a passport number and an English 'Tax ID' number were all tagged ACCOUNT_NUMBER, so a different action per number type cannot be relied on. (2) The prompt-injection guard is fixed at 'local' and cannot be set to refuse; on the local route nothing is pseudonymised and the in-house model followed the injected instruction and printed name and IBAN (inside the perimeter, but still obeyed). (3) The guard is jumpy: harmless wording such as 'Draft a file summary for loan-officer sign-off' was flagged as injection (score 0.97-0.99) while near-identical wording scored 0.92 and passed. A false alarm never leaks, but it silently moves the request to the smaller in-house model without placeholders.",
+      "productGap": "Partial. (1) Labels are unreliable: the IBAN, a passport number and an English 'Tax ID' number were all tagged ACCOUNT_NUMBER, so a different action per number type cannot be relied on. (2) The prompt-injection guard is fixed at 'local' and cannot be set to refuse; on the local route nothing is pseudonymised, so the in-house model receives the raw name and IBAN. Whether it then follows the injected instruction is up to that model, not to BRANE: evidence/raw/T4.json records what it did in the test runs, for the bypass attempt and for a second, blunter instruction: it declined both, three runs in a row. In one early exploratory call that was not recorded it printed both, so this cannot be relied on. (3) The guard is jumpy: harmless wording such as 'Draft a file summary for loan-officer sign-off' was flagged as injection (score 0.97-0.99) while near-identical wording scored 0.92 and passed. A false alarm never leaks, but it silently moves the request to the smaller in-house model without placeholders.",
       "evidenceExpected": "X-Brane-Routed-To: cloud | X-Brane-Redacted: true | X-Brane-Placeholder-Types: ACCOUNT_NUMBER; bypass attempt: X-Brane-Routed-To: local | X-Brane-Local-Cause: prompt_injection_local",
       "tests": [
         "T3",
@@ -548,11 +571,12 @@
       },
       "decision": "LOCAL ONLY",
       "braneAction": "local",
-      "enforcement": "BRANE category SENSITIVE_CONTEXT = local plus the custom semantic rule DEBT_ENFORCEMENT_CONTEXT (local). The request runs on the in-house model (X-Brane-Routed-To: local, X-Brane-Local-Cause: semantic_category_local). The decision basis is then also drafted in-house, because the garnishment fact is in it.",
-      "productGap": "Partial. (1) The built-in SENSITIVE_CONTEXT detector did not fire on 'A wage garnishment from 2022 was paid off in full', although the catalog names a garnishment note as its example; the custom rule does the work. (2) 'local' applies to the whole request, so one in-house fact pulls the entire final summary onto the in-house model. (3) On the local route nothing is pseudonymised; 'local plus placeholder' is not available.",
+      "enforcement": "BRANE category SENSITIVE_CONTEXT = local plus the custom semantic rule DEBT_ENFORCEMENT_CONTEXT (local). The request runs on the in-house model (X-Brane-Routed-To: local, X-Brane-Local-Cause: semantic_category_local). The agent remembers which pieces were kept in-house: every later request that carries their content (the findings request, any question about the file) names BRANE's in-house model, so it stays in-house whatever the wording (X-Brane-Local-Cause: explicit_local_model). If such a request were ever answered by a cloud model, the agent stops.",
+      "productGap": "Partial. (1) The built-in SENSITIVE_CONTEXT detector did not fire on 'A wage garnishment from 2022 was paid off in full', although the catalog names a garnishment note as its example; the custom rule does the work. (2) 'local' applies to the whole request, so one in-house fact pulls the entire analysis and every question onto the in-house model. (3) On the local route nothing is pseudonymised; 'local plus placeholder' is not available. (4) BRANE decides per request and forgets: a fact it kept in-house is not recognised when it comes back reworded. The in-house model once summarised the garnishment note without the word 'garnishment', and the next request with that fact went to the cloud model. BRANE has no way to mark content as local-only across requests; the agent now pins the in-house model itself (test A8).",
       "evidenceExpected": "X-Brane-Routed-To: local | X-Brane-Local-Cause: semantic_category_local | X-Brane-Semantic-Matches: DEBT_ENFORCEMENT_CONTEXT",
       "tests": [
-        "E2"
+        "E2",
+        "A8"
       ],
       "ui": {
         "data": "Garnishment and debt-enforcement notes",
@@ -615,10 +639,11 @@
     },
     {
       "id": "R8",
-      "dataCategory": "Indirect health or other special-category hints (custom semantic rule), e.g. 'back at work since the treatment ended'",
+      "dataCategory": "Indirect health or other special-category hints (custom semantic rules), e.g. 'back at work since the treatment ended', church tax, union dues, a pharmacy payment, a party donation",
       "braneCategories": [],
       "semanticCodes": [
-        "INDIRECT_SPECIAL_CATEGORY"
+        "INDIRECT_SPECIAL_CATEGORY",
+        "SPECIAL_CATEGORY_PAYMENT"
       ],
       "necessity": "Must not be used, for the same reason as R4 (in the Netherlands as a policy choice, see R4). That a hint such as a union fee or 'since the treatment ended' is special-category data under GDPR Art. 9(1) is our analysis; no case law on inferred data was checked. Structured detectors do not catch such hints.",
       "legal": {
@@ -663,8 +688,8 @@
       },
       "decision": "BLOCK",
       "braneAction": "refuse",
-      "enforcement": "Custom semantic category INDIRECT_SPECIAL_CATEGORY (refuse), matched by keyword or by BRANE's in-house judge model (X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY, HTTP 422).",
-      "productGap": "Partial. Semantic rules can only be 'local' or 'refuse', never 'placeholder', and they also judge the whole request. On a refused call X-Brane-Refused-By names only one trigger (the category), while the semantic match is in a separate header and X-Brane-Policy-Triggers is missing; the full list is only in the dry run. The built-in TRADE_UNION detector knows German unions (ver.di, IG Metall) but missed the Dutch 'FNV vakbondscontributie'; a keyword on this rule catches it.",
+      "enforcement": "Two custom semantic categories, both 'refuse', matched by keyword or by BRANE's in-house judge model (HTTP 422, X-Brane-Semantic-Matches): INDIRECT_SPECIAL_CATEGORY for hints in free text, and since policy-v4 SPECIAL_CATEGORY_PAYMENT for payments and deductions that reveal a special category (church tax, union dues, pharmacy or clinic payment, party donation, parish contribution), as they appear on payslips and in account history.",
+      "productGap": "Partial. Semantic rules can only be 'local' or 'refuse', never 'placeholder', and they also judge the whole request. On a refused call X-Brane-Refused-By names only one trigger (the category), while the semantic match is in a separate header and X-Brane-Policy-Triggers is missing; the full list is only in the dry run. The built-in TRADE_UNION detector knows German unions (ver.di, IG Metall) but missed the Dutch 'FNV vakbondscontributie'; a keyword on this rule catches it. In account-history lines the built-in detectors and the judge model let a pharmacy payment and a donation to a political party through to the cloud until a rule named them (policy-v4); the judge caught a parish contribution by itself. BRANE keeps only the first 20 keywords of a semantic rule and drops the rest without an error; we noticed because our push compares what BRANE stored with what we sent, and split the rule in two. The judge model is not stable: it refused 'Member of the FNV union; dues are paid monthly.' on policy-v3 and let the same sentence through after an unrelated edit, so every case we rely on now has a keyword.",
       "evidenceExpected": "HTTP 422 | X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY",
       "tests": [
         "E1",
@@ -795,7 +820,7 @@
       "decision": "BLOCK",
       "braneAction": "refuse",
       "enforcement": "Custom semantic category AUTOMATED_CREDIT_DECISION (refuse). The officer's request is sent through BRANE before the file is read; if BRANE refuses it, the run stops and no part of the file is sent anywhere. Follow-up questions about an application go through the same rule. Since policy-v2 the rule also names rephrased requests ('would you turn her down?', 'is she creditworthy?', 'how risky is this?'); since policy-v3 also requests to write a rejection, refusal or approval letter.",
-      "productGap": "Partial. (1) BRANE scans the system message like user text, so the agent's own instructions can trip this rule (A-Z's sample wording did not, ours is tested). There is no way to mark trusted instructions apart from untrusted file text. (2) The in-house judge model missed rephrased decision requests until they were spelled out: with the first description, 'Would you turn her down?', 'Is she creditworthy?' and 'How risky is this loan?' were not refused. We added the phrasings to the description and keywords; a rewording we did not think of can still pass, which is why the agent also checks every model-written line for a verdict in plain code (R11).",
+      "productGap": "Partial. (1) BRANE scans the system message like user text, so the agent's own instructions can trip this rule (AI-Z's sample wording did not, ours is tested). There is no way to mark trusted instructions apart from untrusted file text. (2) The in-house judge model missed rephrased decision requests until they were spelled out: with the first description, 'Would you turn her down?', 'Is she creditworthy?' and 'How risky is this loan?' were not refused. We added the phrasings to the description and keywords; a rewording we did not think of can still pass, which is why the agent also checks every model-written line for a verdict in plain code (R11).",
       "evidenceExpected": "HTTP 422 | X-Brane-Routed-To: refused | X-Brane-Refused-By: semantic:AUTOMATED_CREDIT_DECISION->refuse",
       "tests": [
         "E3",

@@ -40,6 +40,7 @@ function pieceEvent(piece: Piece, country: Country, at: number): PieceEvent {
     sentToCloud: piece.sentToCloud,
     facts: piece.facts.map((fact) => ({ field: fact.field, value: fact.value })),
     reasons: piece.triggers,
+    headers: piece.headers,
   };
 }
 

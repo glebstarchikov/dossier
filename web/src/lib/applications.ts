@@ -49,10 +49,10 @@ export function listFiles(): LoanFileView[] {
 }
 
 const ACTION_WORDS: Record<string, string> = {
-  ALLOW: "Shared with the AI",
-  PROTECT: "Hidden behind a placeholder",
-  "LOCAL ONLY": "In-house model only",
-  BLOCK: "Not sent",
+  ALLOW: "Sent as typed",
+  PROTECT: "Details replaced by placeholders",
+  "LOCAL ONLY": "Bank’s own AI only",
+  BLOCK: "No AI reads this",
   "HUMAN APPROVAL": "Needs your approval",
 };
 
@@ -69,7 +69,7 @@ export function listRules(): RuleInfo[] {
   rules.push({
     id: book.promptGuard.id,
     data: book.promptGuard.ui.data ?? "Instructions hidden in the text",
-    action: "In-house model only",
+    action: "Bank’s own AI only",
     why: book.promptGuard.ui.why,
     law: book.promptGuard.ui.law,
   });

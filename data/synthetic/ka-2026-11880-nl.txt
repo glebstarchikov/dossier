@@ -20,7 +20,6 @@ Works as a nurse, 32 hours a week, permanent contract since 2021. Net income €
 ## Monthly outgoings
 - Rent €1,050
 - Health insurance €148
-- FNV union dues €18
 - Public transport €92
 
 ## Loan request
@@ -32,7 +31,26 @@ Customer since 2019; one late payment in 2023. Member of the FNV union; dues are
 ## Customer message
 Ik wil de verbouwing graag voor de zomer laten uitvoeren. Vorig jaar was ik drie maanden met ziekteverlof, maar ik werk sinds maart weer volledig.
 
+## Payslips
+- Payslip August 2026 from Zorggroep Maasland: gross €3,420, net €2,650.
+- Payslip September 2026 from Zorggroep Maasland: gross €3,420, net €2,650.
+- Payslip October 2026 from Zorggroep Maasland: gross €3,560, net €2,731, including an allowance for irregular hours.
+- Deductions per month: wage tax and social premiums €588, pension premium €164.
+- FNV union dues deducted per month: €18.
+
+## Account history
+- 23 October 2026: salary from Zorggroep Maasland, credit of €2,731.
+- 1 November 2026: rent by standing order, debit of €1,050.
+- 4 November 2026: card payment at Apotheek Wyck Maastricht, debit of €23.50.
+- 7 November 2026: Kerkbalans contribution to Parochie Sint Servaas, debit of €25.
+- 12 November 2026: direct debit of €142 for the energy supplier returned unpaid, paid on 19 November 2026.
+
+## Credit bureau entry
+- BKR record of 13 November 2026: revolving credit with a bank, limit €2,500, opened in 2020, no arrears recorded.
+- BKR record: personal loan of €6,000 from 2019, repaid in 2022, one arrears notice from 2021 marked as recovered.
+
 ## Documents on file
 - Identity check: provided
-- Recent salary statement: missing
+- Payslips for the last three months: provided
+- Employer's statement: missing
 - Quote for the renovation: missing

@@ -122,7 +122,7 @@ function Analysis({ run }: { run: Run }) {
         />
         {findings.length > 0 && run.findings?.ranOn === "in-house" && (
           <p className="text-xs text-muted-foreground">
-            Found by the in-house model, because a passage in this file may not leave the bank.
+            Found by the bank’s own AI, because a passage in this file may not leave the bank.
           </p>
         )}
       </CardContent>
@@ -292,7 +292,7 @@ function Reply({
             </p>
           )}
           {answer.status === "answered" && answer.ranOn === "in-house" && (
-            <p className="text-xs text-muted-foreground">Answered by the in-house model.</p>
+            <p className="text-xs text-muted-foreground">Answered by the bank’s own AI.</p>
           )}
         </>
       )}

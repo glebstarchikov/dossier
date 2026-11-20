@@ -6,6 +6,8 @@ export const COUNTRY_NAME: Record<Country, string> = { DE: "Germany", NL: "Nethe
 
 export const REVIEWER = { name: "Miriam Hartmann", initials: "MH" };
 
+/** The product, and the bank whose workspace is open in it. */
+export const PRODUCT = { name: "Dossier" };
 export const BANK = { name: "Sparbank Neckar" };
 
 /** What "Read this application" asks the agent. */

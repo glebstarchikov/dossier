@@ -5,9 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Theme: shadcn/ui "neutral", unmodified. Fonts: Geist and Geist Mono.
-  No custom colours, sizes or radii are defined here; use the tokens below and
-  Tailwind's own scale so the interface stays coherent.
+  Theme: shadcn/ui "neutral". Fonts: Geist and Geist Mono.
+  One accent, --primary: the blue AI-Z uses for its own buttons (#007ab5 on
+  ai-z-group.com), since Dossier is built on their firewall. No other custom
+  colours, sizes or radii; use the tokens below and Tailwind's own scale.
 */
 @theme inline {
   --color-background: var(--background);
@@ -60,7 +61,8 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  /* #007ab5. White text on it has a contrast of 4.7:1. */
+  --primary: oklch(0.553 0.128 240.4);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -81,7 +83,7 @@
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary: oklch(0.553 0.128 240.4);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);

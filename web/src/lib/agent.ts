@@ -22,6 +22,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
+  BraneError,
+  IN_HOUSE_MODEL,
   chat,
   policyTest,
   type BraneAction,
@@ -432,7 +434,6 @@ export const FACT_FIELDS = [
   "payment_history",
   "loan_request",
   "repayment",
-  "dependants",
   "other",
 ] as const;
 export type FactField = (typeof FACT_FIELDS)[number];
@@ -440,7 +441,7 @@ export type FactField = (typeof FACT_FIELDS)[number];
 const EXTRACT_INSTRUCTION =
   "You help prepare a consumer-loan file for a bank employee. From the passage below, list the facts " +
   "that matter for an affordability check: who the applicant is, employment, income, housing cost, other " +
-  "regular costs, existing debts, payment history, the requested loan, the repayment account, dependants. " +
+  "regular costs, existing debts, payment history, the requested loan, the repayment account. " +
   'Answer with JSON only, in this form: {"facts":[{"field":"income","value":"short statement"}]}. ' +
   `Allowed field names: ${FACT_FIELDS.join(", ")}. ` +
   "Use an empty list if the passage holds no such fact. Copy names, numbers and codes unchanged. " +
@@ -661,6 +662,8 @@ export function readDecision(evidence: BraneEvidence, dry: DryRun | null, passag
     ranOn = "local";
     rules = fromTriggers("local");
     if (rules.length === 0 && triggers.some((t) => t.includes("prompt_injection"))) rules = [book.promptGuard.id];
+    // We asked for the in-house model ourselves because the request carries in-house material (R6).
+    if (rules.length === 0 && evidence.localCause === "explicit_local_model") rules = ["R6"];
   } else if (evidence.redacted && (passageLabels === null || passageLabels.length > 0)) {
     outcome = "mask";
     ranOn = "cloud";
@@ -784,6 +787,10 @@ const MONTHLY = /^[^.;]{0,25}\b(a month|per month|monthly|each month|im Monat|mo
 const INCOME_WORDS = /\b(net income|net salary|net pay|take-home pay|Nettoeinkommen|Nettogehalt|netto|nettoinkomen)\b/i;
 const OUTGOINGS_SECTION = /\b(outgoings|expenses|costs|Ausgaben|uitgaven|lasten)\b/i;
 const LOAN_TERMS = /€\s?(\d[\d.,]*)\s+over\s+(\d{1,3})\s+months/i;
+// Sections that hold evidence, not figures for the sums. A payslip's net pay repeats the stated net
+// income and an account line for the rent repeats the stated rent; adding them would count twice.
+const EVIDENCE_SECTION = /\b(payslips?|pay statements?|account history|bank statements?|credit bureau|SCHUFA|BKR)\b/i;
+const PAYSLIP = /\bpayslip\s+([A-Za-zäöüÄÖÜ]+(?:\s+\d{4})?)\b[^.]*?\bnet\s+€\s?(\d[\d.,]*)/i;
 
 /** "18,500" / "3.240" / "1,050.50" -> number. */
 export function parseAmount(raw: string): number | null {
@@ -811,7 +818,16 @@ export function affordability(pieces: Piece[], file: LoanFile): Affordability {
   const outgoings: MoneyLine[] = [];
   let instalment: Affordability["instalment"] = null;
 
+  const payslips: { month: string; net: number }[] = [];
+
   for (const piece of usable) {
+    if (EVIDENCE_SECTION.test(piece.section)) {
+      // Evidence: read the payslips' net pay to compare it with the stated income, add nothing to the sums.
+      const slip = PAYSLIP.exec(piece.text);
+      const net = slip ? parseAmount(slip[2]) : null;
+      if (slip && net !== null) payslips.push({ month: slip[1], net: Math.round(net) });
+      continue;
+    }
     const incomeAt = INCOME_WORDS.exec(piece.text);
     if (incomeAt) {
       const amount = EURO.exec(piece.text.slice(incomeAt.index));
@@ -854,6 +870,7 @@ export function affordability(pieces: Piece[], file: LoanFile): Affordability {
 
   const assumptions = [
     "Plain arithmetic on figures in the file. No model was used and nothing is rated.",
+    'The sums use the figures stated in "Job and income", "Monthly outgoings" and "Loan request". Payslips, account history and the credit bureau entry are evidence to check those figures against; they are not added to the sums, so nothing is counted twice.',
     "The new instalment is an estimate: the loan amount divided by the number of months, with no interest or fees. The real instalment will be higher.",
     "Outgoings are the regular costs the file lists. Living costs that are not in the file are not included.",
   ];
@@ -865,6 +882,21 @@ export function affordability(pieces: Piece[], file: LoanFile): Affordability {
 
   const lines: string[] = [];
   lines.push(incomeTotal !== null ? `Net income: ${euro(incomeTotal)} a month.` : "Net income: not found in the passages the assistant may use.");
+  if (payslips.length > 0) {
+    // Point out, do not rate: how the payslips compare with the income the file states.
+    const listed = payslips.map((slip) => `${euro(slip.net)} (${slip.month})`).join(", ");
+    const stated = income.length === 1 ? income[0] : null;
+    const differing = stated ? payslips.filter((slip) => slip.net !== stated.amount) : [];
+    const comparison = !stated
+      ? ""
+      : differing.length === 0
+        ? ` All agree with the net income stated in "${stated.source}".`
+        : " " +
+          differing
+            .map((slip) => `The ${slip.month} payslip is ${euro(Math.abs(slip.net - stated.amount))} ${slip.net < stated.amount ? "below" : "above"} the net income stated in "${stated.source}".`)
+            .join(" ");
+    lines.push(`Payslips in the file, net pay: ${listed}.${comparison}`);
+  }
   lines.push(
     outgoings.length
       ? `Fixed outgoings in the file: ${euro(outgoingsTotal)} a month (${outgoings.map((o) => `${o.label} ${euro(o.amount)}`).join(", ")}).`
@@ -892,7 +924,6 @@ const ROW_OF: Record<FactField, string> = {
   income: "Income",
   housing_cost: "Outgoings",
   other_costs: "Outgoings",
-  dependants: "Outgoings",
   payment_history: "History",
   debts: "History",
   other: "Other",
@@ -918,6 +949,20 @@ export function factRows(facts: Fact[], pieces: { id: number; title: string }[])
     rows.set(label, row);
   }
   return { rows: ROW_ORDER.flatMap((label) => (rows.has(label) ? [rows.get(label) as FactRow] : [])), dropped };
+}
+
+/**
+ * A request that carries material from the file's pieces. If any of that material was kept
+ * in-house by BRANE (outcome "local"), the request names the in-house model, so it stays in-house
+ * even when a model has reworded the fact and BRANE's detectors no longer recognise it.
+ * BRANE cannot be told "this fact is local-only from now on"; this is how the agent remembers it.
+ */
+export async function chatAbout(prompt: string, carriesInHouseMaterial: boolean, brane: BraneOptions = {}): Promise<ChatResult> {
+  const result = await chat([{ role: "user", content: prompt }], carriesInHouseMaterial ? { ...brane, model: IN_HOUSE_MODEL } : brane);
+  if (carriesInHouseMaterial && result.evidence.routedTo === "cloud") {
+    throw new BraneError("unexpected_status", "A request with in-house material was answered by a cloud model. Stopping.", result.evidence.httpStatus);
+  }
+  return result;
 }
 
 /** Read the model's contradictions and open questions. Items without a valid source or with a verdict are dropped. */
@@ -981,20 +1026,25 @@ function logRow(step: string, pieceId: number | null, reading: Reading, result: 
   };
 }
 
-/** One piece through BRANE: the real call decides; the dry run shows what a cloud model received. */
+/** One piece through BRANE: the real call decides; a dry run shows which values a cloud model did not get. */
 export async function processPiece(input: PieceInput, brane: BraneOptions = {}): Promise<{ piece: Piece; log: LogRow }> {
   const { prompt, passageOffset } = extractionPrompt(input);
-  const [result, dry] = await Promise.all([
-    chat([{ role: "user", content: prompt }], brane),
-    policyTest(prompt, brane),
-  ]);
+  // The real call decides. A dry run is only needed to see which values BRANE replaced, so it is
+  // made only when BRANE says it replaced something on the way to the cloud. (BRANE answers every
+  // request slower under parallel load, so a second request per piece costs real time.)
+  const result = await chat([{ role: "user", content: prompt }], brane);
+  const replaced = result.evidence.routedTo === "cloud" && result.evidence.redacted;
+  const dry = replaced ? await policyTest(prompt, brane) : null;
 
-  // Show placeholders only if the dry run describes the same decision as the real call.
-  const sameDecision = dry.decision.route === result.evidence.routedTo;
   let parts: Part[] = [input.text];
   let sentToCloud: string | null = null;
   let passageLabels: string[] | null = null;
-  if (result.evidence.routedTo === "cloud" && sameDecision && dry.outgoingCloudPayloadPreview !== null) {
+  if (result.evidence.routedTo === "cloud" && !result.evidence.redacted) {
+    // X-Brane-Redacted: false on the cloud route: the piece left exactly as typed.
+    sentToCloud = input.text;
+    passageLabels = [];
+  } else if (dry && dry.decision.route === "cloud" && dry.outgoingCloudPayloadPreview !== null) {
+    // Show placeholders only when the dry run describes the same decision as the real call.
     const outgoing = dry.outgoingCloudPayloadPreview;
     const aligned = alignPlaceholders(prompt, outgoing, dry.detectedCategories);
     const paired = passageParts(aligned, passageOffset, input.text);
@@ -1006,6 +1056,13 @@ export async function processPiece(input: PieceInput, brane: BraneOptions = {}):
     sentToCloud = marker >= 0 ? outgoing.slice(marker + "Passage:".length).trim() : outgoing;
   }
   const reading = readDecision(result.evidence, dry, passageLabels);
+
+  let facts = result.ok ? parseFacts(result.answer, input.id) : [];
+  if (reading.outcome === "local" && facts.length === 0) {
+    // A piece kept in-house is relevant by rule (R6) and must not get lost because the in-house
+    // model returned nothing usable. Plain code carries the passage as it stands; it stays in-house.
+    facts = [{ field: reading.rule === "R6" ? "payment_history" : "other", value: input.text, pieceId: input.id }];
+  }
 
   const piece: Piece = {
     id: input.id,
@@ -1022,7 +1079,7 @@ export async function processPiece(input: PieceInput, brane: BraneOptions = {}):
     rules: reading.rules,
     model: shortModel(result.evidence.modelResolved),
     sentToCloud,
-    facts: result.ok ? parseFacts(result.answer, input.id) : [],
+    facts,
     triggers: reading.triggers,
     headers: result.evidence.raw,
   };
@@ -1032,6 +1089,12 @@ export async function processPiece(input: PieceInput, brane: BraneOptions = {}):
   }
   return { piece, log: row };
 }
+
+/**
+ * Pieces sent to BRANE at the same time. Measured on 20 Nov 2026 with a 28-piece file: BRANE
+ * answers each request slower the more are open, so beyond this value a read gets no shorter.
+ */
+export const DEFAULT_CONCURRENCY = 6;
 
 async function pool<T, R>(items: T[], size: number, work: (item: T) => Promise<R>): Promise<R[]> {
   const results = new Array<R>(items.length);
@@ -1141,7 +1204,7 @@ export async function runAgent(fileText: string, request: string, options: RunOp
 
   // 2 + 3. Split, then each piece through BRANE.
   const inputs = splitIntoPieces(file);
-  const done = await pool(inputs, options.concurrency ?? 3, async (input) => {
+  const done = await pool(inputs, options.concurrency ?? DEFAULT_CONCURRENCY, async (input) => {
     const processed = await processPiece(input, brane);
     emit({ type: "piece", piece: processed.piece });
     return processed;
@@ -1208,7 +1271,8 @@ export async function runAgent(fileText: string, request: string, options: RunOp
   //    questions between the facts. Withheld text is in neither.
   const grouped = factRows(facts, result.pieces);
   const usedPieces = new Set(facts.map((f) => f.pieceId)).size;
-  const asked2 = await chat([{ role: "user", content: findingsPrompt(facts, result.pieces) }], brane);
+  const inHouseFacts = result.pieces.some((p) => p.ranOn === "local");
+  const asked2 = await chatAbout(findingsPrompt(facts, result.pieces), inHouseFacts, brane);
   const findingsReading = readDecision(asked2.evidence, null);
   const basisStep: Step = {
     key: "basis",

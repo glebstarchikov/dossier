@@ -9,7 +9,7 @@ const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
-  title: "Loan applications",
+  title: "Dossier",
   description:
     "An agent reads a loan file through the BRANE firewall and prepares a decision basis for a loan officer.",
 };

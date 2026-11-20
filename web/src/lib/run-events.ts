@@ -19,7 +19,7 @@
 // The agent may calculate and point things out. It never rates, scores, ranks or
 // recommends, and it never sends anything: a message is drafted, a person sends it.
 //
-// Contract change, 21 Nov 2026 (the agent judges what a typed text asks for):
+// Contract change, 20 Nov 2026 (the agent judges what a typed text asks for):
 //   AnswerEvent  + intent: "question" | "customer_message" | "other_action"   always set
 //                + status "offer"   the officer asked for a message to the customer about missing
 //                                   documents. Nothing was drafted. `offer.documents` lists what a
@@ -139,6 +139,8 @@ export interface PieceEvent extends PlannedPiece {
   facts: { field: string; value: string }[];
   /** BRANE's reasons as codes, e.g. "category:HEALTH_DATA->refuse". Never a protected value. */
   reasons: string[];
+  /** The X-Brane-* response headers of the real call for this piece, as BRANE sent them. Codes only, no values. */
+  headers: Record<string, string>;
 }
 
 export interface CheckEvent {

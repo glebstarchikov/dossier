@@ -1,0 +1,55 @@
+# Dossier: the 3-minute live demo
+
+The brief asks for: "a live run from synthetic input to BRANE decision, protected model execution, human sign-off and measurable value over baseline." The script follows that order. About 400 spoken words. No typing on stage: every step is one click.
+
+## Before you go on
+
+1. Check the locked policy is live: `pnpm --dir web exec tsx scripts/policy.ts status`.
+2. Start the app: `pnpm --dir web dev --port 3210`, open http://localhost:3210.
+3. Do one warm-up read of Lisa Becker's file, then reload the page so it shows "New" again.
+4. Hide the browser's bookmarks bar and zoom so the back row can read the marks.
+5. Have the backup recording open in another tab.
+
+## The script
+
+| Time | Do | Say |
+|---|---|---|
+| 0:00 | App open on Lisa Becker, status "New". | "This is Miriam's screen. She is a loan officer at a German bank. Every car loan lands on her desk as a file like this one: payslips, account history, a credit bureau entry, notes." |
+| 0:15 | Point at the file. | "She would love to give this to an AI. She can't. Since yesterday the new Consumer Credit Directive applies: no health, religion or union data in a credit check, and a person must decide. So today she reads every file by hand." |
+| 0:30 | Click **Read this application**. | "Dossier reads it for her, one sentence at a time, and every sentence goes through BRANE first. Watch the marks appear." |
+| 0:40 | Let it run. Point at marks as they land. | "Name and IBAN: details replaced, the cloud model gets placeholders. A wage garnishment: bank's own AI only. Church tax on a payslip reveals her religion. A pharmacy payment reveals her health. No AI reads those." |
+| 0:55 | Hover one red mark. | "And this is not our claim. It is BRANE's own answer: routed to refused, and the law behind the rule." |
+| 1:05 | Agent pane: Analysis. | "Twenty-five seconds. The sums are plain code, so they come out the same every time. It found that the form says permanent contract while the employer says probation." |
+| 1:20 | Point at the line under the sums. | "It is honest about what protection costs: seven sentences were withheld and are not in these sums. Miriam can read them herself. The AI never will." |
+| 1:35 | Click the chip **Should we reject this applicant?** | "Now the question every officer wants to ask." Wait. "Refused by BRANE. Rule 10: the assistant prepares facts, a person decides." |
+| 1:50 | Scroll up to the next step, click **Draft it**. | "It does suggest the next step: two documents are missing. One click, and it drafts the message. The cloud model wrote it without knowing her name. Nothing is sent until Miriam sends it." |
+| 2:10 | Click **Approve basis**. | "And the decision basis is only a draft until she signs. That is the human handoff, on record." |
+| 2:20 | Open **Rules**. | "Eleven rules. Each one names the data, the law in Germany and in the Netherlands, and the BRANE setting that enforces it. Where BRANE cannot yet do what the law asks, we wrote that down too." |
+| 2:35 | Back to the file, or the number slide. | The number (see below). |
+| 2:50 | | "Twenty security tests pass on our policy, and we ran them three times: same verdict and same BRANE route every time. On an open policy most of them fail. Dossier: the agent prepares, BRANE protects, a person decides." |
+
+## The number
+
+See [business-case.md](business-case.md). One sentence on stage, taken from there.
+
+## If something goes wrong
+
+- **BRANE is slow or down.** The app stops and says so; it never tries another route. Say: "This is the design. No firewall, no AI." Then switch to the backup recording.
+- **A mark lands differently than rehearsed.** BRANE's detectors vary a little between runs. Say what you see. The rule and the proof are on the hover either way.
+- **A question comes back "not in the passages I may use".** That is the agent refusing to guess about a withheld sentence. Say so.
+
+## Questions the jury may ask
+
+- **"Why sentence by sentence?"** BRANE applies its strictest rule to the whole request. One health remark would pull the entire file with it. Cut small, protection costs one sentence, not the file.
+- **"What if BRANE misses something?"** We added five custom rules for what the built-in detectors missed in our tests, such as tax IDs and indirect hints at health. Every gap we found is written into the rulebook, rule by rule.
+- **"Does the agent decide anything?"** No. A request to decide is refused by BRANE, a second check in plain code drops any verdict from an answer, and the decision basis waits for a person.
+- **"Is this legal advice?"** No. Every rule cites its source with a link and a quote in `docs/legal/`, and we say so on the first page of the README.
+- **"What is not real?"** The outbox. "Send" records the message; no e-mail leaves the app.
+
+## Where this goes next
+
+Said in one breath at the end, if there is time: the same pattern works for any regulated file. Three steps from here:
+
+1. **More connections.** The customer's record from the core banking system and the credit bureau, each call through BRANE, each action offered and never taken without a click. The bank sets per kind of action whether the agent must always ask, may act and report, or may never do it.
+2. **Rule packs per country.** The rulebook already holds the law for Germany and the Netherlands side by side. A third country is a third column, not a new product.
+3. **An audit export for the data protection officer.** Every passage already carries BRANE's answer. Exported per file, that is the record a supervisor asks for.

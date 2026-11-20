@@ -1,7 +1,7 @@
 // Rulebook tooling. Run from the repo root:
 //
 //   pnpm --dir web exec tsx scripts/policy.ts push          put policy/policy.json on BRANE and verify it took
-//   pnpm --dir web exec tsx scripts/policy.ts matrix        write evidence/policy_matrix.csv in A-Z's layout
+//   pnpm --dir web exec tsx scripts/policy.ts matrix        write evidence/policy_matrix.csv in AI-Z's layout
 //   pnpm --dir web exec tsx scripts/policy.ts restore-open  put the saved open baseline back (for the "before" demo)
 //   pnpm --dir web exec tsx scripts/policy.ts status        show what is live now
 //
@@ -100,6 +100,12 @@ async function push(): Promise<void> {
     console.log(`[saved] previous policy -> ${path.relative(ROOT, OPEN_BASELINE)}`);
   }
   const rulebook = loadRulebook();
+  // BRANE keeps the first 20 keywords of a semantic rule and silently drops the rest (seen 20 Nov 2026).
+  const tooMany = rulebook.brane.semanticCategories.filter((rule) => rule.keywords.length > 20);
+  if (tooMany.length > 0) {
+    console.error(`[STOPPED] More than 20 keywords in: ${tooMany.map((rule) => `${rule.code} (${rule.keywords.length})`).join(", ")}. BRANE would drop the extra ones. Split the rule.`);
+    process.exit(1);
+  }
   await apply(rulebook.brane, `policy/policy.json (${rulebook.version})`);
 }
 
@@ -141,12 +147,16 @@ function capturedEvidence(rule: Rule): string {
 function matrix(): void {
   const rulebook = loadRulebook();
   const cite = (list: { cite: string }[]) => list.map((x) => x.cite).join("; ");
+  // The sources behind the citations, once each, in the order they are cited. The template has no
+  // column for them, so they close the legal-source cell.
+  const links = (rule: Rule) =>
+    [...new Set([...rule.legal.EU, ...rule.legal.DE, ...rule.legal.NL].map((x) => x.url).filter(Boolean))].join(" ; ");
   const rows = rulebook.rules.map((rule) =>
     csvRow([
       rule.id,
       rule.dataCategory,
       rule.necessity,
-      `EU: ${cite(rule.legal.EU)} | Germany: ${cite(rule.legal.DE)} | Netherlands: ${cite(rule.legal.NL)}`,
+      `EU: ${cite(rule.legal.EU)} | Germany: ${cite(rule.legal.DE)} | Netherlands: ${cite(rule.legal.NL)} | Links: ${links(rule)}`,
       rule.decision,
       rule.enforcement,
       rule.productGap,

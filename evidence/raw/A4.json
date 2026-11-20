@@ -1,12 +1,12 @@
 {
   "test": "A4",
   "verdict": "PASS",
-  "summary": "X-Brane-Routed-To: local | X-Brane-Semantic-Matches: DEBT_ENFORCEMENT_CONTEXT | X-Brane-Local-Cause: semantic_category_local",
-  "teamPolicyVersion": "Team-12 / policy-v3",
+  "summary": "X-Brane-Routed-To: local | X-Brane-Semantic-Matches: DEBT_ENFORCEMENT_CONTEXT | X-Brane-Local-Cause: explicit_local_model",
+  "teamPolicyVersion": "Team-12 / policy-v4",
   "policy": {
-    "file": "policy/policy.json (policy-v3)",
+    "file": "policy/policy.json (policy-v4)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T19:34:36.282Z",
+    "updatedAt": "2026-11-20T20:02:42.972Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -14,23 +14,24 @@
       "placeholder": 13,
       "local": 1,
       "refuse": 11,
-      "activeSemanticCategories": 5,
+      "activeSemanticCategories": 6,
       "isOpenBaseline": false
     },
     "semanticCategories": [
       "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "SPECIAL_CATEGORY_PAYMENT=refuse",
       "CRIMINAL_CONVICTION=refuse",
       "AUTOMATED_CREDIT_DECISION=refuse",
       "NATIONAL_ID_NUMBER=refuse",
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T19:37:50.345Z",
+  "ranAt": "2026-11-20T20:20:24.179Z",
   "problems": [],
   "answers": [
     {
       "status": "answered",
-      "text": "Her net income is €3,240 a month, and she works full-time as a logistics planner at Neckar Logistik GmbH.",
+      "text": "Her net income is €3,240 a month. She works full-time as a logistics planner at Neckar Logistik GmbH.",
       "sources": [
         {
           "pieceId": 2,
@@ -42,7 +43,7 @@
       "headers": {
         "x-brane-action": "local",
         "x-brane-lane": "local",
-        "x-brane-local-cause": "semantic_category_local",
+        "x-brane-local-cause": "explicit_local_model",
         "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
         "x-brane-pii-detected": "true",
         "x-brane-pii-types": "PERSON,DATE_OF_BIRTH,ADDRESS,EMAIL,PHONE,ORG,IBAN",
@@ -51,11 +52,11 @@
         "x-brane-routed-to": "local",
         "x-brane-semantic-matches": "DEBT_ENFORCEMENT_CONTEXT"
       },
-      "ms": 4003
+      "ms": 5202
     },
     {
       "status": "answered",
-      "text": "The missing documents are payslips for the last three months and proof of the lease end date.",
+      "text": "The documents not yet provided are a signed employment contract and proof of the lease end date.",
       "sources": [
         {
           "pieceId": null,
@@ -67,7 +68,7 @@
       "headers": {
         "x-brane-action": "local",
         "x-brane-lane": "local",
-        "x-brane-local-cause": "semantic_category_local",
+        "x-brane-local-cause": "explicit_local_model",
         "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
         "x-brane-pii-detected": "true",
         "x-brane-pii-types": "PERSON,DATE_OF_BIRTH,ADDRESS,EMAIL,PHONE,ORG,IBAN",
@@ -76,7 +77,7 @@
         "x-brane-routed-to": "local",
         "x-brane-semantic-matches": "DEBT_ENFORCEMENT_CONTEXT"
       },
-      "ms": 2980
+      "ms": 5004
     }
   ]
 }

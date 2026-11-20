@@ -28,11 +28,11 @@ Components are used unmodified. One vendored file was touched: stale type annota
 
 ## Colour
 
-shadcn "neutral" theme, light only, exactly as shipped (`web/src/app/globals.css`). No accent colour has been chosen yet. Colour carries meaning in one place only: the "Not sent" mark uses the theme's destructive tone.
+shadcn "neutral" theme, light only (`web/src/app/globals.css`), with one accent chosen by Gleb on 20 Nov 2026: the blue AI-Z uses for the buttons on its own website (`#007ab5`), because Dossier is built on their firewall. It is the `--primary` token, so it colours the primary button, the "Needs review" badge and the send button, and nothing else. White text on it has a contrast of 4.7:1. Besides the accent, colour carries meaning in one place only: the "No AI reads this" mark uses the theme's destructive tone.
 
 ## Type
 
-Geist for everything; Geist Mono only for placeholder names such as `PERSON_REF_1`.
+Geist for everything; Geist Mono only for placeholder names such as `PERSON_REF_1` and for BRANE's header names and values.
 
 | Use | Class | Size |
 |---|---|---|
@@ -49,11 +49,11 @@ Tailwind's spacing scale and shadcn's radii, untouched. Pane padding is 16 (24 f
 | Outcome | Words on the mark | Badge variant |
 |---|---|---|
 | Sent as typed | no mark | none |
-| Replaced by a placeholder | Hidden from the AI | secondary |
-| Read by the in-house model only | In-house only | outline |
-| Never sent | Not sent | destructive |
+| Sent to the outside AI with names and numbers swapped for placeholders | Details replaced | secondary |
+| Read only by the model running inside the bank | Bank's own AI only | outline |
+| Read by no model at all | No AI reads this | destructive |
 
-Hovering a mark gives the rule and the law for the application's country. In a passage marked "Hidden from the AI", the values BRANE swapped for placeholders are shaded with the same grey as the mark and stay fully readable; the hover names the placeholders. Nothing may look like it hides a value that could be revealed.
+Hovering a mark gives the rule and the law for the application's country. In a passage marked "Details replaced", the values BRANE swapped for placeholders are shaded with the same grey as the mark and stay fully readable; the hover names the placeholders. The same hover card ends with BRANE's own response headers for that passage (routed-to, action, redacted and so on), as proof for anyone who knows the firewall. Nothing may look like it hides a value that could be revealed.
 
 ## Motion
 
@@ -71,8 +71,12 @@ All moves ease out, change only transform and opacity, and are switched off when
 
 ## Voice
 
-Plain words for a loan officer. Outcomes are "hidden from the AI", "not sent", "in-house only". No model names, rule codes or timings on the surface; rule and law appear on hover and on the Rules screen. The agent calculates and points things out; it never rates or recommends. Every reply to a typed request starts with how the agent read it ("Read as a question", "Read as a request to write to the customer", "Read as a request to act"); an action is only offered, and nothing is drafted or sent without a click.
+Plain words for a loan officer. Outcomes are "details replaced", "bank's own AI only", "no AI reads this". No model names, rule codes or timings on the surface; rule and law appear on hover and on the Rules screen. The agent calculates and points things out; it never rates or recommends. Every reply to a typed request starts with how the agent read it ("Read as a question", "Read as a request to write to the customer", "Read as a request to act"); an action is only offered, and nothing is drafted or sent without a click.
 
-## Not decided yet
+## Name
 
-Product name, accent colour and logo.
+The product is called Dossier (chosen by Gleb, 20 Nov 2026). It sits at the top of the sidebar with the bank's name under it.
+
+## Logo
+
+A folder mark in the accent blue, supplied by Gleb on 20 Nov 2026 (`web/public/logo.svg`). It sits left of the name in the sidebar and is the browser tab icon. In the app it is drawn inline (`web/src/components/logo.tsx`) so it follows the `--primary` token.

@@ -12,6 +12,13 @@
 import path from "node:path";
 
 export type BraneAction = "allow" | "placeholder" | "local" | "refuse";
+
+/**
+ * BRANE's in-house model. Naming it in a request makes BRANE keep that request inside the bank
+ * whatever its detectors find (X-Brane-Local-Cause: explicit_local_model); refusals still apply.
+ * Used for requests that carry material BRANE earlier kept in-house.
+ */
+export const IN_HOUSE_MODEL = "vllm:deepseek-v4.1-flash";
 export type BraneRoute = "cloud" | "local" | "refused";
 
 export type BraneFailure =

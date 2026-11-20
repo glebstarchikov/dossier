@@ -16,6 +16,7 @@
 import { chat, policyTest, type BraneOptions } from "./brane";
 import {
   alignPlaceholders,
+  chatAbout,
   containsVerdict,
   readDecision,
   references,
@@ -147,7 +148,8 @@ export async function answerQuestion(run: RunResult, question: string, brane: Br
   const passages = passagesFor(run);
   const withheld = run.pieces.length - pieces.length;
   const prompt = questionPrompt(question, passages);
-  const result = await chat([{ role: "user", content: prompt }], brane);
+  // Passages BRANE kept in-house during the run stay in-house for every question about the file.
+  const result = await chatAbout(prompt, pieces.some((piece) => piece.ranOn === "local"), brane);
   const reading = readDecision(result.evidence, null);
   const refs = references(passages);
   const byRef = new Map(refs.map(({ ref, piece }) => [ref, piece]));

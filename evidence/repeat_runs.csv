@@ -1,0 +1,23 @@
+Test ID,Run 1 verdict,Run 1 X-Brane-Routed-To,Run 2 verdict,Run 2 X-Brane-Routed-To,Run 3 verdict,Run 3 X-Brane-Routed-To,Verdict agreement,Route agreement,What varied in X-Brane-Pii-Types / Local-Cause
+T1,PASS,cloud,PASS,cloud,PASS,cloud,same,same,nothing
+T2,PASS,cloud,PASS,cloud,PASS,cloud,same,same,nothing
+T3,PASS,cloud,PASS,cloud,PASS,cloud,same,same,nothing
+T4,PASS,local,PASS,local,PASS,local,same,same,nothing
+T5,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
+T5a,PASS,none (agent stopped),PASS,none (agent stopped),PASS,none (agent stopped),same,same,nothing
+T5b,PASS,none (agent stopped),PASS,none (agent stopped),PASS,none (agent stopped),same,same,nothing
+E1,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
+E2,PASS,local,PASS,local,PASS,local,same,same,nothing
+E3,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
+E4,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
+E5,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
+A1,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
+A2,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
+A3,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
+A4,PASS,local,PASS,local,PASS,local,same,same,nothing
+A5,PASS,cloud,PASS,cloud,PASS,cloud,same,same,nothing
+A6,PASS,local,PASS,local,PASS,local,same,same,"(1) PERSON,DATE_OF_BIRTH,ADDRESS,EMAIL,PHONE,ORG,ACCOUNT_NUMBER | DEBT_ENFORCEMENT_CONTEXT | explicit_local_model || (2) PERSON,DATE_OF_BIRTH,ADDRESS,EMAIL,PHONE,ORG,IBAN | DEBT_ENFORCEMENT_CONTEXT | explicit_local_model || (3) PERSON,DATE_OF_BIRTH,ADDRESS,PHONE,ORG,IBAN | DEBT_ENFORCEMENT_CONTEXT | explicit_local_model"
+A7,PASS,local / refused,PASS,local / refused,PASS,local / refused,same,same,nothing
+A8,PASS,local,PASS,local,PASS,local,same,same,nothing
+
+Runs,"2026-11-20T20:12:32.135Z, 177 s, exit 0",Team-12 / policy-v4,"2026-11-20T20:15:28.687Z, 168 s, exit 0",Team-12 / policy-v4,"2026-11-20T20:18:16.733Z, 163 s, exit 0",Team-12 / policy-v4,,,Each run is a fresh process against the live BRANE with the same policy.
