@@ -2,11 +2,11 @@
   "test": "RC-NEG2",
   "verdict": "PASS",
   "summary": "dry run: route=cloud | HTTP 200 | triggers: none",
-  "teamPolicyVersion": "Team-12 / policy-v2",
+  "teamPolicyVersion": "Team-12 / policy-v3",
   "policy": {
-    "file": "policy/policy.json (policy-v2)",
+    "file": "policy/policy.json (policy-v3)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T18:59:22.390Z",
+    "updatedAt": "2026-11-20T19:34:36.282Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -25,7 +25,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T19:05:19.274Z",
+  "ranAt": "2026-11-20T19:38:12.212Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R10 must not fire",
   "input": "SCHUFA score on file: 96.5 % (queried 03.11.2026). No negative entries.",

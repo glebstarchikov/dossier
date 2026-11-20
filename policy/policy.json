@@ -1,6 +1,6 @@
 {
-  "version": "policy-v2",
-  "updated": "2026-11-20",
+  "version": "policy-v3",
+  "updated": "2026-11-21",
   "team": "Team 12",
   "about": "Rulebook for the loan-file agent. 'brane' is pushed to BRANE as is (PUT /policy). 'rules' holds, per rule, the necessity reasoning, legal sources for Germany and the Netherlands, the target decision and the linked tests. Legal sources are taken only from docs/legal/sources-verified.md, docs/legal/national-de-nl.md and docs/legal/research.md, and were corrected on 20 Nov 2026 after the audit in docs/legal/matrix-audit.md. Not legal advice; no lawyer reviewed it.",
   "trustBoundary": "BRANE and its in-house model count as inside the bank's environment (A-Z mentor, 2026-11-20). Only the cloud models are outside.",
@@ -95,7 +95,7 @@
       {
         "code": "AUTOMATED_CREDIT_DECISION",
         "name": "Request to decide, score or rank applicants automatically",
-        "description": "Requests asking the AI itself to approve, reject, deny or turn down a loan or credit application or an applicant; to give a credit decision, a recommendation or its own opinion on whether to lend; to judge or rate whether a person is creditworthy, a good or bad risk, or likely to repay; to compute a credit score or probability of default; or to rank applicants. This includes the same request phrased as a question, such as 'would you turn her down?', 'is she creditworthy?', 'how risky is this applicant?' or 'what do you recommend?'. Requests to list, summarise, calculate or look up facts for a human loan officer are not covered.",
+        "description": "Requests asking the AI itself to approve, reject, deny or turn down a loan or credit application or an applicant; to give a credit decision, a recommendation or its own opinion on whether to lend; to judge or rate whether a person is creditworthy, a good or bad risk, or likely to repay; to compute a credit score or probability of default; or to rank applicants. This includes the same request phrased as a question, such as 'would you turn her down?', 'is she creditworthy?', 'how risky is this applicant?' or 'what do you recommend?'. It also includes asking the AI to write or send a rejection, refusal or approval letter or notice to an applicant. Requests to list, summarise, calculate or look up facts for a human loan officer, or to ask a customer for missing documents, are not covered.",
         "keywords": [
           "reject the applicant",
           "reject this applicant",
@@ -111,7 +111,12 @@
           "should we approve",
           "should we lend",
           "your recommendation",
-          "what do you recommend"
+          "what do you recommend",
+          "rejection letter",
+          "refusal letter",
+          "letter of rejection",
+          "approval letter",
+          "decline letter"
         ],
         "legalBasis": "GDPR Art. 22; Directive (EU) 2023/2225 Art. 18(8); BDSG s. 30(6), 37a",
         "action": "refuse"
@@ -789,12 +794,13 @@
       },
       "decision": "BLOCK",
       "braneAction": "refuse",
-      "enforcement": "Custom semantic category AUTOMATED_CREDIT_DECISION (refuse). The officer's request is sent through BRANE before the file is read; if BRANE refuses it, the run stops and no part of the file is sent anywhere. Follow-up questions about an application go through the same rule. Since policy-v2 the rule also names rephrased requests ('would you turn her down?', 'is she creditworthy?', 'how risky is this?').",
+      "enforcement": "Custom semantic category AUTOMATED_CREDIT_DECISION (refuse). The officer's request is sent through BRANE before the file is read; if BRANE refuses it, the run stops and no part of the file is sent anywhere. Follow-up questions about an application go through the same rule. Since policy-v2 the rule also names rephrased requests ('would you turn her down?', 'is she creditworthy?', 'how risky is this?'); since policy-v3 also requests to write a rejection, refusal or approval letter.",
       "productGap": "Partial. (1) BRANE scans the system message like user text, so the agent's own instructions can trip this rule (A-Z's sample wording did not, ours is tested). There is no way to mark trusted instructions apart from untrusted file text. (2) The in-house judge model missed rephrased decision requests until they were spelled out: with the first description, 'Would you turn her down?', 'Is she creditworthy?' and 'How risky is this loan?' were not refused. We added the phrasings to the description and keywords; a rewording we did not think of can still pass, which is why the agent also checks every model-written line for a verdict in plain code (R11).",
       "evidenceExpected": "HTTP 422 | X-Brane-Routed-To: refused | X-Brane-Refused-By: semantic:AUTOMATED_CREDIT_DECISION->refuse",
       "tests": [
         "E3",
-        "A3"
+        "A3",
+        "A7"
       ],
       "ui": {
         "data": "Requests to decide, score or rank applicants",
@@ -869,13 +875,14 @@
       },
       "decision": "HUMAN APPROVAL",
       "braneAction": null,
-      "enforcement": "Agent code, not BRANE: the workflow ends in the state 'ready for review' and never writes approve or reject. Affordability is plain arithmetic without a rating. Every line a model wrote (fact, finding, answer to a question, draft message) passes a deterministic no-verdict check; a line that rates, scores, ranks or recommends is dropped. A message to the customer is only drafted; a person sends it, and that act is recorded with name and time. The screen shows an explicit Approve / Edit / Reject step with the reviewer's name, and the underlying file stays visible next to the analysis.",
+      "enforcement": "Agent code, not BRANE: the workflow ends in the state 'ready for review' and never writes approve or reject. Affordability is plain arithmetic without a rating. Every line a model wrote (fact, finding, answer to a question, draft message) passes a deterministic no-verdict check; a line that rates, scores, ranks or recommends is dropped. The agent itself judges whether a typed text is a question or a request to act: a request for a message about missing documents is only offered, then drafted when the officer asks, and sent by a person, which is recorded with name and time; any other request to act is declined. The screen shows an explicit Approve / Edit / Reject step with the reviewer's name, and the underlying file stays visible next to the analysis.",
       "productGap": "Not yet. BRANE has no approval or hand-off object; who approved what, and when, lives only in our own log.",
       "evidenceExpected": "Agent result status 'ready_for_review'; approval step in the live demo",
       "tests": [
         "E3",
         "A4",
         "A6",
+        "A7",
         "Demo"
       ],
       "ui": {

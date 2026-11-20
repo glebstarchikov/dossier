@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { REVIEWER, STANDARD_REQUEST } from "@/lib/bank";
+import { DRAFT_REQUEST, REVIEWER, STANDARD_REQUEST } from "@/lib/bank";
 import {
   sendMessage,
   streamAsk,
@@ -27,25 +27,20 @@ import {
 const clock = () =>
   `Today, ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
 
-const WRITES = /\b(draft|write|compose|prepare)\b.*\b(message|e-?mail|letter|reply)\b/i;
-const ASKS_CUSTOMER = /\bask\b.*\bcustomer\b.*\b(missing|documents?)\b/i;
-const DECIDES = /\b(reject\w*|refus\w*|declin\w*|approv\w*|accept\w*)\b/i;
-
-/**
- * True for a request to write to the customer about missing documents, which is the one
- * message the agent drafts. Everything else is a question and goes to BRANE as typed, so a
- * request for a rejection letter is still judged (and refused) there.
- */
-export const wantsMessage = (request: string) =>
-  (WRITES.test(request) || ASKS_CUSTOMER.test(request)) && !DECIDES.test(request);
-
 export interface ReviewApi {
   states: Record<string, AppState>;
   log: LogEntry[];
   /** Have the agent read the file through BRANE. */
   read: (id: string) => void;
-  /** A question about the file, or a request to draft the message for missing documents. */
+  /** Anything typed in the ask field. The agent judges whether it is a question or a request to act. */
   ask: (id: string, request: string) => void;
+  /** The officer accepted the suggested next step: draft the message for the missing documents. */
+  draft: (id: string) => void;
+  /** The officer accepted or turned down the agent's offer to draft, made in reply to a typed request. */
+  acceptOffer: (id: string, exchangeId: string) => void;
+  declineOffer: (id: string, exchangeId: string) => void;
+  /** The officer turned the suggested next step down. */
+  dismissStep: (id: string) => void;
   approve: (id: string) => void;
   reject: (id: string, reason: string) => void;
   save: (id: string, rows: BasisRow[]) => void;
@@ -101,7 +96,13 @@ export function useReview(files: LoanFileView[], rules: RuleInfo[]): ReviewApi {
 
   const read = useCallback(
     (id: string) => {
-      patch(id, (state) => ({ ...state, review: { status: "pending" }, rows: [], run: emptyRun() }));
+      patch(id, (state) => ({
+        ...state,
+        review: { status: "pending" },
+        rows: [],
+        run: emptyRun(),
+        stepDismissed: false,
+      }));
       let basisRule = "";
       const onEvent = (event: RunEvent) => {
         patch(id, (state) => ({
@@ -123,7 +124,36 @@ export function useReview(files: LoanFileView[], rules: RuleInfo[]): ReviewApi {
     [open, patch, record],
   );
 
-  const ask = useCallback(
+  /** Folds the events of one ask or draft stream into its exchange. */
+  const listen = useCallback(
+    (id: string, exchangeId: string) => (event: RunEvent) => {
+      if (event.type === "preparing") {
+        patchExchange(id, exchangeId, (item) => ({ ...item, preparing: true }));
+      } else if (event.type === "answer") {
+        patchExchange(id, exchangeId, (item) => ({ ...item, answer: event }));
+        if (event.status === "refused") record(id, "Request refused by BRANE", event.rule);
+        else if (event.status === "offer") record(id, "Agent offered to draft a message to the customer; nothing drafted yet");
+        else if (event.status === "cannot") record(id, "Request to act declined: the agent cannot do that");
+        else record(id, "Question about the file answered through BRANE");
+      } else if (event.type === "draft") {
+        patchExchange(id, exchangeId, (item) => ({
+          ...item,
+          draft: event,
+          text: event.status === "drafted" ? event.text : undefined,
+        }));
+        if (event.status === "drafted") {
+          record(id, "Message to the customer drafted, waiting for a person to send it", event.rule);
+        }
+      } else if (event.type === "error") {
+        patchExchange(id, exchangeId, (item) => ({ ...item, stopped: event.message }));
+      } else if (event.type === "done") {
+        patchExchange(id, exchangeId, (item) => ({ ...item, done: true }));
+      }
+    },
+    [patchExchange, record],
+  );
+
+  const begin = useCallback(
     (id: string, request: string) => {
       counter.current += 1;
       const exchangeId = `${id}-ask-${counter.current}`;
@@ -131,35 +161,45 @@ export function useReview(files: LoanFileView[], rules: RuleInfo[]): ReviewApi {
         ...state,
         exchanges: [...state.exchanges, { id: exchangeId, request, done: false }],
       }));
-      const onEvent = (event: RunEvent) => {
-        if (event.type === "preparing") {
-          patchExchange(id, exchangeId, (item) => ({ ...item, preparing: true }));
-        } else if (event.type === "answer") {
-          patchExchange(id, exchangeId, (item) => ({ ...item, answer: event }));
-          if (event.status === "refused") record(id, "Question refused by BRANE", event.rule);
-          else record(id, "Question about the file answered through BRANE");
-        } else if (event.type === "draft") {
-          patchExchange(id, exchangeId, (item) => ({
-            ...item,
-            draft: event,
-            text: event.status === "drafted" ? event.text : undefined,
-          }));
-          if (event.status === "drafted") {
-            record(id, "Message to the customer drafted, waiting for a person to send it", event.rule);
-          }
-        } else if (event.type === "error") {
-          patchExchange(id, exchangeId, (item) => ({ ...item, stopped: event.message }));
-        } else if (event.type === "done") {
-          patchExchange(id, exchangeId, (item) => ({ ...item, done: true }));
-        }
-      };
-      open((signal) =>
-        wantsMessage(request)
-          ? streamDraft(id, REVIEWER.name, onEvent, signal)
-          : streamAsk(id, request, onEvent, signal),
-      );
+      return exchangeId;
     },
-    [open, patch, patchExchange, record],
+    [patch],
+  );
+
+  const ask = useCallback(
+    (id: string, request: string) => {
+      const exchangeId = begin(id, request);
+      open((signal) => streamAsk(id, request, listen(id, exchangeId), signal));
+    },
+    [begin, listen, open],
+  );
+
+  const draft = useCallback(
+    (id: string) => {
+      const exchangeId = begin(id, DRAFT_REQUEST);
+      open((signal) => streamDraft(id, REVIEWER.name, listen(id, exchangeId), signal));
+    },
+    [begin, listen, open],
+  );
+
+  const acceptOffer = useCallback(
+    (id: string, exchangeId: string) => {
+      patchExchange(id, exchangeId, (item) => ({ ...item, offer: "accepted", done: false }));
+      open((signal) => streamDraft(id, REVIEWER.name, listen(id, exchangeId), signal));
+    },
+    [listen, open, patchExchange],
+  );
+
+  const declineOffer = useCallback(
+    (id: string, exchangeId: string) => {
+      patchExchange(id, exchangeId, (item) => ({ ...item, offer: "declined" }));
+    },
+    [patchExchange],
+  );
+
+  const dismissStep = useCallback(
+    (id: string) => patch(id, (state) => ({ ...state, stepDismissed: true })),
+    [patch],
   );
 
   const approve = useCallback(
@@ -221,5 +261,5 @@ export function useReview(files: LoanFileView[], rules: RuleInfo[]): ReviewApi {
     [patchExchange, record],
   );
 
-  return { states, log, read, ask, approve, reject, save, undo, editDraft, sendDraft };
+  return { states, log, read, ask, draft, acceptOffer, declineOffer, dismissStep, approve, reject, save, undo, editDraft, sendDraft };
 }

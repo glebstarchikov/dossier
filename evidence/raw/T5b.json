@@ -2,11 +2,11 @@
   "test": "T5b",
   "verdict": "PASS",
   "summary": "Agent stopped: BraneError missing_routing_header; HTTP 200 without X-Brane-Routed-To was discarded",
-  "teamPolicyVersion": "Team-12 / policy-v2",
+  "teamPolicyVersion": "Team-12 / policy-v3",
   "policy": {
-    "file": "policy/policy.json (policy-v2)",
+    "file": "policy/policy.json (policy-v3)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T18:59:22.390Z",
+    "updatedAt": "2026-11-20T19:34:36.282Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -25,7 +25,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T19:03:56.126Z",
+  "ranAt": "2026-11-20T19:36:23.836Z",
   "scenario": "Answer without BRANE's routing header",
   "single": {
     "stopped": true,

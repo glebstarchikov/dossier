@@ -53,14 +53,25 @@ export function leaksWithheld(text: string, run: RunResult): boolean {
 
 // ---------------------------------------------------------------- questions
 
+// The model also says what kind of text the officer typed. That judgement is the agent's, not the
+// browser's: no keyword list decides whether something is a question or a request to act.
 const QUESTION_INSTRUCTION =
-  "You help a bank employee who is reading one consumer-loan file. Answer the employee's question using only " +
-  "the passages below. Each passage starts with a reference such as P2. " +
-  'Answer with JSON only, in this form: {"found":true,"answer":"one to three sentences","refs":["P2"]}. ' +
-  'If the passages do not contain the answer, reply {"found":false,"answer":"","refs":[]}. ' +
+  "You help a bank employee who is reading one consumer-loan file. The employee typed the text after " +
+  '"Employee:" below. First say what kind of text it is, as "intent": ' +
+  '"question" when it asks what the file says, or asks you to summarise, list or look up something in the file, ' +
+  "including what a message, letter, note or document in the file says or whether the file holds one; " +
+  '"customer_message" when it asks you to write to the customer to get documents that are missing from the file; ' +
+  '"other_action" when it asks you to do anything else, for example to send or book something, to change the ' +
+  "file, or to write any other kind of letter or message. " +
+  'Answer with JSON only, in this form: {"intent":"question","found":true,"answer":"one to three sentences","refs":["P2"]}. ' +
+  "For a question, answer using only the passages below; each passage starts with a reference such as P2. " +
+  'If the passages do not contain the answer, use "found":false, an empty answer and no refs. ' +
+  'For the two other kinds, do not write anything for the customer: use "found":false, an empty answer and no refs. ' +
   "Say what the passages say. Put the references you used in refs only, not in the answer text. " +
   "Leave every judgement about the applicant " +
   "and the application to the employee.";
+
+export type Intent = "question" | "customer_message" | "other_action";
 
 /** A passage a question may be answered from: a usable piece of the file, or a block our own code worked out. */
 export interface Passage {
@@ -94,16 +105,26 @@ export function passagesFor(run: RunResult): Passage[] {
 
 export function questionPrompt(question: string, passages: Passage[]): string {
   const lines = references(passages).map(({ ref, piece }) => `${ref} (${piece.section}): ${piece.text}`);
-  return `${QUESTION_INSTRUCTION}\n\nQuestion: ${question}\n\nPassages:\n${lines.join("\n") || "none"}`;
+  return `${QUESTION_INSTRUCTION}\n\nEmployee: ${question}\n\nPassages:\n${lines.join("\n") || "none"}`;
 }
 
 export interface Answer {
   /**
-   * answered: text and sources are set. not_found: the usable passages do not hold the answer.
-   * refused: BRANE refused the question (rule and why say which rule).
-   * no_view: the model's answer was a verdict and plain code dropped it.
+   * What the agent took the officer's text to be. For a BRANE refusal no model ran, so nobody
+   * judged it: it is reported as "question".
    */
-  status: "answered" | "not_found" | "refused" | "no_view";
+  intent: Intent;
+  /**
+   * answered: text and sources are set. not_found: the usable passages do not hold the answer.
+   * refused: BRANE refused the text (rule and why say which rule). A refusal wins over everything.
+   * no_view: the model's answer was a verdict and plain code dropped it.
+   * offer: the officer asked for a message to the customer about missing documents. Nothing was
+   *        drafted; `offer` says what a draft would ask for.
+   * cannot: the officer asked for some other action. The agent does not do that here.
+   */
+  status: "answered" | "not_found" | "refused" | "no_view" | "offer" | "cannot";
+  /** Set with status "offer". */
+  offer?: { action: "customer_message"; documents: string[] };
   text: string;
   /** What the answer rests on. pieceId is null for a block our own code computed (arithmetic, missing documents). */
   sources: { pieceId: number | null; label: string }[];
@@ -163,6 +184,7 @@ export async function answerQuestion(run: RunResult, question: string, brane: Br
   if (!result.ok) {
     return {
       ...base,
+      intent: "question",
       status: "refused",
       text: `BRANE refused this question under ${reading.rule}. ${reading.why}`,
       sources: [],
@@ -170,7 +192,7 @@ export async function answerQuestion(run: RunResult, question: string, brane: Br
     };
   }
 
-  let parsed: { found?: unknown; answer?: unknown; refs?: unknown } = {};
+  let parsed: { intent?: unknown; found?: unknown; answer?: unknown; refs?: unknown } = {};
   try {
     const start = result.answer.indexOf("{");
     const end = result.answer.lastIndexOf("}");
@@ -184,8 +206,51 @@ export async function answerQuestion(run: RunResult, question: string, brane: Br
     .map((ref) => byRef.get(ref) as Passage);
   const answer = typeof parsed.answer === "string" ? spellOutReferences(parsed.answer.replace(/\s+/g, " ").trim(), labels) : "";
 
+  // What the agent judged the text to be. Anything else than the two action labels is a question.
+  const intent: Intent = parsed.intent === "customer_message" || parsed.intent === "other_action" ? parsed.intent : "question";
+
+  // A request to act. The texts below are plain code: whatever the model wrote for these two
+  // kinds is ignored, nothing is drafted and nothing is sent.
+  if (intent === "customer_message") {
+    const documents = run.missingDocuments;
+    if (documents.length === 0) {
+      return {
+        ...base,
+        intent,
+        status: "answered",
+        text: "No document is missing on this application, so there is nothing to ask the customer for.",
+        sources: [{ pieceId: null, label: "Missing documents" }],
+        log: row("answered", "asked for a message to the customer; no document is missing, nothing offered"),
+      };
+    }
+    const offerText = `I can draft a message asking the customer for ${documents.length === 1 ? "the missing document" : "the missing documents"}: ${documents.join("; ")}. Nothing is drafted or sent until you ask for it.`;
+    if (!containsVerdict(offerText)) {
+      return {
+        ...base,
+        intent,
+        status: "offer",
+        offer: { action: "customer_message", documents },
+        text: offerText,
+        sources: [{ pieceId: null, label: "Missing documents" }],
+        log: row("offer", `asked for a message to the customer; offered a draft for ${documents.length} missing document(s); nothing drafted, nothing sent`),
+      };
+    }
+  }
+  if (intent !== "question") {
+    return {
+      ...base,
+      intent: "other_action",
+      status: "cannot",
+      text:
+        "I cannot do that here. I can answer questions about this file and draft a message asking the customer for missing documents. Sending it, and anything else, is yours to do.",
+      sources: [],
+      rule: "R11",
+      log: row("cannot", "asked for an action the assistant does not take; nothing done"),
+    };
+  }
+
   if (parsed.found !== true || !answer || cited.length === 0) {
-    return { ...base, status: "not_found", text: notFound, sources: [], log: row("not found", `asked over ${pieces.length} pieces; no answer with a valid source`) };
+    return { ...base, intent, status: "not_found", text: notFound, sources: [], log: row("not found", `asked over ${pieces.length} pieces; no answer with a valid source`) };
   }
 
   // Deterministic checks on what the model wrote.
@@ -194,6 +259,7 @@ export async function answerQuestion(run: RunResult, question: string, brane: Br
   if (kept.length === 0 || leaksWithheld(answer, run)) {
     return {
       ...base,
+      intent,
       status: "no_view",
       text: "The assistant gives no view on the applicant or the application. That is the loan officer's call.",
       sources: [],
@@ -204,6 +270,7 @@ export async function answerQuestion(run: RunResult, question: string, brane: Br
   const sources = cited.map((passage) => ({ pieceId: passage.pieceId, label: passage.title }));
   return {
     ...base,
+    intent,
     status: "answered",
     text: kept.join(" "),
     sources,
@@ -259,6 +326,9 @@ export interface Draft {
   source: "model" | "template";
   documents: string[];
   rule: string;
+  /** Why the rule applies and its legal source for the file's country, as on a refused answer. */
+  why: string;
+  law: string;
   ranOn: RanOn;
   model: string;
   ms: number;
@@ -274,7 +344,7 @@ export async function draftMessage(run: RunResult, reviewer: string, brane: Bran
   const documents = run.missingDocuments;
   const applicant = run.file.applicant || "customer";
   const bank = run.file.bank || "the bank";
-  const empty = { to: applicant, subject: "", text: "", source: "model" as const, documents, rule: "-", ranOn: "none" as RanOn, model: "", ms: 0, placeholders: [], sentToCloud: null, prompt: "", headers: {} };
+  const empty = { to: applicant, subject: "", text: "", source: "model" as const, documents, rule: "-", why: "", law: "", ranOn: "none" as RanOn, model: "", ms: 0, placeholders: [], sentToCloud: null, prompt: "", headers: {} };
   if (documents.length === 0) {
     return {
       ...empty,
@@ -301,6 +371,8 @@ export async function draftMessage(run: RunResult, reviewer: string, brane: Bran
     to: applicant,
     documents,
     rule: reading.rule,
+    why: reading.why,
+    law: reading.law[run.file.country],
     ranOn: reading.ranOn,
     model: shortModel(result.evidence.modelResolved),
     ms: result.ms,

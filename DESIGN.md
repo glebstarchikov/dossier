@@ -14,7 +14,7 @@ Three parts, each with one job:
 |---|---|---|
 | Applications log (sidebar) | Applications from the portal, grouped: waiting for you, new, signed off. Rules and Activity at the bottom. | Where work arrives and where it stands |
 | Application pane | The record's reference, date and country, then the file in sections, one row per passage the agent sends, then the documents on file. Marks on passages the AI could not use as typed. | The source, with the proof on the text itself |
-| Agent pane | Steps, analysis, decision basis with sign-off, then the ask field and its replies. | Everything the agent produced or can do |
+| Agent pane | Steps, analysis, decision basis, a suggested next step, the questions asked and their replies, and last the sign-off; the ask field is pinned below. | Everything the agent produced or can do. The sign-off is last so it never scrolls away above the conversation |
 
 The top strip holds only the applicant's name and the status. The two panes are resizable and each can be hidden; a "Show" button appears in the top strip while one is hidden. Below 768px the panes stack, agent first.
 
@@ -71,7 +71,7 @@ All moves ease out, change only transform and opacity, and are switched off when
 
 ## Voice
 
-Plain words for a loan officer. Outcomes are "hidden from the AI", "not sent", "in-house only". No model names, rule codes or timings on the surface; rule and law appear on hover and on the Rules screen. The agent calculates and points things out; it never rates or recommends.
+Plain words for a loan officer. Outcomes are "hidden from the AI", "not sent", "in-house only". No model names, rule codes or timings on the surface; rule and law appear on hover and on the Rules screen. The agent calculates and points things out; it never rates or recommends. Every reply to a typed request starts with how the agent read it ("Read as a question", "Read as a request to write to the customer", "Read as a request to act"); an action is only offered, and nothing is drafted or sent without a click.
 
 ## Not decided yet
 

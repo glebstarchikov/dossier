@@ -47,6 +47,8 @@ export async function POST(request: Request) {
       ranOn: draft.ranOn === "local" ? "in-house" : draft.ranOn,
       model: draft.model,
       rule: draft.rule,
+      why: draft.why,
+      law: draft.law,
       audit,
     });
     send({ type: "done", at: at(), status: "drafted", totalMs: at(), counts, log: auditOf(file.id).map(auditRow) });

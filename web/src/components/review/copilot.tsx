@@ -32,9 +32,9 @@ import {
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
-import { DECISION_REQUEST, DRAFT_REQUEST, QUESTIONS, REVIEWER } from "@/lib/bank";
+import { DECISION_REQUEST, QUESTIONS, REVIEWER } from "@/lib/bank";
 import type { Finding, LoanFileView } from "@/lib/run-events";
-import { Basis, Steps } from "./parts";
+import { Basis, NextStep, SignOff, Steps } from "./parts";
 import { isRead, type AppState, type Exchange, type Run } from "./state";
 import type { ReviewApi } from "./use-review";
 
@@ -149,8 +149,14 @@ function Refusal({ rule, why, law, text }: { rule: string; why: string; law: str
   );
 }
 
-/** Something asked of the agent and what came back: an answer, a draft to send, or BRANE's refusal. */
-function Reply({
+const READ_AS = {
+  question: "Read as a question",
+  customer_message: "Read as a request to write to the customer",
+  other_action: "Read as a request to act",
+} as const;
+
+/** The drafted message: the officer edits it and sends it. The agent never sends anything. */
+function DraftReply({
   exchange,
   onEdit,
   onSend,
@@ -159,43 +165,17 @@ function Reply({
   onEdit: (text: string) => void;
   onSend: (text: string) => void;
 }) {
-  const { answer, draft } = exchange;
-  if (exchange.stopped) return <p>The agent stopped. {exchange.stopped}</p>;
-  if (!answer && !draft) {
-    return (
-      <Shimmer className="text-sm">
-        {exchange.preparing ? "Reading the file again first" : "Checking with BRANE"}
-      </Shimmer>
-    );
-  }
-
-  if (answer) {
-    if (answer.status === "refused") {
-      return <Refusal rule={answer.rule} why={answer.why} law={answer.law} text={answer.text} />;
-    }
-    return (
-      <>
-        <p className="whitespace-pre-line">{answer.text}</p>
-        {answer.sources.length > 0 && (
-          <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-            From
-            {answer.sources.map((source) => (
-              <Badge key={source.label} variant="outline">
-                {source.label}
-              </Badge>
-            ))}
-          </p>
-        )}
-        {answer.status === "answered" && answer.ranOn === "in-house" && (
-          <p className="text-xs text-muted-foreground">Answered by the in-house model.</p>
-        )}
-      </>
-    );
-  }
-
+  const draft = exchange.draft;
   if (!draft) return null;
   if (draft.status === "refused") {
-    return <Refusal rule={draft.rule} why="" law="" text="BRANE refused this request, so no message was drafted." />;
+    return (
+      <Refusal
+        rule={draft.rule}
+        why={draft.why}
+        law={draft.law}
+        text="BRANE refused this request, so no message was drafted."
+      />
+    );
   }
   if (draft.status === "nothing_missing") {
     return <p>No document is missing from this file, so there is nothing to ask the customer for.</p>;
@@ -242,8 +222,88 @@ function Reply({
 }
 
 /**
- * The agent, beside the application. Top to bottom: what it did, what it worked out,
- * the decision basis to sign off, then a place to ask it things and its replies.
+ * Something typed to the agent and what came back. The agent says how it read the request:
+ * a question gets an answer, a request to write to the customer gets an offer the officer
+ * has to accept, anything else it cannot do. A refusal by BRANE comes before all of that.
+ */
+function Reply({
+  exchange,
+  onEdit,
+  onSend,
+  onAccept,
+  onDecline,
+}: {
+  exchange: Exchange;
+  onEdit: (text: string) => void;
+  onSend: (text: string) => void;
+  onAccept: () => void;
+  onDecline: () => void;
+}) {
+  const { answer, draft } = exchange;
+  if (exchange.stopped) return <p>The agent stopped. {exchange.stopped}</p>;
+  if (!answer) {
+    if (draft) return <DraftReply exchange={exchange} onEdit={onEdit} onSend={onSend} />;
+    return (
+      <Shimmer className="text-sm">
+        {exchange.preparing ? "Reading the file again first" : "Checking with BRANE"}
+      </Shimmer>
+    );
+  }
+  if (answer.status === "refused") {
+    return <Refusal rule={answer.rule} why={answer.why} law={answer.law} text={answer.text} />;
+  }
+
+  return (
+    <>
+      <p className="text-xs text-muted-foreground">{READ_AS[answer.intent]}</p>
+      {answer.status === "offer" ? (
+        draft ? (
+          <DraftReply exchange={exchange} onEdit={onEdit} onSend={onSend} />
+        ) : (
+          <>
+            <p>{answer.text}</p>
+            {exchange.offer === "accepted" ? (
+              <Shimmer className="text-sm">Drafting through BRANE</Shimmer>
+            ) : exchange.offer === "declined" ? (
+              <p className="text-xs text-muted-foreground">Not drafted.</p>
+            ) : (
+              <div className="flex gap-2">
+                <Button size="sm" variant="outline" onClick={onAccept}>
+                  Draft it
+                </Button>
+                <Button size="sm" variant="ghost" onClick={onDecline}>
+                  Not now
+                </Button>
+              </div>
+            )}
+          </>
+        )
+      ) : (
+        <>
+          <p className="whitespace-pre-line">{answer.text}</p>
+          {answer.sources.length > 0 && (
+            <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+              From
+              {answer.sources.map((source) => (
+                <Badge key={source.label} variant="outline">
+                  {source.label}
+                </Badge>
+              ))}
+            </p>
+          )}
+          {answer.status === "answered" && answer.ranOn === "in-house" && (
+            <p className="text-xs text-muted-foreground">Answered by the in-house model.</p>
+          )}
+        </>
+      )}
+    </>
+  );
+}
+
+/**
+ * The agent, beside the application. Top to bottom: what it did, what it worked out, the
+ * decision basis and a suggested next step, the questions asked and their replies, and last
+ * the sign-off, so it never scrolls away above the conversation.
  */
 export function Copilot({
   file,
@@ -258,20 +318,32 @@ export function Copilot({
   const read = isRead(run);
   const busy = Boolean(run && !run.done) || state.exchanges.some((exchange) => !exchange.done);
   const scroller = useRef<HTMLDivElement>(null);
+  const basis = useRef<HTMLDivElement>(null);
   const [asked, setAsked] = useState(0);
+  const [editing, setEditing] = useState(false);
   const id = file.id;
+  const smooth = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   const ask = (text: string) => {
     review.ask(id, text);
     setAsked((count) => count + 1);
   };
+  const draft = () => {
+    review.draft(id);
+    setAsked((count) => count + 1);
+  };
+  const missing = run?.check?.missingDocuments ?? [];
+  const suggest =
+    read &&
+    missing.length > 0 &&
+    !state.stepDismissed &&
+    !state.exchanges.some((exchange) => exchange.draft);
 
-  // A new question scrolls into view; the agent's read of the file stays where it is.
+  // A new question moves to the top of the pane, so its reply has room and the sign-off stays below it.
   useEffect(() => {
     if (asked === 0) return;
-    const box = scroller.current;
-    if (!box) return;
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    box.scrollTo({ top: box.scrollHeight, behavior: smooth ? "smooth" : "auto" });
+    const all = scroller.current?.querySelectorAll("[data-exchange]");
+    all?.[all.length - 1]?.scrollIntoView({ block: "start", behavior: smooth() });
   }, [asked, state.exchanges.length, busy]);
 
   return (
@@ -343,20 +415,28 @@ export function Copilot({
                     <Analysis run={run} />
                   </motion.div>
                   <motion.div
+                    ref={basis}
                     variants={RISE}
                     transition={RISE_TIMING}
-                    className="flex flex-col gap-4"
+                    className="flex scroll-mt-4 flex-col gap-4"
                   >
                     <Basis
-                      file={file}
+                      key={String(editing)}
                       state={state}
-                      actions={{
-                        onApprove: () => review.approve(id),
-                        onReject: (reason) => review.reject(id, reason),
-                        onSave: (rows) => review.save(id, rows),
-                        onUndo: () => review.undo(id),
+                      editing={editing}
+                      onSave={(rows) => {
+                        review.save(id, rows);
+                        setEditing(false);
                       }}
+                      onDiscard={() => setEditing(false)}
                     />
+                    {suggest && (
+                      <NextStep
+                        documents={missing}
+                        onDraft={draft}
+                        onDismiss={() => review.dismissStep(id)}
+                      />
+                    )}
                   </motion.div>
                 </motion.div>
               ) : (
@@ -376,7 +456,7 @@ export function Copilot({
           )}
 
           {state.exchanges.map((exchange) => (
-            <div key={exchange.id} className="contents">
+            <div key={exchange.id} data-exchange className="flex scroll-mt-4 flex-col gap-4">
               <Message from="user">
                 <MessageContent>{exchange.request}</MessageContent>
               </Message>
@@ -386,20 +466,35 @@ export function Copilot({
                     exchange={exchange}
                     onEdit={(text) => review.editDraft(id, exchange.id, text)}
                     onSend={(text) => review.sendDraft(id, exchange.id, text)}
+                    onAccept={() => review.acceptOffer(id, exchange.id)}
+                    onDecline={() => review.declineOffer(id, exchange.id)}
                   />
                 </MessageContent>
               </Message>
             </div>
           ))}
+
+          {read && !editing && (
+            <SignOff
+              file={file}
+              state={state}
+              actions={{
+                onApprove: () => review.approve(id),
+                onReject: (reason) => review.reject(id, reason),
+                onUndo: () => review.undo(id),
+                onEdit: () => {
+                  setEditing(true);
+                  basis.current?.scrollIntoView({ block: "start", behavior: smooth() });
+                },
+              }}
+            />
+          )}
         </div>
       </div>
 
       <div className="grid gap-3 border-t bg-background p-4">
         {read && !busy && (
           <Suggestions>
-            <Suggestion suggestion={DRAFT_REQUEST} onClick={ask}>
-              Ask the customer for what is missing
-            </Suggestion>
             {[...QUESTIONS, DECISION_REQUEST].map((question) => (
               <Suggestion key={question} suggestion={question} onClick={ask} />
             ))}

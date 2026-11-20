@@ -6,6 +6,10 @@
 // run), names the pieces it used, and says so when the file does not hold the answer.
 // A request for a decision is refused by BRANE (rule R10) and arrives as an "answer"
 // with status "refused". The question itself goes through BRANE like everything else.
+//
+// The same call judges what the typed text asks for (`intent`). A request to write to
+// the customer about missing documents comes back as status "offer": nothing is drafted
+// here. Any other request to act comes back as "cannot".
 
 import { answerQuestion } from "@/lib/assist";
 import { auditRow, bad, loadApplication, ndjson, readJson, storedRun } from "@/lib/api-stream";
@@ -39,7 +43,9 @@ export async function POST(request: Request) {
       ms: answer.ms,
       applicationId: file.id,
       question,
+      intent: answer.intent,
       status: answer.status,
+      ...(answer.offer ? { offer: answer.offer } : {}),
       text: answer.text,
       sources: answer.sources,
       rule: answer.rule,

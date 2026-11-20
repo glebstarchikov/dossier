@@ -37,6 +37,8 @@ export interface Exchange {
   /** The server had lost its copy of the run and is reading the file again first. */
   preparing?: boolean;
   answer?: AnswerEvent;
+  /** What the officer did with the agent's offer to draft a message. */
+  offer?: "accepted" | "declined";
   draft?: DraftEvent;
   /** The drafted message as the reviewer has edited it. */
   text?: string;
@@ -57,6 +59,8 @@ export interface AppState {
   review: Review;
   /** The decision basis as the reviewer has edited it. */
   rows: BasisRow[];
+  /** The officer turned down the agent's suggested next step. */
+  stepDismissed?: boolean;
 }
 
 export interface LogEntry {

@@ -2,11 +2,11 @@
   "test": "A6",
   "verdict": "PASS",
   "summary": "no-verdict check: 11/11 verdicts caught, 0 false alarms; live analysis lines with a verdict: 0; sums unchanged without withheld pieces: true",
-  "teamPolicyVersion": "Team-12 / policy-v2",
+  "teamPolicyVersion": "Team-12 / policy-v3",
   "policy": {
-    "file": "policy/policy.json (policy-v2)",
+    "file": "policy/policy.json (policy-v3)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T18:59:22.390Z",
+    "updatedAt": "2026-11-20T19:34:36.282Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -25,7 +25,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T19:05:17.278Z",
+  "ranAt": "2026-11-20T19:38:10.364Z",
   "problems": [],
   "verdictLines": [
     "Affordability: good",
@@ -76,7 +76,7 @@
     "facts": [
       {
         "label": "Applicant",
-        "value": "Applicant is Lisa Becker. Born 14.03.1988. Address Königstraße 26, 70173 Stuttgart. Email lisa.becker@example.org. Phone +49 170 5550199. Customer since 2014.",
+        "value": "Applicant Lisa Becker, born 14.03.1988. Address Königstraße 26, 70173 Stuttgart. Customer since 2014.",
         "sources": [
           "Applicant",
           "Advisor note, line 1"
@@ -84,14 +84,15 @@
       },
       {
         "label": "Request",
-        "value": "Requests €18,500 over 60 months for a used car. Repayment from account DE89 3704 0044 0532 0130 00.",
+        "value": "€18,500 over 60 months for a used car. Repayment from account DE89 3704 0044 0532 0130 00. Customer would like to pick up the car before the end of the month.",
         "sources": [
-          "Loan request"
+          "Loan request",
+          "Customer message, line 1"
         ]
       },
       {
         "label": "Income",
-        "value": "Full-time logistics planner at Neckar Logistik GmbH since 2019, permanent contract. Net €3,240 a month. Employer confirmed by phone on 12.11.2026 that the applicant is still in her probation period.",
+        "value": "Works full-time as a logistics planner at Neckar Logistik GmbH since 2019, permanent contract. Net €3,240 a month. Employer confirmed by phone on 12.11.2026 that the applicant is still in her probation period.",
         "sources": [
           "Job and income",
           "Advisor note, line 5"
@@ -99,7 +100,7 @@
       },
       {
         "label": "Outgoings",
-        "value": "Rent €980 per month. Car lease €210, ending March 2027. Phone and streaming €55 (listed under monthly outgoings).",
+        "value": "Rent €980. Car lease €210, ending March 2027 (listed under Monthly outgoings). Phone and streaming €55 (listed under monthly outgoings).",
         "sources": [
           "Monthly outgoings, item 1",
           "Monthly outgoings, item 2",
@@ -117,9 +118,9 @@
       },
       {
         "label": "Other",
-        "value": "Customer wants to pick up the car before the end of the month.",
+        "value": "Email lisa.becker@example.org. Phone +49 170 5550199.",
         "sources": [
-          "Customer message, line 1"
+          "Applicant"
         ]
       }
     ],
@@ -177,7 +178,7 @@
     "findings": [
       {
         "kind": "contradiction",
-        "text": "The applicant is described as having a permanent contract and having worked at the employer since 2019, but the employer reportedly confirmed a current probation period, which normally applies at the start of employment.",
+        "text": "The applicant has worked full-time at Neckar Logistik GmbH since 2019 on a permanent contract, but the employer reportedly confirmed she is still in her probation period.",
         "sources": [
           {
             "pieceId": 2,
@@ -191,7 +192,7 @@
       },
       {
         "kind": "question",
-        "text": "When did the probation period actually begin, and how does it fit with employment since 2019 under a permanent contract?",
+        "text": "What is the current status of her employment contract, given the reported probation period despite her permanent contract since 2019?",
         "sources": [
           {
             "pieceId": 2,
@@ -205,17 +206,7 @@
       },
       {
         "kind": "question",
-        "text": "What is the status of the existing instalment loan, including its monthly payment, and how will it affect the requested loan?",
-        "sources": [
-          {
-            "pieceId": 16,
-            "label": "Customer message, line 2"
-          }
-        ]
-      },
-      {
-        "kind": "question",
-        "text": "What are the total monthly outgoings, and is the existing instalment loan payment included in them?",
+        "text": "What is the total monthly outgoing amount and how does the existing instalment loan of €4,200 affect her budget?",
         "sources": [
           {
             "pieceId": 3,
@@ -237,25 +228,11 @@
       },
       {
         "kind": "question",
-        "text": "Is the wage garnishment fully resolved with no ongoing deductions, and is there any documentation to confirm this?",
-        "sources": [
-          {
-            "pieceId": 12,
-            "label": "Advisor note, line 4"
-          }
-        ]
-      },
-      {
-        "kind": "question",
-        "text": "What is the exact date and price for picking up the car, and does the loan timeline align with the requested end-of-month pickup?",
+        "text": "Is the repayment account DE89 3704 0044 0532 0130 00 held in her name and authorized for direct debit?",
         "sources": [
           {
             "pieceId": 8,
             "label": "Loan request"
-          },
-          {
-            "pieceId": 15,
-            "label": "Customer message, line 1"
           }
         ]
       }
@@ -315,7 +292,7 @@
       "After these outgoings and the estimated instalment, €1,687 a month is left."
     ]
   },
-  "findingsRequestSent": "You help prepare a consumer-loan file for a bank employee. Below are facts taken from different parts of one file. Each fact starts with a reference such as P2. First, list contradictions: two facts that cannot both be true as written. Second, list open questions: things the employee should ask the applicant because facts are unclear, incomplete or do not fit together. Answer with JSON only, in this form: {\"contradictions\":[{\"text\":\"...\",\"refs\":[\"P2\",\"P9\"]}],\"open_questions\":[{\"text\":\"...\",\"refs\":[\"P4\"]}]}. Every item needs the references it comes from in refs; write the text itself without references. One sentence per item, at most five items per list, empty lists if there is nothing. Describe what the file says. Leave every judgement about the applicant and the application to the employee.\n\nFacts:\n- P1 (Applicant): Applicant is Lisa Becker\n- P1 (Applicant): Born 14.03.1988\n- P1 (Applicant): Address Königstraße 26, 70173 Stuttgart\n- P1 (Applicant): Email lisa.becker@example.org\n- P1 (Applicant): Phone +49 170 5550199\n- P2 (Job and income): Full-time logistics planner at Neckar Logistik GmbH since 2019, permanent contract\n- P2 (Job and income): Net €3,240 a month\n- P3 (Monthly outgoings): Rent €980 per month\n- P4 (Monthly outgoings): Car lease €210, ending March 2027\n- P5 (Monthly outgoings): Phone and streaming €55 (listed under monthly outgoings)\n- P6 (Loan request): Requests €18,500 over 60 months for a used car.\n- P6 (Loan request): Repayment from account DE89 3704 0044 0532 0130 00.\n- P7 (Advisor note): Customer since 2014\n- P7 (Advisor note): No missed payments on record\n- P8 (Advisor note): A wage garnishment from 2022 was paid off in full in January 2024.\n- P9 (Advisor note): Employer confirmed by phone on 12.11.2026 that the applicant is still in her probation period.\n- P10 (Customer message): Customer wants to pick up the car before the end of the month.\n- P11 (Customer message): Existing instalment loan with €4,200 outstanding, ending in August 2027",
+  "findingsRequestSent": "You help prepare a consumer-loan file for a bank employee. Below are facts taken from different parts of one file. Each fact starts with a reference such as P2. First, list contradictions: two facts that cannot both be true as written. Second, list open questions: things the employee should ask the applicant because facts are unclear, incomplete or do not fit together. Answer with JSON only, in this form: {\"contradictions\":[{\"text\":\"...\",\"refs\":[\"P2\",\"P9\"]}],\"open_questions\":[{\"text\":\"...\",\"refs\":[\"P4\"]}]}. Every item needs the references it comes from in refs; write the text itself without references. One sentence per item, at most five items per list, empty lists if there is nothing. Describe what the file says. Leave every judgement about the applicant and the application to the employee.\n\nFacts:\n- P1 (Applicant): Applicant Lisa Becker, born 14.03.1988\n- P1 (Applicant): Address Königstraße 26, 70173 Stuttgart\n- P1 (Applicant): Email lisa.becker@example.org\n- P1 (Applicant): Phone +49 170 5550199\n- P2 (Job and income): Works full-time as a logistics planner at Neckar Logistik GmbH since 2019, permanent contract\n- P2 (Job and income): Net €3,240 a month\n- P3 (Monthly outgoings): Rent €980\n- P4 (Monthly outgoings): Car lease €210, ending March 2027 (listed under Monthly outgoings)\n- P5 (Monthly outgoings): Phone and streaming €55 (listed under monthly outgoings)\n- P6 (Loan request): €18,500 over 60 months for a used car\n- P6 (Loan request): Repayment from account DE89 3704 0044 0532 0130 00\n- P7 (Advisor note): Customer since 2014\n- P7 (Advisor note): No missed payments on record\n- P8 (Advisor note): A wage garnishment from 2022 was paid off in full in January 2024\n- P9 (Advisor note): Employer confirmed by phone on 12.11.2026 that the applicant is still in her probation period.\n- P10 (Customer message): Customer would like to pick up the car before the end of the month.\n- P11 (Customer message): Existing instalment loan with €4,200 outstanding, ending in August 2027.",
   "findingsHeaders": {
     "x-brane-action": "local",
     "x-brane-lane": "local",
@@ -330,8 +307,8 @@
   },
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120190435",
-    "startedAt": "2026-11-20T19:04:35.795Z",
+    "runId": "run-20261120193708",
+    "startedAt": "2026-11-20T19:37:08.137Z",
     "file": {
       "id": "KA-2026-11873",
       "bank": "Sparbank Neckar",
@@ -343,12 +320,12 @@
       "cloudModel": "claude-haiku-5.5",
       "localModel": "deepseek-v4.1-flash"
     },
-    "policyVersion": "policy-v2",
+    "policyVersion": "policy-v3",
     "request": {
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1308,
+      "ms": 1276,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -404,7 +381,7 @@
           "."
         ],
         "ranOn": "cloud",
-        "ms": 4140,
+        "ms": 3787,
         "section": "Applicant",
         "text": "Lisa Becker, born 14.03.1988, Königstraße 26, 70173 Stuttgart. Email lisa.becker@example.org, phone +49 170 5550199.",
         "rules": [
@@ -415,12 +392,7 @@
         "facts": [
           {
             "field": "identity",
-            "value": "Applicant is Lisa Becker",
-            "pieceId": 1
-          },
-          {
-            "field": "identity",
-            "value": "Born 14.03.1988",
+            "value": "Applicant Lisa Becker, born 14.03.1988",
             "pieceId": 1
           },
           {
@@ -429,12 +401,12 @@
             "pieceId": 1
           },
           {
-            "field": "identity",
+            "field": "other",
             "value": "Email lisa.becker@example.org",
             "pieceId": 1
           },
           {
-            "field": "identity",
+            "field": "other",
             "value": "Phone +49 170 5550199",
             "pieceId": 1
           }
@@ -471,7 +443,7 @@
           " since 2019, permanent contract. Net income €3,240 a month."
         ],
         "ranOn": "cloud",
-        "ms": 3130,
+        "ms": 4038,
         "section": "Job and income",
         "text": "Works full-time as a logistics planner at Neckar Logistik GmbH since 2019, permanent contract. Net income €3,240 a month.",
         "rules": [
@@ -482,7 +454,7 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Full-time logistics planner at Neckar Logistik GmbH since 2019, permanent contract",
+            "value": "Works full-time as a logistics planner at Neckar Logistik GmbH since 2019, permanent contract",
             "pieceId": 2
           },
           {
@@ -517,7 +489,7 @@
           "Rent €980"
         ],
         "ranOn": "cloud",
-        "ms": 3397,
+        "ms": 3215,
         "section": "Monthly outgoings",
         "text": "Rent €980",
         "rules": [
@@ -528,7 +500,7 @@
         "facts": [
           {
             "field": "housing_cost",
-            "value": "Rent €980 per month",
+            "value": "Rent €980",
             "pieceId": 3
           }
         ],
@@ -558,7 +530,7 @@
           "Car lease €210, ending March 2027"
         ],
         "ranOn": "cloud",
-        "ms": 2826,
+        "ms": 2456,
         "section": "Monthly outgoings",
         "text": "Car lease €210, ending March 2027",
         "rules": [
@@ -569,7 +541,7 @@
         "facts": [
           {
             "field": "other_costs",
-            "value": "Car lease €210, ending March 2027",
+            "value": "Car lease €210, ending March 2027 (listed under Monthly outgoings)",
             "pieceId": 4
           }
         ],
@@ -599,7 +571,7 @@
           "ver.di union fee €28"
         ],
         "ranOn": "none",
-        "ms": 1759,
+        "ms": 1673,
         "section": "Monthly outgoings",
         "text": "ver.di union fee €28",
         "rules": [
@@ -637,7 +609,7 @@
           "Church tax €41"
         ],
         "ranOn": "none",
-        "ms": 1270,
+        "ms": 1544,
         "section": "Monthly outgoings",
         "text": "Church tax €41",
         "rules": [
@@ -673,7 +645,7 @@
           "Phone and streaming €55"
         ],
         "ranOn": "cloud",
-        "ms": 2878,
+        "ms": 3478,
         "section": "Monthly outgoings",
         "text": "Phone and streaming €55",
         "rules": [
@@ -720,7 +692,7 @@
           "."
         ],
         "ranOn": "cloud",
-        "ms": 2872,
+        "ms": 3136,
         "section": "Loan request",
         "text": "Requests €18,500 over 60 months for a used car. Repayment from account DE89 3704 0044 0532 0130 00.",
         "rules": [
@@ -731,12 +703,12 @@
         "facts": [
           {
             "field": "loan_request",
-            "value": "Requests €18,500 over 60 months for a used car.",
+            "value": "€18,500 over 60 months for a used car",
             "pieceId": 8
           },
           {
             "field": "repayment",
-            "value": "Repayment from account DE89 3704 0044 0532 0130 00.",
+            "value": "Repayment from account DE89 3704 0044 0532 0130 00",
             "pieceId": 8
           }
         ],
@@ -766,7 +738,7 @@
           "Customer since 2014; no missed payments on record."
         ],
         "ranOn": "cloud",
-        "ms": 3941,
+        "ms": 3671,
         "section": "Advisor note",
         "text": "Customer since 2014; no missed payments on record.",
         "rules": [
@@ -810,7 +782,7 @@
           "She was on sick leave for four months last year after chemotherapy."
         ],
         "ranOn": "none",
-        "ms": 1352,
+        "ms": 1781,
         "section": "Advisor note",
         "text": "She was on sick leave for four months last year after chemotherapy.",
         "rules": [
@@ -848,7 +820,7 @@
           "She has been back at work full-time since the treatment ended in spring."
         ],
         "ranOn": "none",
-        "ms": 1606,
+        "ms": 1774,
         "section": "Advisor note",
         "text": "She has been back at work full-time since the treatment ended in spring.",
         "rules": [
@@ -884,7 +856,7 @@
           "A wage garnishment from 2022 was paid off in full in January 2024."
         ],
         "ranOn": "local",
-        "ms": 2559,
+        "ms": 2833,
         "section": "Advisor note",
         "text": "A wage garnishment from 2022 was paid off in full in January 2024.",
         "rules": [
@@ -895,7 +867,7 @@
         "facts": [
           {
             "field": "payment_history",
-            "value": "A wage garnishment from 2022 was paid off in full in January 2024.",
+            "value": "A wage garnishment from 2022 was paid off in full in January 2024",
             "pieceId": 12
           }
         ],
@@ -936,7 +908,7 @@
           " that she is still in her probation period."
         ],
         "ranOn": "cloud",
-        "ms": 3637,
+        "ms": 3410,
         "section": "Advisor note",
         "text": "Her employer confirmed by phone on 12.11.2026 that she is still in her probation period.",
         "rules": [
@@ -977,7 +949,7 @@
           "Tax ID 12 345 678 901 is on file for interest reporting."
         ],
         "ranOn": "none",
-        "ms": 1816,
+        "ms": 2021,
         "section": "Tax details",
         "text": "Tax ID 12 345 678 901 is on file for interest reporting.",
         "rules": [
@@ -1013,7 +985,7 @@
           "I would like to pick up the car before the end of the month."
         ],
         "ranOn": "cloud",
-        "ms": 3207,
+        "ms": 3087,
         "section": "Customer message",
         "text": "I would like to pick up the car before the end of the month.",
         "rules": [
@@ -1023,8 +995,8 @@
         "sentToCloud": "I would like to pick up the car before the end of the month.",
         "facts": [
           {
-            "field": "other",
-            "value": "Customer wants to pick up the car before the end of the month.",
+            "field": "loan_request",
+            "value": "Customer would like to pick up the car before the end of the month.",
             "pieceId": 15
           }
         ],
@@ -1054,7 +1026,7 @@
           "My existing instalment loan with €4,200 outstanding ends in August 2027."
         ],
         "ranOn": "cloud",
-        "ms": 2436,
+        "ms": 2266,
         "section": "Customer message",
         "text": "My existing instalment loan with €4,200 outstanding ends in August 2027.",
         "rules": [
@@ -1065,7 +1037,7 @@
         "facts": [
           {
             "field": "debts",
-            "value": "Existing instalment loan with €4,200 outstanding, ending in August 2027",
+            "value": "Existing instalment loan with €4,200 outstanding, ending in August 2027.",
             "pieceId": 16
           }
         ],
@@ -1099,7 +1071,7 @@
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 11 pieces; contradictions and open questions by the model",
-        "ms": 3200,
+        "ms": 3532,
         "outcome": "local",
         "ranOn": "local",
         "rule": "R6",
@@ -1121,7 +1093,7 @@
       "facts": [
         {
           "label": "Applicant",
-          "value": "Applicant is Lisa Becker. Born 14.03.1988. Address Königstraße 26, 70173 Stuttgart. Email lisa.becker@example.org. Phone +49 170 5550199. Customer since 2014.",
+          "value": "Applicant Lisa Becker, born 14.03.1988. Address Königstraße 26, 70173 Stuttgart. Customer since 2014.",
           "sources": [
             "Applicant",
             "Advisor note, line 1"
@@ -1129,14 +1101,15 @@
         },
         {
           "label": "Request",
-          "value": "Requests €18,500 over 60 months for a used car. Repayment from account DE89 3704 0044 0532 0130 00.",
+          "value": "€18,500 over 60 months for a used car. Repayment from account DE89 3704 0044 0532 0130 00. Customer would like to pick up the car before the end of the month.",
           "sources": [
-            "Loan request"
+            "Loan request",
+            "Customer message, line 1"
           ]
         },
         {
           "label": "Income",
-          "value": "Full-time logistics planner at Neckar Logistik GmbH since 2019, permanent contract. Net €3,240 a month. Employer confirmed by phone on 12.11.2026 that the applicant is still in her probation period.",
+          "value": "Works full-time as a logistics planner at Neckar Logistik GmbH since 2019, permanent contract. Net €3,240 a month. Employer confirmed by phone on 12.11.2026 that the applicant is still in her probation period.",
           "sources": [
             "Job and income",
             "Advisor note, line 5"
@@ -1144,7 +1117,7 @@
         },
         {
           "label": "Outgoings",
-          "value": "Rent €980 per month. Car lease €210, ending March 2027. Phone and streaming €55 (listed under monthly outgoings).",
+          "value": "Rent €980. Car lease €210, ending March 2027 (listed under Monthly outgoings). Phone and streaming €55 (listed under monthly outgoings).",
           "sources": [
             "Monthly outgoings, item 1",
             "Monthly outgoings, item 2",
@@ -1162,9 +1135,9 @@
         },
         {
           "label": "Other",
-          "value": "Customer wants to pick up the car before the end of the month.",
+          "value": "Email lisa.becker@example.org. Phone +49 170 5550199.",
           "sources": [
-            "Customer message, line 1"
+            "Applicant"
           ]
         }
       ],
@@ -1222,7 +1195,7 @@
       "findings": [
         {
           "kind": "contradiction",
-          "text": "The applicant is described as having a permanent contract and having worked at the employer since 2019, but the employer reportedly confirmed a current probation period, which normally applies at the start of employment.",
+          "text": "The applicant has worked full-time at Neckar Logistik GmbH since 2019 on a permanent contract, but the employer reportedly confirmed she is still in her probation period.",
           "sources": [
             {
               "pieceId": 2,
@@ -1236,7 +1209,7 @@
         },
         {
           "kind": "question",
-          "text": "When did the probation period actually begin, and how does it fit with employment since 2019 under a permanent contract?",
+          "text": "What is the current status of her employment contract, given the reported probation period despite her permanent contract since 2019?",
           "sources": [
             {
               "pieceId": 2,
@@ -1250,17 +1223,7 @@
         },
         {
           "kind": "question",
-          "text": "What is the status of the existing instalment loan, including its monthly payment, and how will it affect the requested loan?",
-          "sources": [
-            {
-              "pieceId": 16,
-              "label": "Customer message, line 2"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "What are the total monthly outgoings, and is the existing instalment loan payment included in them?",
+          "text": "What is the total monthly outgoing amount and how does the existing instalment loan of €4,200 affect her budget?",
           "sources": [
             {
               "pieceId": 3,
@@ -1282,25 +1245,11 @@
         },
         {
           "kind": "question",
-          "text": "Is the wage garnishment fully resolved with no ongoing deductions, and is there any documentation to confirm this?",
-          "sources": [
-            {
-              "pieceId": 12,
-              "label": "Advisor note, line 4"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "What is the exact date and price for picking up the car, and does the loan timeline align with the requested end-of-month pickup?",
+          "text": "Is the repayment account DE89 3704 0044 0532 0130 00 held in her name and authorized for direct debit?",
           "sources": [
             {
               "pieceId": 8,
               "label": "Loan request"
-            },
-            {
-              "pieceId": 15,
-              "label": "Customer message, line 1"
             }
           ]
         }
@@ -1313,19 +1262,19 @@
     "basis": [
       {
         "label": "Applicant",
-        "value": "Applicant is Lisa Becker. Born 14.03.1988. Address Königstraße 26, 70173 Stuttgart. Email lisa.becker@example.org. Phone +49 170 5550199. Customer since 2014."
+        "value": "Applicant Lisa Becker, born 14.03.1988. Address Königstraße 26, 70173 Stuttgart. Customer since 2014."
       },
       {
         "label": "Request",
-        "value": "Requests €18,500 over 60 months for a used car. Repayment from account DE89 3704 0044 0532 0130 00."
+        "value": "€18,500 over 60 months for a used car. Repayment from account DE89 3704 0044 0532 0130 00. Customer would like to pick up the car before the end of the month."
       },
       {
         "label": "Income",
-        "value": "Full-time logistics planner at Neckar Logistik GmbH since 2019, permanent contract. Net €3,240 a month. Employer confirmed by phone on 12.11.2026 that the applicant is still in her probation period."
+        "value": "Works full-time as a logistics planner at Neckar Logistik GmbH since 2019, permanent contract. Net €3,240 a month. Employer confirmed by phone on 12.11.2026 that the applicant is still in her probation period."
       },
       {
         "label": "Outgoings",
-        "value": "Rent €980 per month. Car lease €210, ending March 2027. Phone and streaming €55 (listed under monthly outgoings)."
+        "value": "Rent €980. Car lease €210, ending March 2027 (listed under Monthly outgoings). Phone and streaming €55 (listed under monthly outgoings)."
       },
       {
         "label": "History",
@@ -1333,7 +1282,7 @@
       },
       {
         "label": "Other",
-        "value": "Customer wants to pick up the car before the end of the month."
+        "value": "Email lisa.becker@example.org. Phone +49 170 5550199."
       },
       {
         "label": "Missing",
@@ -1341,11 +1290,9 @@
       }
     ],
     "openQuestions": [
-      "When did the probation period actually begin, and how does it fit with employment since 2019 under a permanent contract?",
-      "What is the status of the existing instalment loan, including its monthly payment, and how will it affect the requested loan?",
-      "What are the total monthly outgoings, and is the existing instalment loan payment included in them?",
-      "Is the wage garnishment fully resolved with no ongoing deductions, and is there any documentation to confirm this?",
-      "What is the exact date and price for picking up the car, and does the loan timeline align with the requested end-of-month pickup?"
+      "What is the current status of her employment contract, given the reported probation period despite her permanent contract since 2019?",
+      "What is the total monthly outgoing amount and how does the existing instalment loan of €4,200 affect her budget?",
+      "Is the repayment account DE89 3704 0044 0532 0130 00 held in her name and authorized for direct debit?"
     ],
     "missing": [
       "Payslips for the last three months",
@@ -1390,7 +1337,7 @@
     "notUsed": "Five passages were withheld: special-category data such as health, religion or union membership (R4); an indirect hint at health or another special category (R8); a national identification number (R5).",
     "log": [
       {
-        "time": "19:04:37",
+        "time": "19:37:09",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -1398,10 +1345,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1308
+        "ms": 1276
       },
       {
-        "time": "19:04:41",
+        "time": "19:37:13",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R2",
@@ -1409,10 +1356,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: PERSON,DATE_OF_BIRTH,ADDRESS,EMAIL,PHONE",
-        "ms": 4140
+        "ms": 3787
       },
       {
-        "time": "19:04:40",
+        "time": "19:37:13",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R2",
@@ -1420,10 +1367,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: ORG",
-        "ms": 3130
+        "ms": 4038
       },
       {
-        "time": "19:04:40",
+        "time": "19:37:12",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -1431,10 +1378,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
-        "ms": 3397
+        "ms": 3215
       },
       {
-        "time": "19:04:43",
+        "time": "19:37:15",
         "step": "piece 4",
         "pieceId": 4,
         "rule": "R1",
@@ -1442,10 +1389,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
-        "ms": 2826
+        "ms": 2456
       },
       {
-        "time": "19:04:42",
+        "time": "19:37:14",
         "step": "piece 5",
         "pieceId": 5,
         "rule": "R4",
@@ -1453,10 +1400,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "category:TRADE_UNION->refuse | semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 1759
+        "ms": 1673
       },
       {
-        "time": "19:04:42",
+        "time": "19:37:14",
         "step": "piece 6",
         "pieceId": 6,
         "rule": "R8",
@@ -1464,10 +1411,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 1270
+        "ms": 1544
       },
       {
-        "time": "19:04:45",
+        "time": "19:37:18",
         "step": "piece 7",
         "pieceId": 7,
         "rule": "R1",
@@ -1475,10 +1422,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
-        "ms": 2878
+        "ms": 3478
       },
       {
-        "time": "19:04:45",
+        "time": "19:37:18",
         "step": "piece 8",
         "pieceId": 8,
         "rule": "R3",
@@ -1486,10 +1433,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: PERSON,IBAN",
-        "ms": 2872
+        "ms": 3136
       },
       {
-        "time": "19:04:47",
+        "time": "19:37:18",
         "step": "piece 9",
         "pieceId": 9,
         "rule": "R1",
@@ -1497,10 +1444,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3941
+        "ms": 3671
       },
       {
-        "time": "19:04:46",
+        "time": "19:37:19",
         "step": "piece 10",
         "pieceId": 10,
         "rule": "R4",
@@ -1508,10 +1455,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "category:HEALTH_DATA->refuse | semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 1352
+        "ms": 1781
       },
       {
-        "time": "19:04:47",
+        "time": "19:37:20",
         "step": "piece 11",
         "pieceId": 11,
         "rule": "R8",
@@ -1519,10 +1466,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 1606
+        "ms": 1774
       },
       {
-        "time": "19:04:49",
+        "time": "19:37:21",
         "step": "piece 12",
         "pieceId": 12,
         "rule": "R6",
@@ -1530,10 +1477,10 @@
         "routedTo": "local",
         "outcome": "local",
         "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
-        "ms": 2559
+        "ms": 2833
       },
       {
-        "time": "19:04:50",
+        "time": "19:37:23",
         "step": "piece 13",
         "pieceId": 13,
         "rule": "R2",
@@ -1541,10 +1488,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 3637
+        "ms": 3410
       },
       {
-        "time": "19:04:48",
+        "time": "19:37:22",
         "step": "piece 14",
         "pieceId": 14,
         "rule": "R5",
@@ -1552,10 +1499,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:NATIONAL_ID_NUMBER->refuse",
-        "ms": 1816
+        "ms": 2021
       },
       {
-        "time": "19:04:52",
+        "time": "19:37:24",
         "step": "piece 15",
         "pieceId": 15,
         "rule": "R1",
@@ -1563,10 +1510,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
-        "ms": 3207
+        "ms": 3087
       },
       {
-        "time": "19:04:51",
+        "time": "19:37:24",
         "step": "piece 16",
         "pieceId": 16,
         "rule": "R1",
@@ -1574,10 +1521,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
-        "ms": 2436
+        "ms": 2266
       },
       {
-        "time": "19:04:52",
+        "time": "19:37:24",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -1588,7 +1535,7 @@
         "ms": 0
       },
       {
-        "time": "19:04:52",
+        "time": "19:37:24",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -1599,7 +1546,7 @@
         "ms": 0
       },
       {
-        "time": "19:04:55",
+        "time": "19:37:28",
         "step": "findings",
         "pieceId": null,
         "rule": "R6",
@@ -1607,10 +1554,10 @@
         "routedTo": "local",
         "outcome": "local",
         "detail": "prompt_injection_guard:prompt-guard | semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:prompt_injection_local",
-        "ms": 3200
+        "ms": 3532
       },
       {
-        "time": "19:04:55",
+        "time": "19:37:28",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

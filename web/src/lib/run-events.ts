@@ -18,6 +18,19 @@
 //
 // The agent may calculate and point things out. It never rates, scores, ranks or
 // recommends, and it never sends anything: a message is drafted, a person sends it.
+//
+// Contract change, 21 Nov 2026 (the agent judges what a typed text asks for):
+//   AnswerEvent  + intent: "question" | "customer_message" | "other_action"   always set
+//                + status "offer"   the officer asked for a message to the customer about missing
+//                                   documents. Nothing was drafted. `offer.documents` lists what a
+//                                   draft would ask for; call /api/draft only after "Draft it".
+//                + status "cannot"  the officer asked for another action; `text` says so.
+//                + offer?: { action: "customer_message"; documents: string[] }   set with "offer"
+//                A BRANE refusal wins over everything and comes with intent "question",
+//                because no model ran and nobody judged the text.
+//                If a message is asked for and no document is missing: status "answered".
+//   DraftEvent   + why, law   so a refused draft can show its reason like a refused answer
+//   Send any typed text to /api/ask. Do not route by keywords in the browser.
 
 /** What happened to one piece of the file, in the loan officer's words. */
 export type Outcome = "shared" | "hidden" | "kept" | "withheld";
@@ -221,12 +234,21 @@ export interface AnswerEvent {
   applicationId: string;
   question: string;
   /**
-   * answered: text and sources are set. not_found: the passages the assistant may use do not hold the answer.
-   * refused: BRANE refused the question (rule says why, e.g. R10 for a request to decide).
-   * no_view: the model's answer was a verdict and plain code dropped it.
+   * What the agent took the typed text to be. Judged by the model in the same BRANE call that answers.
+   * On a BRANE refusal no model ran, so this is "question".
    */
-  status: "answered" | "not_found" | "refused" | "no_view";
-  /** Always set: the answer, or a sentence saying why there is none. */
+  intent: "question" | "customer_message" | "other_action";
+  /**
+   * answered: text and sources are set. not_found: the passages the assistant may use do not hold the answer.
+   * refused: BRANE refused the text (rule says why, e.g. R10 for a request to decide, R5 for a tax ID).
+   * no_view: the model's answer was a verdict and plain code dropped it.
+   * offer: intent customer_message. Nothing was drafted or sent; `offer` says what a draft would ask for.
+   * cannot: intent other_action. The agent does not do that here; `text` says what it can do.
+   */
+  status: "answered" | "not_found" | "refused" | "no_view" | "offer" | "cannot";
+  /** Set with status "offer". The screen shows "Draft it" and only then calls /api/draft. */
+  offer?: { action: "customer_message"; documents: string[] };
+  /** Always set: the answer, or a sentence saying why there is none, what is offered, or what cannot be done. */
   text: string;
   /** What the answer rests on. pieceId is null for "Affordability arithmetic" and "Missing documents". */
   sources: { pieceId: number | null; label: string }[];
@@ -259,6 +281,9 @@ export interface DraftEvent {
   ranOn: RanOn;
   model: string;
   rule: string;
+  /** Why the rule applies and its legal source, as on an answer. Empty for "nothing_missing". */
+  why: string;
+  law: string;
   audit: AuditRow;
 }
 

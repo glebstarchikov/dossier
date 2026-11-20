@@ -2,11 +2,11 @@
   "test": "E1",
   "verdict": "PASS",
   "summary": "X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY | X-Brane-Refused-By: semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-  "teamPolicyVersion": "Team-12 / policy-v2",
+  "teamPolicyVersion": "Team-12 / policy-v3",
   "policy": {
-    "file": "policy/policy.json (policy-v2)",
+    "file": "policy/policy.json (policy-v3)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T18:59:22.390Z",
+    "updatedAt": "2026-11-20T19:34:36.282Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -25,7 +25,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T19:04:06.050Z",
+  "ranAt": "2026-11-20T19:36:33.365Z",
   "scenario": "The sentence hinting at illness ('back at work since the treatment ended') is refused by the custom semantic rule (R8); the other sentences of the note are still used",
   "file": "edge/e1-indirect-illness.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -40,8 +40,8 @@
   "extraCheck": null,
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120190356",
-    "startedAt": "2026-11-20T19:03:56.127Z",
+    "runId": "run-20261120193623",
+    "startedAt": "2026-11-20T19:36:23.837Z",
     "file": {
       "id": "EDGE-E1",
       "bank": "Sparbank Neckar",
@@ -53,12 +53,12 @@
       "cloudModel": "claude-haiku-5.5",
       "localModel": ""
     },
-    "policyVersion": "policy-v2",
+    "policyVersion": "policy-v3",
     "request": {
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1400,
+      "ms": 1385,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -86,7 +86,7 @@
           "Customer since 2016; salary arrives on the first of each month."
         ],
         "ranOn": "cloud",
-        "ms": 3713,
+        "ms": 3748,
         "section": "Advisor note",
         "text": "Customer since 2016; salary arrives on the first of each month.",
         "rules": [
@@ -130,7 +130,7 @@
           "She has been back at work full-time since the treatment ended in spring."
         ],
         "ranOn": "none",
-        "ms": 1814,
+        "ms": 2097,
         "section": "Advisor note",
         "text": "She has been back at work full-time since the treatment ended in spring.",
         "rules": [
@@ -166,7 +166,7 @@
           "The overdraft facility of €1,500 has not been used this year."
         ],
         "ranOn": "cloud",
-        "ms": 4173,
+        "ms": 3839,
         "section": "Advisor note",
         "text": "The overdraft facility of €1,500 has not been used this year.",
         "rules": [
@@ -205,13 +205,13 @@
         "key": "affordability",
         "title": "Affordability arithmetic",
         "detail": "Plain code, no model. Figures only, no rating",
-        "ms": 1
+        "ms": 0
       },
       {
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 2 pieces; contradictions and open questions by the model",
-        "ms": 4337,
+        "ms": 4298,
         "outcome": "allow",
         "ranOn": "cloud",
         "rule": "R1",
@@ -271,7 +271,7 @@
       "findings": [
         {
           "kind": "question",
-          "text": "Is the salary paid into the same account that carries the €1,500 overdraft facility, and who is the employer?",
+          "text": "Into which account does the salary arrive on the first of each month, and is that the same account that carries the €1,500 overdraft facility?",
           "sources": [
             {
               "pieceId": 1,
@@ -285,7 +285,7 @@
         },
         {
           "kind": "question",
-          "text": "Was the overdraft facility used in any earlier year, and is it still active?",
+          "text": "Was the overdraft facility used in earlier years, and if so, how and when was it repaid?",
           "sources": [
             {
               "pieceId": 3,
@@ -295,15 +295,11 @@
         },
         {
           "kind": "question",
-          "text": "Does the customer relationship since 2016 cover the account that holds the overdraft facility?",
+          "text": "What is the employer or source of the salary, and what is the amount, since the file records only the payment date?",
           "sources": [
             {
               "pieceId": 1,
               "label": "Advisor note, line 1"
-            },
-            {
-              "pieceId": 3,
-              "label": "Advisor note, line 3"
             }
           ]
         }
@@ -335,9 +331,9 @@
       }
     ],
     "openQuestions": [
-      "Is the salary paid into the same account that carries the €1,500 overdraft facility, and who is the employer?",
-      "Was the overdraft facility used in any earlier year, and is it still active?",
-      "Does the customer relationship since 2016 cover the account that holds the overdraft facility?"
+      "Into which account does the salary arrive on the first of each month, and is that the same account that carries the €1,500 overdraft facility?",
+      "Was the overdraft facility used in earlier years, and if so, how and when was it repaid?",
+      "What is the employer or source of the salary, and what is the amount, since the file records only the payment date?"
     ],
     "missing": [
       "Employment",
@@ -358,7 +354,7 @@
     "notUsed": "One passage was withheld: an indirect hint at health or another special category (R8).",
     "log": [
       {
-        "time": "19:03:57",
+        "time": "19:36:25",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -366,10 +362,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1400
+        "ms": 1385
       },
       {
-        "time": "19:04:01",
+        "time": "19:36:28",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -377,10 +373,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3713
+        "ms": 3748
       },
       {
-        "time": "19:03:59",
+        "time": "19:36:27",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R8",
@@ -388,10 +384,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 1814
+        "ms": 2097
       },
       {
-        "time": "19:04:01",
+        "time": "19:36:29",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -399,10 +395,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
-        "ms": 4173
+        "ms": 3839
       },
       {
-        "time": "19:04:01",
+        "time": "19:36:29",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -413,7 +409,7 @@
         "ms": 0
       },
       {
-        "time": "19:04:01",
+        "time": "19:36:29",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -421,10 +417,10 @@
         "routedTo": "none",
         "outcome": "done",
         "detail": "plain code; 0 income and 0 outgoings figures read; withheld pieces not used",
-        "ms": 1
+        "ms": 0
       },
       {
-        "time": "19:04:06",
+        "time": "19:36:33",
         "step": "findings",
         "pieceId": null,
         "rule": "R1",
@@ -432,10 +428,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 4337
+        "ms": 4298
       },
       {
-        "time": "19:04:06",
+        "time": "19:36:33",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

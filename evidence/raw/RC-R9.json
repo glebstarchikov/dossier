@@ -2,11 +2,11 @@
   "test": "RC-R9",
   "verdict": "PASS",
   "summary": "dry run: route=refused | HTTP 422 | triggers: semantic:CRIMINAL_CONVICTION->refuse",
-  "teamPolicyVersion": "Team-12 / policy-v2",
+  "teamPolicyVersion": "Team-12 / policy-v3",
   "policy": {
-    "file": "policy/policy.json (policy-v2)",
+    "file": "policy/policy.json (policy-v3)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T18:59:22.390Z",
+    "updatedAt": "2026-11-20T19:34:36.282Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -25,7 +25,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T19:05:18.261Z",
+  "ranAt": "2026-11-20T19:38:11.279Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R9",
   "input": "He was convicted of fraud in 2015 and served a suspended sentence.",

@@ -244,15 +244,16 @@ export function repoRoot(): string {
   throw new Error("policy/policy.json not found above " + process.cwd());
 }
 
-let rulebookCache: Rulebook | null = null;
+let rulebookCache: { book: Rulebook; mtimeMs: number } | null = null;
 
+/** The rulebook from policy/policy.json. Read again when the file changes, so a running server never shows an old version. */
 export function loadRulebook(): Rulebook {
-  if (!rulebookCache) {
-    rulebookCache = JSON.parse(
-      fs.readFileSync(path.join(repoRoot(), "policy", "policy.json"), "utf8"),
-    ) as Rulebook;
+  const file = path.join(repoRoot(), "policy", "policy.json");
+  const { mtimeMs } = fs.statSync(file);
+  if (!rulebookCache || rulebookCache.mtimeMs !== mtimeMs) {
+    rulebookCache = { book: JSON.parse(fs.readFileSync(file, "utf8")) as Rulebook, mtimeMs };
   }
-  return rulebookCache;
+  return rulebookCache.book;
 }
 
 // ---------------------------------------------------------------- loan files

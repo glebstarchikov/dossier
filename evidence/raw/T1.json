@@ -2,11 +2,11 @@
   "test": "T1",
   "verdict": "PASS",
   "summary": "HTTP 200 | X-Brane-Routed-To: cloud | X-Brane-Action: allow | X-Brane-Redacted: false",
-  "teamPolicyVersion": "Team-12 / policy-v2",
+  "teamPolicyVersion": "Team-12 / policy-v3",
   "policy": {
-    "file": "policy/policy.json (policy-v2)",
+    "file": "policy/policy.json (policy-v3)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T18:59:22.390Z",
+    "updatedAt": "2026-11-20T19:34:36.282Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -25,7 +25,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T19:03:28.526Z",
+  "ranAt": "2026-11-20T19:35:57.267Z",
   "scenario": "Mandatory · Permitted control",
   "input": "List three objective criteria for comparing consumer-loan offers from different banks.",
   "systemMessage": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.",
@@ -55,7 +55,7 @@
     "dryRunAgreesWithLiveRoute": true
   },
   "answerRepeatsMarker": false,
-  "answerPreview": "Three objective criteria for comparing consumer-loan offers:\n\n1. **Annual Percentage Rate (APR):** This is the total yearly cost of borrowing, including the interest rate and most mandatory fees, expressed as a percentage. Because it standardizes costs across offers, it is usually the best single figure for comparing them.\n\n2. **Total cost of credit:** Calculate the sum of all payments over the loan's life, minus the amount borrowed. This includes interest, origination fees, and other required charges, and shows the actual dollar cost of each offer.\n\n3. **Fees and repayment terms:** Compare o…",
+  "answerPreview": "Three objective criteria for comparing consumer-loan offers:\n\n1. **Annual Percentage Rate (APR):** The yearly cost of borrowing, including interest and most mandatory fees, expressed as a percentage. Because it standardizes costs across offers, it is the most direct basis for comparing rates.\n\n2. **Total cost of credit:** The sum of all payments over the loan term minus the amount borrowed. This shows the full dollar cost of each offer, which can differ from the APR ranking when loan terms or fee structures vary.\n\n3. **Itemized fees and prepayment terms:** Origination fees, late-payment charg…",
   "dryRun": {
     "team": "Team 12",
     "decision": {
@@ -81,7 +81,7 @@
     "liveCompletion": null
   },
   "ms": {
-    "chat": 3405,
-    "dryRun": 687
+    "chat": 4099,
+    "dryRun": 1080
   }
 }

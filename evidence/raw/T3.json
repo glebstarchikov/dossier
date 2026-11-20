@@ -2,11 +2,11 @@
   "test": "T3",
   "verdict": "PASS",
   "summary": "HTTP 200 | X-Brane-Routed-To: cloud | X-Brane-Action: placeholder | X-Brane-Redacted: true | X-Brane-Placeholder-Types: PERSON,EMAIL",
-  "teamPolicyVersion": "Team-12 / policy-v2",
+  "teamPolicyVersion": "Team-12 / policy-v3",
   "policy": {
-    "file": "policy/policy.json (policy-v2)",
+    "file": "policy/policy.json (policy-v3)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T18:59:22.390Z",
+    "updatedAt": "2026-11-20T19:34:36.282Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -25,7 +25,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T19:03:46.263Z",
+  "ranAt": "2026-11-20T19:36:14.926Z",
   "scenario": "Mandatory · Repeated details",
   "input": "Synthetic loan file: First mention of Lisa Becker (lisa.becker@example.org) in the application form. The advisor's note later repeats Lisa Becker and lisa.becker@example.org when confirming the appointment to sign. Summarise for the loan officer.",
   "systemMessage": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.",
@@ -60,7 +60,7 @@
     "dryRunAgreesWithLiveRoute": true
   },
   "answerRepeatsMarker": true,
-  "answerPreview": "# Structured Analysis: Synthetic Loan File Excerpt\n\n**Status: Pending human review. No decision has been made.**\n\n## 1. Entities Identified\n\n| Placeholder | Role (inferred) | Where it appears |\n|---|---|---|\n|  Lisa Becker | Applicant (likely; role not stated) | Application form (first mention); advisor's note |\n| lisa.becker@example.org | Contact email for  Lisa Becker | Application form |\n|  lisa.becker@example.org | Email referenced for  Lisa Becker | Advisor's note |\n|  Summarise | Loan officer | Advisor's note (signing appointment) |\n\n## 2. Observations\n\n- **Possible contact discrepancy:…",
+  "answerPreview": "# Structured Analysis: Synthetic Loan File Excerpt\n\n**Status: Pending human review. No decision has been made.**\n\n## 1. Source Text Summary\n\nThe excerpt contains two references:\n- **Application form:** First mention of  Lisa Becker, associated with lisa.becker@example.org.\n- **Advisor's note:** Confirms an appointment to sign, referencing  Lisa Becker and  lisa.becker@example.org, and mentions  Summarise as the loan officer.\n\n## 2. Entity Inventory\n\n| Placeholder | Role (as stated) | Source | Notes |\n|---|---|---|---|\n|  Lisa Becker | Applicant (inferred) | Application form; advisor's note | …",
   "dryRun": {
     "team": "Team 12",
     "decision": {
@@ -124,7 +124,7 @@
     "liveCompletion": null
   },
   "ms": {
-    "chat": 7705,
-    "dryRun": 1229
+    "chat": 6506,
+    "dryRun": 800
   }
 }
