@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "updatedAt": "2026-11-20T20:55:11.388Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T18:11:51.588Z",
+  "ranAt": "2026-11-20T20:57:31.355Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R4 and R8 must not fire",
   "input": "Health insurance €148",

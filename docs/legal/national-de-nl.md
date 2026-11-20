@@ -31,14 +31,14 @@ How the sources were read: German and Dutch statute text was downloaded today fr
 ## Could not verify
 
 1. **Where the Netherlands will implement Art. 18(8) and 18(9).** The bill as introduced (Kamerstuk 36924 nr. 2) has no human-intervention text. It may be in a decree amending the Bgfo; none was found.
-2. **The amended Dutch bill** (Senate document A, after the 6 October 2026 vote). Only the version as introduced was read; article 4:34a could have changed.
+2. **The amended Dutch bill** (Senate document A, after the 6 October 2026 vote). Closed on 20 Nov 2026: read at https://www.eerstekamer.nl/behandeling/20261006/gewijzigd_voorstel_van_wet_2/document3/f=/vn1lmfe0iuo0.pdf. Article 4:34a is in it: no special categories or social-network data in the assessment (lid 1), processing only to remove them from what the consumer supplied (lid 2), consumer may inspect what was processed (lid 3). Not law.
 3. **Whether a Dutch bank may use the BSN for a consumer-credit application.** No statute allowing it was found. The Dutch DPA page on the BSN refused the request (HTTP 403). The conclusion "not allowed" is an inference from UAVG art. 46.
 4. **German explanatory memorandum** (BT-Drs. 21/1851). Download failed (TLS error). The mapping of German provisions to Art. 18(3), (8), (9) is my reading of the statutory text, not the legislator's own table.
 5. **EGBGB changes** (Art. 247 and others). Known only from a secondary listing (buzer.de); text not read.
-6. **Two later amendments to the BDSG.** The official site notes a change by Art. 3 of an Act of 3 July 2026 (BGBl. 2026 I Nr. 199) as "not yet fully processed", and buzer.de mentions Art. 10 of an Act of 22 October 2026 (BGBl. 2026 I Nr. 320). What they changed was not checked.
+6. **Two later amendments to the BDSG.** The official site notes a change by Art. 3 of an Act of 3 July 2026 (BGBl. 2026 I Nr. 199) as "not yet fully processed", and buzer.de mentions Art. 10 of an Act of 22 October 2026 (BGBl. 2026 I Nr. 320). Closed on 20 Nov 2026: both were read in the Federal Law Gazette. Nr. 199 Art. 3 changes only BDSG § 62 Abs. 6 and § 70 Abs. 1 (https://www.recht.bund.de/bgbl/1/2026/199/VO.html). Nr. 320 does not amend the BDSG; its Art. 10 amends the transposing Act itself by deleting its Article 11 Nr. 2, a FinDAG change (https://www.recht.bund.de/bgbl/1/2026/320/VO.html). § 30 and § 37a are as enacted by BGBl. 2026 I Nr. 139 Art. 3.
 7. **BaFin cloud guidance and MaRisk AT 9; DNB good practice on outsourcing.** Not read (dnb.nl returned 403).
 8. **Dutch regulator publication.** The AFM and DNB report on AI exists (found by search) but neither PDF could be opened; no sentence is quoted from it.
-9. **UAVG articles 23 to 29** and article 30 paragraph 3 onwards were not read individually.
+9. **UAVG articles 23 to 29** and article 30 paragraph 3 onwards. Closed on 20 Nov 2026: articles 22 to 33 were read in full at https://wetten.overheid.nl/BWBR0040940/ (text in force from 1 September 2026). No exception names credit providers. Article 30 lid 3 onder b covers insurers and insurance intermediaries only. Article 23 onder c allows special-category data only as a supplement to lawful processing of criminal-law data. Article 23a is not yet in force.
 10. **Currency of the English translation of the Fiscal Code** (it exists; not compared with the German text).
 
 ---

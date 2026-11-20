@@ -26,7 +26,7 @@ The brief asks for: "a live run from synthetic input to BRANE decision, protecte
 | 2:10 | Click **Approve basis** (always in view above the ask field). | "And the decision basis is only a draft until she signs. That is the human handoff, on record." |
 | 2:20 | Open **Rules**. | "Eleven rules. Each one names the data, the law in Germany and in the Netherlands, and the BRANE setting that enforces it. Where BRANE cannot yet do what the law asks, we wrote that down too." |
 | 2:35 | Back to the file. | "We timed it. By hand this file took one of us X minutes. Dossier took 25 seconds, and no health, religion or tax-ID data reached a model. For a bank with one percent of German instalment loans, that is roughly one full-time person a year. That is our estimate, and the page behind it shows every assumption." |
-| 2:50 | | "Twenty security tests pass on our policy, and we ran them three times: same verdict and same BRANE route every time. On an open policy most of them fail. Dossier: the agent prepares, BRANE protects, a person decides." |
+| 2:50 | | "Twenty security tests pass on our policy, and we ran them three times: same verdict and same BRANE route every time. On an open policy sixteen of them fail. Dossier: the agent prepares, BRANE protects, a person decides." |
 
 ## The number
 
@@ -34,7 +34,7 @@ X is our own stopwatch measurement, to be filled in before the pitch. We found n
 
 ## The "before" picture
 
-Left out of the live run on purpose: switching the live BRANE policy to open and back in the middle of three minutes is the one step that can break everything after it. If the jury asks, open `evidence/open-baseline/test_evidence_run.csv`: on the open policy, 9 of the 12 tests in that run fail (it was recorded before the sample files grew, so it holds 12 tests, not 20).
+Left out of the live run on purpose: switching the live BRANE policy to open and back in the middle of three minutes is the one step that can break everything after it. The proof is recorded instead: `evidence/open-baseline/test_evidence_run.csv` holds the same 20 tests on an open policy, and 16 of them fail. On the open policy the tax ID, the sick leave, the union dues and the church tax all reach the model.
 
 ## If something goes wrong
 

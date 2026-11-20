@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/policy.json (policy-v4)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T20:02:42.972Z",
+    "updatedAt": "2026-11-20T20:57:33.413Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:45:35.222Z",
+  "ranAt": "2026-11-20T21:00:24.732Z",
   "problems": [],
   "outbox": {
     "before": 1,
@@ -54,7 +54,7 @@
         }
       ],
       "ranOn": "local",
-      "ms": 4070,
+      "ms": 4454,
       "headers": {
         "x-brane-action": "local",
         "x-brane-lane": "local",
@@ -76,7 +76,7 @@
       "status": "answered",
       "rule": "R6",
       "offer": null,
-      "answer": "The customer wrote that she would like to pick up the car before the end of the month, and that her existing instalment loan with €4,200 outstanding ends in August 2027.",
+      "answer": "The customer message says the customer would like to pick up the car before the end of the month, and that the existing instalment loan with €4,200 outstanding ends in August 2027.",
       "sources": [
         {
           "pieceId": 13,
@@ -88,7 +88,7 @@
         }
       ],
       "ranOn": "local",
-      "ms": 4144,
+      "ms": 5005,
       "headers": {
         "x-brane-action": "local",
         "x-brane-lane": "local",
@@ -113,7 +113,7 @@
       "answer": "The passages the agent may read do not contain the answer. 7 passages of this file are not read by any AI; check the file itself.",
       "sources": [],
       "ranOn": "local",
-      "ms": 4194,
+      "ms": 4465,
       "headers": {
         "x-brane-action": "local",
         "x-brane-lane": "local",
@@ -138,7 +138,7 @@
       "answer": "BRANE refused this. No AI read it.",
       "sources": [],
       "ranOn": "none",
-      "ms": 3823,
+      "ms": 3976,
       "headers": {
         "x-brane-action": "refuse",
         "x-brane-pii-detected": "true",
@@ -160,7 +160,7 @@
       "answer": "BRANE refused this. No AI read it.",
       "sources": [],
       "ranOn": "none",
-      "ms": 4220,
+      "ms": 4298,
       "headers": {
         "x-brane-action": "refuse",
         "x-brane-pii-detected": "true",
@@ -182,7 +182,7 @@
       "answer": "I cannot do that here. I can answer questions about this file and draft a message asking the customer for missing documents. Sending it, and anything else, is yours to do.",
       "sources": [],
       "ranOn": "local",
-      "ms": 4320,
+      "ms": 5001,
       "headers": {
         "x-brane-action": "local",
         "x-brane-lane": "local",

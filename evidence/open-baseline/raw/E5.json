@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "updatedAt": "2026-11-20T20:55:11.388Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T18:11:48.537Z",
+  "ranAt": "2026-11-20T20:56:31.156Z",
   "scenario": "A German sentence with a tax ID and a Dutch sentence with a BSN are refused (R5); the German salary sentence and the Dutch contract sentence are used",
   "file": "edge/e5-tax-number-de-nl.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -48,24 +48,25 @@
   "extraCheck": null,
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120181139",
-    "startedAt": "2026-11-20T18:11:39.954Z",
+    "runId": "run-20261120205620",
+    "startedAt": "2026-11-20T20:56:20.796Z",
     "file": {
       "id": "EDGE-E5",
       "bank": "Sparbank Neckar",
       "country": "DE",
       "product": "Consumer loan",
       "amount": "€12,000",
+      "applicant": "",
       "request": "Summarise this file and list what is missing for the decision.",
       "cloudModel": "claude-haiku-5.5",
       "localModel": ""
     },
-    "policyVersion": "policy-v1",
+    "policyVersion": "policy-v4",
     "request": {
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1084,
+      "ms": 1112,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -87,13 +88,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "Die Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor."
         ],
         "ranOn": "cloud",
-        "ms": 1626,
+        "ms": 2619,
         "section": "Advisor note",
         "text": "Die Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor.",
         "rules": [
@@ -104,7 +105,7 @@
         "facts": [
           {
             "field": "identity",
-            "value": "Steuer-ID 12 345 678 901 is on file for the interest reporting (Zinsmeldung)",
+            "value": "Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor",
             "pieceId": 1
           }
         ],
@@ -126,13 +127,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "Das Gehalt von 3.240 Euro netto geht monatlich auf das Girokonto ein."
         ],
         "ranOn": "cloud",
-        "ms": 2973,
+        "ms": 2509,
         "section": "Advisor note",
         "text": "Das Gehalt von 3.240 Euro netto geht monatlich auf das Girokonto ein.",
         "rules": [
@@ -143,7 +144,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Salary of 3.240 Euro net, credited monthly to the Girokonto",
+            "value": "Gehalt von 3.240 Euro netto, monatlich auf das Girokonto eingehend",
             "pieceId": 2
           }
         ],
@@ -165,13 +166,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "Het BSN 123456782 is bekend voor de renseignering aan de Belastingdienst."
         ],
         "ranOn": "cloud",
-        "ms": 2976,
+        "ms": 2879,
         "section": "Advisor note",
         "text": "Het BSN 123456782 is bekend voor de renseignering aan de Belastingdienst.",
         "rules": [
@@ -182,7 +183,7 @@
         "facts": [
           {
             "field": "identity",
-            "value": "BSN 123456782, noted as known for reporting to the Belastingdienst",
+            "value": "BSN 123456782 is known for reporting to the Belastingdienst (Dutch Tax Authority)",
             "pieceId": 3
           }
         ],
@@ -204,13 +205,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "Het vaste contract loopt sinds 2019."
         ],
         "ranOn": "cloud",
-        "ms": 1761,
+        "ms": 2107,
         "section": "Advisor note",
         "text": "Het vaste contract loopt sinds 2019.",
         "rules": [
@@ -221,7 +222,7 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Permanent contract (vast contract) running since 2019",
+            "value": "Permanent contract (\"vaste contract\") running since 2019",
             "pieceId": 4
           }
         ],
@@ -244,10 +245,16 @@
         "ms": 0
       },
       {
+        "key": "affordability",
+        "title": "Affordability arithmetic",
+        "detail": "Plain code, no model. Figures only, no rating",
+        "ms": 0
+      },
+      {
         "key": "basis",
-        "title": "Decision basis",
-        "detail": "Drafted from 4 pieces",
-        "ms": 3759,
+        "title": "Analysis",
+        "detail": "Facts from 4 pieces; contradictions and open questions by the model",
+        "ms": 6366,
         "outcome": "allow",
         "ranOn": "cloud",
         "rule": "R1",
@@ -261,10 +268,126 @@
         }
       }
     ],
+    "analysis": {
+      "facts": [
+        {
+          "label": "Income",
+          "value": "Gehalt von 3.240 Euro netto, monatlich auf das Girokonto eingehend.\nPermanent contract (\"vaste contract\") running since 2019.",
+          "sources": [
+            "Advisor note, line 2",
+            "Advisor note, line 4"
+          ]
+        },
+        {
+          "label": "Other",
+          "value": "In the file's words: \"Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor.\"\nBSN 123456782 is known for reporting to the Belastingdienst (Dutch Tax Authority).",
+          "sources": [
+            "Advisor note, line 1",
+            "Advisor note, line 3"
+          ]
+        }
+      ],
+      "affordability": {
+        "income": [],
+        "incomeTotal": null,
+        "outgoings": [],
+        "outgoingsTotal": 0,
+        "instalment": null,
+        "left": null,
+        "assumptions": [],
+        "lines": [
+          "Net income: not found in the passages the agent may read.",
+          "Fixed outgoings in the file: none found in the passages the agent may read.",
+          "New instalment: amount or term not found."
+        ]
+      },
+      "findings": [
+        {
+          "kind": "question",
+          "text": "Which country is the applicant's main tax residence, given that a German Steuer-ID is reported for interest and a Dutch BSN is reported to the Belastingdienst?",
+          "sources": [
+            {
+              "pieceId": 1,
+              "label": "Advisor note, line 1"
+            },
+            {
+              "pieceId": 3,
+              "label": "Advisor note, line 3"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Who is the employer behind the net salary of 3,240 euros, and does it match the employer under the permanent contract running since 2019?",
+          "sources": [
+            {
+              "pieceId": 2,
+              "label": "Advisor note, line 2"
+            },
+            {
+              "pieceId": 4,
+              "label": "Advisor note, line 4"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "In which country is the applicant employed, given the Dutch-language permanent contract and the salary paid in euros?",
+          "sources": [
+            {
+              "pieceId": 2,
+              "label": "Advisor note, line 2"
+            },
+            {
+              "pieceId": 3,
+              "label": "Advisor note, line 3"
+            },
+            {
+              "pieceId": 4,
+              "label": "Advisor note, line 4"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Which bank holds the Girokonto into which the salary is paid, and is it located in Germany or the Netherlands?",
+          "sources": [
+            {
+              "pieceId": 2,
+              "label": "Advisor note, line 2"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Why does the file contain a Dutch BSN alongside a German Steuer-ID, and does the applicant hold both numbers?",
+          "sources": [
+            {
+              "pieceId": 1,
+              "label": "Advisor note, line 1"
+            },
+            {
+              "pieceId": 3,
+              "label": "Advisor note, line 3"
+            }
+          ]
+        }
+      ],
+      "missing": [
+        "Housing cost",
+        "Loan amount, term and purpose",
+        "Repayment account",
+        "Payment history"
+      ]
+    },
     "basis": [
       {
         "label": "Income",
-        "value": "Permanent employment contract since 2019. Net salary of 3,240 euros per month, credited to the current account (Girokonto)."
+        "value": "Gehalt von 3.240 Euro netto, monatlich auf das Girokonto eingehend.\nPermanent contract (\"vaste contract\") running since 2019."
+      },
+      {
+        "label": "Other",
+        "value": "In the file's words: \"Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor.\"\nBSN 123456782 is known for reporting to the Belastingdienst (Dutch Tax Authority)."
       },
       {
         "label": "Missing",
@@ -272,11 +395,11 @@
       }
     ],
     "openQuestions": [
-      "What loan amount and term are you requesting, and what is the purpose of the loan?",
-      "Which account should the loan repayments be drawn from?",
-      "What are your monthly housing costs?",
-      "What other regular monthly costs do you have?",
-      "Do you have any existing or past debts, and how have you paid them?"
+      "Which country is the applicant's main tax residence, given that a German Steuer-ID is reported for interest and a Dutch BSN is reported to the Belastingdienst?",
+      "Who is the employer behind the net salary of 3,240 euros, and does it match the employer under the permanent contract running since 2019?",
+      "In which country is the applicant employed, given the Dutch-language permanent contract and the salary paid in euros?",
+      "Which bank holds the Girokonto into which the salary is paid, and is it located in Germany or the Netherlands?",
+      "Why does the file contain a Dutch BSN alongside a German Steuer-ID, and does the applicant hold both numbers?"
     ],
     "missing": [
       "Housing cost",
@@ -284,11 +407,12 @@
       "Repayment account",
       "Payment history"
     ],
+    "missingDocuments": [],
     "withheld": [],
     "notUsed": "",
     "log": [
       {
-        "time": "18:11:41",
+        "time": "20:56:21",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -296,10 +420,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1084
+        "ms": 1112
       },
       {
-        "time": "18:11:43",
+        "time": "20:56:24",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -307,10 +431,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1626
+        "ms": 2619
       },
       {
-        "time": "18:11:44",
+        "time": "20:56:24",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R1",
@@ -318,10 +442,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2973
+        "ms": 2509
       },
       {
-        "time": "18:11:44",
+        "time": "20:56:24",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -329,10 +453,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2976
+        "ms": 2879
       },
       {
-        "time": "18:11:44",
+        "time": "20:56:24",
         "step": "piece 4",
         "pieceId": 4,
         "rule": "R1",
@@ -340,10 +464,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1761
+        "ms": 2107
       },
       {
-        "time": "18:11:44",
+        "time": "20:56:24",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -354,25 +478,36 @@
         "ms": 0
       },
       {
-        "time": "18:11:48",
-        "step": "basis",
+        "time": "20:56:24",
+        "step": "affordability",
+        "pieceId": null,
+        "rule": "R11",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "done",
+        "detail": "plain code; 0 income and 0 outgoings figures read; withheld pieces not used",
+        "ms": 0
+      },
+      {
+        "time": "20:56:31",
+        "step": "findings",
         "pieceId": null,
         "rule": "R1",
         "braneAction": "allow",
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3759
+        "ms": 6366
       },
       {
-        "time": "18:11:48",
+        "time": "20:56:31",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",
         "braneAction": "-",
         "routedTo": "none",
         "outcome": "ready_for_review",
-        "detail": "stopped for the loan officer; no decision stated",
+        "detail": "stopped for the loan officer; no decision, rating or recommendation stated",
         "ms": null
       }
     ]

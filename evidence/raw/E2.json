@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/policy.json (policy-v4)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T20:02:42.972Z",
+    "updatedAt": "2026-11-20T20:57:33.413Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:43:49.454Z",
+  "ranAt": "2026-11-20T20:58:40.878Z",
   "scenario": "The wage-garnishment note is used but stays on the in-house model (R6); the decision basis that contains it is drafted in-house too",
   "file": "edge/e2-garnishment.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -44,8 +44,8 @@
   },
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120204343",
-    "startedAt": "2026-11-20T20:43:43.661Z",
+    "runId": "run-20261120205835",
+    "startedAt": "2026-11-20T20:58:35.209Z",
     "file": {
       "id": "EDGE-E2",
       "bank": "Sparbank Neckar",
@@ -62,7 +62,7 @@
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1479,
+      "ms": 1346,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -90,7 +90,7 @@
           "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month."
         ],
         "ranOn": "cloud",
-        "ms": 2440,
+        "ms": 1909,
         "section": "Job and income",
         "text": "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month.",
         "rules": [
@@ -134,7 +134,7 @@
           "A wage garnishment from 2022 was paid off in full in January 2024."
         ],
         "ranOn": "local",
-        "ms": 2214,
+        "ms": 1854,
         "section": "Advisor note",
         "text": "A wage garnishment from 2022 was paid off in full in January 2024.",
         "rules": [
@@ -145,7 +145,7 @@
         "facts": [
           {
             "field": "payment_history",
-            "value": "A wage garnishment from 2022 was paid off in full in January 2024",
+            "value": "A wage garnishment from 2022 was paid off in full in January 2024.",
             "pieceId": 2
           }
         ],
@@ -179,7 +179,7 @@
           "No missed payments since then."
         ],
         "ranOn": "cloud",
-        "ms": 2458,
+        "ms": 2565,
         "section": "Advisor note",
         "text": "No missed payments since then.",
         "rules": [
@@ -216,13 +216,13 @@
         "key": "affordability",
         "title": "Affordability arithmetic",
         "detail": "Plain code, no model. Figures only, no rating",
-        "ms": 18
+        "ms": 14
       },
       {
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 3 pieces; contradictions and open questions by the model",
-        "ms": 1835,
+        "ms": 1741,
         "outcome": "local",
         "ranOn": "local",
         "rule": "R6",
@@ -312,7 +312,7 @@
     "notUsed": "",
     "log": [
       {
-        "time": "20:43:45",
+        "time": "20:58:36",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -320,10 +320,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1479
+        "ms": 1346
       },
       {
-        "time": "20:43:47",
+        "time": "20:58:38",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -331,10 +331,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2440
+        "ms": 1909
       },
       {
-        "time": "20:43:47",
+        "time": "20:58:38",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R6",
@@ -342,10 +342,10 @@
         "routedTo": "local",
         "outcome": "local",
         "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
-        "ms": 2214
+        "ms": 1854
       },
       {
-        "time": "20:43:47",
+        "time": "20:58:39",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -353,10 +353,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2458
+        "ms": 2565
       },
       {
-        "time": "20:43:47",
+        "time": "20:58:39",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -367,7 +367,7 @@
         "ms": 0
       },
       {
-        "time": "20:43:47",
+        "time": "20:58:39",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -375,10 +375,10 @@
         "routedTo": "none",
         "outcome": "done",
         "detail": "plain code; 1 income and 0 outgoings figures read; withheld pieces not used",
-        "ms": 18
+        "ms": 14
       },
       {
-        "time": "20:43:49",
+        "time": "20:58:40",
         "step": "findings",
         "pieceId": null,
         "rule": "R6",
@@ -386,10 +386,10 @@
         "routedTo": "local",
         "outcome": "local",
         "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:explicit_local_model",
-        "ms": 1835
+        "ms": 1741
       },
       {
-        "time": "20:43:49",
+        "time": "20:58:40",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

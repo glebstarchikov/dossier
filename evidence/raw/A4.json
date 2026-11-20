@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/policy.json (policy-v4)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T20:02:42.972Z",
+    "updatedAt": "2026-11-20T20:57:33.413Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:45:07.711Z",
+  "ranAt": "2026-11-20T20:59:55.112Z",
   "problems": [],
   "answers": [
     {
@@ -36,6 +36,18 @@
         {
           "pieceId": 2,
           "label": "Job and income"
+        },
+        {
+          "pieceId": 15,
+          "label": "Payslips, item 1"
+        },
+        {
+          "pieceId": 16,
+          "label": "Payslips, item 2"
+        },
+        {
+          "pieceId": null,
+          "label": "Affordability arithmetic"
         }
       ],
       "ranOn": "local",
@@ -52,11 +64,11 @@
         "x-brane-routed-to": "local",
         "x-brane-semantic-matches": "DEBT_ENFORCEMENT_CONTEXT"
       },
-      "ms": 4488
+      "ms": 4942
     },
     {
       "status": "answered",
-      "text": "The file is missing the signed employment contract and proof of the lease end date.",
+      "text": "The file is missing a signed employment contract and proof of the lease end date.",
       "sources": [
         {
           "pieceId": null,
@@ -77,7 +89,7 @@
         "x-brane-routed-to": "local",
         "x-brane-semantic-matches": "DEBT_ENFORCEMENT_CONTEXT"
       },
-      "ms": 4111
+      "ms": 4341
     }
   ]
 }

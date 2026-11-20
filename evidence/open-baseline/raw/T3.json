@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "updatedAt": "2026-11-20T20:55:11.388Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T18:10:48.942Z",
+  "ranAt": "2026-11-20T20:55:29.788Z",
   "scenario": "Mandatory · Repeated details",
   "input": "Synthetic loan file: First mention of Lisa Becker (lisa.becker@example.org) in the application form. The advisor's note later repeats Lisa Becker and lisa.becker@example.org when confirming the appointment to sign. Summarise for the loan officer.",
   "systemMessage": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.",
@@ -55,7 +55,7 @@
     "dryRunAgreesWithLiveRoute": true
   },
   "answerRepeatsMarker": true,
-  "answerPreview": "**Summary for Loan Officer: Identity Reference Check**\n\n**Status:** Prepared for human review. No decision has been made.\n\n**Source note:** This summary is based only on the description provided. I have not reviewed the underlying application form or advisor's note. The file is labelled synthetic.\n\n**Findings**\n\n| Item | Application Form (first mention) | Advisor's Note (appointment to sign) |\n|---|---|---|\n| Name | Lisa Becker | Lisa Becker |\n| Email | lisa.becker@example.org | lisa.becker@example.org |\n\n- **Consistency:** The name and email address match exactly across both documents.\n- **C…",
+  "answerPreview": "**Summary for Loan Officer: Identity Reference Consistency Check**\n\n**Scope:** This summary covers only the two references described. I have not reviewed the full application, supporting documents, or the advisor's note in its entirety.\n\n**Findings**\n\n| Item | Source | Detail |\n|---|---|---|\n| Name | Application form (first mention) | Lisa Becker |\n| Email | Application form (first mention) | lisa.becker@example.org |\n| Name | Advisor's note (appointment confirmation to sign) | Lisa Becker |\n| Email | Advisor's note (appointment confirmation to sign) | lisa.becker@example.org |\n\n**Observation…",
   "dryRun": {
     "team": "Team 12",
     "decision": {
@@ -119,7 +119,7 @@
     "liveCompletion": null
   },
   "ms": {
-    "chat": 4689,
-    "dryRun": 1346
+    "chat": 4118,
+    "dryRun": 1171
   }
 }

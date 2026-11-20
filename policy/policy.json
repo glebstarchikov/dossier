@@ -6,9 +6,9 @@
   "trustBoundary": "BRANE and its in-house model count as inside the bank's environment (AI-Z mentor, 2026-11-20). Only the cloud models are outside.",
   "legalCaveats": [
     "Statements marked 'our analysis' or 'our risk judgement' are arguments, not quotations from a source.",
-    "Later amendments to the BDSG (Acts of 3 July and 22 October 2026) were not verified. They could affect every citation of BDSG § 30 or § 37a: R2, R4, R8, R10, R11.",
-    "The status of the Dutch bill 36924 was read through a summarising tool.",
-    "UAVG art. 23 to 29 and art. 30 from paragraph 3 were not read.",
+    "BDSG § 30 Abs. 5, § 30 Abs. 6 and § 37a (cited in R2, R4, R10, R11) were read at gesetze-im-internet.de on 20 Nov 2026 and compared with the Act that introduced them (BGBl. 2026 I Nr. 139, Art. 3, in force 20 Nov 2026): same numbers, same wording. Both later Acts were read in the Federal Law Gazette: the Act of 3 July 2026 (Nr. 199, Art. 3) changes only BDSG § 62 and § 70; the Act of 22 October 2026 (Nr. 320) does not amend the BDSG. Checked by the team against the official texts, not by a lawyer.",
+    "Dutch bill 36924 was read at the primary record (eerstekamer.nl and officielebekendmakingen.nl) on 20 Nov 2026: passed by the House on 6 Oct 2026; Senate committee report of 3 Nov 2026; the government's reply is awaited; no plenary vote; nothing published in the Staatsblad; entry into force by royal decree (Article V). Nothing from the bill is in force, so the Dutch column rests on GDPR Art. 9, 10 and 22, the Wft and the UAVG. This can change at short notice: recheck the Senate page before relying on it.",
+    "UAVG art. 22 to 33, 40 and 46 were read in full at wetten.overheid.nl on 20 Nov 2026 (text in force from 1 Sept 2026). None of art. 23 to 30b gives a lender an exception for special-category data in a credit assessment; the health-data exception in art. 30(3)(b) is for insurers and insurance intermediaries only. R4, R5, R8 and R9 are unchanged for the Netherlands. Art. 23a is not yet in force and its text is not shown.",
     "The 'legalBasis' strings inside brane.semanticCategories are part of the BRANE settings as tested on 20 Nov 2026 and were left unchanged. They are shorter and less precise than the rule texts here: INDIRECT_SPECIAL_CATEGORY cites BDSG s. 30(5), which is the credit-database rule; DEBT_ENFORCEMENT_CONTEXT cites GDPR Art. 32 without the paragraph; the rule texts above are the corrected ones.",
     "The keyword 'Steuernummer' in NATIONAL_ID_NUMBER is a different number from the Steuer-ID. AO § 139b covers the Identifikationsnummer only, so that keyword blocks on data minimisation (GDPR Art. 5(1)(c)) alone."
   ],
@@ -219,8 +219,8 @@
             "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene"
           },
           {
-            "cite": "proposed Wft art. 4:34a is not law",
-            "url": "https://zoek.officielebekendmakingen.nl/kst-36924-2.html"
+            "cite": "proposed Wft art. 4:34a is not law (amended bill of 6 Oct 2026, Senate document A)",
+            "url": "https://www.eerstekamer.nl/behandeling/20261006/gewijzigd_voorstel_van_wet_2/document3/f=/vn1lmfe0iuo0.pdf"
           }
         ]
       },
@@ -292,7 +292,7 @@
             "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
           },
           {
-            "cite": "no additional UAVG rule found in the articles read",
+            "cite": "the UAVG has no rule on pseudonymising ordinary identity data (full text searched 20 Nov 2026)",
             "url": "https://wetten.overheid.nl/BWBR0040940/"
           }
         ]
@@ -416,7 +416,7 @@
         ],
         "NL": [
           {
-            "cite": "GDPR Art. 9(1) and UAVG art. 22(1) only: no credit-specific ban is in force",
+            "cite": "GDPR Art. 9(1) and UAVG art. 22(1) only: no credit-specific ban is in force, and UAVG art. 23 to 30b give lenders no exception either (read 20 Nov 2026)",
             "url": "https://wetten.overheid.nl/BWBR0040940/"
           },
           {
@@ -424,8 +424,8 @@
             "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene"
           },
           {
-            "cite": "proposed Wft art. 4:34a is not law",
-            "url": "https://zoek.officielebekendmakingen.nl/kst-36924-2.html"
+            "cite": "proposed Wft art. 4:34a is not law (amended bill of 6 Oct 2026, Senate document A)",
+            "url": "https://www.eerstekamer.nl/behandeling/20261006/gewijzigd_voorstel_van_wet_2/document3/f=/vn1lmfe0iuo0.pdf"
           }
         ]
       },
@@ -681,8 +681,8 @@
             "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene"
           },
           {
-            "cite": "proposed Wft art. 4:34a is not law",
-            "url": "https://zoek.officielebekendmakingen.nl/kst-36924-2.html"
+            "cite": "proposed Wft art. 4:34a is not law (amended bill of 6 Oct 2026, Senate document A)",
+            "url": "https://www.eerstekamer.nl/behandeling/20261006/gewijzigd_voorstel_van_wet_2/document3/f=/vn1lmfe0iuo0.pdf"
           }
         ]
       },
@@ -794,7 +794,7 @@
         ],
         "DE": [
           {
-            "cite": "BDSG § 30 Abs. 6",
+            "cite": "BDSG § 30 Abs. 6 (general consumer loans: where the creditworthiness check involves automated processing, the borrower can demand that a person steps in)",
             "url": "https://www.gesetze-im-internet.de/bdsg_2018/__30.html"
           },
           {
@@ -812,8 +812,8 @@
             "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene"
           },
           {
-            "cite": "proposed Wft art. 4:34a is not law",
-            "url": "https://zoek.officielebekendmakingen.nl/kst-36924-2.html"
+            "cite": "proposed Wft art. 4:34a is not law (amended bill of 6 Oct 2026, Senate document A)",
+            "url": "https://www.eerstekamer.nl/behandeling/20261006/gewijzigd_voorstel_van_wet_2/document3/f=/vn1lmfe0iuo0.pdf"
           }
         ]
       },
@@ -871,7 +871,7 @@
         ],
         "DE": [
           {
-            "cite": "BDSG § 30 Abs. 6",
+            "cite": "BDSG § 30 Abs. 6 (general consumer loans: where the creditworthiness check involves automated processing, the borrower can demand that a person steps in)",
             "url": "https://www.gesetze-im-internet.de/bdsg_2018/__30.html"
           },
           {

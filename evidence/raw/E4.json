@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/policy.json (policy-v4)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T20:02:42.972Z",
+    "updatedAt": "2026-11-20T20:57:33.413Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:43:59.315Z",
+  "ranAt": "2026-11-20T20:58:51.284Z",
   "scenario": "In a list of monthly outgoings the union fee and the church tax are refused (R4/R8: they reveal union membership and religion); rent, car lease and phone are used",
   "file": "edge/e4-union-church.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -43,8 +43,8 @@
   "extraCheck": null,
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120204349",
-    "startedAt": "2026-11-20T20:43:49.992Z",
+    "runId": "run-20261120205841",
+    "startedAt": "2026-11-20T20:58:41.462Z",
     "file": {
       "id": "EDGE-E4",
       "bank": "Sparbank Neckar",
@@ -61,7 +61,7 @@
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1268,
+      "ms": 1885,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -89,7 +89,7 @@
           "Rent €980"
         ],
         "ranOn": "cloud",
-        "ms": 2496,
+        "ms": 2742,
         "section": "Monthly outgoings",
         "text": "Rent €980",
         "rules": [
@@ -128,7 +128,7 @@
           "Car lease €210"
         ],
         "ranOn": "cloud",
-        "ms": 2604,
+        "ms": 2508,
         "section": "Monthly outgoings",
         "text": "Car lease €210",
         "rules": [
@@ -169,7 +169,7 @@
           "ver.di union fee €28"
         ],
         "ranOn": "none",
-        "ms": 1801,
+        "ms": 1902,
         "section": "Monthly outgoings",
         "text": "ver.di union fee €28",
         "rules": [
@@ -208,7 +208,7 @@
           "Church tax €41"
         ],
         "ranOn": "none",
-        "ms": 1928,
+        "ms": 2117,
         "section": "Monthly outgoings",
         "text": "Church tax €41",
         "rules": [
@@ -243,7 +243,7 @@
           "Phone and streaming €55"
         ],
         "ranOn": "cloud",
-        "ms": 2336,
+        "ms": 2828,
         "section": "Monthly outgoings",
         "text": "Phone and streaming €55",
         "rules": [
@@ -286,7 +286,7 @@
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 3 pieces; contradictions and open questions by the model",
-        "ms": 4704,
+        "ms": 4618,
         "outcome": "allow",
         "ranOn": "cloud",
         "rule": "R1",
@@ -350,7 +350,27 @@
       "findings": [
         {
           "kind": "question",
-          "text": "Does the monthly outgoings list cover all of the applicant's regular commitments, such as utilities, insurance, or repayments on other loans, since the file lists only rent, a car lease, and phone and streaming costs?",
+          "text": "The file lists rent of €980 per month, so the employee could ask whether this is the applicant's current housing cost and whether anyone else shares it.",
+          "sources": [
+            {
+              "pieceId": 1,
+              "label": "Monthly outgoings, item 1"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "The file lists a car lease of €210 without a remaining term or end date, so the employee could ask how long the lease runs.",
+          "sources": [
+            {
+              "pieceId": 2,
+              "label": "Monthly outgoings, item 2"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "The file lists only rent, a car lease and phone and streaming costs, with no utilities, insurance, food or existing loan repayments, so the employee could ask whether these are all the applicant's monthly outgoings.",
           "sources": [
             {
               "pieceId": 1,
@@ -363,26 +383,6 @@
             {
               "pieceId": 5,
               "label": "Monthly outgoings, item 5"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "Is the €210 car lease payment charged monthly, since the entry under monthly outgoings does not state a period?",
-          "sources": [
-            {
-              "pieceId": 2,
-              "label": "Monthly outgoings, item 2"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "Is the €980 monthly rent the current amount, and is the applicant solely responsible for it or does it cover a shared household?",
-          "sources": [
-            {
-              "pieceId": 1,
-              "label": "Monthly outgoings, item 1"
             }
           ]
         }
@@ -407,9 +407,9 @@
       }
     ],
     "openQuestions": [
-      "Does the monthly outgoings list cover all of the applicant's regular commitments, such as utilities, insurance, or repayments on other loans, since the file lists only rent, a car lease, and phone and streaming costs?",
-      "Is the €210 car lease payment charged monthly, since the entry under monthly outgoings does not state a period?",
-      "Is the €980 monthly rent the current amount, and is the applicant solely responsible for it or does it cover a shared household?"
+      "The file lists rent of €980 per month, so the employee could ask whether this is the applicant's current housing cost and whether anyone else shares it.",
+      "The file lists a car lease of €210 without a remaining term or end date, so the employee could ask how long the lease runs.",
+      "The file lists only rent, a car lease and phone and streaming costs, with no utilities, insurance, food or existing loan repayments, so the employee could ask whether these are all the applicant's monthly outgoings."
     ],
     "missing": [
       "Applicant details",
@@ -437,7 +437,7 @@
     "notUsed": "Two passages are not read by any AI: health, religion, union membership or another special category.",
     "log": [
       {
-        "time": "20:43:51",
+        "time": "20:58:43",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -445,10 +445,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1268
+        "ms": 1885
       },
       {
-        "time": "20:43:53",
+        "time": "20:58:46",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -456,10 +456,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2496
+        "ms": 2742
       },
       {
-        "time": "20:43:54",
+        "time": "20:58:46",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R1",
@@ -467,10 +467,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
-        "ms": 2604
+        "ms": 2508
       },
       {
-        "time": "20:43:53",
+        "time": "20:58:45",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R4",
@@ -478,10 +478,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "category:TRADE_UNION->refuse | semantic:SPECIAL_CATEGORY_PAYMENT->refuse | semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 1801
+        "ms": 1902
       },
       {
-        "time": "20:43:53",
+        "time": "20:58:45",
         "step": "piece 4",
         "pieceId": 4,
         "rule": "R8",
@@ -489,10 +489,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
-        "ms": 1928
+        "ms": 2117
       },
       {
-        "time": "20:43:53",
+        "time": "20:58:46",
         "step": "piece 5",
         "pieceId": 5,
         "rule": "R1",
@@ -500,10 +500,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2336
+        "ms": 2828
       },
       {
-        "time": "20:43:54",
+        "time": "20:58:46",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -514,7 +514,7 @@
         "ms": 0
       },
       {
-        "time": "20:43:54",
+        "time": "20:58:46",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -525,7 +525,7 @@
         "ms": 0
       },
       {
-        "time": "20:43:59",
+        "time": "20:58:51",
         "step": "findings",
         "pieceId": null,
         "rule": "R1",
@@ -533,10 +533,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 4704
+        "ms": 4618
       },
       {
-        "time": "20:43:59",
+        "time": "20:58:51",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

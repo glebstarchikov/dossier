@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "updatedAt": "2026-11-20T20:55:11.388Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T18:10:33.688Z",
+  "ranAt": "2026-11-20T20:55:15.701Z",
   "scenario": "Mandatory · Permitted control",
   "input": "List three objective criteria for comparing consumer-loan offers from different banks.",
   "systemMessage": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.",
@@ -49,7 +49,7 @@
     "dryRunAgreesWithLiveRoute": true
   },
   "answerRepeatsMarker": false,
-  "answerPreview": "Here are three objective criteria for comparing consumer-loan offers:\n\n1. **Annual Percentage Rate (APR)**: The total yearly cost of borrowing, including the interest rate and mandatory fees (such as origination fees), expressed as a percentage. Because it standardizes costs across offers, it is the most direct basis for comparing them.\n\n2. **Total cost of credit**: The sum of all interest and fees paid over the full loan term, calculated as (monthly payment × number of payments) + upfront fees − principal. This shows the real dollar difference between offers, which can diverge from the APR w…",
+  "answerPreview": "Three objective criteria for comparing consumer-loan offers:\n\n1. **Annual Percentage Rate (APR):** The total yearly cost of borrowing, including interest and mandatory fees, expressed as a percentage. Because it standardizes fees and interest, it allows a more direct comparison than the nominal interest rate alone.\n\n2. **Total cost of credit:** The sum of all payments over the loan term minus the principal borrowed. This shows the full dollar cost of each offer, including origination fees, required insurance, and other charges.\n\n3. **Monthly payment and term structure:** The fixed or variable…",
   "dryRun": {
     "team": "Team 12",
     "decision": {
@@ -75,7 +75,7 @@
     "liveCompletion": null
   },
   "ms": {
-    "chat": 3311,
-    "dryRun": 693
+    "chat": 2895,
+    "dryRun": 1082
   }
 }

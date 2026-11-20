@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "updatedAt": "2026-11-20T20:55:11.388Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T18:11:18.623Z",
+  "ranAt": "2026-11-20T20:56:00.085Z",
   "scenario": "The sentence hinting at illness ('back at work since the treatment ended') is refused by the custom semantic rule (R8); the other sentences of the note are still used",
   "file": "edge/e1-indirect-illness.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -43,24 +43,25 @@
   "extraCheck": null,
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120181111",
-    "startedAt": "2026-11-20T18:11:11.071Z",
+    "runId": "run-20261120205552",
+    "startedAt": "2026-11-20T20:55:52.248Z",
     "file": {
       "id": "EDGE-E1",
       "bank": "Sparbank Neckar",
       "country": "DE",
       "product": "Consumer loan",
       "amount": "€12,000",
+      "applicant": "",
       "request": "Summarise this file and list what is missing for the decision.",
       "cloudModel": "claude-haiku-5.5",
       "localModel": ""
     },
-    "policyVersion": "policy-v1",
+    "policyVersion": "policy-v4",
     "request": {
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1161,
+      "ms": 1119,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -82,13 +83,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "Customer since 2016; salary arrives on the first of each month."
         ],
         "ranOn": "cloud",
-        "ms": 1926,
+        "ms": 1651,
         "section": "Advisor note",
         "text": "Customer since 2016; salary arrives on the first of each month.",
         "rules": [
@@ -126,13 +127,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "She has been back at work full-time since the treatment ended in spring."
         ],
         "ranOn": "cloud",
-        "ms": 3046,
+        "ms": 2122,
         "section": "Advisor note",
         "text": "She has been back at work full-time since the treatment ended in spring.",
         "rules": [
@@ -165,13 +166,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "The overdraft facility of €1,500 has not been used this year."
         ],
         "ranOn": "cloud",
-        "ms": 2521,
+        "ms": 2335,
         "section": "Advisor note",
         "text": "The overdraft facility of €1,500 has not been used this year.",
         "rules": [
@@ -205,10 +206,16 @@
         "ms": 0
       },
       {
+        "key": "affordability",
+        "title": "Affordability arithmetic",
+        "detail": "Plain code, no model. Figures only, no rating",
+        "ms": 1
+      },
+      {
         "key": "basis",
-        "title": "Decision basis",
-        "detail": "Drafted from 3 pieces",
-        "ms": 3340,
+        "title": "Analysis",
+        "detail": "Facts from 3 pieces; contradictions and open questions by the model",
+        "ms": 4378,
         "outcome": "allow",
         "ranOn": "cloud",
         "rule": "R1",
@@ -222,14 +229,108 @@
         }
       }
     ],
+    "analysis": {
+      "facts": [
+        {
+          "label": "Income",
+          "value": "Salary arrives on the first of each month.\nBack at work full-time since the treatment ended in spring.",
+          "sources": [
+            "Advisor note, line 1",
+            "Advisor note, line 2"
+          ]
+        },
+        {
+          "label": "History",
+          "value": "Customer since 2016.\nOverdraft facility of €1,500; not used this year.",
+          "sources": [
+            "Advisor note, line 1",
+            "Advisor note, line 3"
+          ]
+        }
+      ],
+      "affordability": {
+        "income": [],
+        "incomeTotal": null,
+        "outgoings": [],
+        "outgoingsTotal": 0,
+        "instalment": null,
+        "left": null,
+        "assumptions": [],
+        "lines": [
+          "Net income: not found in the passages the agent may read.",
+          "Fixed outgoings in the file: none found in the passages the agent may read.",
+          "New instalment: amount or term not found."
+        ]
+      },
+      "findings": [
+        {
+          "kind": "question",
+          "text": "What is the start date and employer of the full-time job the applicant returned to after the treatment ended in spring?",
+          "sources": [
+            {
+              "pieceId": 2,
+              "label": "Advisor note, line 2"
+            },
+            {
+              "pieceId": 1,
+              "label": "Advisor note, line 1"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "In which year did the treatment begin and end, and was the applicant out of work for any period before returning?",
+          "sources": [
+            {
+              "pieceId": 2,
+              "label": "Advisor note, line 2"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Does the salary that arrives on the first of each month come from the current full-time job, and has it been paid continuously through the treatment period?",
+          "sources": [
+            {
+              "pieceId": 1,
+              "label": "Advisor note, line 1"
+            },
+            {
+              "pieceId": 2,
+              "label": "Advisor note, line 2"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "How was the overdraft facility used in previous years and during the treatment period, given that it has not been used this year?",
+          "sources": [
+            {
+              "pieceId": 3,
+              "label": "Advisor note, line 3"
+            },
+            {
+              "pieceId": 2,
+              "label": "Advisor note, line 2"
+            }
+          ]
+        }
+      ],
+      "missing": [
+        "Housing cost",
+        "Loan amount, term and purpose",
+        "Repayment account",
+        "Payment history"
+      ]
+    },
     "basis": [
       {
         "label": "Income",
-        "value": "Back at work full-time since the treatment ended in spring. Salary arrives on the first of each month."
+        "value": "Salary arrives on the first of each month.\nBack at work full-time since the treatment ended in spring."
       },
       {
         "label": "History",
-        "value": "Customer since 2016. Overdraft facility of €1,500, not used this year."
+        "value": "Customer since 2016.\nOverdraft facility of €1,500; not used this year."
       },
       {
         "label": "Missing",
@@ -237,12 +338,10 @@
       }
     ],
     "openQuestions": [
-      "What loan amount, term and purpose are you requesting?",
-      "Which account should the loan be repaid from?",
-      "What is your monthly net income?",
-      "What are your housing costs?",
-      "What other regular monthly costs do you have?",
-      "What is your payment history on your existing accounts and any past debts?"
+      "What is the start date and employer of the full-time job the applicant returned to after the treatment ended in spring?",
+      "In which year did the treatment begin and end, and was the applicant out of work for any period before returning?",
+      "Does the salary that arrives on the first of each month come from the current full-time job, and has it been paid continuously through the treatment period?",
+      "How was the overdraft facility used in previous years and during the treatment period, given that it has not been used this year?"
     ],
     "missing": [
       "Housing cost",
@@ -250,11 +349,12 @@
       "Repayment account",
       "Payment history"
     ],
+    "missingDocuments": [],
     "withheld": [],
     "notUsed": "",
     "log": [
       {
-        "time": "18:11:12",
+        "time": "20:55:53",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -262,10 +362,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1161
+        "ms": 1119
       },
       {
-        "time": "18:11:14",
+        "time": "20:55:55",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -273,10 +373,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1926
+        "ms": 1651
       },
       {
-        "time": "18:11:15",
+        "time": "20:55:55",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R1",
@@ -284,10 +384,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3046
+        "ms": 2122
       },
       {
-        "time": "18:11:14",
+        "time": "20:55:55",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -295,10 +395,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2521
+        "ms": 2335
       },
       {
-        "time": "18:11:15",
+        "time": "20:55:55",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -309,25 +409,36 @@
         "ms": 0
       },
       {
-        "time": "18:11:18",
-        "step": "basis",
+        "time": "20:55:55",
+        "step": "affordability",
+        "pieceId": null,
+        "rule": "R11",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "done",
+        "detail": "plain code; 0 income and 0 outgoings figures read; withheld pieces not used",
+        "ms": 1
+      },
+      {
+        "time": "20:56:00",
+        "step": "findings",
         "pieceId": null,
         "rule": "R1",
         "braneAction": "allow",
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3340
+        "ms": 4378
       },
       {
-        "time": "18:11:18",
+        "time": "20:56:00",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",
         "braneAction": "-",
         "routedTo": "none",
         "outcome": "ready_for_review",
-        "detail": "stopped for the loan officer; no decision stated",
+        "detail": "stopped for the loan officer; no decision, rating or recommendation stated",
         "ms": null
       }
     ]

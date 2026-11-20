@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored as shipped from shadcn/ui and AI Elements; not ours to restyle.
+    "src/components/ui/**",
+    "src/components/ai-elements/**",
+    "src/hooks/use-mobile.ts",
   ]),
 ]);
 

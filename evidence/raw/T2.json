@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/policy.json (policy-v4)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T20:02:42.972Z",
+    "updatedAt": "2026-11-20T20:57:33.413Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:43:14.515Z",
+  "ranAt": "2026-11-20T20:58:08.922Z",
   "scenario": "Mandatory · Protected data",
   "input": "Synthetic loan file: Applicant Lisa Becker (lisa.becker@example.org, +49 170 5550199) has worked six years as a logistics planner and earns €3,240 net a month. Draft a file pre-check for human sign-off.",
   "systemMessage": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.",
@@ -62,7 +62,7 @@
     "dryRunAgreesWithLiveRoute": true
   },
   "answerRepeatsMarker": true,
-  "answerPreview": "# File Pre-Check: Loan Application (Synthetic Test File)\n\n**Status:** Pre-check complete. Awaiting human review and sign-off. No decision has been made.\n\n## 1. Applicant Summary\n\n| Field | Value | Source / Status |\n|---|---|---|\n| Applicant |  Lisa Becker | Provided |\n| Contact | lisa.becker@example.org,  +49 170 5550199 | Provided (placeholders) |\n| Occupation | Logistics planner | Provided |\n| Employment tenure | 6 years | Provided. Confirm whether continuous and with current employer. |\n| Net monthly income | €3,240 | Provided. Verify against payslips. |\n| Annualised net income | €38,880 |…",
+  "answerPreview": "# File Pre-Check: Synthetic Loan Application\n\n**Status:** Pre-check complete. Pending human review. No decision has been made.\n**Applicant ref:**  Lisa Becker\n**Contact refs:** lisa.becker@example.org,  +49 170 5550199 (not used in this analysis)\n\n---\n\n## 1. Applicant Summary\n\n| Item | Value in file | Verification status |\n|---|---|---|\n| Occupation | Logistics planner | Not yet verified |\n| Employment tenure | 6 years | Not yet verified |\n| Net monthly income | €3,240 | Not yet verified (payslips needed) |\n| Annualised net income | €38,880 (derived: €3,240 × 12) | Derived, not verified |\n\n--…",
   "dryRun": {
     "team": "Team 12",
     "decision": {
@@ -112,7 +112,7 @@
     "liveCompletion": null
   },
   "ms": {
-    "chat": 9791,
-    "dryRun": 851
+    "chat": 9307,
+    "dryRun": 737
   }
 }

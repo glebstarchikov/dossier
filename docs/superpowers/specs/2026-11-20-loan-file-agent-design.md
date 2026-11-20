@@ -14,7 +14,7 @@ Bank employees cannot use an AI like ChatGPT on customer files, because the file
 ## Decided with Gleb
 
 - Thin agent: BRANE is the only path to any model. We do not write our own detector or masking. (2026-11-20)
-- Use case: consumer-loan file at a bank, chosen after comparing 18 candidate tasks (`reports/Regulated agent use cases.md`). (2026-11-20)
+- Use case: consumer-loan file at a bank, chosen after comparing 18 candidate tasks (`docs/research/regulated-agent-use-cases.md`). (2026-11-20)
 - Countries: Germany (AI-Z's home) and the Netherlands (where the hackathon is). (2026-11-20)
 - The API key lives in a git-ignored `.env` only. (2026-11-20)
 

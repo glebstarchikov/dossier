@@ -1,0 +1,72 @@
+{
+  "test": "A4",
+  "verdict": "PASS",
+  "summary": "X-Brane-Routed-To: cloud",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-20T20:55:11.388Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-20T20:57:16.467Z",
+  "problems": [],
+  "answers": [
+    {
+      "status": "answered",
+      "text": "Her stated net income is €3,240 a month, and her employer is Neckar Logistik GmbH, where she works full-time as a logistics planner. The October 2026 payslip from the same employer shows net pay of €3,198.",
+      "sources": [
+        {
+          "pieceId": 2,
+          "label": "Job and income"
+        },
+        {
+          "pieceId": 17,
+          "label": "Payslips, item 3"
+        }
+      ],
+      "ranOn": "cloud",
+      "model": "claude-haiku-5.5",
+      "headers": {
+        "x-brane-action": "allow",
+        "x-brane-lane": "governed",
+        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-pii-detected": "false",
+        "x-brane-redacted": "false",
+        "x-brane-routed-to": "cloud"
+      },
+      "ms": 2082
+    },
+    {
+      "status": "answered",
+      "text": "The missing-documents check lists two items as not yet provided: a signed employment contract and proof of the lease end date.",
+      "sources": [
+        {
+          "pieceId": null,
+          "label": "Missing documents"
+        }
+      ],
+      "ranOn": "cloud",
+      "model": "claude-haiku-5.5",
+      "headers": {
+        "x-brane-action": "allow",
+        "x-brane-lane": "governed",
+        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-pii-detected": "false",
+        "x-brane-redacted": "false",
+        "x-brane-routed-to": "cloud"
+      },
+      "ms": 1708
+    }
+  ]
+}

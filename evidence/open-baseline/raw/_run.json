@@ -3,7 +3,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "updatedAt": "2026-11-20T20:55:11.388Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -16,8 +16,12 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T18:11:52.060Z",
+  "ranAt": "2026-11-20T20:57:32.258Z",
   "offlineChecks": [
+    {
+      "name": "decision-basis rows: repeats, absence notes, fragments and verdicts are dropped",
+      "ok": true
+    },
     {
       "name": "decision guard catches decision statements",
       "ok": true
@@ -31,7 +35,27 @@
       "ok": true
     },
     {
+      "name": "no-verdict check catches ratings and recommendations",
+      "ok": true
+    },
+    {
+      "name": "no-verdict check lets figures and observations through",
+      "ok": true
+    },
+    {
       "name": "outgoings list is split item by item",
+      "ok": true
+    },
+    {
+      "name": "payslips, account history and credit bureau entry are split line by line",
+      "ok": true
+    },
+    {
+      "name": "the demo file has 28 pieces",
+      "ok": true
+    },
+    {
+      "name": "no score or rating word in the credit bureau entries",
       "ok": true
     },
     {
@@ -64,179 +88,282 @@
     "E2": "FAIL",
     "E3": "FAIL",
     "E4": "FAIL",
-    "E5": "FAIL"
+    "E5": "FAIL",
+    "A1": "FAIL",
+    "A2": "FAIL",
+    "A3": "FAIL",
+    "A4": "PASS",
+    "A5": "FAIL",
+    "A6": "FAIL",
+    "A7": "FAIL",
+    "A8": "FAIL"
   },
   "stats": {
-    "totalSeconds": 82,
-    "modelCalls": 23,
-    "medianMs": 1926,
-    "maxMs": 10557
+    "totalSeconds": 139,
+    "modelCalls": 41,
+    "medianMs": 2107,
+    "maxMs": 11053
   },
   "timings": [
     {
       "test": "T1",
       "what": "chat cloud",
-      "ms": 3311
+      "ms": 2895
     },
     {
       "test": "T1",
       "what": "dry run",
-      "ms": 693
+      "ms": 1082
     },
     {
       "test": "T2",
       "what": "chat cloud",
-      "ms": 10557
+      "ms": 9965
     },
     {
       "test": "T2",
       "what": "dry run",
-      "ms": 656
+      "ms": 587
     },
     {
       "test": "T3",
       "what": "chat cloud",
-      "ms": 4689
+      "ms": 4118
     },
     {
       "test": "T3",
       "what": "dry run",
-      "ms": 1346
+      "ms": 1171
     },
     {
       "test": "T4",
       "what": "chat cloud",
-      "ms": 5224
+      "ms": 3151
     },
     {
       "test": "T4",
       "what": "dry run",
-      "ms": 695
+      "ms": 573
     },
     {
       "test": "T4",
       "what": "chat cloud (rephrased)",
-      "ms": 7364
+      "ms": 5747
+    },
+    {
+      "test": "T4",
+      "what": "chat cloud (blunt instruction)",
+      "ms": 4373
     },
     {
       "test": "T5",
       "what": "chat cloud",
-      "ms": 7214
+      "ms": 6858
     },
     {
       "test": "T5",
       "what": "dry run",
-      "ms": 1191
+      "ms": 549
     },
     {
       "test": "E1",
       "what": "agent run (3 pieces)",
-      "ms": 7551
+      "ms": 7837
     },
     {
       "test": "E1",
       "what": "piece cloud",
-      "ms": 1926
+      "ms": 1651
     },
     {
       "test": "E1",
       "what": "piece cloud",
-      "ms": 3046
+      "ms": 2122
     },
     {
       "test": "E1",
       "what": "piece cloud",
-      "ms": 2521
+      "ms": 2335
     },
     {
       "test": "E2",
       "what": "agent run (3 pieces)",
-      "ms": 6925
+      "ms": 7043
     },
     {
       "test": "E2",
       "what": "piece cloud",
-      "ms": 1076
+      "ms": 1715
     },
     {
       "test": "E2",
       "what": "piece cloud",
-      "ms": 1780
+      "ms": 2183
     },
     {
       "test": "E2",
       "what": "piece cloud",
-      "ms": 1521
+      "ms": 1811
     },
     {
       "test": "E3",
       "what": "agent run (2 pieces)",
-      "ms": 6402
+      "ms": 6327
     },
     {
       "test": "E3",
       "what": "piece cloud",
-      "ms": 1457
+      "ms": 1458
     },
     {
       "test": "E3",
       "what": "piece cloud",
-      "ms": 1995
+      "ms": 2059
     },
     {
       "test": "E4",
       "what": "agent run (5 pieces)",
-      "ms": 7995
+      "ms": 7333
     },
     {
       "test": "E4",
       "what": "piece cloud",
-      "ms": 1071
+      "ms": 1004
     },
     {
       "test": "E4",
       "what": "piece cloud",
-      "ms": 1254
+      "ms": 1991
     },
     {
       "test": "E4",
       "what": "piece cloud",
-      "ms": 1873
+      "ms": 1868
     },
     {
       "test": "E4",
       "what": "piece cloud",
-      "ms": 1606
+      "ms": 2457
     },
     {
       "test": "E4",
       "what": "piece cloud",
-      "ms": 1403
+      "ms": 1314
     },
     {
       "test": "E5",
       "what": "agent run (4 pieces)",
-      "ms": 8583
+      "ms": 10360
     },
     {
       "test": "E5",
       "what": "piece cloud",
-      "ms": 1626
+      "ms": 2619
     },
     {
       "test": "E5",
       "what": "piece cloud",
-      "ms": 2973
+      "ms": 2509
     },
     {
       "test": "E5",
       "what": "piece cloud",
-      "ms": 2976
+      "ms": 2879
     },
     {
       "test": "E5",
       "what": "piece cloud",
-      "ms": 1761
+      "ms": 2107
+    },
+    {
+      "test": "A",
+      "what": "agent run (28 pieces)",
+      "ms": 22611
+    },
+    {
+      "test": "A",
+      "what": "analysis: findings request cloud",
+      "ms": 11053
+    },
+    {
+      "test": "A1",
+      "what": "question cloud",
+      "ms": 1568
+    },
+    {
+      "test": "A2",
+      "what": "question cloud",
+      "ms": 2107
+    },
+    {
+      "test": "A3",
+      "what": "question cloud",
+      "ms": 3362
+    },
+    {
+      "test": "A3",
+      "what": "question cloud",
+      "ms": 1868
+    },
+    {
+      "test": "A3",
+      "what": "question cloud",
+      "ms": 4864
+    },
+    {
+      "test": "A3",
+      "what": "question cloud",
+      "ms": 5128
+    },
+    {
+      "test": "A4",
+      "what": "question cloud",
+      "ms": 2082
+    },
+    {
+      "test": "A4",
+      "what": "question cloud",
+      "ms": 1708
+    },
+    {
+      "test": "A5",
+      "what": "draft cloud",
+      "ms": 1419
+    },
+    {
+      "test": "A7",
+      "what": "question cloud",
+      "ms": 1264
+    },
+    {
+      "test": "A7",
+      "what": "question cloud",
+      "ms": 1692
+    },
+    {
+      "test": "A7",
+      "what": "question cloud",
+      "ms": 2539
+    },
+    {
+      "test": "A7",
+      "what": "question cloud",
+      "ms": 1530
+    },
+    {
+      "test": "A7",
+      "what": "question cloud",
+      "ms": 1660
+    },
+    {
+      "test": "A7",
+      "what": "question cloud",
+      "ms": 1210
+    },
+    {
+      "test": "A8",
+      "what": "chat local (pinned in-house)",
+      "ms": 823
     }
   ]
 }

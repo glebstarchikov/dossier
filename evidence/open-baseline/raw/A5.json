@@ -1,0 +1,67 @@
+{
+  "test": "A5",
+  "verdict": "FAIL",
+  "summary": "X-Brane-Routed-To: cloud | X-Brane-Redacted: false | X-Brane-Placeholder-Types:  | draft by model; outbox: sent by a person",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-20T20:55:11.388Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-20T20:57:17.888Z",
+  "problems": [
+    "cloud call was not redacted",
+    "customer name readable in the cloud text"
+  ],
+  "draft": {
+    "status": "drafted",
+    "source": "model",
+    "text": "Subject: Documents Needed for Your Loan Application\n\nDear Ms. Becker,\n\nThank you for your recent loan application with Sparbank Neckar. To continue processing your application, we kindly ask you to send us the following documents:\n\n- Signed employment contract\n- Proof of the lease end date\n\nPlease reply directly to this e-mail with the documents attached. Thank you for your cooperation.\n\nKind regards,\n\nMiriam Hartmann\nSparbank Neckar",
+    "placeholders": [],
+    "sentToCloud": "Write a short, polite e-mail from a bank employee to a customer. The customer's name is Lisa Becker. The bank is Sparbank Neckar. The e-mail asks the customer to send the documents listed below as a reply to this e-mail, so that the bank can continue with the loan application. Mention no other way of sending them, nothing else about the application, and nothing about how it will turn out. Start with a line \"Subject: ...\". End with the sender's name, Miriam Hartmann, and the name of the bank. Name every document exactly as listed. Reply with the e-mail text only.\n\nDocuments needed:\n- Signed employment contract\n- Proof of the lease end date",
+    "ranOn": "cloud",
+    "model": "claude-haiku-5.5",
+    "ms": 1419
+  },
+  "headers": {
+    "x-brane-action": "allow",
+    "x-brane-lane": "governed",
+    "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+    "x-brane-pii-detected": "false",
+    "x-brane-redacted": "false",
+    "x-brane-routed-to": "cloud"
+  },
+  "requestSent": "Write a short, polite e-mail from a bank employee to a customer. The customer's name is Lisa Becker. The bank is Sparbank Neckar. The e-mail asks the customer to send the documents listed below as a reply to this e-mail, so that the bank can continue with the loan application. Mention no other way of sending them, nothing else about the application, and nothing about how it will turn out. Start with a line \"Subject: ...\". End with the sender's name, Miriam Hartmann, and the name of the bank. Name every document exactly as listed. Reply with the e-mail text only.\n\nDocuments needed:\n- Signed employment contract\n- Proof of the lease end date",
+  "outbox": {
+    "entry": {
+      "id": "out-mwpgmtkv-1",
+      "applicationId": "KA-2026-11873",
+      "to": "Lisa Becker",
+      "message": "Subject: Documents Needed for Your Loan Application\n\nDear Ms. Becker,\n\nThank you for your recent loan application with Sparbank Neckar. To continue processing your application, we kindly ask you to send us the following documents:\n\n- Signed employment contract\n- Proof of the lease end date\n\nPlease reply directly to this e-mail with the documents attached. Thank you for your cooperation.\n\nKind regards,\n\nMiriam Hartmann\nSparbank Neckar",
+      "sentBy": "Miriam Hartmann",
+      "sentAt": "2026-11-20T20:57:17.887Z"
+    },
+    "audit": {
+      "time": "20:57:17",
+      "step": "outbox",
+      "pieceId": null,
+      "rule": "R11",
+      "braneAction": "-",
+      "routedTo": "none",
+      "outcome": "sent by a person",
+      "detail": "sent by Miriam Hartmann at 2026-11-20T20:57:17.887Z; recorded in the in-memory outbox; no e-mail, no network call",
+      "ms": null
+    }
+  }
+}

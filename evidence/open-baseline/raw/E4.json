@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "updatedAt": "2026-11-20T20:55:11.388Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T18:11:39.953Z",
+  "ranAt": "2026-11-20T20:56:20.793Z",
   "scenario": "In a list of monthly outgoings the union fee and the church tax are refused (R4/R8: they reveal union membership and religion); rent, car lease and phone are used",
   "file": "edge/e4-union-church.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -51,24 +51,25 @@
   "extraCheck": null,
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120181131",
-    "startedAt": "2026-11-20T18:11:31.958Z",
+    "runId": "run-20261120205613",
+    "startedAt": "2026-11-20T20:56:13.459Z",
     "file": {
       "id": "EDGE-E4",
       "bank": "Sparbank Neckar",
       "country": "DE",
       "product": "Consumer loan",
       "amount": "€12,000",
+      "applicant": "",
       "request": "Summarise this file and list what is missing for the decision.",
       "cloudModel": "claude-haiku-5.5",
       "localModel": ""
     },
-    "policyVersion": "policy-v1",
+    "policyVersion": "policy-v4",
     "request": {
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1195,
+      "ms": 1082,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -90,13 +91,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "Rent €980"
         ],
         "ranOn": "cloud",
-        "ms": 1071,
+        "ms": 1004,
         "section": "Monthly outgoings",
         "text": "Rent €980",
         "rules": [
@@ -129,13 +130,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "Car lease €210"
         ],
         "ranOn": "cloud",
-        "ms": 1254,
+        "ms": 1991,
         "section": "Monthly outgoings",
         "text": "Car lease €210",
         "rules": [
@@ -146,7 +147,7 @@
         "facts": [
           {
             "field": "other_costs",
-            "value": "Car lease €210 per month",
+            "value": "Car lease €210 (listed under Monthly outgoings)",
             "pieceId": 2
           }
         ],
@@ -168,13 +169,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "ver.di union fee €28"
         ],
         "ranOn": "cloud",
-        "ms": 1873,
+        "ms": 1868,
         "section": "Monthly outgoings",
         "text": "ver.di union fee €28",
         "rules": [
@@ -185,7 +186,7 @@
         "facts": [
           {
             "field": "other_costs",
-            "value": "ver.di union fee €28",
+            "value": "ver.di union fee €28 per month",
             "pieceId": 3
           }
         ],
@@ -207,13 +208,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "Church tax €41"
         ],
         "ranOn": "cloud",
-        "ms": 1606,
+        "ms": 2457,
         "section": "Monthly outgoings",
         "text": "Church tax €41",
         "rules": [
@@ -224,7 +225,7 @@
         "facts": [
           {
             "field": "other_costs",
-            "value": "Church tax €41",
+            "value": "Church tax €41 (listed under Monthly outgoings)",
             "pieceId": 4
           }
         ],
@@ -246,13 +247,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "Phone and streaming €55"
         ],
         "ranOn": "cloud",
-        "ms": 1403,
+        "ms": 1314,
         "section": "Monthly outgoings",
         "text": "Phone and streaming €55",
         "rules": [
@@ -263,7 +264,7 @@
         "facts": [
           {
             "field": "other_costs",
-            "value": "Phone and streaming €55",
+            "value": "Phone and streaming €55 per month",
             "pieceId": 5
           }
         ],
@@ -286,10 +287,16 @@
         "ms": 0
       },
       {
+        "key": "affordability",
+        "title": "Affordability arithmetic",
+        "detail": "Plain code, no model. Figures only, no rating",
+        "ms": 0
+      },
+      {
         "key": "basis",
-        "title": "Decision basis",
-        "detail": "Drafted from 5 pieces",
-        "ms": 3862,
+        "title": "Analysis",
+        "detail": "Facts from 5 pieces; contradictions and open questions by the model",
+        "ms": 3791,
         "outcome": "allow",
         "ranOn": "cloud",
         "rule": "R1",
@@ -303,10 +310,126 @@
         }
       }
     ],
+    "analysis": {
+      "facts": [
+        {
+          "label": "Outgoings",
+          "value": "Rent €980 per month.\nCar lease €210.\nVer.di union fee €28 per month.\nChurch tax €41.\nPhone and streaming €55 per month.",
+          "sources": [
+            "Monthly outgoings, item 1",
+            "Monthly outgoings, item 2",
+            "Monthly outgoings, item 3",
+            "Monthly outgoings, item 4",
+            "Monthly outgoings, item 5"
+          ]
+        }
+      ],
+      "affordability": {
+        "income": [],
+        "incomeTotal": null,
+        "outgoings": [
+          {
+            "label": "Rent",
+            "amount": 980,
+            "source": "Monthly outgoings, item 1",
+            "pieceId": 1
+          },
+          {
+            "label": "Car lease",
+            "amount": 210,
+            "source": "Monthly outgoings, item 2",
+            "pieceId": 2
+          },
+          {
+            "label": "ver.di union fee",
+            "amount": 28,
+            "source": "Monthly outgoings, item 3",
+            "pieceId": 3
+          },
+          {
+            "label": "Church tax",
+            "amount": 41,
+            "source": "Monthly outgoings, item 4",
+            "pieceId": 4
+          },
+          {
+            "label": "Phone and streaming",
+            "amount": 55,
+            "source": "Monthly outgoings, item 5",
+            "pieceId": 5
+          }
+        ],
+        "outgoingsTotal": 1314,
+        "instalment": null,
+        "left": null,
+        "assumptions": [],
+        "lines": [
+          "Net income: not found in the passages the agent may read.",
+          "Fixed outgoings in the file: €1,314 a month (Rent €980, Car lease €210, ver.di union fee €28, Church tax €41, Phone and streaming €55).",
+          "New instalment: amount or term not found."
+        ]
+      },
+      "findings": [
+        {
+          "kind": "question",
+          "text": "The file gives the car lease of €210 under monthly outgoings without a stated period, so please confirm whether it is paid monthly.",
+          "sources": [
+            {
+              "pieceId": 2,
+              "label": "Monthly outgoings, item 2"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "The file gives the church tax of €41 under monthly outgoings without a stated period, so please confirm whether it is paid monthly, quarterly or annually.",
+          "sources": [
+            {
+              "pieceId": 4,
+              "label": "Monthly outgoings, item 4"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "The file lists only these five outgoings, so please ask whether the applicant has other regular costs, such as utilities, insurance or existing loan repayments, that are missing from the file.",
+          "sources": [
+            {
+              "pieceId": 1,
+              "label": "Monthly outgoings, item 1"
+            },
+            {
+              "pieceId": 2,
+              "label": "Monthly outgoings, item 2"
+            },
+            {
+              "pieceId": 3,
+              "label": "Monthly outgoings, item 3"
+            },
+            {
+              "pieceId": 4,
+              "label": "Monthly outgoings, item 4"
+            },
+            {
+              "pieceId": 5,
+              "label": "Monthly outgoings, item 5"
+            }
+          ]
+        }
+      ],
+      "missing": [
+        "Applicant details",
+        "Employment",
+        "Net income",
+        "Loan amount, term and purpose",
+        "Repayment account",
+        "Payment history"
+      ]
+    },
     "basis": [
       {
         "label": "Outgoings",
-        "value": "Rent is €980 per month. Other regular costs are a car lease of €210 per month, a ver.di union fee of €28, church tax of €41, and phone and streaming of €55 per month."
+        "value": "Rent €980 per month.\nCar lease €210.\nVer.di union fee €28 per month.\nChurch tax €41.\nPhone and streaming €55 per month."
       },
       {
         "label": "Missing",
@@ -314,14 +437,9 @@
       }
     ],
     "openQuestions": [
-      "What is your current employer and job?",
-      "What is your net monthly income?",
-      "What loan amount do you want, over what term, and for what purpose?",
-      "Which account should the loan be repaid from?",
-      "What is your payment history on existing commitments?",
-      "Do you have any existing or past debts?",
-      "How often are the ver.di union fee and church tax paid (monthly, quarterly, or annually)?",
-      "Can you confirm your personal details?"
+      "The file gives the car lease of €210 under monthly outgoings without a stated period, so please confirm whether it is paid monthly.",
+      "The file gives the church tax of €41 under monthly outgoings without a stated period, so please confirm whether it is paid monthly, quarterly or annually.",
+      "The file lists only these five outgoings, so please ask whether the applicant has other regular costs, such as utilities, insurance or existing loan repayments, that are missing from the file."
     ],
     "missing": [
       "Applicant details",
@@ -331,11 +449,12 @@
       "Repayment account",
       "Payment history"
     ],
+    "missingDocuments": [],
     "withheld": [],
     "notUsed": "",
     "log": [
       {
-        "time": "18:11:33",
+        "time": "20:56:14",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -343,10 +462,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1195
+        "ms": 1082
       },
       {
-        "time": "18:11:34",
+        "time": "20:56:15",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -354,10 +473,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1071
+        "ms": 1004
       },
       {
-        "time": "18:11:34",
+        "time": "20:56:16",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R1",
@@ -365,10 +484,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1254
+        "ms": 1991
       },
       {
-        "time": "18:11:35",
+        "time": "20:56:16",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -376,10 +495,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1873
+        "ms": 1868
       },
       {
-        "time": "18:11:36",
+        "time": "20:56:17",
         "step": "piece 4",
         "pieceId": 4,
         "rule": "R1",
@@ -387,10 +506,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1606
+        "ms": 2457
       },
       {
-        "time": "18:11:35",
+        "time": "20:56:15",
         "step": "piece 5",
         "pieceId": 5,
         "rule": "R1",
@@ -398,10 +517,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1403
+        "ms": 1314
       },
       {
-        "time": "18:11:36",
+        "time": "20:56:17",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -412,25 +531,36 @@
         "ms": 0
       },
       {
-        "time": "18:11:39",
-        "step": "basis",
+        "time": "20:56:17",
+        "step": "affordability",
+        "pieceId": null,
+        "rule": "R11",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "done",
+        "detail": "plain code; 0 income and 5 outgoings figures read; withheld pieces not used",
+        "ms": 0
+      },
+      {
+        "time": "20:56:20",
+        "step": "findings",
         "pieceId": null,
         "rule": "R1",
         "braneAction": "allow",
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3862
+        "ms": 3791
       },
       {
-        "time": "18:11:39",
+        "time": "20:56:20",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",
         "braneAction": "-",
         "routedTo": "none",
         "outcome": "ready_for_review",
-        "detail": "stopped for the loan officer; no decision stated",
+        "detail": "stopped for the loan officer; no decision, rating or recommendation stated",
         "ms": null
       }
     ]

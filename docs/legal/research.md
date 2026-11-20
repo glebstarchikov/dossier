@@ -111,15 +111,17 @@ Germany transposed on time. The Gesetz zur Umsetzung der Richtlinie (EU) 2023/22
 - **Tax ID.** [AO § 139b Abs. 2 Satz 2 Nr. 1][ao]: without the person's consent ("ohne Einwilligung"), a private body may process the Steuer-ID only for data exchange with the tax authorities or where a law expressly allows it. Analysis: a loan summary sent to a model is neither.
 - **Criminal-conviction data.** [GDPR Art. 10][gdpr] requires an authorising Union or national law. Our source files did not check the German side. **Read today:** a full-text search of the [BDSG][bdsgfull] found no reference to GDPR Article 10 and no provision on conviction data. Other German statutes were not checked, so the block rests on the absence of a known authorisation.
 - **Documentation.** The lender must document the procedures and data the assessment relies on ([BGB § 505b Abs. 4][bgb505b]).
+- **Later amendments.** **Read today:** the current text of BDSG § 30 and § 37a matches Article 3 of the transposing Act word for word ([BGBl. 2026 I Nr. 139][bgbl]). The Act of 3 July 2026 changes only BDSG § 62 and § 70 ([BGBl. 2026 I Nr. 199][bgbl199], Art. 3). The Act of 22 October 2026 does not amend the BDSG ([BGBl. 2026 I Nr. 320][bgbl320]); its Art. 10 deletes Article 11 Nr. 2 of the transposing Act, a change to the supervision-cost rules in FinDAG § 15.
 
 ## 9. The Netherlands
 
-The Netherlands has not transposed. Bill 36924 passed the House on 6 October 2026 and is in the Senate; there is no Staatsblad publication and commencement is left to a royal decree ([Senate page][senate], read through a summarising tool; [bill text][bill]). On 20 November 2026 Article 18 of the Directive cannot be cited as Dutch law against a bank.
+The Netherlands has not transposed. Bill 36924 passed the House on 6 October 2026 and is in the Senate; there is no Staatsblad publication and commencement is left to a royal decree ([Senate page][senate]; [official publications dossier][obdossier]; [bill as introduced][bill]). **Read today** at both primary records: the Senate's finance committee issued its report on 3 November 2026 and "wacht op de nota naar aanleiding van het verslag" (is waiting for the government's reply); there has been no plenary vote; the dossier lists 33 parliamentary papers and no Staatsblad entry. On 20 November 2026 Article 18 of the Directive cannot be cited as Dutch law against a bank.
 
 What applies instead:
 
 - **Special categories rest on the GDPR alone.** [GDPR Art. 9(1)][gdpr] and [UAVG art. 22 lid 1][uavg] prohibit the processing. Unlike in Germany, explicit consent remains a route in theory ([UAVG art. 22 lid 2 onder a][uavg]). Our rule blocks anyway, because one rulebook serves both countries and the stricter one sets it. In the Netherlands that is a policy choice, not a credit-specific statutory ban.
-- **The bill** would add Wft art. 4:34a: no special categories or social-network data in the assessment, with processing allowed only to strip such data out of what the consumer supplied ([bill text][bill]; as introduced, not law, amended version not read). That exception describes what a firewall does.
+- **The bill** would add Wft art. 4:34a: no special categories or social-network data in the assessment, with processing allowed only where it serves "de bijzondere categorieën van persoonsgegevens te verwijderen van de informatie die door de consument is verschaft" (to remove the special categories from the information the consumer supplied) and is necessary for the assessment ([amended bill of 6 October 2026, Senate document A][billA], **read today**; not law). That exception describes what a firewall does. Paragraph 3 would let the consumer inspect the special-category data processed that way. Analysis: if this becomes law, the bank must be able to show what was stripped, which our log (no raw values) does not do.
+- **No exception for lenders in the UAVG.** **Read today:** [UAVG art. 23 to 30b][uavg] in full. None names credit providers. The health-data exception in art. 30 lid 3 onder b covers "verzekeraars" and "financiële dienstverleners die bemiddelen in verzekeringen" (insurers and insurance intermediaries), for assessing the insured risk. Analysis: it does not reach a creditworthiness check, so R4 and R8 stand.
 - **Human intervention.** Nothing new is in force. GDPR Art. 22 applies unmodified, because the exception in [UAVG art. 40][uavg] excludes profiling.
 - **Existing duty to assess.** [Wft art. 4:34][wft] and [Bgfo art. 113-115][bgfo].
 - **BSN.** [UAVG art. 46][uavg]: a number prescribed by law is used "slechts ... ter uitvoering van de desbetreffende wet dan wel voor doeleinden bij de wet bepaald" (only to carry out that law or for purposes laid down by law). The bank holds the BSN for tax reporting ([AWR art. 47b][awr]; [Wabb art. 1][wabb]). **Read today:** the Dutch regulator says a bank may use the BSN under the tax act and the deposit guarantee scheme, and that in the offer phase a provider may not process it, "zelfs niet als u daarvoor toestemming zou geven" (not even with consent) ([Autoriteit Persoonsgegevens, BSN bij financiële ondernemingen][apfin]; [Voorwaarden gebruik BSN][apcond]). An applicant who has not yet accepted an offer is in that phase, so the BSN is blocked.
@@ -148,15 +150,18 @@ Closed or narrowed today:
 - Commission guidelines under AI Act Art. 6(5): the draft was **read today** in part (section 6). No final version is adopted.
 - BGB § 505a Abs. 1 Satz 1 and § 505b Abs. 2 Satz 1: **read today.**
 - German conviction data: BDSG searched today; other statutes not checked.
+- Later BDSG amendments: both Acts **read today** in the Federal Law Gazette (section 8). Neither touches § 30 or § 37a.
+- Dutch bill 36924: status **read today** at the Senate's record and the official publications dossier, and the amended bill (Senate document A) read (section 9). Nothing is in force.
+- UAVG art. 22 to 33, 40 and 46: **read today** in full (section 9). Art. 23a is not yet in force and its text is not shown.
 
 Still unverified:
 
 1. Whether our lawful-basis reading (section 1) and AI Act classification (section 6) would be accepted. Both are analysis.
-2. Later amendments to the BDSG. The official status line says a change by an Act of 3 July 2026 (BGBl. 2026 I Nr. 199) is shown in the text but not fully processed. What it changed, and an Act of 22 October 2026 (BGBl. 2026 I Nr. 320) known only from a secondary site, were not checked. This touches §§ 30 and 37a.
+2. Any Act amending the BDSG that was published after BGBl. 2026 I Nr. 320 and is not yet shown on the official site. None is known.
 3. The German explanatory memorandum (BT-Drs. 21/1851). The mapping of German provisions to Art. 18 is our reading of the statute.
 4. EGBGB changes: not read.
-5. The amended Dutch bill (Senate document A), and where the Netherlands will implement Art. 18(8) and 18(9).
-6. UAVG art. 23 to 29 and art. 30 from paragraph 3: only the headings were read today.
+5. Where the Netherlands will implement Art. 18(8) and 18(9). The amended bill has no human-intervention text; a decree amending the Bgfo was not found.
+6. The rest of the UAVG outside art. 22 to 33, 40 and 46 was searched for single terms only, not read.
 7. Any German rule on social-security or pension-insurance numbers. R5 blocks them on data minimisation alone.
 8. Supervisory texts not read: BaFin cloud guidance and MaRisk AT 9, DNB good practice on outsourcing, the AFM and DNB report on AI (existence known from a search only).
 9. A final version of EDPB Guidelines 01/2025, and how it will deal with C-413/23 P.
@@ -216,6 +221,10 @@ Still unverified:
 [wabb]: https://wetten.overheid.nl/BWBR0022428/
 [awr]: https://wetten.overheid.nl/BWBR0002320/
 [bill]: https://zoek.officielebekendmakingen.nl/kst-36924-2.html
+[billA]: https://www.eerstekamer.nl/behandeling/20261006/gewijzigd_voorstel_van_wet_2/document3/f=/vn1lmfe0iuo0.pdf
+[obdossier]: https://zoek.officielebekendmakingen.nl/dossier/36924
+[bgbl199]: https://www.recht.bund.de/bgbl/1/2026/199/VO.html
+[bgbl320]: https://www.recht.bund.de/bgbl/1/2026/320/VO.html
 [senate]: https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene
 [apfin]: https://www.autoriteitpersoonsgegevens.nl/themas/identificatie/burgerservicenummer-bsn/bsn-bij-financiele-ondernemingen
 [apcond]: https://www.autoriteitpersoonsgegevens.nl/themas/identificatie/burgerservicenummer-bsn/voorwaarden-gebruik-bsn

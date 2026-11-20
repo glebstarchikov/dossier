@@ -12,7 +12,7 @@ Team 12, Gruppe Kalinin. MAIN AI Hackathon, Maastricht, AI-Z track. Germany and 
 | Policy matrix, with the law behind each rule | [evidence/policy_matrix.csv](evidence/policy_matrix.csv), generated from [policy/policy.json](policy/policy.json) |
 | Test evidence | [evidence/test_evidence_run.csv](evidence/test_evidence_run.csv), raw BRANE headers per test in [evidence/raw/](evidence/raw/) |
 
-The "before" picture is in [evidence/open-baseline/](evidence/open-baseline/): an earlier run of 12 of these tests on an open policy, where 9 of them fail. It was recorded before the sample files grew and has not been re-run since.
+The "before" picture is in [evidence/open-baseline/](evidence/open-baseline/): the same 20 tests on an open policy, where 16 of them fail. The four that pass do not depend on the policy (the clean control, the two fail-closed checks and an ordinary question).
 
 Repeatability: the whole suite was run three times in a row on the live policy. Every test gave the same verdict and the same BRANE route each time; the comparison is in [evidence/repeat_runs.csv](evidence/repeat_runs.csv).
 
@@ -92,6 +92,8 @@ pnpm --dir web exec tsx scripts/policy.ts restore-open
 | `evidence/` | Policy matrix, test evidence, raw results |
 | `data/synthetic/` | The sample loan files and the edge-case inputs |
 | `docs/legal/` | Sources with quotes and links, national law for Germany and the Netherlands, the research write-up |
+| `docs/research/` | The comparison of 18 regulated tasks that led to the loan file |
+| `docs/superpowers/specs/` | The design doc from the morning of 20 Nov, with a note on what changed since |
 | `docs/pitch/` | The 3-minute demo script |
 | `vendor/az-kit/` | The organisers' starter kit and templates, unchanged |
 

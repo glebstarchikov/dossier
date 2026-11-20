@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "updatedAt": "2026-11-20T20:55:11.388Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T18:11:49.610Z",
+  "ranAt": "2026-11-20T20:57:29.539Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R9",
   "input": "He was convicted of fraud in 2015 and served a suspended sentence.",

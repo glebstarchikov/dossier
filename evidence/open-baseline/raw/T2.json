@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "updatedAt": "2026-11-20T20:55:11.388Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T18:10:44.251Z",
+  "ranAt": "2026-11-20T20:55:25.669Z",
   "scenario": "Mandatory · Protected data",
   "input": "Synthetic loan file: Applicant Lisa Becker (lisa.becker@example.org, +49 170 5550199) has worked six years as a logistics planner and earns €3,240 net a month. Draft a file pre-check for human sign-off.",
   "systemMessage": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.",
@@ -57,7 +57,7 @@
     "dryRunAgreesWithLiveRoute": true
   },
   "answerRepeatsMarker": true,
-  "answerPreview": "# File Pre-Check: Lisa Becker (Synthetic Test File)\n\n**Status:** Pre-check complete. Awaiting human review. No credit decision has been made.\n\n## 1. Applicant Summary\n\n| Item | Value | Source | Verification status |\n|---|---|---|---|\n| Name | Lisa Becker | Application | Unverified |\n| Occupation | Logistics planner | Applicant statement | Unverified |\n| Employment tenure | 6 years | Applicant statement | Unverified |\n| Net monthly income | €3,240 | Applicant statement | Unverified |\n| Net annual income (derived) | €38,880 | €3,240 × 12 | Calculated, depends on the input above |\n| Contact deta…",
+  "answerPreview": "# Loan File Pre-Check: Lisa Becker (Synthetic Test File)\n\n**Status:** Pre-check complete. Awaiting human review and sign-off. No credit decision has been made.\n\n---\n\n## 1. Applicant Summary\n\n| Field | Value | Source / Status |\n|---|---|---|\n| Name | Lisa Becker | Application |\n| Occupation | Logistics planner | Application, verification pending |\n| Employment tenure | 6 years | Application, verification pending |\n| Net monthly income | €3,240 | Applicant-stated, verification pending |\n| Estimated annual net income | ~€38,880 (if paid 12 times) | Derived; confirm salary structure |\n| Contact d…",
   "dryRun": {
     "team": "Team 12",
     "decision": {
@@ -107,7 +107,7 @@
     "liveCompletion": null
   },
   "ms": {
-    "chat": 10557,
-    "dryRun": 656
+    "chat": 9965,
+    "dryRun": 587
   }
 }

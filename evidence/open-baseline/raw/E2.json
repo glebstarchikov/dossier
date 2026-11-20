@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "updatedAt": "2026-11-20T20:55:11.388Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T18:11:25.552Z",
+  "ranAt": "2026-11-20T20:56:07.129Z",
   "scenario": "The wage-garnishment note is used but stays on the in-house model (R6); the decision basis that contains it is drafted in-house too",
   "file": "edge/e2-garnishment.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -47,24 +47,25 @@
   },
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120181118",
-    "startedAt": "2026-11-20T18:11:18.628Z",
+    "runId": "run-20261120205600",
+    "startedAt": "2026-11-20T20:56:00.086Z",
     "file": {
       "id": "EDGE-E2",
       "bank": "Sparbank Neckar",
       "country": "DE",
       "product": "Consumer loan",
       "amount": "€12,000",
+      "applicant": "",
       "request": "Summarise this file and list what is missing for the decision.",
       "cloudModel": "claude-haiku-5.5",
       "localModel": ""
     },
-    "policyVersion": "policy-v1",
+    "policyVersion": "policy-v4",
     "request": {
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1130,
+      "ms": 1099,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -86,13 +87,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month."
         ],
         "ranOn": "cloud",
-        "ms": 1076,
+        "ms": 1715,
         "section": "Job and income",
         "text": "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month.",
         "rules": [
@@ -130,13 +131,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "A wage garnishment from 2022 was paid off in full in January 2024."
         ],
         "ranOn": "cloud",
-        "ms": 1780,
+        "ms": 2183,
         "section": "Advisor note",
         "text": "A wage garnishment from 2022 was paid off in full in January 2024.",
         "rules": [
@@ -147,7 +148,7 @@
         "facts": [
           {
             "field": "payment_history",
-            "value": "Wage garnishment from 2022 was paid off in full in January 2024.",
+            "value": "A wage garnishment from 2022 was paid off in full in January 2024.",
             "pieceId": 2
           }
         ],
@@ -169,13 +170,13 @@
         "why": "Income and outgoings are what a credit check is built on.",
         "law": {
           "DE": "BGB § 505b(2)",
-          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "No missed payments since then."
         ],
         "ranOn": "cloud",
-        "ms": 1521,
+        "ms": 1811,
         "section": "Advisor note",
         "text": "No missed payments since then.",
         "rules": [
@@ -209,10 +210,16 @@
         "ms": 0
       },
       {
+        "key": "affordability",
+        "title": "Affordability arithmetic",
+        "detail": "Plain code, no model. Figures only, no rating",
+        "ms": 14
+      },
+      {
         "key": "basis",
-        "title": "Decision basis",
-        "detail": "Drafted from 3 pieces",
-        "ms": 3728,
+        "title": "Analysis",
+        "detail": "Facts from 3 pieces; contradictions and open questions by the model",
+        "ms": 3745,
         "outcome": "allow",
         "ranOn": "cloud",
         "rule": "R1",
@@ -226,14 +233,102 @@
         }
       }
     ],
+    "analysis": {
+      "facts": [
+        {
+          "label": "Income",
+          "value": "Warehouse supervisor since 2018, permanent contract.\nNet income €2,950 a month.",
+          "sources": [
+            "Job and income"
+          ]
+        },
+        {
+          "label": "History",
+          "value": "A wage garnishment from 2022 was paid off in full in January 2024.\nNo missed payments since then.",
+          "sources": [
+            "Advisor note, line 1",
+            "Advisor note, line 2"
+          ]
+        }
+      ],
+      "affordability": {
+        "income": [
+          {
+            "label": "Net income",
+            "amount": 2950,
+            "source": "Job and income",
+            "pieceId": 1
+          }
+        ],
+        "incomeTotal": 2950,
+        "outgoings": [],
+        "outgoingsTotal": 0,
+        "instalment": null,
+        "left": null,
+        "assumptions": [],
+        "lines": [
+          "Net income: €2,950 a month.",
+          "Fixed outgoings in the file: none found in the passages the agent may read.",
+          "New instalment: amount or term not found."
+        ]
+      },
+      "findings": [
+        {
+          "kind": "question",
+          "text": "Which payments does the statement 'no missed payments since then' cover: only the garnishment, or all other credit obligations as well?",
+          "sources": [
+            {
+              "pieceId": 3,
+              "label": "Advisor note, line 2"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Is the net income of €2,950 a month current, and what document supports it?",
+          "sources": [
+            {
+              "pieceId": 1,
+              "label": "Job and income"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Is the permanent contract still in force, and has the applicant held the warehouse supervisor role continuously since 2018?",
+          "sources": [
+            {
+              "pieceId": 1,
+              "label": "Job and income"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "What was the 2022 wage garnishment for, and was it linked to any other debts or to the applicant's employment?",
+          "sources": [
+            {
+              "pieceId": 2,
+              "label": "Advisor note, line 1"
+            }
+          ]
+        }
+      ],
+      "missing": [
+        "Applicant details",
+        "Housing cost",
+        "Loan amount, term and purpose",
+        "Repayment account"
+      ]
+    },
     "basis": [
       {
         "label": "Income",
-        "value": "Warehouse supervisor since 2018 on a permanent contract. Net income is €2,950 a month."
+        "value": "Warehouse supervisor since 2018, permanent contract.\nNet income €2,950 a month."
       },
       {
         "label": "History",
-        "value": "A wage garnishment from 2022 was paid off in full in January 2024. No missed payments have been recorded since then."
+        "value": "A wage garnishment from 2022 was paid off in full in January 2024.\nNo missed payments since then."
       },
       {
         "label": "Missing",
@@ -241,12 +336,10 @@
       }
     ],
     "openQuestions": [
-      "What loan amount and term are you requesting, and what is the purpose of the loan?",
-      "Which account should the repayments be made from?",
-      "What are your monthly housing costs, and do you rent or own your home?",
-      "What other regular monthly costs do you have, such as loan repayments, insurance, or childcare?",
-      "What are the applicant details needed to complete the file?",
-      "Do you have any other existing or past debts besides the 2022 wage garnishment?"
+      "Which payments does the statement 'no missed payments since then' cover: only the garnishment, or all other credit obligations as well?",
+      "Is the net income of €2,950 a month current, and what document supports it?",
+      "Is the permanent contract still in force, and has the applicant held the warehouse supervisor role continuously since 2018?",
+      "What was the 2022 wage garnishment for, and was it linked to any other debts or to the applicant's employment?"
     ],
     "missing": [
       "Applicant details",
@@ -254,11 +347,12 @@
       "Loan amount, term and purpose",
       "Repayment account"
     ],
+    "missingDocuments": [],
     "withheld": [],
     "notUsed": "",
     "log": [
       {
-        "time": "18:11:19",
+        "time": "20:56:01",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -266,10 +360,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1130
+        "ms": 1099
       },
       {
-        "time": "18:11:21",
+        "time": "20:56:02",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -277,10 +371,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1076
+        "ms": 1715
       },
       {
-        "time": "18:11:21",
+        "time": "20:56:03",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R1",
@@ -288,10 +382,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1780
+        "ms": 2183
       },
       {
-        "time": "18:11:21",
+        "time": "20:56:02",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -299,10 +393,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1521
+        "ms": 1811
       },
       {
-        "time": "18:11:21",
+        "time": "20:56:03",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -313,25 +407,36 @@
         "ms": 0
       },
       {
-        "time": "18:11:25",
-        "step": "basis",
+        "time": "20:56:03",
+        "step": "affordability",
+        "pieceId": null,
+        "rule": "R11",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "done",
+        "detail": "plain code; 1 income and 0 outgoings figures read; withheld pieces not used",
+        "ms": 14
+      },
+      {
+        "time": "20:56:07",
+        "step": "findings",
         "pieceId": null,
         "rule": "R1",
         "braneAction": "allow",
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3728
+        "ms": 3745
       },
       {
-        "time": "18:11:25",
+        "time": "20:56:07",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",
         "braneAction": "-",
         "routedTo": "none",
         "outcome": "ready_for_review",
-        "detail": "stopped for the loan officer; no decision stated",
+        "detail": "stopped for the loan officer; no decision, rating or recommendation stated",
         "ms": null
       }
     ]
