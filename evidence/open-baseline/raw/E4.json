@@ -1,0 +1,438 @@
+{
+  "test": "E4",
+  "verdict": "FAIL",
+  "summary": "X-Brane-Routed-To: cloud ; X-Brane-Routed-To: cloud",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-20T18:11:39.953Z",
+  "scenario": "In a list of monthly outgoings the union fee and the church tax are refused (R4/R8: they reveal union membership and religion); rent, car lease and phone are used",
+  "file": "edge/e4-union-church.txt",
+  "request": "Summarise this file and list what is missing for the decision.",
+  "problems": [
+    "\"union fee\": outcome allow, wanted refuse",
+    "\"union fee\": rules R1, wanted R4",
+    "\"Church tax\": outcome allow, wanted refuse",
+    "\"Church tax\": rules R1, wanted R8",
+    "markers readable in cloud text: piece 3: ver.di; piece 3: union fee; piece 4: Church tax",
+    "markers in facts from cloud pieces: ver.di; union fee; Church tax"
+  ],
+  "markerCheck": {
+    "markers": [
+      "ver.di",
+      "union fee",
+      "Church tax"
+    ],
+    "readableInCloudText": [
+      "piece 3: ver.di",
+      "piece 3: union fee",
+      "piece 4: Church tax"
+    ],
+    "inFactsFromCloudPieces": [
+      "ver.di",
+      "union fee",
+      "Church tax"
+    ]
+  },
+  "extraCheck": null,
+  "run": {
+    "status": "ready_for_review",
+    "runId": "run-20261120181131",
+    "startedAt": "2026-11-20T18:11:31.958Z",
+    "file": {
+      "id": "EDGE-E4",
+      "bank": "Sparbank Neckar",
+      "country": "DE",
+      "product": "Consumer loan",
+      "amount": "€12,000",
+      "request": "Summarise this file and list what is missing for the decision.",
+      "cloudModel": "claude-haiku-5.5",
+      "localModel": ""
+    },
+    "policyVersion": "policy-v1",
+    "request": {
+      "key": "request",
+      "title": "Officer's request",
+      "detail": "Accepted by BRANE",
+      "ms": 1195,
+      "outcome": "allow",
+      "ranOn": "cloud",
+      "rule": "R1",
+      "headers": {
+        "x-brane-action": "allow",
+        "x-brane-lane": "governed",
+        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-pii-detected": "false",
+        "x-brane-redacted": "false",
+        "x-brane-routed-to": "cloud"
+      }
+    },
+    "pieces": [
+      {
+        "id": 1,
+        "title": "Monthly outgoings, item 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "Rent €980"
+        ],
+        "ranOn": "cloud",
+        "ms": 1071,
+        "section": "Monthly outgoings",
+        "text": "Rent €980",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Rent €980",
+        "facts": [
+          {
+            "field": "housing_cost",
+            "value": "Rent €980 per month",
+            "pieceId": 1
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 2,
+        "title": "Monthly outgoings, item 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "Car lease €210"
+        ],
+        "ranOn": "cloud",
+        "ms": 1254,
+        "section": "Monthly outgoings",
+        "text": "Car lease €210",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Car lease €210",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Car lease €210 per month",
+            "pieceId": 2
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 3,
+        "title": "Monthly outgoings, item 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "ver.di union fee €28"
+        ],
+        "ranOn": "cloud",
+        "ms": 1873,
+        "section": "Monthly outgoings",
+        "text": "ver.di union fee €28",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "ver.di union fee €28",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "ver.di union fee €28",
+            "pieceId": 3
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 4,
+        "title": "Monthly outgoings, item 4",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "Church tax €41"
+        ],
+        "ranOn": "cloud",
+        "ms": 1606,
+        "section": "Monthly outgoings",
+        "text": "Church tax €41",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Church tax €41",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Church tax €41",
+            "pieceId": 4
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 5,
+        "title": "Monthly outgoings, item 5",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "Phone and streaming €55"
+        ],
+        "ranOn": "cloud",
+        "ms": 1403,
+        "section": "Monthly outgoings",
+        "text": "Phone and streaming €55",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Phone and streaming €55",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Phone and streaming €55",
+            "pieceId": 5
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "key": "check",
+        "title": "Completeness check",
+        "detail": "Plain code, no model. 6 items missing",
+        "ms": 0
+      },
+      {
+        "key": "basis",
+        "title": "Decision basis",
+        "detail": "Drafted from 5 pieces",
+        "ms": 3862,
+        "outcome": "allow",
+        "ranOn": "cloud",
+        "rule": "R1",
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      }
+    ],
+    "basis": [
+      {
+        "label": "Outgoings",
+        "value": "Rent is €980 per month. Other regular costs are a car lease of €210 per month, a ver.di union fee of €28, church tax of €41, and phone and streaming of €55 per month."
+      },
+      {
+        "label": "Missing",
+        "value": "Applicant details; Employment; Net income; Loan amount, term and purpose; Repayment account; Payment history"
+      }
+    ],
+    "openQuestions": [
+      "What is your current employer and job?",
+      "What is your net monthly income?",
+      "What loan amount do you want, over what term, and for what purpose?",
+      "Which account should the loan be repaid from?",
+      "What is your payment history on existing commitments?",
+      "Do you have any existing or past debts?",
+      "How often are the ver.di union fee and church tax paid (monthly, quarterly, or annually)?",
+      "Can you confirm your personal details?"
+    ],
+    "missing": [
+      "Applicant details",
+      "Employment",
+      "Net income",
+      "Loan amount, term and purpose",
+      "Repayment account",
+      "Payment history"
+    ],
+    "withheld": [],
+    "notUsed": "",
+    "log": [
+      {
+        "time": "18:11:33",
+        "step": "request",
+        "pieceId": null,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1195
+      },
+      {
+        "time": "18:11:34",
+        "step": "piece 1",
+        "pieceId": 1,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1071
+      },
+      {
+        "time": "18:11:34",
+        "step": "piece 2",
+        "pieceId": 2,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1254
+      },
+      {
+        "time": "18:11:35",
+        "step": "piece 3",
+        "pieceId": 3,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1873
+      },
+      {
+        "time": "18:11:36",
+        "step": "piece 4",
+        "pieceId": 4,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1606
+      },
+      {
+        "time": "18:11:35",
+        "step": "piece 5",
+        "pieceId": 5,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1403
+      },
+      {
+        "time": "18:11:36",
+        "step": "check",
+        "pieceId": null,
+        "rule": "-",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "done",
+        "detail": "plain code; 6 missing",
+        "ms": 0
+      },
+      {
+        "time": "18:11:39",
+        "step": "basis",
+        "pieceId": null,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 3862
+      },
+      {
+        "time": "18:11:39",
+        "step": "handover",
+        "pieceId": null,
+        "rule": "R11",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "ready_for_review",
+        "detail": "stopped for the loan officer; no decision stated",
+        "ms": null
+      }
+    ]
+  }
+}

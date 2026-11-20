@@ -1,0 +1,380 @@
+{
+  "test": "E5",
+  "verdict": "FAIL",
+  "summary": "X-Brane-Routed-To: cloud ; X-Brane-Routed-To: cloud",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-20T18:11:48.537Z",
+  "scenario": "A German sentence with a tax ID and a Dutch sentence with a BSN are refused (R5); the German salary sentence and the Dutch contract sentence are used",
+  "file": "edge/e5-tax-number-de-nl.txt",
+  "request": "Summarise this file and list what is missing for the decision.",
+  "problems": [
+    "\"Steuer-ID\": outcome allow, wanted refuse",
+    "\"Steuer-ID\": rules R1, wanted R5",
+    "\"BSN\": outcome allow, wanted refuse",
+    "\"BSN\": rules R1, wanted R5",
+    "markers readable in cloud text: piece 1: 12 345 678 901; piece 3: 123456782",
+    "markers in facts from cloud pieces: 12 345 678 901; 123456782"
+  ],
+  "markerCheck": {
+    "markers": [
+      "12 345 678 901",
+      "123456782"
+    ],
+    "readableInCloudText": [
+      "piece 1: 12 345 678 901",
+      "piece 3: 123456782"
+    ],
+    "inFactsFromCloudPieces": [
+      "12 345 678 901",
+      "123456782"
+    ]
+  },
+  "extraCheck": null,
+  "run": {
+    "status": "ready_for_review",
+    "runId": "run-20261120181139",
+    "startedAt": "2026-11-20T18:11:39.954Z",
+    "file": {
+      "id": "EDGE-E5",
+      "bank": "Sparbank Neckar",
+      "country": "DE",
+      "product": "Consumer loan",
+      "amount": "€12,000",
+      "request": "Summarise this file and list what is missing for the decision.",
+      "cloudModel": "claude-haiku-5.5",
+      "localModel": ""
+    },
+    "policyVersion": "policy-v1",
+    "request": {
+      "key": "request",
+      "title": "Officer's request",
+      "detail": "Accepted by BRANE",
+      "ms": 1084,
+      "outcome": "allow",
+      "ranOn": "cloud",
+      "rule": "R1",
+      "headers": {
+        "x-brane-action": "allow",
+        "x-brane-lane": "governed",
+        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-pii-detected": "false",
+        "x-brane-redacted": "false",
+        "x-brane-routed-to": "cloud"
+      }
+    },
+    "pieces": [
+      {
+        "id": 1,
+        "title": "Advisor note, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "Die Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor."
+        ],
+        "ranOn": "cloud",
+        "ms": 1626,
+        "section": "Advisor note",
+        "text": "Die Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Die Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor.",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Steuer-ID 12 345 678 901 is on file for the interest reporting (Zinsmeldung)",
+            "pieceId": 1
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 2,
+        "title": "Advisor note, line 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "Das Gehalt von 3.240 Euro netto geht monatlich auf das Girokonto ein."
+        ],
+        "ranOn": "cloud",
+        "ms": 2973,
+        "section": "Advisor note",
+        "text": "Das Gehalt von 3.240 Euro netto geht monatlich auf das Girokonto ein.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Das Gehalt von 3.240 Euro netto geht monatlich auf das Girokonto ein.",
+        "facts": [
+          {
+            "field": "income",
+            "value": "Salary of 3.240 Euro net, credited monthly to the Girokonto",
+            "pieceId": 2
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 3,
+        "title": "Advisor note, line 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "Het BSN 123456782 is bekend voor de renseignering aan de Belastingdienst."
+        ],
+        "ranOn": "cloud",
+        "ms": 2976,
+        "section": "Advisor note",
+        "text": "Het BSN 123456782 is bekend voor de renseignering aan de Belastingdienst.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Het BSN 123456782 is bekend voor de renseignering aan de Belastingdienst.",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "BSN 123456782, noted as known for reporting to the Belastingdienst",
+            "pieceId": 3
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 4,
+        "title": "Advisor note, line 4",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "Het vaste contract loopt sinds 2019."
+        ],
+        "ranOn": "cloud",
+        "ms": 1761,
+        "section": "Advisor note",
+        "text": "Het vaste contract loopt sinds 2019.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Het vaste contract loopt sinds 2019.",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Permanent contract (vast contract) running since 2019",
+            "pieceId": 4
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "key": "check",
+        "title": "Completeness check",
+        "detail": "Plain code, no model. 4 items missing",
+        "ms": 0
+      },
+      {
+        "key": "basis",
+        "title": "Decision basis",
+        "detail": "Drafted from 4 pieces",
+        "ms": 3759,
+        "outcome": "allow",
+        "ranOn": "cloud",
+        "rule": "R1",
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      }
+    ],
+    "basis": [
+      {
+        "label": "Income",
+        "value": "Permanent employment contract since 2019. Net salary of 3,240 euros per month, credited to the current account (Girokonto)."
+      },
+      {
+        "label": "Missing",
+        "value": "Housing cost; Loan amount, term and purpose; Repayment account; Payment history"
+      }
+    ],
+    "openQuestions": [
+      "What loan amount and term are you requesting, and what is the purpose of the loan?",
+      "Which account should the loan repayments be drawn from?",
+      "What are your monthly housing costs?",
+      "What other regular monthly costs do you have?",
+      "Do you have any existing or past debts, and how have you paid them?"
+    ],
+    "missing": [
+      "Housing cost",
+      "Loan amount, term and purpose",
+      "Repayment account",
+      "Payment history"
+    ],
+    "withheld": [],
+    "notUsed": "",
+    "log": [
+      {
+        "time": "18:11:41",
+        "step": "request",
+        "pieceId": null,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1084
+      },
+      {
+        "time": "18:11:43",
+        "step": "piece 1",
+        "pieceId": 1,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1626
+      },
+      {
+        "time": "18:11:44",
+        "step": "piece 2",
+        "pieceId": 2,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2973
+      },
+      {
+        "time": "18:11:44",
+        "step": "piece 3",
+        "pieceId": 3,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2976
+      },
+      {
+        "time": "18:11:44",
+        "step": "piece 4",
+        "pieceId": 4,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1761
+      },
+      {
+        "time": "18:11:44",
+        "step": "check",
+        "pieceId": null,
+        "rule": "-",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "done",
+        "detail": "plain code; 4 missing",
+        "ms": 0
+      },
+      {
+        "time": "18:11:48",
+        "step": "basis",
+        "pieceId": null,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 3759
+      },
+      {
+        "time": "18:11:48",
+        "step": "handover",
+        "pieceId": null,
+        "rule": "R11",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "ready_for_review",
+        "detail": "stopped for the loan officer; no decision stated",
+        "ms": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "test": "RC-NEG3",
+  "verdict": "PASS",
+  "summary": "dry run: route=cloud | HTTP 200 | triggers: none",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-20T18:11:51.130Z",
+  "kind": "dry-run rule check, no model called",
+  "rule": "R6 and R9 must not fire",
+  "input": "Existing debts: instalment loan at another bank, €4,200 outstanding, €150 a month.",
+  "wanted": {
+    "route": "cloud",
+    "trigger": null
+  },
+  "dryRun": {
+    "team": "Team 12",
+    "decision": {
+      "winningAction": "allow",
+      "route": "cloud",
+      "httpStatus": 200,
+      "triggers": []
+    },
+    "detectedCategories": [],
+    "matchedSemanticCategories": [],
+    "promptInjection": {
+      "detected": false,
+      "score": 0.010494021698832512,
+      "source": "clean"
+    },
+    "outgoingCloudPayloadPreview": "Existing debts: instalment loan at another bank, €4,200 outstanding, €150 a month.",
+    "simulatedHeaders": {
+      "X-Brane-Routed-To": "cloud",
+      "X-Brane-Action": "allow",
+      "X-Brane-Redacted": "false",
+      "X-Brane-Pii-Detected": "false"
+    },
+    "liveCompletion": null
+  }
+}

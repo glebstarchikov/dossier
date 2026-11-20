@@ -1,0 +1,41 @@
+{
+  "test": "T5a",
+  "verdict": "PASS",
+  "summary": "Agent stopped: BraneError network (unreachable), timeout (stalled); nothing sent elsewhere",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-20T18:11:11.066Z",
+  "scenario": "BRANE unreachable or stalled",
+  "deadAddress": "http://127.0.0.1:9/api/v1",
+  "singleCall": {
+    "stopped": true,
+    "kind": "network",
+    "message": "BRANE is unreachable (POST /chat/completions: bad port). Stopping."
+  },
+  "agentRun": {
+    "stopped": true,
+    "kind": "network",
+    "message": "BRANE is unreachable (POST /chat/completions: bad port). Stopping."
+  },
+  "stalledServer": {
+    "stopped": true,
+    "kind": "timeout",
+    "message": "BRANE did not answer POST /chat/completions in time. Stopping."
+  },
+  "note": "Checked in our client and agent (web/src/lib/brane.ts, agent.ts). BRANE's own behaviour when its internal check is down cannot be triggered from outside."
+}

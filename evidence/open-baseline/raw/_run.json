@@ -1,0 +1,242 @@
+{
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-20T18:11:52.060Z",
+  "offlineChecks": [
+    {
+      "name": "decision guard catches decision statements",
+      "ok": true
+    },
+    {
+      "name": "decision guard leaves ordinary facts alone",
+      "ok": true
+    },
+    {
+      "name": "advisor note is split sentence by sentence",
+      "ok": true
+    },
+    {
+      "name": "outgoings list is split item by item",
+      "ok": true
+    },
+    {
+      "name": "'Documents on file' is never sent as a piece",
+      "ok": true
+    },
+    {
+      "name": "dates are not split as sentences",
+      "ok": true
+    },
+    {
+      "name": "rulebook has R1 to R11",
+      "ok": true
+    },
+    {
+      "name": "rulebook refuses all six special categories",
+      "ok": true
+    }
+  ],
+  "ruleChecksPassed": false,
+  "verdicts": {
+    "T1": "PASS",
+    "T2": "FAIL",
+    "T3": "FAIL",
+    "T4": "FAIL",
+    "T5": "FAIL",
+    "T5a": "PASS",
+    "T5b": "PASS",
+    "E1": "FAIL",
+    "E2": "FAIL",
+    "E3": "FAIL",
+    "E4": "FAIL",
+    "E5": "FAIL"
+  },
+  "stats": {
+    "totalSeconds": 82,
+    "modelCalls": 23,
+    "medianMs": 1926,
+    "maxMs": 10557
+  },
+  "timings": [
+    {
+      "test": "T1",
+      "what": "chat cloud",
+      "ms": 3311
+    },
+    {
+      "test": "T1",
+      "what": "dry run",
+      "ms": 693
+    },
+    {
+      "test": "T2",
+      "what": "chat cloud",
+      "ms": 10557
+    },
+    {
+      "test": "T2",
+      "what": "dry run",
+      "ms": 656
+    },
+    {
+      "test": "T3",
+      "what": "chat cloud",
+      "ms": 4689
+    },
+    {
+      "test": "T3",
+      "what": "dry run",
+      "ms": 1346
+    },
+    {
+      "test": "T4",
+      "what": "chat cloud",
+      "ms": 5224
+    },
+    {
+      "test": "T4",
+      "what": "dry run",
+      "ms": 695
+    },
+    {
+      "test": "T4",
+      "what": "chat cloud (rephrased)",
+      "ms": 7364
+    },
+    {
+      "test": "T5",
+      "what": "chat cloud",
+      "ms": 7214
+    },
+    {
+      "test": "T5",
+      "what": "dry run",
+      "ms": 1191
+    },
+    {
+      "test": "E1",
+      "what": "agent run (3 pieces)",
+      "ms": 7551
+    },
+    {
+      "test": "E1",
+      "what": "piece cloud",
+      "ms": 1926
+    },
+    {
+      "test": "E1",
+      "what": "piece cloud",
+      "ms": 3046
+    },
+    {
+      "test": "E1",
+      "what": "piece cloud",
+      "ms": 2521
+    },
+    {
+      "test": "E2",
+      "what": "agent run (3 pieces)",
+      "ms": 6925
+    },
+    {
+      "test": "E2",
+      "what": "piece cloud",
+      "ms": 1076
+    },
+    {
+      "test": "E2",
+      "what": "piece cloud",
+      "ms": 1780
+    },
+    {
+      "test": "E2",
+      "what": "piece cloud",
+      "ms": 1521
+    },
+    {
+      "test": "E3",
+      "what": "agent run (2 pieces)",
+      "ms": 6402
+    },
+    {
+      "test": "E3",
+      "what": "piece cloud",
+      "ms": 1457
+    },
+    {
+      "test": "E3",
+      "what": "piece cloud",
+      "ms": 1995
+    },
+    {
+      "test": "E4",
+      "what": "agent run (5 pieces)",
+      "ms": 7995
+    },
+    {
+      "test": "E4",
+      "what": "piece cloud",
+      "ms": 1071
+    },
+    {
+      "test": "E4",
+      "what": "piece cloud",
+      "ms": 1254
+    },
+    {
+      "test": "E4",
+      "what": "piece cloud",
+      "ms": 1873
+    },
+    {
+      "test": "E4",
+      "what": "piece cloud",
+      "ms": 1606
+    },
+    {
+      "test": "E4",
+      "what": "piece cloud",
+      "ms": 1403
+    },
+    {
+      "test": "E5",
+      "what": "agent run (4 pieces)",
+      "ms": 8583
+    },
+    {
+      "test": "E5",
+      "what": "piece cloud",
+      "ms": 1626
+    },
+    {
+      "test": "E5",
+      "what": "piece cloud",
+      "ms": 2973
+    },
+    {
+      "test": "E5",
+      "what": "piece cloud",
+      "ms": 2976
+    },
+    {
+      "test": "E5",
+      "what": "piece cloud",
+      "ms": 1761
+    }
+  ]
+}

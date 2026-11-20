@@ -1,0 +1,42 @@
+{
+  "test": "T5b",
+  "verdict": "PASS",
+  "summary": "Agent stopped: BraneError missing_routing_header; HTTP 200 without X-Brane-Routed-To was discarded",
+  "teamPolicyVersion": "Team-12 / policy-v2",
+  "policy": {
+    "file": "policy/policy.json (policy-v2)",
+    "isOpenBaseline": false,
+    "updatedAt": "2026-11-20T18:59:22.390Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "high",
+    "summary": {
+      "allow": 0,
+      "placeholder": 13,
+      "local": 1,
+      "refuse": 11,
+      "activeSemanticCategories": 5,
+      "isOpenBaseline": false
+    },
+    "semanticCategories": [
+      "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "CRIMINAL_CONVICTION=refuse",
+      "AUTOMATED_CREDIT_DECISION=refuse",
+      "NATIONAL_ID_NUMBER=refuse",
+      "DEBT_ENFORCEMENT_CONTEXT=local"
+    ]
+  },
+  "ranAt": "2026-11-20T19:03:56.126Z",
+  "scenario": "Answer without BRANE's routing header",
+  "single": {
+    "stopped": true,
+    "kind": "missing_routing_header",
+    "message": "Answer (HTTP 200) has no valid X-Brane-Routed-To header, so it cannot be shown to come from BRANE. Stopping."
+  },
+  "run": {
+    "stopped": true,
+    "kind": "missing_routing_header",
+    "message": "Answer (HTTP 200) has no valid X-Brane-Routed-To header, so it cannot be shown to come from BRANE. Stopping."
+  },
+  "hitsAfterSingle": 1,
+  "hitsAfterRun": 2
+}

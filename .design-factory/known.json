@@ -1,0 +1,15 @@
+[
+  {
+    "rule": "ai:overused-font",
+    "reason": "Geist was Gleb's pick from three shown fonts on 20 Nov; it matches the companies he named"
+  },
+  {
+    "rule": "ai:flat-type-hierarchy",
+    "reason": "Product interface: three close sizes (12, 14, 16) by design; other sizes come from unmodified components"
+  },
+  {
+    "rule": "target:small",
+    "width": 390,
+    "reason": "Desk tool; controls are shadcn's default sizes. Phone width is supported for reading, not as the main way to use it"
+  }
+]

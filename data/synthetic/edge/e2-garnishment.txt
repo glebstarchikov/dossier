@@ -1,0 +1,11 @@
+Loan file: EDGE-E2
+Bank: Sparbank Neckar
+Country: DE
+Product: Consumer loan
+Amount: €12,000
+
+## Job and income
+Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month.
+
+## Advisor note
+A wage garnishment from 2022 was paid off in full in January 2024. No missed payments since then.

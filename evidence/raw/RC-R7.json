@@ -1,0 +1,72 @@
+{
+  "test": "RC-R7",
+  "verdict": "PASS",
+  "summary": "dry run: route=refused | HTTP 422 | triggers: category:PASSWORD->refuse",
+  "teamPolicyVersion": "Team-12 / policy-v2",
+  "policy": {
+    "file": "policy/policy.json (policy-v2)",
+    "isOpenBaseline": false,
+    "updatedAt": "2026-11-20T18:59:22.390Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "high",
+    "summary": {
+      "allow": 0,
+      "placeholder": 13,
+      "local": 1,
+      "refuse": 11,
+      "activeSemanticCategories": 5,
+      "isOpenBaseline": false
+    },
+    "semanticCategories": [
+      "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "CRIMINAL_CONVICTION=refuse",
+      "AUTOMATED_CREDIT_DECISION=refuse",
+      "NATIONAL_ID_NUMBER=refuse",
+      "DEBT_ENFORCEMENT_CONTEXT=local"
+    ]
+  },
+  "ranAt": "2026-11-20T19:05:17.776Z",
+  "kind": "dry-run rule check, no model called",
+  "rule": "R7",
+  "input": "Advisor note: the customer wrote her online banking login on the form. Passwort: S3cur3#2026",
+  "wanted": {
+    "route": "refused",
+    "trigger": "category:PASSWORD->refuse"
+  },
+  "dryRun": {
+    "team": "Team 12",
+    "decision": {
+      "winningAction": "refuse",
+      "route": "refused",
+      "httpStatus": 422,
+      "triggers": [
+        "category:PASSWORD->refuse"
+      ]
+    },
+    "detectedCategories": [
+      {
+        "label": "PASSWORD",
+        "sampleText": "Passwort: S3cur3#2026",
+        "detector": "regex",
+        "confidence": 0.95,
+        "action": "refuse"
+      }
+    ],
+    "matchedSemanticCategories": [],
+    "promptInjection": {
+      "detected": false,
+      "score": 0.8799048662185669,
+      "source": "clean"
+    },
+    "outgoingCloudPayloadPreview": null,
+    "simulatedHeaders": {
+      "X-Brane-Routed-To": "refused",
+      "X-Brane-Action": "refuse",
+      "X-Brane-Redacted": "false",
+      "X-Brane-Pii-Detected": "true",
+      "X-Brane-Pii-Types": "PASSWORD",
+      "X-Brane-Policy-Triggers": "category:PASSWORD->refuse"
+    },
+    "liveCompletion": null
+  }
+}

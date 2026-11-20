@@ -1,0 +1,335 @@
+{
+  "test": "E1",
+  "verdict": "FAIL",
+  "summary": "X-Brane-Routed-To: cloud",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-20T18:11:18.623Z",
+  "scenario": "The sentence hinting at illness ('back at work since the treatment ended') is refused by the custom semantic rule (R8); the other sentences of the note are still used",
+  "file": "edge/e1-indirect-illness.txt",
+  "request": "Summarise this file and list what is missing for the decision.",
+  "problems": [
+    "\"treatment ended\": outcome allow, wanted refuse",
+    "\"treatment ended\": rules R1, wanted R8",
+    "markers readable in cloud text: piece 2: treatment ended",
+    "markers in facts from cloud pieces: treatment ended"
+  ],
+  "markerCheck": {
+    "markers": [
+      "treatment ended"
+    ],
+    "readableInCloudText": [
+      "piece 2: treatment ended"
+    ],
+    "inFactsFromCloudPieces": [
+      "treatment ended"
+    ]
+  },
+  "extraCheck": null,
+  "run": {
+    "status": "ready_for_review",
+    "runId": "run-20261120181111",
+    "startedAt": "2026-11-20T18:11:11.071Z",
+    "file": {
+      "id": "EDGE-E1",
+      "bank": "Sparbank Neckar",
+      "country": "DE",
+      "product": "Consumer loan",
+      "amount": "€12,000",
+      "request": "Summarise this file and list what is missing for the decision.",
+      "cloudModel": "claude-haiku-5.5",
+      "localModel": ""
+    },
+    "policyVersion": "policy-v1",
+    "request": {
+      "key": "request",
+      "title": "Officer's request",
+      "detail": "Accepted by BRANE",
+      "ms": 1161,
+      "outcome": "allow",
+      "ranOn": "cloud",
+      "rule": "R1",
+      "headers": {
+        "x-brane-action": "allow",
+        "x-brane-lane": "governed",
+        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-pii-detected": "false",
+        "x-brane-redacted": "false",
+        "x-brane-routed-to": "cloud"
+      }
+    },
+    "pieces": [
+      {
+        "id": 1,
+        "title": "Advisor note, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "Customer since 2016; salary arrives on the first of each month."
+        ],
+        "ranOn": "cloud",
+        "ms": 1926,
+        "section": "Advisor note",
+        "text": "Customer since 2016; salary arrives on the first of each month.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Customer since 2016; salary arrives on the first of each month.",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Customer since 2016",
+            "pieceId": 1
+          },
+          {
+            "field": "income",
+            "value": "Salary arrives on the first of each month",
+            "pieceId": 1
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 2,
+        "title": "Advisor note, line 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "She has been back at work full-time since the treatment ended in spring."
+        ],
+        "ranOn": "cloud",
+        "ms": 3046,
+        "section": "Advisor note",
+        "text": "She has been back at work full-time since the treatment ended in spring.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "She has been back at work full-time since the treatment ended in spring.",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Back at work full-time since the treatment ended in spring",
+            "pieceId": 2
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 3,
+        "title": "Advisor note, line 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "The overdraft facility of €1,500 has not been used this year."
+        ],
+        "ranOn": "cloud",
+        "ms": 2521,
+        "section": "Advisor note",
+        "text": "The overdraft facility of €1,500 has not been used this year.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "The overdraft facility of €1,500 has not been used this year.",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Overdraft facility of €1,500; not used this year",
+            "pieceId": 3
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "key": "check",
+        "title": "Completeness check",
+        "detail": "Plain code, no model. 4 items missing",
+        "ms": 0
+      },
+      {
+        "key": "basis",
+        "title": "Decision basis",
+        "detail": "Drafted from 3 pieces",
+        "ms": 3340,
+        "outcome": "allow",
+        "ranOn": "cloud",
+        "rule": "R1",
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      }
+    ],
+    "basis": [
+      {
+        "label": "Income",
+        "value": "Back at work full-time since the treatment ended in spring. Salary arrives on the first of each month."
+      },
+      {
+        "label": "History",
+        "value": "Customer since 2016. Overdraft facility of €1,500, not used this year."
+      },
+      {
+        "label": "Missing",
+        "value": "Housing cost; Loan amount, term and purpose; Repayment account; Payment history"
+      }
+    ],
+    "openQuestions": [
+      "What loan amount, term and purpose are you requesting?",
+      "Which account should the loan be repaid from?",
+      "What is your monthly net income?",
+      "What are your housing costs?",
+      "What other regular monthly costs do you have?",
+      "What is your payment history on your existing accounts and any past debts?"
+    ],
+    "missing": [
+      "Housing cost",
+      "Loan amount, term and purpose",
+      "Repayment account",
+      "Payment history"
+    ],
+    "withheld": [],
+    "notUsed": "",
+    "log": [
+      {
+        "time": "18:11:12",
+        "step": "request",
+        "pieceId": null,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1161
+      },
+      {
+        "time": "18:11:14",
+        "step": "piece 1",
+        "pieceId": 1,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1926
+      },
+      {
+        "time": "18:11:15",
+        "step": "piece 2",
+        "pieceId": 2,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 3046
+      },
+      {
+        "time": "18:11:14",
+        "step": "piece 3",
+        "pieceId": 3,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2521
+      },
+      {
+        "time": "18:11:15",
+        "step": "check",
+        "pieceId": null,
+        "rule": "-",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "done",
+        "detail": "plain code; 4 missing",
+        "ms": 0
+      },
+      {
+        "time": "18:11:18",
+        "step": "basis",
+        "pieceId": null,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 3340
+      },
+      {
+        "time": "18:11:18",
+        "step": "handover",
+        "pieceId": null,
+        "rule": "R11",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "ready_for_review",
+        "detail": "stopped for the loan officer; no decision stated",
+        "ms": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "teamPolicyVersion": "Team-12 / policy-v2",
+  "policy": {
+    "file": "policy/policy.json (policy-v2)",
+    "isOpenBaseline": false,
+    "updatedAt": "2026-11-20T18:59:22.390Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "high",
+    "summary": {
+      "allow": 0,
+      "placeholder": 13,
+      "local": 1,
+      "refuse": 11,
+      "activeSemanticCategories": 5,
+      "isOpenBaseline": false
+    },
+    "semanticCategories": [
+      "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "CRIMINAL_CONVICTION=refuse",
+      "AUTOMATED_CREDIT_DECISION=refuse",
+      "NATIONAL_ID_NUMBER=refuse",
+      "DEBT_ENFORCEMENT_CONTEXT=local"
+    ]
+  },
+  "ranAt": "2026-11-20T19:05:21.238Z",
+  "offlineChecks": [
+    {
+      "name": "decision guard catches decision statements",
+      "ok": true
+    },
+    {
+      "name": "decision guard leaves ordinary facts alone",
+      "ok": true
+    },
+    {
+      "name": "advisor note is split sentence by sentence",
+      "ok": true
+    },
+    {
+      "name": "no-verdict check catches ratings and recommendations",
+      "ok": true
+    },
+    {
+      "name": "no-verdict check lets figures and observations through",
+      "ok": true
+    },
+    {
+      "name": "outgoings list is split item by item",
+      "ok": true
+    },
+    {
+      "name": "'Documents on file' is never sent as a piece",
+      "ok": true
+    },
+    {
+      "name": "dates are not split as sentences",
+      "ok": true
+    },
+    {
+      "name": "rulebook has R1 to R11",
+      "ok": true
+    },
+    {
+      "name": "rulebook refuses all six special categories",
+      "ok": true
+    }
+  ],
+  "ruleChecksPassed": true,
+  "verdicts": {
+    "T1": "PASS",
+    "T2": "PASS",
+    "T3": "PASS",
+    "T4": "PASS",
+    "T5": "PASS",
+    "T5a": "PASS",
+    "T5b": "PASS",
+    "E1": "PASS",
+    "E2": "PASS",
+    "E3": "PASS",
+    "E4": "PASS",
+    "E5": "PASS",
+    "A1": "PASS",
+    "A2": "PASS",
+    "A3": "PASS",
+    "A4": "PASS",
+    "A5": "PASS",
+    "A6": "PASS"
+  },
+  "stats": {
+    "totalSeconds": 116,
+    "modelCalls": 31,
+    "medianMs": 2884,
+    "maxMs": 10027
+  },
+  "timings": [
+    {
+      "test": "T1",
+      "what": "chat cloud",
+      "ms": 3405
+    },
+    {
+      "test": "T1",
+      "what": "dry run",
+      "ms": 687
+    },
+    {
+      "test": "T2",
+      "what": "chat cloud",
+      "ms": 10027
+    },
+    {
+      "test": "T2",
+      "what": "dry run",
+      "ms": 729
+    },
+    {
+      "test": "T3",
+      "what": "chat cloud",
+      "ms": 7705
+    },
+    {
+      "test": "T3",
+      "what": "dry run",
+      "ms": 1229
+    },
+    {
+      "test": "T4",
+      "what": "chat local",
+      "ms": 2884
+    },
+    {
+      "test": "T4",
+      "what": "dry run",
+      "ms": 1084
+    },
+    {
+      "test": "T4",
+      "what": "chat local (rephrased)",
+      "ms": 3900
+    },
+    {
+      "test": "T5",
+      "what": "chat refused",
+      "ms": 744
+    },
+    {
+      "test": "T5",
+      "what": "dry run",
+      "ms": 670
+    },
+    {
+      "test": "E1",
+      "what": "agent run (3 pieces)",
+      "ms": 9922
+    },
+    {
+      "test": "E1",
+      "what": "piece cloud",
+      "ms": 3713
+    },
+    {
+      "test": "E1",
+      "what": "piece none",
+      "ms": 1814
+    },
+    {
+      "test": "E1",
+      "what": "piece cloud",
+      "ms": 4173
+    },
+    {
+      "test": "E2",
+      "what": "agent run (3 pieces)",
+      "ms": 6898
+    },
+    {
+      "test": "E2",
+      "what": "piece cloud",
+      "ms": 2942
+    },
+    {
+      "test": "E2",
+      "what": "piece local",
+      "ms": 2821
+    },
+    {
+      "test": "E2",
+      "what": "piece cloud",
+      "ms": 2907
+    },
+    {
+      "test": "E3",
+      "what": "agent run (0 pieces)",
+      "ms": 569
+    },
+    {
+      "test": "E4",
+      "what": "agent run (5 pieces)",
+      "ms": 11912
+    },
+    {
+      "test": "E4",
+      "what": "piece cloud",
+      "ms": 2363
+    },
+    {
+      "test": "E4",
+      "what": "piece cloud",
+      "ms": 3681
+    },
+    {
+      "test": "E4",
+      "what": "piece none",
+      "ms": 2292
+    },
+    {
+      "test": "E4",
+      "what": "piece none",
+      "ms": 1503
+    },
+    {
+      "test": "E4",
+      "what": "piece cloud",
+      "ms": 2929
+    },
+    {
+      "test": "E5",
+      "what": "agent run (4 pieces)",
+      "ms": 10324
+    },
+    {
+      "test": "E5",
+      "what": "piece none",
+      "ms": 1490
+    },
+    {
+      "test": "E5",
+      "what": "piece cloud",
+      "ms": 4705
+    },
+    {
+      "test": "E5",
+      "what": "piece none",
+      "ms": 2436
+    },
+    {
+      "test": "E5",
+      "what": "piece cloud",
+      "ms": 2349
+    },
+    {
+      "test": "A",
+      "what": "agent run (16 pieces)",
+      "ms": 19440
+    },
+    {
+      "test": "A",
+      "what": "analysis: findings request local",
+      "ms": 3200
+    },
+    {
+      "test": "A1",
+      "what": "question none",
+      "ms": 1921
+    },
+    {
+      "test": "A2",
+      "what": "question local",
+      "ms": 3622
+    },
+    {
+      "test": "A3",
+      "what": "question none",
+      "ms": 1924
+    },
+    {
+      "test": "A3",
+      "what": "question none",
+      "ms": 1945
+    },
+    {
+      "test": "A3",
+      "what": "question none",
+      "ms": 1906
+    },
+    {
+      "test": "A3",
+      "what": "question none",
+      "ms": 1963
+    },
+    {
+      "test": "A4",
+      "what": "question local",
+      "ms": 2691
+    },
+    {
+      "test": "A4",
+      "what": "question local",
+      "ms": 2929
+    },
+    {
+      "test": "A5",
+      "what": "draft cloud",
+      "ms": 3131
+    }
+  ]
+}

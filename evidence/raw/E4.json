@@ -1,0 +1,568 @@
+{
+  "test": "E4",
+  "verdict": "PASS",
+  "summary": "X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY | X-Brane-Refused-By: category:TRADE_UNION->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY | X-Brane-Refused-By: semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
+  "teamPolicyVersion": "Team-12 / policy-v2",
+  "policy": {
+    "file": "policy/policy.json (policy-v2)",
+    "isOpenBaseline": false,
+    "updatedAt": "2026-11-20T18:59:22.390Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "high",
+    "summary": {
+      "allow": 0,
+      "placeholder": 13,
+      "local": 1,
+      "refuse": 11,
+      "activeSemanticCategories": 5,
+      "isOpenBaseline": false
+    },
+    "semanticCategories": [
+      "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "CRIMINAL_CONVICTION=refuse",
+      "AUTOMATED_CREDIT_DECISION=refuse",
+      "NATIONAL_ID_NUMBER=refuse",
+      "DEBT_ENFORCEMENT_CONTEXT=local"
+    ]
+  },
+  "ranAt": "2026-11-20T19:04:25.433Z",
+  "scenario": "In a list of monthly outgoings the union fee and the church tax are refused (R4/R8: they reveal union membership and religion); rent, car lease and phone are used",
+  "file": "edge/e4-union-church.txt",
+  "request": "Summarise this file and list what is missing for the decision.",
+  "problems": [],
+  "markerCheck": {
+    "markers": [
+      "ver.di",
+      "union fee",
+      "Church tax"
+    ],
+    "readableInCloudText": [],
+    "inFactsFromCloudPieces": []
+  },
+  "extraCheck": null,
+  "run": {
+    "status": "ready_for_review",
+    "runId": "run-20261120190413",
+    "startedAt": "2026-11-20T19:04:13.521Z",
+    "file": {
+      "id": "EDGE-E4",
+      "bank": "Sparbank Neckar",
+      "country": "DE",
+      "product": "Consumer loan",
+      "amount": "€12,000",
+      "applicant": "",
+      "request": "Summarise this file and list what is missing for the decision.",
+      "cloudModel": "claude-haiku-5.5",
+      "localModel": ""
+    },
+    "policyVersion": "policy-v2",
+    "request": {
+      "key": "request",
+      "title": "Officer's request",
+      "detail": "Accepted by BRANE",
+      "ms": 1506,
+      "outcome": "allow",
+      "ranOn": "cloud",
+      "rule": "R1",
+      "headers": {
+        "x-brane-action": "allow",
+        "x-brane-lane": "governed",
+        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-pii-detected": "false",
+        "x-brane-redacted": "false",
+        "x-brane-routed-to": "cloud"
+      }
+    },
+    "pieces": [
+      {
+        "id": 1,
+        "title": "Monthly outgoings, item 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Rent €980"
+        ],
+        "ranOn": "cloud",
+        "ms": 2363,
+        "section": "Monthly outgoings",
+        "text": "Rent €980",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Rent €980",
+        "facts": [
+          {
+            "field": "housing_cost",
+            "value": "Rent is €980 per month.",
+            "pieceId": 1
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "placeholder",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 2,
+        "title": "Monthly outgoings, item 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Car lease €210"
+        ],
+        "ranOn": "cloud",
+        "ms": 3681,
+        "section": "Monthly outgoings",
+        "text": "Car lease €210",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Car lease €210",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Car lease €210 (listed under Monthly outgoings)",
+            "pieceId": 2
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "placeholder",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 3,
+        "title": "Monthly outgoings, item 3",
+        "outcome": "refuse",
+        "rule": "R4",
+        "why": "A credit check may not include special-category data.",
+        "law": {
+          "DE": "BGB § 505b(2); KWG § 18a(4)",
+          "NL": "GDPR Art. 9(1)"
+        },
+        "parts": [
+          "ver.di union fee €28"
+        ],
+        "ranOn": "none",
+        "ms": 2292,
+        "section": "Monthly outgoings",
+        "text": "ver.di union fee €28",
+        "rules": [
+          "R4",
+          "R8"
+        ],
+        "model": "",
+        "sentToCloud": null,
+        "facts": [],
+        "triggers": [
+          "category:TRADE_UNION->refuse",
+          "semantic:INDIRECT_SPECIAL_CATEGORY->refuse"
+        ],
+        "headers": {
+          "x-brane-action": "refuse",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON,TRADE_UNION",
+          "x-brane-redacted": "false",
+          "x-brane-refused-by": "category:TRADE_UNION->refuse",
+          "x-brane-routed-to": "refused",
+          "x-brane-semantic-matches": "INDIRECT_SPECIAL_CATEGORY"
+        }
+      },
+      {
+        "id": 4,
+        "title": "Monthly outgoings, item 4",
+        "outcome": "refuse",
+        "rule": "R8",
+        "why": "A hint at health, religion or union membership is special-category data too.",
+        "law": {
+          "DE": "BGB § 505b(2); KWG § 18a(4)",
+          "NL": "GDPR Art. 9(1)"
+        },
+        "parts": [
+          "Church tax €41"
+        ],
+        "ranOn": "none",
+        "ms": 1503,
+        "section": "Monthly outgoings",
+        "text": "Church tax €41",
+        "rules": [
+          "R8"
+        ],
+        "model": "",
+        "sentToCloud": null,
+        "facts": [],
+        "triggers": [
+          "semantic:INDIRECT_SPECIAL_CATEGORY->refuse"
+        ],
+        "headers": {
+          "x-brane-action": "refuse",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-redacted": "false",
+          "x-brane-refused-by": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
+          "x-brane-routed-to": "refused",
+          "x-brane-semantic-matches": "INDIRECT_SPECIAL_CATEGORY"
+        }
+      },
+      {
+        "id": 5,
+        "title": "Monthly outgoings, item 5",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Phone and streaming €55"
+        ],
+        "ranOn": "cloud",
+        "ms": 2929,
+        "section": "Monthly outgoings",
+        "text": "Phone and streaming €55",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Phone and streaming €55",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Phone and streaming €55 (listed under Monthly outgoings)",
+            "pieceId": 5
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "placeholder",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
+          "x-brane-routed-to": "cloud"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "key": "check",
+        "title": "Completeness check",
+        "detail": "Plain code, no model. 6 items missing",
+        "ms": 0
+      },
+      {
+        "key": "affordability",
+        "title": "Affordability arithmetic",
+        "detail": "Plain code, no model. Figures only, no rating",
+        "ms": 1
+      },
+      {
+        "key": "basis",
+        "title": "Analysis",
+        "detail": "Facts from 3 pieces; contradictions and open questions by the model",
+        "ms": 5111,
+        "outcome": "allow",
+        "ranOn": "cloud",
+        "rule": "R1",
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      }
+    ],
+    "analysis": {
+      "facts": [
+        {
+          "label": "Outgoings",
+          "value": "Rent is €980 per month. Car lease €210 (listed under Monthly outgoings). Phone and streaming €55 (listed under Monthly outgoings).",
+          "sources": [
+            "Monthly outgoings, item 1",
+            "Monthly outgoings, item 2",
+            "Monthly outgoings, item 5"
+          ]
+        }
+      ],
+      "affordability": {
+        "income": [],
+        "incomeTotal": null,
+        "outgoings": [
+          {
+            "label": "Rent",
+            "amount": 980,
+            "source": "Monthly outgoings, item 1",
+            "pieceId": 1
+          },
+          {
+            "label": "Car lease",
+            "amount": 210,
+            "source": "Monthly outgoings, item 2",
+            "pieceId": 2
+          },
+          {
+            "label": "Phone and streaming",
+            "amount": 55,
+            "source": "Monthly outgoings, item 5",
+            "pieceId": 5
+          }
+        ],
+        "outgoingsTotal": 1245,
+        "instalment": null,
+        "left": null,
+        "assumptions": [
+          "Plain arithmetic on figures in the file. No model was used and nothing is rated.",
+          "The new instalment is an estimate: the loan amount divided by the number of months, with no interest or fees. The real instalment will be higher.",
+          "Outgoings are the regular costs the file lists. Living costs that are not in the file are not included.",
+          "2 passages were withheld from the assistant and are not in these sums. Check the file itself."
+        ],
+        "lines": [
+          "Net income: not found in the passages the assistant may use.",
+          "Fixed outgoings in the file: €1,245 a month (Rent €980, Car lease €210, Phone and streaming €55).",
+          "New instalment: amount or term not found."
+        ]
+      },
+      "findings": [
+        {
+          "kind": "question",
+          "text": "Are rent, car lease, and phone and streaming the only monthly outgoings, since the file lists no utilities, food, insurance, or existing loan repayments?",
+          "sources": [
+            {
+              "pieceId": 1,
+              "label": "Monthly outgoings, item 1"
+            },
+            {
+              "pieceId": 2,
+              "label": "Monthly outgoings, item 2"
+            },
+            {
+              "pieceId": 5,
+              "label": "Monthly outgoings, item 5"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Is the €980 monthly rent the current amount?",
+          "sources": [
+            {
+              "pieceId": 1,
+              "label": "Monthly outgoings, item 1"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Is the car lease in the applicant's name, and what is its remaining term?",
+          "sources": [
+            {
+              "pieceId": 2,
+              "label": "Monthly outgoings, item 2"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Does the €55 for phone and streaming cover all subscriptions, and is it a fixed monthly amount?",
+          "sources": [
+            {
+              "pieceId": 5,
+              "label": "Monthly outgoings, item 5"
+            }
+          ]
+        }
+      ],
+      "missing": [
+        "Applicant details",
+        "Employment",
+        "Net income",
+        "Loan amount, term and purpose",
+        "Repayment account",
+        "Payment history"
+      ]
+    },
+    "basis": [
+      {
+        "label": "Outgoings",
+        "value": "Rent is €980 per month. Car lease €210 (listed under Monthly outgoings). Phone and streaming €55 (listed under Monthly outgoings)."
+      },
+      {
+        "label": "Missing",
+        "value": "Applicant details; Employment; Net income; Loan amount, term and purpose; Repayment account; Payment history"
+      }
+    ],
+    "openQuestions": [
+      "Are rent, car lease, and phone and streaming the only monthly outgoings, since the file lists no utilities, food, insurance, or existing loan repayments?",
+      "Is the €980 monthly rent the current amount?",
+      "Is the car lease in the applicant's name, and what is its remaining term?",
+      "Does the €55 for phone and streaming cover all subscriptions, and is it a fixed monthly amount?"
+    ],
+    "missing": [
+      "Applicant details",
+      "Employment",
+      "Net income",
+      "Loan amount, term and purpose",
+      "Repayment account",
+      "Payment history"
+    ],
+    "missingDocuments": [],
+    "withheld": [
+      {
+        "pieceId": 3,
+        "title": "Monthly outgoings, item 3",
+        "rule": "R4",
+        "why": "A credit check may not include special-category data."
+      },
+      {
+        "pieceId": 4,
+        "title": "Monthly outgoings, item 4",
+        "rule": "R8",
+        "why": "A hint at health, religion or union membership is special-category data too."
+      }
+    ],
+    "notUsed": "Two passages were withheld: special-category data such as health, religion or union membership (R4); an indirect hint at health or another special category (R8).",
+    "log": [
+      {
+        "time": "19:04:15",
+        "step": "request",
+        "pieceId": null,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1506
+      },
+      {
+        "time": "19:04:17",
+        "step": "piece 1",
+        "pieceId": 1,
+        "rule": "R1",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
+        "ms": 2363
+      },
+      {
+        "time": "19:04:18",
+        "step": "piece 2",
+        "pieceId": 2,
+        "rule": "R1",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
+        "ms": 3681
+      },
+      {
+        "time": "19:04:17",
+        "step": "piece 3",
+        "pieceId": 3,
+        "rule": "R4",
+        "braneAction": "refuse",
+        "routedTo": "refused",
+        "outcome": "refuse",
+        "detail": "category:TRADE_UNION->refuse | semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
+        "ms": 2292
+      },
+      {
+        "time": "19:04:18",
+        "step": "piece 4",
+        "pieceId": 4,
+        "rule": "R8",
+        "braneAction": "refuse",
+        "routedTo": "refused",
+        "outcome": "refuse",
+        "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
+        "ms": 1503
+      },
+      {
+        "time": "19:04:20",
+        "step": "piece 5",
+        "pieceId": 5,
+        "rule": "R1",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
+        "ms": 2929
+      },
+      {
+        "time": "19:04:20",
+        "step": "check",
+        "pieceId": null,
+        "rule": "-",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "done",
+        "detail": "plain code; 6 missing",
+        "ms": 0
+      },
+      {
+        "time": "19:04:20",
+        "step": "affordability",
+        "pieceId": null,
+        "rule": "R11",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "done",
+        "detail": "plain code; 0 income and 3 outgoings figures read; withheld pieces not used",
+        "ms": 1
+      },
+      {
+        "time": "19:04:25",
+        "step": "findings",
+        "pieceId": null,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 5111
+      },
+      {
+        "time": "19:04:25",
+        "step": "handover",
+        "pieceId": null,
+        "rule": "R11",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "ready_for_review",
+        "detail": "stopped for the loan officer; no decision, rating or recommendation stated",
+        "ms": null
+      }
+    ]
+  }
+}

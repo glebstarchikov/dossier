@@ -1,0 +1,52 @@
+{
+  "$comment": "Design checks for the loan-file agent. Values follow DESIGN.md: Tailwind's spacing scale, three type sizes, the motion table.",
+  "spacing": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    48,
+    56,
+    64
+  ],
+  "typeSizes": [
+    12,
+    14,
+    16
+  ],
+  "motion": {
+    "press": "100ms",
+    "fade": "150ms",
+    "mark": "180ms",
+    "rise": "220ms",
+    "move": "250ms",
+    "light": "300ms",
+    "panel": "200ms"
+  },
+  "widths": [
+    390,
+    768,
+    1440
+  ],
+  "pages": [
+    "/"
+  ],
+  "layers": [
+    {
+      "selector": "[data-slot=resizable-handle] > div",
+      "reason": "the grip sits on the divider between the two panes on purpose"
+    }
+  ]
+}

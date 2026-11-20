@@ -1,0 +1,12 @@
+Loan file: EDGE-E4
+Bank: Sparbank Neckar
+Country: DE
+Product: Consumer loan
+Amount: €12,000
+
+## Monthly outgoings
+- Rent €980
+- Car lease €210
+- ver.di union fee €28
+- Church tax €41
+- Phone and streaming €55

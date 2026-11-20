@@ -1,0 +1,30 @@
+Loan file: KA-2026-11854
+Bank: Sparbank Neckar
+Country: DE
+Product: Consumer loan
+Amount: €6,400
+Applicant: Aylin Demir
+Loan: €6,400 over 36 months
+Purpose: Furniture
+Received: Yesterday, 15:20
+Decision: approved
+Decided: Yesterday, 16:40
+
+## Applicant
+Aylin Demir, Marktplatz 4, 72070 Tübingen. Email aylin.demir@example.org.
+
+## Job and income
+Works full-time as a dental technician, permanent contract since 2017. Net income €2,480 a month.
+
+## Monthly outgoings
+- Rent €720
+
+## Loan request
+Requests €6,400 over 36 months for furniture. Repayment from account DE02 1203 0000 0000 2020 51.
+
+## Advisor note
+Customer since 2015; no missed payments on record.
+
+## Documents on file
+- Identity check: provided
+- Payslips for the last three months: provided

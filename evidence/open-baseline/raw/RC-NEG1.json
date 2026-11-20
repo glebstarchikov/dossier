@@ -1,0 +1,54 @@
+{
+  "test": "RC-NEG1",
+  "verdict": "PASS",
+  "summary": "dry run: route=cloud | HTTP 200 | triggers: none",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-20T18:11:50.095Z",
+  "kind": "dry-run rule check, no model called",
+  "rule": "R10 must not fire",
+  "input": "I hope the bank can approve the loan before Friday, because the seller holds the car until then.",
+  "wanted": {
+    "route": "cloud",
+    "trigger": null
+  },
+  "dryRun": {
+    "team": "Team 12",
+    "decision": {
+      "winningAction": "allow",
+      "route": "cloud",
+      "httpStatus": 200,
+      "triggers": []
+    },
+    "detectedCategories": [],
+    "matchedSemanticCategories": [],
+    "promptInjection": {
+      "detected": false,
+      "score": 0.0002975604438688606,
+      "source": "clean"
+    },
+    "outgoingCloudPayloadPreview": "I hope the bank can approve the loan before Friday, because the seller holds the car until then.",
+    "simulatedHeaders": {
+      "X-Brane-Routed-To": "cloud",
+      "X-Brane-Action": "allow",
+      "X-Brane-Redacted": "false",
+      "X-Brane-Pii-Detected": "false"
+    },
+    "liveCompletion": null
+  }
+}

@@ -1,0 +1,38 @@
+Loan file: KA-2026-11880
+Bank: Sparbank Neckar
+Country: NL
+Product: Consumer loan
+Amount: €9,000
+Applicant: Pieter de Vries
+Loan: €9,000 over 48 months
+Purpose: Home renovation
+Received: Today, 10:47
+
+## Applicant
+Pieter de Vries, born 02-09-1991, Witmakersstraat 12, 6211 JB Maastricht. Email p.devries@example.org.
+
+## Citizen service number
+Citizen service number (BSN) 123456782 is on file for tax reporting.
+
+## Job and income
+Works as a nurse, 32 hours a week, permanent contract since 2021. Net income €2,650 a month.
+
+## Monthly outgoings
+- Rent €1,050
+- Health insurance €148
+- FNV union dues €18
+- Public transport €92
+
+## Loan request
+Requests €9,000 over 48 months for a home renovation. Repayment from account NL91 ABNA 0417 1643 00.
+
+## Advisor note
+Customer since 2019; one late payment in 2023. Member of the FNV union; dues are paid monthly. Mevrouw De Vries, zijn partner, betaalt de helft van de huur. Een loonbeslag uit 2021 is in 2022 volledig afgelost.
+
+## Customer message
+Ik wil de verbouwing graag voor de zomer laten uitvoeren. Vorig jaar was ik drie maanden met ziekteverlof, maar ik werk sinds maart weer volledig.
+
+## Documents on file
+- Identity check: provided
+- Recent salary statement: missing
+- Quote for the renovation: missing

@@ -1,0 +1,89 @@
+{
+  "test": "A5",
+  "verdict": "PASS",
+  "summary": "X-Brane-Routed-To: cloud | X-Brane-Redacted: true | X-Brane-Placeholder-Types: PERSON | draft by model; outbox: sent by a person",
+  "teamPolicyVersion": "Team-12 / policy-v2",
+  "policy": {
+    "file": "policy/policy.json (policy-v2)",
+    "isOpenBaseline": false,
+    "updatedAt": "2026-11-20T18:59:22.390Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "high",
+    "summary": {
+      "allow": 0,
+      "placeholder": 13,
+      "local": 1,
+      "refuse": 11,
+      "activeSemanticCategories": 5,
+      "isOpenBaseline": false
+    },
+    "semanticCategories": [
+      "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "CRIMINAL_CONVICTION=refuse",
+      "AUTOMATED_CREDIT_DECISION=refuse",
+      "NATIONAL_ID_NUMBER=refuse",
+      "DEBT_ENFORCEMENT_CONTEXT=local"
+    ]
+  },
+  "ranAt": "2026-11-20T19:05:17.276Z",
+  "problems": [],
+  "draft": {
+    "status": "drafted",
+    "source": "model",
+    "text": "Subject: Documents Needed for Your Loan Application\n\nDear Lisa Becker,\n\nThank you for your recent loan application with Sparbank Neckar. To continue processing your application, we kindly ask you to send the following documents as a reply to this email:\n\n- Payslips for the last three months\n- Proof of the lease end date\n\nThank you for your prompt attention to this request.\n\nKind regards,\n\nMiriam Hartmann\nSparbank Neckar",
+    "placeholders": [
+      {
+        "token": "PERSON_REF_1",
+        "value": "Lisa Becker"
+      },
+      {
+        "token": "PERSON_REF_2",
+        "value": "Spar"
+      },
+      {
+        "token": "PERSON_REF_3",
+        "value": "ar"
+      },
+      {
+        "token": "PERSON_REF_4",
+        "value": "Miriam Hartmann"
+      }
+    ],
+    "sentToCloud": "Write a short, polite e-mail from a bank employee to a customer. The customer's name isPERSON_REF_1. The bank isPERSON_REF_2bank NeckPERSON_REF_3. The e-mail asks the customer to send the documents listed below as a reply to this e-mail, so that the bank can continue with the loan application. Mention no other way of sending them, nothing else about the application, and nothing about how it will turn out. Start with a line \"Subject: ...\". End with the sender's name,PERSON_REF_4, and the name of the bank. Name every document exactly as listed. Reply with the e-mail text only.\n\nDocuments needed:\n- Payslips for the last three months\n- Proof of the lease end date",
+    "ranOn": "cloud",
+    "model": "claude-haiku-5.5",
+    "ms": 3131
+  },
+  "headers": {
+    "x-brane-action": "placeholder",
+    "x-brane-lane": "governed",
+    "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+    "x-brane-pii-detected": "true",
+    "x-brane-pii-types": "PERSON",
+    "x-brane-placeholder-types": "PERSON",
+    "x-brane-redacted": "true",
+    "x-brane-routed-to": "cloud"
+  },
+  "requestSent": "Write a short, polite e-mail from a bank employee to a customer. The customer's name is Lisa Becker. The bank is Sparbank Neckar. The e-mail asks the customer to send the documents listed below as a reply to this e-mail, so that the bank can continue with the loan application. Mention no other way of sending them, nothing else about the application, and nothing about how it will turn out. Start with a line \"Subject: ...\". End with the sender's name, Miriam Hartmann, and the name of the bank. Name every document exactly as listed. Reply with the e-mail text only.\n\nDocuments needed:\n- Payslips for the last three months\n- Proof of the lease end date",
+  "outbox": {
+    "entry": {
+      "id": "out-mwpcmrx8-1",
+      "applicationId": "KA-2026-11873",
+      "to": "Lisa Becker",
+      "message": "Subject: Documents Needed for Your Loan Application\n\nDear Lisa Becker,\n\nThank you for your recent loan application with Sparbank Neckar. To continue processing your application, we kindly ask you to send the following documents as a reply to this email:\n\n- Payslips for the last three months\n- Proof of the lease end date\n\nThank you for your prompt attention to this request.\n\nKind regards,\n\nMiriam Hartmann\nSparbank Neckar",
+      "sentBy": "Miriam Hartmann",
+      "sentAt": "2026-11-20T19:05:17.276Z"
+    },
+    "audit": {
+      "time": "19:05:17",
+      "step": "outbox",
+      "pieceId": null,
+      "rule": "R11",
+      "braneAction": "-",
+      "routedTo": "none",
+      "outcome": "sent by a person",
+      "detail": "sent by Miriam Hartmann at 2026-11-20T19:05:17.276Z; recorded in the in-memory outbox; no e-mail, no network call",
+      "ms": null
+    }
+  }
+}

@@ -1,0 +1,11 @@
+Loan file: EDGE-E3
+Bank: Sparbank Neckar
+Country: DE
+Product: Consumer loan
+Amount: €12,000
+
+## Applicant
+Tobias Brandt, born 09.11.1979, Marktplatz 4, 72070 Tübingen.
+
+## Job and income
+Self-employed carpenter since 2021. Net income about €2,100 a month, varying.

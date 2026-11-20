@@ -1,0 +1,29 @@
+Loan file: KA-2026-11841
+Bank: Sparbank Neckar
+Country: DE
+Product: Consumer loan
+Amount: €24,000
+Applicant: Jonas Weber
+Loan: €24,000 over 72 months
+Purpose: Debt consolidation
+Received: 18 Nov, 11:05
+Decision: rejected
+Decided: 18 Nov, 14:32
+Decision reason: The income figures did not match the payslips.
+
+## Applicant
+Jonas Weber, Hauptstätter Straße 51, 70178 Stuttgart. Phone +49 170 5550123.
+
+## Job and income
+Works full-time as a sales representative, still on probation. Net income €2,900 a month.
+
+## Monthly outgoings
+- Two existing loans, €540 a month in total
+
+## Loan request
+Requests €24,000 over 72 months to consolidate two existing loans.
+
+## Documents on file
+- Identity check: provided
+- Statements for both existing loans: missing
+- Employment contract: missing

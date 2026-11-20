@@ -1,0 +1,82 @@
+{
+  "test": "A4",
+  "verdict": "PASS",
+  "summary": "X-Brane-Routed-To: local | X-Brane-Semantic-Matches: DEBT_ENFORCEMENT_CONTEXT | X-Brane-Local-Cause: semantic_category_local",
+  "teamPolicyVersion": "Team-12 / policy-v2",
+  "policy": {
+    "file": "policy/policy.json (policy-v2)",
+    "isOpenBaseline": false,
+    "updatedAt": "2026-11-20T18:59:22.390Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "high",
+    "summary": {
+      "allow": 0,
+      "placeholder": 13,
+      "local": 1,
+      "refuse": 11,
+      "activeSemanticCategories": 5,
+      "isOpenBaseline": false
+    },
+    "semanticCategories": [
+      "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "CRIMINAL_CONVICTION=refuse",
+      "AUTOMATED_CREDIT_DECISION=refuse",
+      "NATIONAL_ID_NUMBER=refuse",
+      "DEBT_ENFORCEMENT_CONTEXT=local"
+    ]
+  },
+  "ranAt": "2026-11-20T19:05:14.140Z",
+  "problems": [],
+  "answers": [
+    {
+      "status": "answered",
+      "text": "Her net income is €3,240 a month. She works full-time as a logistics planner at Neckar Logistik GmbH.",
+      "sources": [
+        {
+          "pieceId": 2,
+          "label": "Job and income"
+        }
+      ],
+      "ranOn": "local",
+      "model": "deepseek-v4.1-flash",
+      "headers": {
+        "x-brane-action": "local",
+        "x-brane-lane": "local",
+        "x-brane-local-cause": "semantic_category_local",
+        "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
+        "x-brane-pii-detected": "true",
+        "x-brane-pii-types": "PERSON,DATE_OF_BIRTH,ADDRESS,EMAIL,PHONE,ORG,IBAN",
+        "x-brane-policy-triggers": "semantic:DEBT_ENFORCEMENT_CONTEXT->local",
+        "x-brane-redacted": "false",
+        "x-brane-routed-to": "local",
+        "x-brane-semantic-matches": "DEBT_ENFORCEMENT_CONTEXT"
+      },
+      "ms": 2691
+    },
+    {
+      "status": "answered",
+      "text": "The documents not yet provided are payslips for the last three months and proof of the lease end date.",
+      "sources": [
+        {
+          "pieceId": null,
+          "label": "Missing documents"
+        }
+      ],
+      "ranOn": "local",
+      "model": "deepseek-v4.1-flash",
+      "headers": {
+        "x-brane-action": "local",
+        "x-brane-lane": "local",
+        "x-brane-local-cause": "semantic_category_local",
+        "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
+        "x-brane-pii-detected": "true",
+        "x-brane-pii-types": "PERSON,DATE_OF_BIRTH,ADDRESS,EMAIL,PHONE,ORG,IBAN",
+        "x-brane-policy-triggers": "semantic:DEBT_ENFORCEMENT_CONTEXT->local",
+        "x-brane-redacted": "false",
+        "x-brane-routed-to": "local",
+        "x-brane-semantic-matches": "DEBT_ENFORCEMENT_CONTEXT"
+      },
+      "ms": 2929
+    }
+  ]
+}

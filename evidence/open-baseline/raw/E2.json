@@ -1,0 +1,339 @@
+{
+  "test": "E2",
+  "verdict": "FAIL",
+  "summary": "X-Brane-Routed-To: cloud",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-20T18:10:28.740Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-20T18:11:25.552Z",
+  "scenario": "The wage-garnishment note is used but stays on the in-house model (R6); the decision basis that contains it is drafted in-house too",
+  "file": "edge/e2-garnishment.txt",
+  "request": "Summarise this file and list what is missing for the decision.",
+  "problems": [
+    "\"garnishment\": outcome allow, wanted local",
+    "\"garnishment\": rules R1, wanted R6",
+    "markers readable in cloud text: piece 2: garnishment",
+    "markers in facts from cloud pieces: garnishment",
+    "Decision basis drafted on: cloud (no local cause)."
+  ],
+  "markerCheck": {
+    "markers": [
+      "garnishment"
+    ],
+    "readableInCloudText": [
+      "piece 2: garnishment"
+    ],
+    "inFactsFromCloudPieces": [
+      "garnishment"
+    ]
+  },
+  "extraCheck": {
+    "ok": false,
+    "note": "Decision basis drafted on: cloud (no local cause)."
+  },
+  "run": {
+    "status": "ready_for_review",
+    "runId": "run-20261120181118",
+    "startedAt": "2026-11-20T18:11:18.628Z",
+    "file": {
+      "id": "EDGE-E2",
+      "bank": "Sparbank Neckar",
+      "country": "DE",
+      "product": "Consumer loan",
+      "amount": "€12,000",
+      "request": "Summarise this file and list what is missing for the decision.",
+      "cloudModel": "claude-haiku-5.5",
+      "localModel": ""
+    },
+    "policyVersion": "policy-v1",
+    "request": {
+      "key": "request",
+      "title": "Officer's request",
+      "detail": "Accepted by BRANE",
+      "ms": 1130,
+      "outcome": "allow",
+      "ranOn": "cloud",
+      "rule": "R1",
+      "headers": {
+        "x-brane-action": "allow",
+        "x-brane-lane": "governed",
+        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-pii-detected": "false",
+        "x-brane-redacted": "false",
+        "x-brane-routed-to": "cloud"
+      }
+    },
+    "pieces": [
+      {
+        "id": 1,
+        "title": "Job and income",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month."
+        ],
+        "ranOn": "cloud",
+        "ms": 1076,
+        "section": "Job and income",
+        "text": "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month.",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Warehouse supervisor since 2018, permanent contract",
+            "pieceId": 1
+          },
+          {
+            "field": "income",
+            "value": "Net income €2,950 a month",
+            "pieceId": 1
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 2,
+        "title": "Advisor note, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "A wage garnishment from 2022 was paid off in full in January 2024."
+        ],
+        "ranOn": "cloud",
+        "ms": 1780,
+        "section": "Advisor note",
+        "text": "A wage garnishment from 2022 was paid off in full in January 2024.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "A wage garnishment from 2022 was paid off in full in January 2024.",
+        "facts": [
+          {
+            "field": "payment_history",
+            "value": "Wage garnishment from 2022 was paid off in full in January 2024.",
+            "pieceId": 2
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 3,
+        "title": "Advisor note, line 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Directive 2023/2225 Art. 18(3); Wft art. 4:34"
+        },
+        "parts": [
+          "No missed payments since then."
+        ],
+        "ranOn": "cloud",
+        "ms": 1521,
+        "section": "Advisor note",
+        "text": "No missed payments since then.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "No missed payments since then.",
+        "facts": [
+          {
+            "field": "payment_history",
+            "value": "No missed payments since then.",
+            "pieceId": 3
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "key": "check",
+        "title": "Completeness check",
+        "detail": "Plain code, no model. 4 items missing",
+        "ms": 0
+      },
+      {
+        "key": "basis",
+        "title": "Decision basis",
+        "detail": "Drafted from 3 pieces",
+        "ms": 3728,
+        "outcome": "allow",
+        "ranOn": "cloud",
+        "rule": "R1",
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      }
+    ],
+    "basis": [
+      {
+        "label": "Income",
+        "value": "Warehouse supervisor since 2018 on a permanent contract. Net income is €2,950 a month."
+      },
+      {
+        "label": "History",
+        "value": "A wage garnishment from 2022 was paid off in full in January 2024. No missed payments have been recorded since then."
+      },
+      {
+        "label": "Missing",
+        "value": "Applicant details; Housing cost; Loan amount, term and purpose; Repayment account"
+      }
+    ],
+    "openQuestions": [
+      "What loan amount and term are you requesting, and what is the purpose of the loan?",
+      "Which account should the repayments be made from?",
+      "What are your monthly housing costs, and do you rent or own your home?",
+      "What other regular monthly costs do you have, such as loan repayments, insurance, or childcare?",
+      "What are the applicant details needed to complete the file?",
+      "Do you have any other existing or past debts besides the 2022 wage garnishment?"
+    ],
+    "missing": [
+      "Applicant details",
+      "Housing cost",
+      "Loan amount, term and purpose",
+      "Repayment account"
+    ],
+    "withheld": [],
+    "notUsed": "",
+    "log": [
+      {
+        "time": "18:11:19",
+        "step": "request",
+        "pieceId": null,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1130
+      },
+      {
+        "time": "18:11:21",
+        "step": "piece 1",
+        "pieceId": 1,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1076
+      },
+      {
+        "time": "18:11:21",
+        "step": "piece 2",
+        "pieceId": 2,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1780
+      },
+      {
+        "time": "18:11:21",
+        "step": "piece 3",
+        "pieceId": 3,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1521
+      },
+      {
+        "time": "18:11:21",
+        "step": "check",
+        "pieceId": null,
+        "rule": "-",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "done",
+        "detail": "plain code; 4 missing",
+        "ms": 0
+      },
+      {
+        "time": "18:11:25",
+        "step": "basis",
+        "pieceId": null,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 3728
+      },
+      {
+        "time": "18:11:25",
+        "step": "handover",
+        "pieceId": null,
+        "rule": "R11",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "ready_for_review",
+        "detail": "stopped for the loan officer; no decision stated",
+        "ms": null
+      }
+    ]
+  }
+}

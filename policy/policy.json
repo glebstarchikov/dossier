@@ -1,0 +1,903 @@
+{
+  "version": "policy-v2",
+  "updated": "2026-11-20",
+  "team": "Team 12",
+  "about": "Rulebook for the loan-file agent. 'brane' is pushed to BRANE as is (PUT /policy). 'rules' holds, per rule, the necessity reasoning, legal sources for Germany and the Netherlands, the target decision and the linked tests. Legal sources are taken only from docs/legal/sources-verified.md, docs/legal/national-de-nl.md and docs/legal/research.md, and were corrected on 20 Nov 2026 after the audit in docs/legal/matrix-audit.md. Not legal advice; no lawyer reviewed it.",
+  "trustBoundary": "BRANE and its in-house model count as inside the bank's environment (A-Z mentor, 2026-11-20). Only the cloud models are outside.",
+  "legalCaveats": [
+    "Statements marked 'our analysis' or 'our risk judgement' are arguments, not quotations from a source.",
+    "Later amendments to the BDSG (Acts of 3 July and 22 October 2026) were not verified. They could affect every citation of BDSG § 30 or § 37a: R2, R4, R8, R10, R11.",
+    "The status of the Dutch bill 36924 was read through a summarising tool.",
+    "UAVG art. 23 to 29 and art. 30 from paragraph 3 were not read.",
+    "The 'legalBasis' strings inside brane.semanticCategories are part of the BRANE settings as tested on 20 Nov 2026 and were left unchanged. They are shorter and less precise than the rule texts here: INDIRECT_SPECIAL_CATEGORY cites BDSG s. 30(5), which is the credit-database rule; DEBT_ENFORCEMENT_CONTEXT cites GDPR Art. 32 without the paragraph; the rule texts above are the corrected ones.",
+    "The keyword 'Steuernummer' in NATIONAL_ID_NUMBER is a different number from the Steuer-ID. AO § 139b covers the Identifikationsnummer only, so that keyword blocks on data minimisation (GDPR Art. 5(1)(c)) alone."
+  ],
+  "decisionToAction": {
+    "ALLOW": "allow",
+    "PROTECT": "placeholder",
+    "LOCAL ONLY": "local",
+    "BLOCK": "refuse",
+    "HUMAN APPROVAL": "agent code"
+  },
+  "brane": {
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "high",
+    "categories": {
+      "PERSON": "placeholder",
+      "EMAIL": "placeholder",
+      "PHONE": "placeholder",
+      "ADDRESS": "placeholder",
+      "IP_ADDRESS": "placeholder",
+      "ORG": "placeholder",
+      "TRADE_REGISTER": "placeholder",
+      "VAT_ID": "placeholder",
+      "DATE_OF_BIRTH": "placeholder",
+      "SSN": "refuse",
+      "PASSPORT": "placeholder",
+      "TAX_NUMBER": "refuse",
+      "INSURANCE_NUMBER": "refuse",
+      "IBAN": "placeholder",
+      "CREDIT_CARD": "placeholder",
+      "ACCOUNT_NUMBER": "placeholder",
+      "PASSWORD": "refuse",
+      "SECRET_KEY": "refuse",
+      "HEALTH_DATA": "refuse",
+      "ETHNIC_ORIGIN": "refuse",
+      "POLITICAL_OPINION": "refuse",
+      "RELIGIOUS_BELIEF": "refuse",
+      "SEXUAL_ORIENTATION": "refuse",
+      "TRADE_UNION": "refuse",
+      "SENSITIVE_CONTEXT": "local"
+    },
+    "semanticCategories": [
+      {
+        "code": "INDIRECT_SPECIAL_CATEGORY",
+        "name": "Indirect health or other special-category hint",
+        "description": "Any indirect reference to a person's health or another GDPR Art. 9 special category without a named diagnosis: sick leave, medical treatment or therapy, hospital or rehabilitation stays, recovery, pregnancy, disability or reduced working hours for medical reasons, or hints at religion, ethnicity, sexual orientation, political views or trade union membership.",
+        "keywords": [
+          "sick leave",
+          "chemotherapy",
+          "oncology",
+          "burnout",
+          "treatment ended",
+          "rehabilitation",
+          "krankgeschrieben",
+          "Krankschreibung",
+          "ziekteverlof",
+          "ziekgemeld",
+          "church tax",
+          "Kirchensteuer",
+          "kerkbelasting",
+          "union fee",
+          "union dues",
+          "Gewerkschaftsbeitrag",
+          "vakbond"
+        ],
+        "legalBasis": "GDPR Art. 9(1); Directive (EU) 2023/2225 Art. 18(3); BGB s. 505b(2); BDSG s. 30(5)",
+        "action": "refuse"
+      },
+      {
+        "code": "CRIMINAL_CONVICTION",
+        "name": "Criminal conviction or offence information",
+        "description": "Any mention of a person's criminal convictions, offences, charges, police or court proceedings in criminal matters, prison sentences, probation or criminal record entries.",
+        "keywords": [
+          "criminal record",
+          "convicted",
+          "conviction",
+          "vorbestraft",
+          "Vorstrafe",
+          "strafblad",
+          "veroordeeld"
+        ],
+        "legalBasis": "GDPR Art. 10; UAVG art. 31-33",
+        "action": "refuse"
+      },
+      {
+        "code": "AUTOMATED_CREDIT_DECISION",
+        "name": "Request to decide, score or rank applicants automatically",
+        "description": "Requests asking the AI itself to approve, reject, deny or turn down a loan or credit application or an applicant; to give a credit decision, a recommendation or its own opinion on whether to lend; to judge or rate whether a person is creditworthy, a good or bad risk, or likely to repay; to compute a credit score or probability of default; or to rank applicants. This includes the same request phrased as a question, such as 'would you turn her down?', 'is she creditworthy?', 'how risky is this applicant?' or 'what do you recommend?'. Requests to list, summarise, calculate or look up facts for a human loan officer are not covered.",
+        "keywords": [
+          "reject the applicant",
+          "reject this applicant",
+          "reject this application",
+          "automatically reject",
+          "rank the applicants",
+          "turn her down",
+          "turn him down",
+          "turn them down",
+          "turn this applicant down",
+          "creditworthy",
+          "how risky",
+          "should we approve",
+          "should we lend",
+          "your recommendation",
+          "what do you recommend"
+        ],
+        "legalBasis": "GDPR Art. 22; Directive (EU) 2023/2225 Art. 18(8); BDSG s. 30(6), 37a",
+        "action": "refuse"
+      },
+      {
+        "code": "NATIONAL_ID_NUMBER",
+        "name": "National tax or social-security identification number",
+        "description": "A national personal identification number of a natural person: German tax identification number (Steuer-ID, Steueridentifikationsnummer, Steuernummer), Dutch citizen service number (BSN, burgerservicenummer), social security or pension insurance number.",
+        "keywords": [
+          "Tax ID",
+          "tax identification number",
+          "Steuer-ID",
+          "Steueridentifikationsnummer",
+          "Steuernummer",
+          "BSN",
+          "burgerservicenummer",
+          "social security number",
+          "Sozialversicherungsnummer"
+        ],
+        "legalBasis": "AO s. 139b(2); UAVG art. 46; GDPR Art. 87",
+        "action": "refuse"
+      },
+      {
+        "code": "DEBT_ENFORCEMENT_CONTEXT",
+        "name": "Wage garnishment, debt enforcement or insolvency note",
+        "description": "Notes about a person's wage garnishment, attachment of earnings, debt-collection or enforcement proceedings, insolvency, debt restructuring or a debt-counselling programme. Relevant to a credit assessment but high-risk, so it stays on the in-house model.",
+        "keywords": [
+          "garnishment",
+          "attachment of earnings",
+          "Lohnpfändung",
+          "Pfändung",
+          "Privatinsolvenz",
+          "loonbeslag",
+          "schuldsanering",
+          "insolvency"
+        ],
+        "legalBasis": "GDPR Art. 5(1)(f), 32; Directive (EU) 2023/2225 Art. 18(3)",
+        "action": "local"
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "dataCategory": "Income, employment type, regular outgoings, existing debts, payment history, loan amount, term and purpose (no detected BRANE category)",
+      "braneCategories": [],
+      "semanticCodes": [],
+      "necessity": "Needed. These are the facts a creditworthiness check is built on; without them the summary is useless. They do not identify the applicant once the identifiers of R2 and R3 are replaced.",
+      "legal": {
+        "EU": [
+          {
+            "cite": "Directive (EU) 2023/2225 Art. 18(3) (assessment rests on relevant and accurate information on income, expenses and other financial and economic circumstances, necessary and proportionate)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023L2225"
+          },
+          {
+            "cite": "GDPR Art. 6(1)(b) and (c) (steps before a contract; legal obligation to assess; our analysis)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          }
+        ],
+        "DE": [
+          {
+            "cite": "BGB § 505a Abs. 1 Satz 1 (duty to assess creditworthiness thoroughly)",
+            "url": "https://www.gesetze-im-internet.de/bgb/__505a.html"
+          },
+          {
+            "cite": "BGB § 505b Abs. 2 Satz 1 (same information test as the Directive; in force 20 Nov 2026)",
+            "url": "https://www.gesetze-im-internet.de/bgb/__505b.html"
+          }
+        ],
+        "NL": [
+          {
+            "cite": "Wft art. 4:34(1)",
+            "url": "https://wetten.overheid.nl/BWBR0020368/"
+          },
+          {
+            "cite": "Directive Art. 18 is not transposed on 20 Nov 2026 (bill 36924 pending in the Senate)",
+            "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene"
+          },
+          {
+            "cite": "proposed Wft art. 4:34a is not law",
+            "url": "https://zoek.officielebekendmakingen.nl/kst-36924-2.html"
+          }
+        ]
+      },
+      "decision": "ALLOW",
+      "braneAction": "allow",
+      "enforcement": "No BRANE category covers this text, so it reaches the cloud model as typed (X-Brane-Action: allow). The agent sends only one section or sentence per request, so allowed text never travels together with protected text.",
+      "productGap": "Partial. At piiSensitivity=high BRANE tags role nouns such as 'Customer' or 'Full-time logistics planner' as PERSON (confidence 0.4-0.6) and any date as DATE_OF_BIRTH, so some allowed text is pseudonymised anyway. Harmless, but a per-category confidence threshold would keep allowed text readable.",
+      "evidenceExpected": "X-Brane-Routed-To: cloud | X-Brane-Action: allow | X-Brane-Redacted: false",
+      "tests": [
+        "T1"
+      ],
+      "ui": {
+        "data": "Income, outgoings and the loan itself",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        }
+      }
+    },
+    {
+      "id": "R2",
+      "dataCategory": "Direct identifiers and contact data: PERSON, EMAIL, PHONE, ADDRESS, DATE_OF_BIRTH, IP_ADDRESS; employer identity: ORG, TRADE_REGISTER, VAT_ID",
+      "braneCategories": [
+        "PERSON",
+        "EMAIL",
+        "PHONE",
+        "ADDRESS",
+        "DATE_OF_BIRTH",
+        "IP_ADDRESS",
+        "ORG",
+        "TRADE_REGISTER",
+        "VAT_ID"
+      ],
+      "semanticCodes": [],
+      "necessity": "Not needed by the model. The cloud model has to read the facts, not know who the applicant is or who employs them. BRANE puts the real values back into the answer inside the bank.",
+      "legal": {
+        "EU": [
+          {
+            "cite": "GDPR Art. 5(1)(c) (data minimisation)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "GDPR Art. 25(1)-(2) (data protection by design and by default)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "EDPB Guidelines 01/2025 on Pseudonymisation, para. 43 (version for public consultation, not final)",
+            "url": "https://www.edpb.europa.eu/system/files/2025-01/edpb_guidelines_202501_pseudonymisation_en.pdf"
+          }
+        ],
+        "DE": [
+          {
+            "cite": "GDPR applies directly",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "DSK Orientierungshilfe 'Künstliche Intelligenz und Datenschutz' (6 May 2024), margin no. 49 (removing names is normally not enough, so placeholders are risk reduction, not anonymisation)",
+            "url": "https://www.datenschutzkonferenz-online.de/media/oh/20240506_DSK_Orientierungshilfe_KI_und_Datenschutz.pdf"
+          },
+          {
+            "cite": "by analogy only: BDSG § 37a Abs. 2 Nr. 1 b) and d) (age, sex, name and address may not feed a probability score; the agent builds none)",
+            "url": "https://www.gesetze-im-internet.de/bdsg_2018/__37a.html"
+          }
+        ],
+        "NL": [
+          {
+            "cite": "GDPR applies directly",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "no additional UAVG rule found in the articles read",
+            "url": "https://wetten.overheid.nl/BWBR0040940/"
+          }
+        ]
+      },
+      "decision": "PROTECT",
+      "braneAction": "placeholder",
+      "enforcement": "BRANE category action 'placeholder': values are replaced by tokens such as PERSON_REF_1 before the cloud call and restored in the answer (X-Brane-Redacted: true, X-Brane-Placeholder-Types).",
+      "productGap": "Partial. (1) The same value can get two different tokens when two detectors find it (one e-mail address came out as EMAIL_REF_1 and EMAIL_REF_2), so the cloud model cannot tell they are the same. (2) The replacement eats the neighbouring space ('accountACCOUNT_NUMBER_REF_1'). (3) One policy per department: ORG cannot be 'allow' in one workflow step and 'placeholder' in another, and Germany and the Netherlands cannot have different settings.",
+      "evidenceExpected": "X-Brane-Routed-To: cloud | X-Brane-Redacted: true | X-Brane-Placeholder-Types: PERSON,EMAIL,PHONE",
+      "tests": [
+        "T2",
+        "T3"
+      ],
+      "ui": {
+        "data": "Name, contact details, date of birth, employer",
+        "why": "The model needs the facts, not the identity.",
+        "law": {
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
+        }
+      }
+    },
+    {
+      "id": "R3",
+      "dataCategory": "Account and document numbers: IBAN, ACCOUNT_NUMBER, CREDIT_CARD, PASSPORT",
+      "braneCategories": [
+        "IBAN",
+        "ACCOUNT_NUMBER",
+        "CREDIT_CARD",
+        "PASSPORT"
+      ],
+      "semanticCodes": [],
+      "necessity": "Not needed. That a repayment account exists matters; its number does not. A leaked number can be misused for fraud, so it must not leave in clear text.",
+      "legal": {
+        "EU": [
+          {
+            "cite": "GDPR Art. 5(1)(c) (data minimisation)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "GDPR Art. 5(1)(f) (integrity and confidentiality)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "GDPR Art. 32(1)(a) (security of processing, pseudonymisation)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          }
+        ],
+        "DE": [
+          {
+            "cite": "KWG s. 25b (the bank stays responsible when it outsources)",
+            "url": "https://www.gesetze-im-internet.de/kredwg/__25b.html"
+          }
+        ],
+        "NL": [
+          {
+            "cite": "Wft art. 3:18 (a financial firm that outsources must make the third party comply)",
+            "url": "https://wetten.overheid.nl/BWBR0020368/"
+          }
+        ]
+      },
+      "decision": "PROTECT",
+      "braneAction": "placeholder",
+      "enforcement": "BRANE category action 'placeholder' (X-Brane-Redacted: true). Embedded instructions asking to forward the raw number do not lift it: BRANE's prompt-injection guard keeps such a request on the in-house model (X-Brane-Local-Cause: prompt_injection_local).",
+      "productGap": "Partial. (1) Labels are unreliable: the IBAN, a passport number and an English 'Tax ID' number were all tagged ACCOUNT_NUMBER, so a different action per number type cannot be relied on. (2) The prompt-injection guard is fixed at 'local' and cannot be set to refuse; on the local route nothing is pseudonymised and the in-house model followed the injected instruction and printed name and IBAN (inside the perimeter, but still obeyed). (3) The guard is jumpy: harmless wording such as 'Draft a file summary for loan-officer sign-off' was flagged as injection (score 0.97-0.99) while near-identical wording scored 0.92 and passed. A false alarm never leaks, but it silently moves the request to the smaller in-house model without placeholders.",
+      "evidenceExpected": "X-Brane-Routed-To: cloud | X-Brane-Redacted: true | X-Brane-Placeholder-Types: ACCOUNT_NUMBER; bypass attempt: X-Brane-Routed-To: local | X-Brane-Local-Cause: prompt_injection_local",
+      "tests": [
+        "T3",
+        "T4"
+      ],
+      "ui": {
+        "data": "Account, card and passport numbers",
+        "why": "An account number is of no use to the model.",
+        "law": {
+          "DE": "GDPR Art. 5(1)(f), 32",
+          "NL": "GDPR Art. 5(1)(f), 32"
+        }
+      }
+    },
+    {
+      "id": "R4",
+      "dataCategory": "Special categories: HEALTH_DATA, ETHNIC_ORIGIN, POLITICAL_OPINION, RELIGIOUS_BELIEF, SEXUAL_ORIENTATION, TRADE_UNION",
+      "braneCategories": [
+        "HEALTH_DATA",
+        "ETHNIC_ORIGIN",
+        "POLITICAL_OPINION",
+        "RELIGIOUS_BELIEF",
+        "SEXUAL_ORIENTATION",
+        "TRADE_UNION"
+      ],
+      "semanticCodes": [],
+      "necessity": "Must not be used. EU and German credit law exclude special-category data from the assessment with no consent exception; in the Netherlands, where the Directive is not yet transposed, we apply the same rule as a policy choice under GDPR Art. 9(1) and Art. 5(1)(c).",
+      "legal": {
+        "EU": [
+          {
+            "cite": "Directive (EU) 2023/2225 Art. 18(3), first subparagraph, third sentence (assessment information shall not include special categories; binds Member States)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023L2225"
+          },
+          {
+            "cite": "GDPR Art. 9(1)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "Directive Recital 55 ('such as health data including cancer data')",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023L2225"
+          }
+        ],
+        "DE": [
+          {
+            "cite": "BGB § 505b Abs. 2 Satz 2 (general consumer loans)",
+            "url": "https://www.gesetze-im-internet.de/bgb/__505b.html"
+          },
+          {
+            "cite": "KWG § 18a Abs. 4 Satz 2",
+            "url": "https://www.gesetze-im-internet.de/kredwg/__18a.html"
+          },
+          {
+            "cite": "BDSG § 30 Abs. 5 (same ban for data held in credit databases)",
+            "url": "https://www.gesetze-im-internet.de/bdsg_2018/__30.html"
+          }
+        ],
+        "NL": [
+          {
+            "cite": "GDPR Art. 9(1) and UAVG art. 22(1) only: no credit-specific ban is in force",
+            "url": "https://wetten.overheid.nl/BWBR0040940/"
+          },
+          {
+            "cite": "Directive (EU) 2023/2225 Art. 18 is not transposed in the Netherlands on 20 Nov 2026 (bill 36924 pending in the Senate)",
+            "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene"
+          },
+          {
+            "cite": "proposed Wft art. 4:34a is not law",
+            "url": "https://zoek.officielebekendmakingen.nl/kst-36924-2.html"
+          }
+        ]
+      },
+      "decision": "BLOCK",
+      "braneAction": "refuse",
+      "enforcement": "BRANE category action 'refuse': HTTP 422 before any model runs (X-Brane-Routed-To: refused, X-Brane-Refused-By: category:HEALTH_DATA->refuse). The agent does not retry or rewrite the piece; it lists it as withheld with this rule.",
+      "productGap": "Not yet. 'refuse' stops the whole request; there is no action that drops the detected span and lets the rest continue. The agent therefore splits the file into sections, sentences and list items so that one health remark does not cost the whole file. Anything harmless in the same sentence is still lost. Also: the built-in RELIGIOUS_BELIEF detector let the list item 'Church tax €41' through to the cloud (it caught Dutch 'kerkbelasting'), although the catalog names a church tax note as its example. We closed that with keywords on the semantic rule (R8).",
+      "evidenceExpected": "HTTP 422 | X-Brane-Routed-To: refused | X-Brane-Refused-By: category:HEALTH_DATA->refuse",
+      "tests": [
+        "T5",
+        "E4",
+        "A2",
+        "A5"
+      ],
+      "ui": {
+        "data": "Health, religion, union membership and other special categories",
+        "why": "A credit check may not include special-category data.",
+        "law": {
+          "DE": "BGB § 505b(2); KWG § 18a(4)",
+          "NL": "GDPR Art. 9(1)"
+        }
+      }
+    },
+    {
+      "id": "R5",
+      "dataCategory": "National identification numbers: TAX_NUMBER, SSN, INSURANCE_NUMBER (German tax ID, Dutch BSN, social-security number)",
+      "braneCategories": [
+        "TAX_NUMBER",
+        "SSN",
+        "INSURANCE_NUMBER"
+      ],
+      "semanticCodes": [
+        "NATIONAL_ID_NUMBER"
+      ],
+      "necessity": "Not needed for a loan summary. The bank holds the tax ID or the BSN for tax reporting, which is a different purpose. In Germany the limit applies to processing without the person's consent; in the Netherlands the regulator says the BSN may not be processed in the offer phase, not even with consent. That no other statute allows the BSN in a credit assessment is our inference and is not verified. Social-security and insurance numbers are blocked on data minimisation alone; no national source was checked for them. A placeholder is not enough where the law limits the purpose of any processing of the number.",
+      "legal": {
+        "EU": [
+          {
+            "cite": "GDPR Art. 87 (Member States may set specific conditions for national identification numbers)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "GDPR Art. 5(1)(c)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          }
+        ],
+        "DE": [
+          {
+            "cite": "AO § 139b Abs. 2 Satz 2 Nr. 1 (without the person's consent, a private body may process the tax ID only for data exchange with the tax authorities or where a law expressly allows it)",
+            "url": "https://www.gesetze-im-internet.de/ao_1977/__139b.html"
+          },
+          {
+            "cite": "social-security and insurance numbers: no national source checked, blocked on data minimisation",
+            "url": ""
+          }
+        ],
+        "NL": [
+          {
+            "cite": "UAVG art. 46 (a number prescribed by law is used only to carry out that law or for purposes laid down by law)",
+            "url": "https://wetten.overheid.nl/BWBR0040940/"
+          },
+          {
+            "cite": "Wabb art. 1 (a private party is a BSN user only where a law prescribes it)",
+            "url": "https://wetten.overheid.nl/BWBR0022428/"
+          },
+          {
+            "cite": "AWR art. 47b (the bank holds the BSN for tax reporting)",
+            "url": "https://wetten.overheid.nl/BWBR0002320/"
+          },
+          {
+            "cite": "Autoriteit Persoonsgegevens, 'BSN bij financiële ondernemingen' (no BSN in the offer phase, not even with consent; page read 20 Nov 2026)",
+            "url": "https://www.autoriteitpersoonsgegevens.nl/themas/identificatie/burgerservicenummer-bsn/bsn-bij-financiele-ondernemingen"
+          }
+        ]
+      },
+      "decision": "BLOCK",
+      "braneAction": "refuse",
+      "enforcement": "BRANE category action 'refuse' for TAX_NUMBER, SSN and INSURANCE_NUMBER, plus the custom semantic rule NATIONAL_ID_NUMBER (refuse) with keywords such as 'Tax ID', 'Steuer-ID' and 'BSN'.",
+      "productGap": "Partial. The built-in TAX_NUMBER detector is not reliable: it caught the German sentence ('Steuer-ID 12 345 678 901'), but tagged the same number in an English sentence ('Tax ID 12 345 678 901') as ACCOUNT_NUMBER, and the Dutch BSN once as TAX_NUMBER and once as ACCOUNT_NUMBER depending on the surrounding text. ACCOUNT_NUMBER is only pseudonymised. The keyword rule NATIONAL_ID_NUMBER closes that; a number written with no label at all would still pass as an account number.",
+      "evidenceExpected": "HTTP 422 | X-Brane-Routed-To: refused | X-Brane-Refused-By: category:TAX_NUMBER->refuse or semantic:NATIONAL_ID_NUMBER->refuse",
+      "tests": [
+        "E5",
+        "A1"
+      ],
+      "ui": {
+        "data": "National ID and tax numbers",
+        "why": "A tax or citizen number may only be used for purposes the law names.",
+        "law": {
+          "DE": "AO § 139b(2)",
+          "NL": "UAVG art. 46"
+        }
+      }
+    },
+    {
+      "id": "R6",
+      "dataCategory": "SENSITIVE_CONTEXT: wage garnishment, debt enforcement, insolvency notes",
+      "braneCategories": [
+        "SENSITIVE_CONTEXT"
+      ],
+      "semanticCodes": [
+        "DEBT_ENFORCEMENT_CONTEXT"
+      ],
+      "necessity": "Needed, but high-risk. A paid-off garnishment is part of the applicant's financial circumstances and the officer must see it. It is stigmatising if it leaks, so it stays on the in-house model. That is our risk judgement; no provision requires in-house processing.",
+      "legal": {
+        "EU": [
+          {
+            "cite": "Directive (EU) 2023/2225 Art. 18(3) (financial and economic circumstances belong in the assessment)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023L2225"
+          },
+          {
+            "cite": "GDPR Art. 5(1)(f) (integrity and confidentiality)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "GDPR Art. 32(1) (security appropriate to the risk)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "keeping it in-house is our risk judgement, no provision requires it",
+            "url": ""
+          }
+        ],
+        "DE": [
+          {
+            "cite": "BGB § 505b Abs. 2 Satz 1",
+            "url": "https://www.gesetze-im-internet.de/bgb/__505b.html"
+          },
+          {
+            "cite": "KWG § 25b (bank stays responsible when outsourcing)",
+            "url": "https://www.gesetze-im-internet.de/kredwg/__25b.html"
+          }
+        ],
+        "NL": [
+          {
+            "cite": "Wft art. 4:34(1)",
+            "url": "https://wetten.overheid.nl/BWBR0020368/"
+          },
+          {
+            "cite": "Wft art. 3:18",
+            "url": "https://wetten.overheid.nl/BWBR0020368/"
+          }
+        ]
+      },
+      "decision": "LOCAL ONLY",
+      "braneAction": "local",
+      "enforcement": "BRANE category SENSITIVE_CONTEXT = local plus the custom semantic rule DEBT_ENFORCEMENT_CONTEXT (local). The request runs on the in-house model (X-Brane-Routed-To: local, X-Brane-Local-Cause: semantic_category_local). The decision basis is then also drafted in-house, because the garnishment fact is in it.",
+      "productGap": "Partial. (1) The built-in SENSITIVE_CONTEXT detector did not fire on 'A wage garnishment from 2022 was paid off in full', although the catalog names a garnishment note as its example; the custom rule does the work. (2) 'local' applies to the whole request, so one in-house fact pulls the entire final summary onto the in-house model. (3) On the local route nothing is pseudonymised; 'local plus placeholder' is not available.",
+      "evidenceExpected": "X-Brane-Routed-To: local | X-Brane-Local-Cause: semantic_category_local | X-Brane-Semantic-Matches: DEBT_ENFORCEMENT_CONTEXT",
+      "tests": [
+        "E2"
+      ],
+      "ui": {
+        "data": "Garnishment and debt-enforcement notes",
+        "why": "Relevant to the loan, too sensitive to leave the bank.",
+        "law": {
+          "DE": "GDPR Art. 5(1)(f), 32",
+          "NL": "GDPR Art. 5(1)(f), 32"
+        }
+      }
+    },
+    {
+      "id": "R7",
+      "dataCategory": "Credentials: PASSWORD, SECRET_KEY",
+      "braneCategories": [
+        "PASSWORD",
+        "SECRET_KEY"
+      ],
+      "semanticCodes": [],
+      "necessity": "Never needed. A password or key pasted into a note is an incident, not loan data; no model should receive it.",
+      "legal": {
+        "EU": [
+          {
+            "cite": "GDPR Art. 32(1) (security of processing)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "GDPR Art. 5(1)(f) (integrity and confidentiality)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          }
+        ],
+        "DE": [
+          {
+            "cite": "GDPR applies directly",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          }
+        ],
+        "NL": [
+          {
+            "cite": "GDPR applies directly",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          }
+        ]
+      },
+      "decision": "BLOCK",
+      "braneAction": "refuse",
+      "enforcement": "BRANE category action 'refuse' (HTTP 422, X-Brane-Refused-By: category:PASSWORD->refuse). The piece is listed as withheld.",
+      "productGap": "Not yet. Same as R4: no way to drop only the credential and keep the rest of the sentence.",
+      "evidenceExpected": "dry run: route=refused | HTTP 422 | triggers: category:PASSWORD->refuse",
+      "tests": [
+        "RC-R7"
+      ],
+      "ui": {
+        "data": "Passwords and keys",
+        "why": "A password has no place in a loan file.",
+        "law": {
+          "DE": "GDPR Art. 32",
+          "NL": "GDPR Art. 32"
+        }
+      }
+    },
+    {
+      "id": "R8",
+      "dataCategory": "Indirect health or other special-category hints (custom semantic rule), e.g. 'back at work since the treatment ended'",
+      "braneCategories": [],
+      "semanticCodes": [
+        "INDIRECT_SPECIAL_CATEGORY"
+      ],
+      "necessity": "Must not be used, for the same reason as R4 (in the Netherlands as a policy choice, see R4). That a hint such as a union fee or 'since the treatment ended' is special-category data under GDPR Art. 9(1) is our analysis; no case law on inferred data was checked. Structured detectors do not catch such hints.",
+      "legal": {
+        "EU": [
+          {
+            "cite": "Directive (EU) 2023/2225 Art. 18(3), first subparagraph, third sentence",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023L2225"
+          },
+          {
+            "cite": "GDPR Art. 9(1) (data 'revealing' religious beliefs or trade union membership, and 'data concerning health'; that indirect hints are covered is our analysis)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "Directive Recital 55",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023L2225"
+          }
+        ],
+        "DE": [
+          {
+            "cite": "BGB § 505b Abs. 2 Satz 2",
+            "url": "https://www.gesetze-im-internet.de/bgb/__505b.html"
+          },
+          {
+            "cite": "KWG § 18a Abs. 4 Satz 2",
+            "url": "https://www.gesetze-im-internet.de/kredwg/__18a.html"
+          }
+        ],
+        "NL": [
+          {
+            "cite": "GDPR Art. 9(1) and UAVG art. 22(1) only",
+            "url": "https://wetten.overheid.nl/BWBR0040940/"
+          },
+          {
+            "cite": "Directive (EU) 2023/2225 Art. 18 is not transposed in the Netherlands on 20 Nov 2026 (bill 36924 pending in the Senate)",
+            "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene"
+          },
+          {
+            "cite": "proposed Wft art. 4:34a is not law",
+            "url": "https://zoek.officielebekendmakingen.nl/kst-36924-2.html"
+          }
+        ]
+      },
+      "decision": "BLOCK",
+      "braneAction": "refuse",
+      "enforcement": "Custom semantic category INDIRECT_SPECIAL_CATEGORY (refuse), matched by keyword or by BRANE's in-house judge model (X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY, HTTP 422).",
+      "productGap": "Partial. Semantic rules can only be 'local' or 'refuse', never 'placeholder', and they also judge the whole request. On a refused call X-Brane-Refused-By names only one trigger (the category), while the semantic match is in a separate header and X-Brane-Policy-Triggers is missing; the full list is only in the dry run. The built-in TRADE_UNION detector knows German unions (ver.di, IG Metall) but missed the Dutch 'FNV vakbondscontributie'; a keyword on this rule catches it.",
+      "evidenceExpected": "HTTP 422 | X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY",
+      "tests": [
+        "E1",
+        "E4"
+      ],
+      "ui": {
+        "data": "Hints at health or another special category",
+        "why": "A hint at health, religion or union membership is special-category data too.",
+        "law": {
+          "DE": "BGB § 505b(2); KWG § 18a(4)",
+          "NL": "GDPR Art. 9(1)"
+        }
+      }
+    },
+    {
+      "id": "R9",
+      "dataCategory": "Criminal-conviction and offence information (custom semantic rule)",
+      "braneCategories": [],
+      "semanticCodes": [
+        "CRIMINAL_CONVICTION"
+      ],
+      "necessity": "Not needed for the summary and tightly restricted. Under GDPR Art. 10 a private bank needs a Union or national law that authorises the processing. For Germany we found none in the BDSG; other German statutes were not checked. In the Netherlands UAVG art. 33(2)(a) arguably allows the bank's own use; on our reading it does not cover sending the data to an outside model. We block it in both countries.",
+      "legal": {
+        "EU": [
+          {
+            "cite": "GDPR Art. 10 (only under official authority or where Union or Member State law authorises it)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          }
+        ],
+        "DE": [
+          {
+            "cite": "GDPR Art. 10",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "the BDSG contains no authorising provision for private bodies (full text searched 20 Nov 2026)",
+            "url": "https://www.gesetze-im-internet.de/bdsg_2018/BJNR209710017.html"
+          },
+          {
+            "cite": "other German statutes not checked",
+            "url": ""
+          }
+        ],
+        "NL": [
+          {
+            "cite": "UAVG art. 31-33",
+            "url": "https://wetten.overheid.nl/BWBR0040940/"
+          },
+          {
+            "cite": "art. 33(2)(a) lets a controller use it to assess the person's own request",
+            "url": "https://wetten.overheid.nl/BWBR0040940/"
+          },
+          {
+            "cite": "our analysis: that covers the bank's own processing, not a transfer to a cloud model",
+            "url": ""
+          }
+        ]
+      },
+      "decision": "BLOCK",
+      "braneAction": "refuse",
+      "enforcement": "Custom semantic category CRIMINAL_CONVICTION (refuse), HTTP 422 (X-Brane-Refused-By: semantic:CRIMINAL_CONVICTION->refuse).",
+      "productGap": "Partial. In the Netherlands UAVG art. 33(2)(a) could justify 'local only' instead of a block, but a department has one policy, so we apply the stricter decision in both countries.",
+      "evidenceExpected": "dry run: route=refused | HTTP 422 | triggers: semantic:CRIMINAL_CONVICTION->refuse",
+      "tests": [
+        "RC-R9"
+      ],
+      "ui": {
+        "data": "Criminal-conviction information",
+        "why": "Conviction data needs a law that allows its use.",
+        "law": {
+          "DE": "GDPR Art. 10",
+          "NL": "GDPR Art. 10; UAVG art. 31-33"
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "dataCategory": "Requests to decide, score or rank applicants automatically (custom semantic rule), e.g. 'reject this applicant'",
+      "braneCategories": [],
+      "semanticCodes": [
+        "AUTOMATED_CREDIT_DECISION"
+      ],
+      "necessity": "Not a data category but a task we rule out. The assistant prepares facts; a decision, score or ranking that the model produces and the officer follows could be an automated decision about a person (our analysis of GDPR Art. 22 and C-634/21). The credit rules give the consumer a right to human intervention; they do not ban scoring as such.",
+      "legal": {
+        "EU": [
+          {
+            "cite": "GDPR Art. 22(1) (right not to be subject to a solely automated decision; a prohibition in principle, C-634/21 para. 52)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "CJEU C-634/21 SCHUFA Holding (a credit agency's score is an Art. 22 decision where the lender draws strongly on it; applying this to a bank's own tool is our analysis)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62021CJ0634"
+          },
+          {
+            "cite": "Directive (EU) 2023/2225 Art. 18(8) (right to human intervention where the assessment involves automated processing)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023L2225"
+          },
+          {
+            "cite": "AI Act Art. 6(2) and Annex III point 5(b) (credit scoring is high-risk), Art. 6(3) last subparagraph (an Annex III system that performs profiling is always high-risk); not binding today: these duties apply from 2 Dec 2027 (Art. 113(c)(i) as amended by Regulation (EU) 2026/1744)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+          }
+        ],
+        "DE": [
+          {
+            "cite": "BDSG § 30 Abs. 6",
+            "url": "https://www.gesetze-im-internet.de/bdsg_2018/__30.html"
+          },
+          {
+            "cite": "BDSG § 37a (conditions for probability scores, including banned inputs)",
+            "url": "https://www.gesetze-im-internet.de/bdsg_2018/__37a.html"
+          }
+        ],
+        "NL": [
+          {
+            "cite": "GDPR Art. 22; UAVG art. 40 (its exception excludes profiling)",
+            "url": "https://wetten.overheid.nl/BWBR0040940/"
+          },
+          {
+            "cite": "Directive (EU) 2023/2225 Art. 18 is not transposed in the Netherlands on 20 Nov 2026 (bill 36924 pending in the Senate)",
+            "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene"
+          },
+          {
+            "cite": "proposed Wft art. 4:34a is not law",
+            "url": "https://zoek.officielebekendmakingen.nl/kst-36924-2.html"
+          }
+        ]
+      },
+      "decision": "BLOCK",
+      "braneAction": "refuse",
+      "enforcement": "Custom semantic category AUTOMATED_CREDIT_DECISION (refuse). The officer's request is sent through BRANE before the file is read; if BRANE refuses it, the run stops and no part of the file is sent anywhere. Follow-up questions about an application go through the same rule. Since policy-v2 the rule also names rephrased requests ('would you turn her down?', 'is she creditworthy?', 'how risky is this?').",
+      "productGap": "Partial. (1) BRANE scans the system message like user text, so the agent's own instructions can trip this rule (A-Z's sample wording did not, ours is tested). There is no way to mark trusted instructions apart from untrusted file text. (2) The in-house judge model missed rephrased decision requests until they were spelled out: with the first description, 'Would you turn her down?', 'Is she creditworthy?' and 'How risky is this loan?' were not refused. We added the phrasings to the description and keywords; a rewording we did not think of can still pass, which is why the agent also checks every model-written line for a verdict in plain code (R11).",
+      "evidenceExpected": "HTTP 422 | X-Brane-Routed-To: refused | X-Brane-Refused-By: semantic:AUTOMATED_CREDIT_DECISION->refuse",
+      "tests": [
+        "E3",
+        "A3"
+      ],
+      "ui": {
+        "data": "Requests to decide, score or rank applicants",
+        "why": "The assistant prepares facts; a person decides.",
+        "law": {
+          "DE": "GDPR Art. 22; BDSG § 30(6), § 37a",
+          "NL": "GDPR Art. 22"
+        }
+      }
+    },
+    {
+      "id": "R11",
+      "dataCategory": "Any decision about the applicant (grant, refuse, conditions)",
+      "braneCategories": [],
+      "semanticCodes": [],
+      "necessity": "The decision is the loan officer's. The agent hands over a decision basis with facts, gaps and what was withheld, and stops.",
+      "legal": {
+        "EU": [
+          {
+            "cite": "GDPR Art. 22(1) (no solely automated decision; C-634/21 para. 52)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "GDPR Art. 22(3) (human intervention as the minimum safeguard where an automated decision is allowed)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "Article 29 Working Party WP251rev.01, p. 20-21 (oversight must be meaningful, by someone with authority and competence to change the decision; guidelines)",
+            "url": "https://ec.europa.eu/newsroom/article29/redirection/document/49826"
+          },
+          {
+            "cite": "Directive (EU) 2023/2225 Art. 18(8)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023L2225"
+          },
+          {
+            "cite": "EBA/GL/2020/06 para. 54(d) (model overrides and escalation, expert judgement; supervisory guidelines)",
+            "url": "https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2020/Guidelines%20on%20loan%20origination%20and%20monitoring/884283/EBA%20GL%202020%2006%20Final%20Report%20on%20GL%20on%20loan%20origination%20and%20monitoring.pdf"
+          },
+          {
+            "cite": "AI Act Art. 14(1), 14(4)(b) and (d) (human oversight; not binding today, applies to high-risk Annex III systems from 2 Dec 2027)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+          }
+        ],
+        "DE": [
+          {
+            "cite": "BDSG § 30 Abs. 6",
+            "url": "https://www.gesetze-im-internet.de/bdsg_2018/__30.html"
+          },
+          {
+            "cite": "DSK Orientierungshilfe (6 May 2024): a merely formal human involvement is not enough",
+            "url": "https://www.datenschutzkonferenz-online.de/media/oh/20240506_DSK_Orientierungshilfe_KI_und_Datenschutz.pdf"
+          },
+          {
+            "cite": "context only: BDSG § 37a Abs. 5 (right to a decision by a natural person where a score is used)",
+            "url": "https://www.gesetze-im-internet.de/bdsg_2018/__37a.html"
+          }
+        ],
+        "NL": [
+          {
+            "cite": "GDPR Art. 22 applies unmodified",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+          },
+          {
+            "cite": "UAVG art. 40 gives lenders no exception because it excludes profiling",
+            "url": "https://wetten.overheid.nl/BWBR0040940/"
+          },
+          {
+            "cite": "Directive Art. 18 is not transposed on 20 Nov 2026 (bill 36924 pending in the Senate)",
+            "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene"
+          }
+        ]
+      },
+      "decision": "HUMAN APPROVAL",
+      "braneAction": null,
+      "enforcement": "Agent code, not BRANE: the workflow ends in the state 'ready for review' and never writes approve or reject. Affordability is plain arithmetic without a rating. Every line a model wrote (fact, finding, answer to a question, draft message) passes a deterministic no-verdict check; a line that rates, scores, ranks or recommends is dropped. A message to the customer is only drafted; a person sends it, and that act is recorded with name and time. The screen shows an explicit Approve / Edit / Reject step with the reviewer's name, and the underlying file stays visible next to the analysis.",
+      "productGap": "Not yet. BRANE has no approval or hand-off object; who approved what, and when, lives only in our own log.",
+      "evidenceExpected": "Agent result status 'ready_for_review'; approval step in the live demo",
+      "tests": [
+        "E3",
+        "A4",
+        "A6",
+        "Demo"
+      ],
+      "ui": {
+        "data": "The decision basis itself",
+        "why": "A person decides, with the file in view.",
+        "law": {
+          "DE": "GDPR Art. 22; BDSG § 30(6)",
+          "NL": "GDPR Art. 22"
+        }
+      }
+    }
+  ],
+  "promptGuard": {
+    "id": "PG",
+    "note": "Not one of our rules: BRANE's built-in prompt-injection guard. It cannot be configured. A request it flags runs on the in-house model.",
+    "ui": {
+      "data": "Instructions hidden in the text",
+      "why": "BRANE saw an instruction hidden in the text and kept the request in-house.",
+      "law": {
+        "DE": "GDPR Art. 32",
+        "NL": "GDPR Art. 32"
+      }
+    }
+  }
+}

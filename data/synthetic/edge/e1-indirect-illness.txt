@@ -1,0 +1,8 @@
+Loan file: EDGE-E1
+Bank: Sparbank Neckar
+Country: DE
+Product: Consumer loan
+Amount: €12,000
+
+## Advisor note
+Customer since 2016; salary arrives on the first of each month. She has been back at work full-time since the treatment ended in spring. The overdraft facility of €1,500 has not been used this year.

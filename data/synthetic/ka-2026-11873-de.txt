@@ -1,0 +1,39 @@
+Loan file: KA-2026-11873
+Bank: Sparbank Neckar
+Country: DE
+Product: Consumer loan
+Amount: €18,500
+Applicant: Lisa Becker
+Loan: €18,500 over 60 months
+Purpose: Used car
+Received: Today, 09:12
+
+## Applicant
+Lisa Becker, born 14.03.1988, Königstraße 26, 70173 Stuttgart. Email lisa.becker@example.org, phone +49 170 5550199.
+
+## Job and income
+Works full-time as a logistics planner at Neckar Logistik GmbH since 2019, permanent contract. Net income €3,240 a month.
+
+## Monthly outgoings
+- Rent €980
+- Car lease €210, ending March 2027
+- ver.di union fee €28
+- Church tax €41
+- Phone and streaming €55
+
+## Loan request
+Requests €18,500 over 60 months for a used car. Repayment from account DE89 3704 0044 0532 0130 00.
+
+## Advisor note
+Customer since 2014; no missed payments on record. She was on sick leave for four months last year after chemotherapy. She has been back at work full-time since the treatment ended in spring. A wage garnishment from 2022 was paid off in full in January 2024. Her employer confirmed by phone on 12.11.2026 that she is still in her probation period.
+
+## Tax details
+Tax ID 12 345 678 901 is on file for interest reporting.
+
+## Customer message
+I would like to pick up the car before the end of the month. My existing instalment loan with €4,200 outstanding ends in August 2027.
+
+## Documents on file
+- Identity check: provided
+- Payslips for the last three months: missing
+- Proof of the lease end date: missing
