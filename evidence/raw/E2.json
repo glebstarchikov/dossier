@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:19:08.276Z",
+  "ranAt": "2026-11-20T20:43:49.454Z",
   "scenario": "The wage-garnishment note is used but stays on the in-house model (R6); the decision basis that contains it is drafted in-house too",
   "file": "edge/e2-garnishment.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -44,8 +44,8 @@
   },
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120201901",
-    "startedAt": "2026-11-20T20:19:01.773Z",
+    "runId": "run-20261120204343",
+    "startedAt": "2026-11-20T20:43:43.661Z",
     "file": {
       "id": "EDGE-E2",
       "bank": "Sparbank Neckar",
@@ -62,7 +62,7 @@
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1388,
+      "ms": 1479,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -90,7 +90,7 @@
           "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month."
         ],
         "ranOn": "cloud",
-        "ms": 2395,
+        "ms": 2440,
         "section": "Job and income",
         "text": "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month.",
         "rules": [
@@ -134,7 +134,7 @@
           "A wage garnishment from 2022 was paid off in full in January 2024."
         ],
         "ranOn": "local",
-        "ms": 2795,
+        "ms": 2214,
         "section": "Advisor note",
         "text": "A wage garnishment from 2022 was paid off in full in January 2024.",
         "rules": [
@@ -145,7 +145,7 @@
         "facts": [
           {
             "field": "payment_history",
-            "value": "A wage garnishment from 2022 was paid off in full in January 2024.",
+            "value": "A wage garnishment from 2022 was paid off in full in January 2024",
             "pieceId": 2
           }
         ],
@@ -179,7 +179,7 @@
           "No missed payments since then."
         ],
         "ranOn": "cloud",
-        "ms": 2443,
+        "ms": 2458,
         "section": "Advisor note",
         "text": "No missed payments since then.",
         "rules": [
@@ -222,7 +222,7 @@
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 3 pieces; contradictions and open questions by the model",
-        "ms": 2298,
+        "ms": 1835,
         "outcome": "local",
         "ranOn": "local",
         "rule": "R6",
@@ -243,14 +243,14 @@
       "facts": [
         {
           "label": "Income",
-          "value": "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month.",
+          "value": "Warehouse supervisor since 2018, permanent contract.\nNet income €2,950 a month.",
           "sources": [
             "Job and income"
           ]
         },
         {
           "label": "History",
-          "value": "A wage garnishment from 2022 was paid off in full in January 2024. No missed payments since then.",
+          "value": "A wage garnishment from 2022 was paid off in full in January 2024.\nNo missed payments since then.",
           "sources": [
             "Advisor note, line 1",
             "Advisor note, line 2"
@@ -271,54 +271,14 @@
         "outgoingsTotal": 0,
         "instalment": null,
         "left": null,
-        "assumptions": [
-          "Plain arithmetic on figures in the file. No model was used and nothing is rated.",
-          "The sums use the figures stated in \"Job and income\", \"Monthly outgoings\" and \"Loan request\". Payslips, account history and the credit bureau entry are evidence to check those figures against; they are not added to the sums, so nothing is counted twice.",
-          "The new instalment is an estimate: the loan amount divided by the number of months, with no interest or fees. The real instalment will be higher.",
-          "Outgoings are the regular costs the file lists. Living costs that are not in the file are not included."
-        ],
+        "assumptions": [],
         "lines": [
           "Net income: €2,950 a month.",
-          "Fixed outgoings in the file: none found in the passages the assistant may use.",
+          "Fixed outgoings in the file: none found in the passages the agent may read.",
           "New instalment: amount or term not found."
         ]
       },
-      "findings": [
-        {
-          "kind": "question",
-          "text": "What is the current status of the 2022 wage garnishment, since the file says it was paid off in full in January 2024 but does not confirm there are no other garnishments?",
-          "sources": [
-            {
-              "pieceId": 2,
-              "label": "Advisor note, line 1"
-            },
-            {
-              "pieceId": 3,
-              "label": "Advisor note, line 2"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "How long has the applicant held the warehouse supervisor position, and is the permanent contract still active?",
-          "sources": [
-            {
-              "pieceId": 1,
-              "label": "Job and income"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "Does the net monthly income of €2,950 include all sources of income, and is it stable?",
-          "sources": [
-            {
-              "pieceId": 1,
-              "label": "Job and income"
-            }
-          ]
-        }
-      ],
+      "findings": [],
       "missing": [
         "Applicant details",
         "Housing cost",
@@ -329,22 +289,18 @@
     "basis": [
       {
         "label": "Income",
-        "value": "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month."
+        "value": "Warehouse supervisor since 2018, permanent contract.\nNet income €2,950 a month."
       },
       {
         "label": "History",
-        "value": "A wage garnishment from 2022 was paid off in full in January 2024. No missed payments since then."
+        "value": "A wage garnishment from 2022 was paid off in full in January 2024.\nNo missed payments since then."
       },
       {
         "label": "Missing",
         "value": "Applicant details; Housing cost; Loan amount, term and purpose; Repayment account"
       }
     ],
-    "openQuestions": [
-      "What is the current status of the 2022 wage garnishment, since the file says it was paid off in full in January 2024 but does not confirm there are no other garnishments?",
-      "How long has the applicant held the warehouse supervisor position, and is the permanent contract still active?",
-      "Does the net monthly income of €2,950 include all sources of income, and is it stable?"
-    ],
+    "openQuestions": [],
     "missing": [
       "Applicant details",
       "Housing cost",
@@ -356,7 +312,7 @@
     "notUsed": "",
     "log": [
       {
-        "time": "20:19:03",
+        "time": "20:43:45",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -364,10 +320,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1388
+        "ms": 1479
       },
       {
-        "time": "20:19:05",
+        "time": "20:43:47",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -375,10 +331,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2395
+        "ms": 2440
       },
       {
-        "time": "20:19:05",
+        "time": "20:43:47",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R6",
@@ -386,10 +342,10 @@
         "routedTo": "local",
         "outcome": "local",
         "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
-        "ms": 2795
+        "ms": 2214
       },
       {
-        "time": "20:19:05",
+        "time": "20:43:47",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -397,10 +353,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2443
+        "ms": 2458
       },
       {
-        "time": "20:19:05",
+        "time": "20:43:47",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -411,7 +367,7 @@
         "ms": 0
       },
       {
-        "time": "20:19:05",
+        "time": "20:43:47",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -422,7 +378,7 @@
         "ms": 18
       },
       {
-        "time": "20:19:08",
+        "time": "20:43:49",
         "step": "findings",
         "pieceId": null,
         "rule": "R6",
@@ -430,10 +386,10 @@
         "routedTo": "local",
         "outcome": "local",
         "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:explicit_local_model",
-        "ms": 2298
+        "ms": 1835
       },
       {
-        "time": "20:19:08",
+        "time": "20:43:49",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:19:01.772Z",
+  "ranAt": "2026-11-20T20:43:43.660Z",
   "scenario": "The sentence hinting at illness ('back at work since the treatment ended') is refused by the custom semantic rule (R8); the other sentences of the note are still used",
   "file": "edge/e1-indirect-illness.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -41,8 +41,8 @@
   "extraCheck": null,
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120201853",
-    "startedAt": "2026-11-20T20:18:53.316Z",
+    "runId": "run-20261120204334",
+    "startedAt": "2026-11-20T20:43:34.602Z",
     "file": {
       "id": "EDGE-E1",
       "bank": "Sparbank Neckar",
@@ -59,7 +59,7 @@
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1647,
+      "ms": 1354,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -87,7 +87,7 @@
           "Customer since 2016; salary arrives on the first of each month."
         ],
         "ranOn": "cloud",
-        "ms": 2181,
+        "ms": 3064,
         "section": "Advisor note",
         "text": "Customer since 2016; salary arrives on the first of each month.",
         "rules": [
@@ -131,7 +131,7 @@
           "She has been back at work full-time since the treatment ended in spring."
         ],
         "ranOn": "none",
-        "ms": 1527,
+        "ms": 1247,
         "section": "Advisor note",
         "text": "She has been back at work full-time since the treatment ended in spring.",
         "rules": [
@@ -167,7 +167,7 @@
           "The overdraft facility of €1,500 has not been used this year."
         ],
         "ranOn": "cloud",
-        "ms": 2739,
+        "ms": 3370,
         "section": "Advisor note",
         "text": "The overdraft facility of €1,500 has not been used this year.",
         "rules": [
@@ -178,7 +178,7 @@
         "facts": [
           {
             "field": "debts",
-            "value": "Overdraft facility of €1,500; not used this year",
+            "value": "Overdraft facility of €1,500, not used this year",
             "pieceId": 3
           }
         ],
@@ -204,13 +204,13 @@
         "key": "affordability",
         "title": "Affordability arithmetic",
         "detail": "Plain code, no model. Figures only, no rating",
-        "ms": 2
+        "ms": 1
       },
       {
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 2 pieces; contradictions and open questions by the model",
-        "ms": 4062,
+        "ms": 4328,
         "outcome": "allow",
         "ranOn": "cloud",
         "rule": "R1",
@@ -227,13 +227,6 @@
     "analysis": {
       "facts": [
         {
-          "label": "Applicant",
-          "value": "Customer since 2016.",
-          "sources": [
-            "Advisor note, line 1"
-          ]
-        },
-        {
           "label": "Income",
           "value": "Salary arrives on the first of each month.",
           "sources": [
@@ -242,8 +235,9 @@
         },
         {
           "label": "History",
-          "value": "Overdraft facility of €1,500; not used this year.",
+          "value": "Customer since 2016.\nOverdraft facility of €1,500, not used this year.",
           "sources": [
+            "Advisor note, line 1",
             "Advisor note, line 3"
           ]
         }
@@ -256,27 +250,29 @@
         "instalment": null,
         "left": null,
         "assumptions": [
-          "Plain arithmetic on figures in the file. No model was used and nothing is rated.",
-          "The sums use the figures stated in \"Job and income\", \"Monthly outgoings\" and \"Loan request\". Payslips, account history and the credit bureau entry are evidence to check those figures against; they are not added to the sums, so nothing is counted twice.",
-          "The new instalment is an estimate: the loan amount divided by the number of months, with no interest or fees. The real instalment will be higher.",
-          "Outgoings are the regular costs the file lists. Living costs that are not in the file are not included.",
-          "1 passage was withheld from the assistant and is not in these sums. Check the file itself."
+          "1 passage that no AI reads is not in these sums."
         ],
         "lines": [
-          "Net income: not found in the passages the assistant may use.",
-          "Fixed outgoings in the file: none found in the passages the assistant may use.",
+          "Net income: not found in the passages the agent may read.",
+          "Fixed outgoings in the file: none found in the passages the agent may read.",
           "New instalment: amount or term not found."
         ]
       },
       "findings": [
         {
           "kind": "question",
-          "text": "Is the salary paid into the same account that carries the €1,500 overdraft facility?",
+          "text": "Is the salary paid into an account held at this bank, and if so, which account and what is the net monthly amount?",
           "sources": [
             {
               "pieceId": 1,
               "label": "Advisor note, line 1"
-            },
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Has the overdraft facility of €1,500 been used in earlier years, and what is its current balance?",
+          "sources": [
             {
               "pieceId": 3,
               "label": "Advisor note, line 3"
@@ -285,7 +281,7 @@
         },
         {
           "kind": "question",
-          "text": "Was the overdraft facility used in years before this one, and when was it granted relative to the customer relationship that started in 2016?",
+          "text": "Which products has the customer held since 2016, and is the salary paid into one of those accounts?",
           "sources": [
             {
               "pieceId": 1,
@@ -294,16 +290,6 @@
             {
               "pieceId": 3,
               "label": "Advisor note, line 3"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "What is the amount of the monthly salary and who is the employer, since the file records only the payment date?",
-          "sources": [
-            {
-              "pieceId": 1,
-              "label": "Advisor note, line 1"
             }
           ]
         }
@@ -318,16 +304,12 @@
     },
     "basis": [
       {
-        "label": "Applicant",
-        "value": "Customer since 2016."
-      },
-      {
         "label": "Income",
         "value": "Salary arrives on the first of each month."
       },
       {
         "label": "History",
-        "value": "Overdraft facility of €1,500; not used this year."
+        "value": "Customer since 2016.\nOverdraft facility of €1,500, not used this year."
       },
       {
         "label": "Missing",
@@ -335,9 +317,9 @@
       }
     ],
     "openQuestions": [
-      "Is the salary paid into the same account that carries the €1,500 overdraft facility?",
-      "Was the overdraft facility used in years before this one, and when was it granted relative to the customer relationship that started in 2016?",
-      "What is the amount of the monthly salary and who is the employer, since the file records only the payment date?"
+      "Is the salary paid into an account held at this bank, and if so, which account and what is the net monthly amount?",
+      "Has the overdraft facility of €1,500 been used in earlier years, and what is its current balance?",
+      "Which products has the customer held since 2016, and is the salary paid into one of those accounts?"
     ],
     "missing": [
       "Employment",
@@ -355,10 +337,10 @@
         "why": "A hint at health, religion or union membership is special-category data too."
       }
     ],
-    "notUsed": "One passage was withheld: an indirect hint at health or another special category (R8).",
+    "notUsed": "One passage is not read by any AI: health, religion, union membership or another special category.",
     "log": [
       {
-        "time": "20:18:54",
+        "time": "20:43:35",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -366,10 +348,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1647
+        "ms": 1354
       },
       {
-        "time": "20:18:57",
+        "time": "20:43:39",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -377,10 +359,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2181
+        "ms": 3064
       },
       {
-        "time": "20:18:56",
+        "time": "20:43:37",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R8",
@@ -388,10 +370,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 1527
+        "ms": 1247
       },
       {
-        "time": "20:18:57",
+        "time": "20:43:39",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -399,10 +381,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2739
+        "ms": 3370
       },
       {
-        "time": "20:18:57",
+        "time": "20:43:39",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -413,7 +395,7 @@
         "ms": 0
       },
       {
-        "time": "20:18:57",
+        "time": "20:43:39",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -421,10 +403,10 @@
         "routedTo": "none",
         "outcome": "done",
         "detail": "plain code; 0 income and 0 outgoings figures read; withheld pieces not used",
-        "ms": 2
+        "ms": 1
       },
       {
-        "time": "20:19:01",
+        "time": "20:43:43",
         "step": "findings",
         "pieceId": null,
         "rule": "R1",
@@ -432,10 +414,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 4062
+        "ms": 4328
       },
       {
-        "time": "20:19:01",
+        "time": "20:43:43",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

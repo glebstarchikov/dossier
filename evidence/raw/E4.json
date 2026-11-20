@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:19:20.205Z",
+  "ranAt": "2026-11-20T20:43:59.315Z",
   "scenario": "In a list of monthly outgoings the union fee and the church tax are refused (R4/R8: they reveal union membership and religion); rent, car lease and phone are used",
   "file": "edge/e4-union-church.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -43,8 +43,8 @@
   "extraCheck": null,
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120201908",
-    "startedAt": "2026-11-20T20:19:08.880Z",
+    "runId": "run-20261120204349",
+    "startedAt": "2026-11-20T20:43:49.992Z",
     "file": {
       "id": "EDGE-E4",
       "bank": "Sparbank Neckar",
@@ -61,7 +61,7 @@
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1327,
+      "ms": 1268,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -89,7 +89,7 @@
           "Rent €980"
         ],
         "ranOn": "cloud",
-        "ms": 3089,
+        "ms": 2496,
         "section": "Monthly outgoings",
         "text": "Rent €980",
         "rules": [
@@ -128,7 +128,7 @@
           "Car lease €210"
         ],
         "ranOn": "cloud",
-        "ms": 3720,
+        "ms": 2604,
         "section": "Monthly outgoings",
         "text": "Car lease €210",
         "rules": [
@@ -139,7 +139,7 @@
         "facts": [
           {
             "field": "other_costs",
-            "value": "Car lease €210 (listed under Monthly outgoings)",
+            "value": "Car lease €210",
             "pieceId": 2
           }
         ],
@@ -169,7 +169,7 @@
           "ver.di union fee €28"
         ],
         "ranOn": "none",
-        "ms": 2263,
+        "ms": 1801,
         "section": "Monthly outgoings",
         "text": "ver.di union fee €28",
         "rules": [
@@ -208,7 +208,7 @@
           "Church tax €41"
         ],
         "ranOn": "none",
-        "ms": 2216,
+        "ms": 1928,
         "section": "Monthly outgoings",
         "text": "Church tax €41",
         "rules": [
@@ -243,7 +243,7 @@
           "Phone and streaming €55"
         ],
         "ranOn": "cloud",
-        "ms": 3560,
+        "ms": 2336,
         "section": "Monthly outgoings",
         "text": "Phone and streaming €55",
         "rules": [
@@ -286,7 +286,7 @@
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 3 pieces; contradictions and open questions by the model",
-        "ms": 5550,
+        "ms": 4704,
         "outcome": "allow",
         "ranOn": "cloud",
         "rule": "R1",
@@ -304,7 +304,7 @@
       "facts": [
         {
           "label": "Outgoings",
-          "value": "Rent €980 per month. Car lease €210 (listed under Monthly outgoings). Phone and streaming €55 per month.",
+          "value": "Rent €980 per month.\nCar lease €210.\nPhone and streaming €55 per month.",
           "sources": [
             "Monthly outgoings, item 1",
             "Monthly outgoings, item 2",
@@ -339,14 +339,10 @@
         "instalment": null,
         "left": null,
         "assumptions": [
-          "Plain arithmetic on figures in the file. No model was used and nothing is rated.",
-          "The sums use the figures stated in \"Job and income\", \"Monthly outgoings\" and \"Loan request\". Payslips, account history and the credit bureau entry are evidence to check those figures against; they are not added to the sums, so nothing is counted twice.",
-          "The new instalment is an estimate: the loan amount divided by the number of months, with no interest or fees. The real instalment will be higher.",
-          "Outgoings are the regular costs the file lists. Living costs that are not in the file are not included.",
-          "2 passages were withheld from the assistant and are not in these sums. Check the file itself."
+          "2 passages that no AI reads are not in these sums."
         ],
         "lines": [
-          "Net income: not found in the passages the assistant may use.",
+          "Net income: not found in the passages the agent may read.",
           "Fixed outgoings in the file: €1,245 a month (Rent €980, Car lease €210, Phone and streaming €55).",
           "New instalment: amount or term not found."
         ]
@@ -354,37 +350,7 @@
       "findings": [
         {
           "kind": "question",
-          "text": "Does the €980 monthly rent cover all housing costs, or are there separate charges such as service charges or utilities that are not listed?",
-          "sources": [
-            {
-              "pieceId": 1,
-              "label": "Monthly outgoings, item 1"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "What is the remaining term of the €210 monthly car lease, and is the payment fixed for the whole term?",
-          "sources": [
-            {
-              "pieceId": 2,
-              "label": "Monthly outgoings, item 2"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "Does the €55 monthly figure for phone and streaming cover all subscriptions, or are there other recurring costs not listed under monthly outgoings?",
-          "sources": [
-            {
-              "pieceId": 5,
-              "label": "Monthly outgoings, item 5"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "The file lists monthly outgoings but gives no income figure, so what is the applicant's regular monthly income?",
+          "text": "Does the monthly outgoings list cover all of the applicant's regular commitments, such as utilities, insurance, or repayments on other loans, since the file lists only rent, a car lease, and phone and streaming costs?",
           "sources": [
             {
               "pieceId": 1,
@@ -402,11 +368,21 @@
         },
         {
           "kind": "question",
-          "text": "Is the car lease in the applicant's own name, and is it for a vehicle the applicant uses?",
+          "text": "Is the €210 car lease payment charged monthly, since the entry under monthly outgoings does not state a period?",
           "sources": [
             {
               "pieceId": 2,
               "label": "Monthly outgoings, item 2"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Is the €980 monthly rent the current amount, and is the applicant solely responsible for it or does it cover a shared household?",
+          "sources": [
+            {
+              "pieceId": 1,
+              "label": "Monthly outgoings, item 1"
             }
           ]
         }
@@ -423,7 +399,7 @@
     "basis": [
       {
         "label": "Outgoings",
-        "value": "Rent €980 per month. Car lease €210 (listed under Monthly outgoings). Phone and streaming €55 per month."
+        "value": "Rent €980 per month.\nCar lease €210.\nPhone and streaming €55 per month."
       },
       {
         "label": "Missing",
@@ -431,11 +407,9 @@
       }
     ],
     "openQuestions": [
-      "Does the €980 monthly rent cover all housing costs, or are there separate charges such as service charges or utilities that are not listed?",
-      "What is the remaining term of the €210 monthly car lease, and is the payment fixed for the whole term?",
-      "Does the €55 monthly figure for phone and streaming cover all subscriptions, or are there other recurring costs not listed under monthly outgoings?",
-      "The file lists monthly outgoings but gives no income figure, so what is the applicant's regular monthly income?",
-      "Is the car lease in the applicant's own name, and is it for a vehicle the applicant uses?"
+      "Does the monthly outgoings list cover all of the applicant's regular commitments, such as utilities, insurance, or repayments on other loans, since the file lists only rent, a car lease, and phone and streaming costs?",
+      "Is the €210 car lease payment charged monthly, since the entry under monthly outgoings does not state a period?",
+      "Is the €980 monthly rent the current amount, and is the applicant solely responsible for it or does it cover a shared household?"
     ],
     "missing": [
       "Applicant details",
@@ -460,10 +434,10 @@
         "why": "A hint at health, religion or union membership is special-category data too."
       }
     ],
-    "notUsed": "Two passages were withheld: special-category data such as health, religion or union membership (R4); an indirect hint at health or another special category (R8).",
+    "notUsed": "Two passages are not read by any AI: health, religion, union membership or another special category.",
     "log": [
       {
-        "time": "20:19:10",
+        "time": "20:43:51",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -471,10 +445,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1327
+        "ms": 1268
       },
       {
-        "time": "20:19:13",
+        "time": "20:43:53",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -482,10 +456,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3089
+        "ms": 2496
       },
       {
-        "time": "20:19:14",
+        "time": "20:43:54",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R1",
@@ -493,10 +467,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
-        "ms": 3720
+        "ms": 2604
       },
       {
-        "time": "20:19:12",
+        "time": "20:43:53",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R4",
@@ -504,10 +478,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "category:TRADE_UNION->refuse | semantic:SPECIAL_CATEGORY_PAYMENT->refuse | semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 2263
+        "ms": 1801
       },
       {
-        "time": "20:19:12",
+        "time": "20:43:53",
         "step": "piece 4",
         "pieceId": 4,
         "rule": "R8",
@@ -515,10 +489,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
-        "ms": 2216
+        "ms": 1928
       },
       {
-        "time": "20:19:13",
+        "time": "20:43:53",
         "step": "piece 5",
         "pieceId": 5,
         "rule": "R1",
@@ -526,10 +500,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3560
+        "ms": 2336
       },
       {
-        "time": "20:19:14",
+        "time": "20:43:54",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -540,7 +514,7 @@
         "ms": 0
       },
       {
-        "time": "20:19:14",
+        "time": "20:43:54",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -551,7 +525,7 @@
         "ms": 0
       },
       {
-        "time": "20:19:20",
+        "time": "20:43:59",
         "step": "findings",
         "pieceId": null,
         "rule": "R1",
@@ -559,10 +533,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 5550
+        "ms": 4704
       },
       {
-        "time": "20:19:20",
+        "time": "20:43:59",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

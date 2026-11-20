@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:20:56.087Z",
+  "ranAt": "2026-11-20T20:45:36.892Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R7",
   "input": "Advisor note: the customer wrote her online banking login on the form. Passwort: S3cur3#2026",

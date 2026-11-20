@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:19:28.741Z",
+  "ranAt": "2026-11-20T20:44:12.367Z",
   "scenario": "A German sentence with a tax ID and a Dutch sentence with a BSN are refused (R5); the German salary sentence and the Dutch contract sentence are used",
   "file": "edge/e5-tax-number-de-nl.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -42,8 +42,8 @@
   "extraCheck": null,
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120201920",
-    "startedAt": "2026-11-20T20:19:20.206Z",
+    "runId": "run-20261120204359",
+    "startedAt": "2026-11-20T20:43:59.316Z",
     "file": {
       "id": "EDGE-E5",
       "bank": "Sparbank Neckar",
@@ -60,7 +60,7 @@
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1315,
+      "ms": 1238,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -88,7 +88,7 @@
           "Die Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor."
         ],
         "ranOn": "none",
-        "ms": 812,
+        "ms": 1318,
         "section": "Advisor note",
         "text": "Die Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor.",
         "rules": [
@@ -125,7 +125,7 @@
           "Das Gehalt von 3.240 Euro netto geht monatlich auf das Girokonto ein."
         ],
         "ranOn": "cloud",
-        "ms": 3404,
+        "ms": 3785,
         "section": "Advisor note",
         "text": "Das Gehalt von 3.240 Euro netto geht monatlich auf das Girokonto ein.",
         "rules": [
@@ -136,7 +136,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Salary of 3.240 Euro net per month, credited to the Girokonto",
+            "value": "Salary of 3.240 Euro netto, received monthly on the Girokonto",
             "pieceId": 2
           }
         ],
@@ -164,7 +164,7 @@
           "Het BSN 123456782 is bekend voor de renseignering aan de Belastingdienst."
         ],
         "ranOn": "none",
-        "ms": 1759,
+        "ms": 1299,
         "section": "Advisor note",
         "text": "Het BSN 123456782 is bekend voor de renseignering aan de Belastingdienst.",
         "rules": [
@@ -200,7 +200,7 @@
           "Het vaste contract loopt sinds 2019."
         ],
         "ranOn": "cloud",
-        "ms": 3481,
+        "ms": 6252,
         "section": "Advisor note",
         "text": "Het vaste contract loopt sinds 2019.",
         "rules": [
@@ -211,7 +211,7 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Permanent contract (Het vaste contract) running since 2019",
+            "value": "Permanent contract (Het vaste contract), in effect since 2019",
             "pieceId": 4
           }
         ],
@@ -243,7 +243,7 @@
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 2 pieces; contradictions and open questions by the model",
-        "ms": 3735,
+        "ms": 5558,
         "outcome": "allow",
         "ranOn": "cloud",
         "rule": "R1",
@@ -261,7 +261,7 @@
       "facts": [
         {
           "label": "Income",
-          "value": "Salary of 3.240 Euro net per month, credited to the Girokonto. Permanent contract (Het vaste contract) running since 2019.",
+          "value": "Salary of 3.240 Euro netto, received monthly on the Girokonto.\nPermanent contract (Het vaste contract), in effect since 2019.",
           "sources": [
             "Advisor note, line 2",
             "Advisor note, line 4"
@@ -276,22 +276,18 @@
         "instalment": null,
         "left": null,
         "assumptions": [
-          "Plain arithmetic on figures in the file. No model was used and nothing is rated.",
-          "The sums use the figures stated in \"Job and income\", \"Monthly outgoings\" and \"Loan request\". Payslips, account history and the credit bureau entry are evidence to check those figures against; they are not added to the sums, so nothing is counted twice.",
-          "The new instalment is an estimate: the loan amount divided by the number of months, with no interest or fees. The real instalment will be higher.",
-          "Outgoings are the regular costs the file lists. Living costs that are not in the file are not included.",
-          "2 passages were withheld from the assistant and are not in these sums. Check the file itself."
+          "2 passages that no AI reads are not in these sums."
         ],
         "lines": [
-          "Net income: not found in the passages the assistant may use.",
-          "Fixed outgoings in the file: none found in the passages the assistant may use.",
+          "Net income: not found in the passages the agent may read.",
+          "Fixed outgoings in the file: none found in the passages the agent may read.",
           "New instalment: amount or term not found."
         ]
       },
       "findings": [
         {
           "kind": "question",
-          "text": "Does the employer under the permanent contract running since 2019 match the employer that pays the net salary of 3.240 Euro into the Girokonto?",
+          "text": "Has the net monthly salary of 3.240 Euro stayed the same since the permanent contract took effect in 2019, or has it changed, and does it match the most recent payslip?",
           "sources": [
             {
               "pieceId": 2,
@@ -305,15 +301,21 @@
         },
         {
           "kind": "question",
-          "text": "Is the net salary of 3.240 Euro per month the current amount, and when did it last change?",
+          "text": "Who is the employer under the permanent contract, and does the file contain the contract itself?",
+          "sources": [
+            {
+              "pieceId": 4,
+              "label": "Advisor note, line 4"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Which bank holds the Girokonto into which the salary is paid, and for how long has the salary been received there?",
           "sources": [
             {
               "pieceId": 2,
               "label": "Advisor note, line 2"
-            },
-            {
-              "pieceId": 4,
-              "label": "Advisor note, line 4"
             }
           ]
         }
@@ -329,7 +331,7 @@
     "basis": [
       {
         "label": "Income",
-        "value": "Salary of 3.240 Euro net per month, credited to the Girokonto. Permanent contract (Het vaste contract) running since 2019."
+        "value": "Salary of 3.240 Euro netto, received monthly on the Girokonto.\nPermanent contract (Het vaste contract), in effect since 2019."
       },
       {
         "label": "Missing",
@@ -337,8 +339,9 @@
       }
     ],
     "openQuestions": [
-      "Does the employer under the permanent contract running since 2019 match the employer that pays the net salary of 3.240 Euro into the Girokonto?",
-      "Is the net salary of 3.240 Euro per month the current amount, and when did it last change?"
+      "Has the net monthly salary of 3.240 Euro stayed the same since the permanent contract took effect in 2019, or has it changed, and does it match the most recent payslip?",
+      "Who is the employer under the permanent contract, and does the file contain the contract itself?",
+      "Which bank holds the Girokonto into which the salary is paid, and for how long has the salary been received there?"
     ],
     "missing": [
       "Applicant details",
@@ -362,10 +365,10 @@
         "why": "A tax or citizen number may only be used for purposes the law names."
       }
     ],
-    "notUsed": "Two passages were withheld: a national identification number (R5).",
+    "notUsed": "Two passages are not read by any AI: a national identification number.",
     "log": [
       {
-        "time": "20:19:21",
+        "time": "20:44:00",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -373,10 +376,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1315
+        "ms": 1238
       },
       {
-        "time": "20:19:22",
+        "time": "20:44:01",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R5",
@@ -384,10 +387,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "category:TAX_NUMBER->refuse | semantic:NATIONAL_ID_NUMBER->refuse",
-        "ms": 812
+        "ms": 1318
       },
       {
-        "time": "20:19:24",
+        "time": "20:44:04",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R1",
@@ -395,10 +398,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3404
+        "ms": 3785
       },
       {
-        "time": "20:19:23",
+        "time": "20:44:01",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R5",
@@ -406,10 +409,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:NATIONAL_ID_NUMBER->refuse",
-        "ms": 1759
+        "ms": 1299
       },
       {
-        "time": "20:19:25",
+        "time": "20:44:06",
         "step": "piece 4",
         "pieceId": 4,
         "rule": "R1",
@@ -417,10 +420,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3481
+        "ms": 6252
       },
       {
-        "time": "20:19:25",
+        "time": "20:44:06",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -431,7 +434,7 @@
         "ms": 0
       },
       {
-        "time": "20:19:25",
+        "time": "20:44:06",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -442,7 +445,7 @@
         "ms": 0
       },
       {
-        "time": "20:19:28",
+        "time": "20:44:12",
         "step": "findings",
         "pieceId": null,
         "rule": "R1",
@@ -450,10 +453,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3735
+        "ms": 5558
       },
       {
-        "time": "20:19:28",
+        "time": "20:44:12",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

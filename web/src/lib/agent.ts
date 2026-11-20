@@ -868,20 +868,18 @@ export function affordability(pieces: Piece[], file: LoanFile): Affordability {
   const outgoingsTotal = outgoings.reduce((sum, line) => sum + line.amount, 0);
   const left = incomeTotal !== null && instalment ? incomeTotal - outgoingsTotal - instalment.amount : null;
 
-  const assumptions = [
-    "Plain arithmetic on figures in the file. No model was used and nothing is rated.",
-    'The sums use the figures stated in "Job and income", "Monthly outgoings" and "Loan request". Payslips, account history and the credit bureau entry are evidence to check those figures against; they are not added to the sums, so nothing is counted twice.',
-    "The new instalment is an estimate: the loan amount divided by the number of months, with no interest or fees. The real instalment will be higher.",
-    "Outgoings are the regular costs the file lists. Living costs that are not in the file are not included.",
-  ];
+  // At most three short sentences; the screen shows them as small print under the sums.
+  const assumptions: string[] = [];
+  if (instalment) assumptions.push("The instalment is an estimate without interest or fees; the real one will be higher.");
   if (withheld > 0) {
-    assumptions.push(
-      `${withheld} passage${withheld === 1 ? " was" : "s were"} withheld from the assistant and ${withheld === 1 ? "is" : "are"} not in these sums. Check the file itself.`,
-    );
+    assumptions.push(`${withheld} passage${withheld === 1 ? " that no AI reads is" : "s that no AI reads are"} not in these sums.`);
+  }
+  if (usable.some((piece) => EVIDENCE_SECTION.test(piece.section))) {
+    assumptions.push("Payslips, account history and the credit bureau entry are evidence and are not added again.");
   }
 
   const lines: string[] = [];
-  lines.push(incomeTotal !== null ? `Net income: ${euro(incomeTotal)} a month.` : "Net income: not found in the passages the assistant may use.");
+  lines.push(incomeTotal !== null ? `Net income: ${euro(incomeTotal)} a month.` : "Net income: not found in the passages the agent may read.");
   if (payslips.length > 0) {
     // Point out, do not rate: how the payslips compare with the income the file states.
     const listed = payslips.map((slip) => `${euro(slip.net)} (${slip.month})`).join(", ");
@@ -900,7 +898,7 @@ export function affordability(pieces: Piece[], file: LoanFile): Affordability {
   lines.push(
     outgoings.length
       ? `Fixed outgoings in the file: ${euro(outgoingsTotal)} a month (${outgoings.map((o) => `${o.label} ${euro(o.amount)}`).join(", ")}).`
-      : "Fixed outgoings in the file: none found in the passages the assistant may use.",
+      : "Fixed outgoings in the file: none found in the passages the agent may read.",
   );
   lines.push(
     instalment
@@ -930,25 +928,135 @@ const ROW_OF: Record<FactField, string> = {
 };
 const ROW_ORDER = ["Applicant", "Request", "Income", "Outgoings", "History", "Other"];
 
-/** Group the extracted facts into the same rows on every run. A fact that carries a verdict is dropped. */
-export function factRows(facts: Fact[], pieces: { id: number; title: string }[]): { rows: FactRow[]; dropped: number } {
-  const title = new Map(pieces.map((p) => [p.id, p.title]));
-  const rows = new Map<string, FactRow>();
+// Tidying the rows is plain code, no model: what a model wrote is only ever shortened or dropped here.
+const NOTE_ABOUT_ABSENCE =
+  /\b(not (stated|specified|mentioned|given|provided|indicated|known|available|disclosed|included|listed)|unspecified|unknown|no (information|details?|data|mention|stated|specified|given|further)\b|n\/a)\b|\b(the|this) passage\b|\bno\b[^.;]{0,40}\b(is|are|was|were) (stated|given|specified|mentioned|provided|named)\b|\bno\b[^.;()]{0,60}\b(stated|given|specified|mentioned|provided)\b|\b(role|purpose|reason|amount|date|term|name)\s+not\b|\b(is|are) mentioned\b|\bunnamed\b|\brefers to\b/i;
+const SECTION_REMARK = /\s*\((?:as\s+)?(?:listed|stated|mentioned|shown|given|noted)\b[^)]*\)|,?\s+(?:as\s+)?(?:listed|stated|mentioned|shown|noted)\s+(?:under|in)\s+[^.;,)]*/gi;
+const MONEY = /€\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|EUR\b|Euro\b)/gi;
+const OTHER_LANGUAGE = new Set(
+  "de het een van zijn voor met niet wordt betaalt uit bij sinds ik mijn maar wil graag der die das und ist nicht für mit ein eine auf seit liegt vor geht ich mein".split(" "),
+);
+const ENGLISH = new Set("the of and for with a an on since her his to from by was has are at".split(" "));
+
+const amountsIn = (text: string): string[] => (text.match(MONEY) ?? []).map((m) => String(parseAmount(m.replace(/[^\d.,]/g, "")) ?? m));
+const wordsIn = (text: string): string[] => text.toLowerCase().match(/[\p{L}\d]{4,}/gu) ?? [];
+
+/**
+ * A fact the model copied from the file in Dutch or German is shown as a quotation from the file,
+ * not as the agent's own sentence. Only for text taken over word for word; plain code does not translate.
+ */
+function inFileWords(value: string, passage: string | undefined): string {
+  const bare = value.replace(/[.!?]$/, "");
+  if (!passage || !passage.toLowerCase().includes(bare.toLowerCase())) return value;
+  const words = bare.toLowerCase().match(/\p{L}+/gu) ?? [];
+  const other = words.filter((w) => OTHER_LANGUAGE.has(w)).length;
+  const english = words.filter((w) => ENGLISH.has(w)).length;
+  return other >= 2 && other > english ? `In the file's words: "${bare}."` : value;
+}
+
+/**
+ * Group the extracted facts into the same rows on every run, one fact per line. Plain code:
+ *  - a fact that carries a verdict is dropped (counted in `dropped`);
+ *  - a note that something is absent ("role not stated") and a stray fragment ("instalment.") are dropped;
+ *  - a fact that only repeats figures already in the row is dropped (a rent debit after the stated rent);
+ *  - the payslips become one line in "Income" instead of three facts each; their deductions stay in the file;
+ *  - a fact left in Dutch or German is kept, marked as a quotation from the file.
+ */
+export function factRows(
+  facts: Fact[],
+  pieces: { id: number; title: string; section?: string; text?: string }[],
+): { rows: FactRow[]; dropped: number } {
+  const byId = new Map(pieces.map((p) => [p.id, p]));
+  const rows = new Map<string, FactRow & { lines: string[]; amounts: Set<string> }>();
+  const rowFor = (label: string) => {
+    if (!rows.has(label)) rows.set(label, { label, value: "", sources: [], lines: [], amounts: new Set() });
+    return rows.get(label) as FactRow & { lines: string[]; amounts: Set<string> };
+  };
+  const add = (label: string, line: string, source: string | undefined) => {
+    const row = rowFor(label);
+    row.lines.push(line);
+    for (const amount of amountsIn(line)) row.amounts.add(amount);
+    if (source && !row.sources.includes(source)) row.sources.push(source);
+  };
+
+  // The payslips as one line, from the passages themselves.
+  const slips = pieces.flatMap((p) => {
+    const slip = /payslip/i.test(p.section ?? "") && p.text ? PAYSLIP.exec(p.text) : null;
+    return slip && facts.some((f) => f.pieceId === p.id) ? [{ title: p.title, month: slip[1], net: slip[2] }] : [];
+  });
+  const sectionNames = [...new Set(pieces.map((p) => p.section ?? "").filter(Boolean))].map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  let slipsShown = false;
   let dropped = 0;
+
   for (const fact of facts) {
+    const piece = byId.get(fact.pieceId);
     if (containsVerdict(fact.value)) {
       dropped++;
       continue;
     }
-    const label = ROW_OF[fact.field];
-    const row = rows.get(label) ?? { label, value: "", sources: [] };
-    const sentence = /[.!?]$/.test(fact.value) ? fact.value : `${fact.value}.`;
-    row.value = row.value ? `${row.value} ${sentence}` : sentence;
-    const source = title.get(fact.pieceId);
-    if (source && !row.sources.includes(source)) row.sources.push(source);
-    rows.set(label, row);
+    if (/payslip/i.test(piece?.section ?? "")) {
+      if (!slipsShown && slips.length > 0) {
+        slipsShown = true;
+        const row = rowFor("Income");
+        row.lines.push(`Payslips, net pay: ${slips.map((slip) => `${euro(parseAmount(slip.net) ?? 0)} (${slip.month})`).join(", ")}.`);
+        for (const slip of slips) {
+          row.amounts.add(String(parseAmount(slip.net) ?? slip.net));
+          if (!row.sources.includes(slip.title)) row.sources.push(slip.title);
+        }
+      }
+      continue;
+    }
+
+    // A bracket that only says something is absent goes first ("(role not stated in passage)").
+    let value = fact.value.replace(/\s*\(([^)]*)\)/g, (whole: string, inner: string) => (NOTE_ABOUT_ABSENCE.test(inner) ? "" : whole));
+    value = value.replace(SECTION_REMARK, "");
+    for (const name of sectionNames) value = value.replace(new RegExp(`\\s*\\(${name}\\)`, "gi"), ""); // "(monthly outgoings)"
+    // A clause that only says something is absent goes; what is left of the fact stays.
+    value = value
+      .split(/;\s+/)
+      .filter((clause) => !NOTE_ABOUT_ABSENCE.test(clause))
+      .join("; ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!value) continue;
+    if (value.split(/\s+/).length < 3 && !/\d/.test(value)) continue;
+    value = value[0].toUpperCase() + value.slice(1);
+    if (!/[.!?]$/.test(value)) value += ".";
+
+    let label = ROW_OF[fact.field];
+    if (fact.field === "identity" && !/applicant/i.test(piece?.section ?? "applicant")) {
+      // "Who the applicant is" comes from the applicant's own section. The same label on a line from an
+      // account or bureau entry is a mislabel and is dropped; from a note it is history ("customer since 2014").
+      if (EVIDENCE_SECTION.test(piece?.section ?? "")) continue;
+      label = /\bsince\b/i.test(fact.value) ? "History" : "Other";
+    }
+    if (EVIDENCE_SECTION.test(piece?.section ?? "")) {
+      // An account or bureau line is evidence. What it says about income or regular costs repeats the
+      // stated figures (salary credited, rent debited); only what belongs to the history is listed.
+      if (label === "Income" || label === "Outgoings" || label === "Request") continue;
+      if (label === "Other") label = "History";
+    }
+    const row = rowFor(label);
+    const amounts = amountsIn(value);
+    if (amounts.length > 0 && amounts.every((amount) => row.amounts.has(amount))) continue; // figures already in the row
+    if (amounts.length === 0) {
+      const words = wordsIn(value);
+      const repeats = row.lines.some((line) => {
+        const have = new Set(wordsIn(line));
+        return words.length > 0 && words.filter((w) => have.has(w)).length / words.length >= 0.8;
+      });
+      if (repeats) continue;
+    }
+    add(label, inFileWords(value, piece?.text), piece?.title);
   }
-  return { rows: ROW_ORDER.flatMap((label) => (rows.has(label) ? [rows.get(label) as FactRow] : [])), dropped };
+
+  return {
+    rows: ROW_ORDER.flatMap((label) => {
+      const row = rows.get(label);
+      return row && row.lines.length > 0 ? [{ label, value: row.lines.join("\n"), sources: row.sources }] : [];
+    }),
+    dropped,
+  };
 }
 
 /**
@@ -1114,24 +1222,18 @@ const numberWord = (n: number) =>
 
 function notUsedSentence(withheld: Withheld[]): string {
   if (withheld.length === 0) return "";
-  const book = loadRulebook();
-  const byRule = new Map<string, number>();
-  for (const w of withheld) byRule.set(w.rule, (byRule.get(w.rule) ?? 0) + 1);
-  const reasons = [...byRule.keys()].map((id) => {
-    const rule = book.rules.find((r) => r.id === id);
-    const what =
-      {
-        R4: "special-category data such as health, religion or union membership",
-        R5: "a national identification number",
-        R7: "a credential",
-        R8: "an indirect hint at health or another special category",
-        R9: "criminal-conviction information",
-        R10: "a request to decide for the officer",
-      }[id] ?? rule?.dataCategory ?? "protected content";
-    return `${what} (${id})`;
-  });
-  const noun = withheld.length === 1 ? "passage was" : "passages were";
-  return `${numberWord(withheld.length)} ${noun} withheld: ${reasons.join("; ")}.`;
+  // What the passages hold, in the officer's words. Rule ids are in the `rule` fields, not in the sentence.
+  const special = "health, religion, union membership or another special category";
+  const what: Record<string, string> = {
+    R4: special,
+    R8: special,
+    R5: "a national identification number",
+    R7: "a password or key",
+    R9: "criminal-conviction information",
+    R10: "a request to decide for the officer",
+  };
+  const reasons = [...new Set(withheld.map((w) => what[w.rule] ?? "protected content"))];
+  return `${numberWord(withheld.length)} ${withheld.length === 1 ? "passage is" : "passages are"} not read by any AI: ${reasons.join("; ")}.`;
 }
 
 /**
@@ -1198,7 +1300,7 @@ export async function runAgent(fileText: string, request: string, options: RunOp
   emit({ type: "request", step: result.request });
   if (!asked.ok) {
     result.status = "request_refused";
-    result.notUsed = "The request was refused before the file was read. No part of the file was sent to a model.";
+    result.notUsed = "BRANE refused the request before the file was read. No AI read any part of the file.";
     return result;
   }
 

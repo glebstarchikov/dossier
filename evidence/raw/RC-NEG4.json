@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:20:58.574Z",
+  "ranAt": "2026-11-20T20:45:39.358Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R4 and R8 must not fire",
   "input": "Health insurance €148",

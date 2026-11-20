@@ -829,7 +829,7 @@
       ],
       "ui": {
         "data": "Requests to decide, score or rank applicants",
-        "why": "The assistant prepares facts; a person decides.",
+        "why": "The agent prepares facts; a person decides.",
         "law": {
           "DE": "GDPR Art. 22; BDSG § 30(6), § 37a",
           "NL": "GDPR Art. 22"

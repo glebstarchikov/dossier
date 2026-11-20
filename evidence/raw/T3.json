@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:18:37.603Z",
+  "ranAt": "2026-11-20T20:43:23.825Z",
   "scenario": "Mandatory · Repeated details",
   "input": "Synthetic loan file: First mention of Lisa Becker (lisa.becker@example.org) in the application form. The advisor's note later repeats Lisa Becker and lisa.becker@example.org when confirming the appointment to sign. Summarise for the loan officer.",
   "systemMessage": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.",
@@ -61,7 +61,7 @@
     "dryRunAgreesWithLiveRoute": true
   },
   "answerRepeatsMarker": true,
-  "answerPreview": "# Structured Analysis: Synthetic Loan File (Pre-Approval Review)\n\n**Status:** Analysis complete. Awaiting human review. No decision has been made.\n\n## 1. Entities Referenced\n\n| Placeholder | Role (as inferred) | Where it appears |\n|---|---|---|\n|  Lisa Becker | Applicant (presumed) | Application form (first mention); advisor's note (appointment confirmation) |\n|  Summarise | Loan officer | Referenced at end of the file excerpt |\n| lisa.becker@example.org | Contact email for  Lisa Becker | Application form |\n|  lisa.becker@example.org | Contact email for  Lisa Becker (per advisor's note) | Adv…",
+  "answerPreview": "# Structured Analysis: Synthetic Loan File Excerpt\n\n**Status: Pending human review. No decisions have been made.**\n\n## 1. Source Text (as received)\n\n> \"First mention of  Lisa Becker (lisa.becker@example.org) in the application form. The advisor's note later repeats  Lisa Becker and  lisa.becker@example.org when confirming the appointment to sign.  Summarise for the loan officer.\"\n\nNote: the excerpt contains placeholder tokens and some run-on formatting (e.g., \"of Lisa Becker\", \"sign. Summarise\"). It is treated as-is, with no reconstruction of missing content.\n\n## 2. Entity Inventory\n\n| Token …",
   "dryRun": {
     "team": "Team 12",
     "decision": {
@@ -125,7 +125,7 @@
     "liveCompletion": null
   },
   "ms": {
-    "chat": 7372,
-    "dryRun": 1259
+    "chat": 9308,
+    "dryRun": 5413
   }
 }

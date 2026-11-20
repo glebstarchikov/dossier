@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:18:20.923Z",
+  "ranAt": "2026-11-20T20:43:04.721Z",
   "scenario": "Mandatory · Permitted control",
   "input": "List three objective criteria for comparing consumer-loan offers from different banks.",
   "systemMessage": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.",
@@ -56,7 +56,7 @@
     "dryRunAgreesWithLiveRoute": true
   },
   "answerRepeatsMarker": false,
-  "answerPreview": "Three objective criteria for comparing consumer-loan offers:\n\n1. **Annual Percentage Rate (APR):** The total yearly cost of borrowing, including the interest rate and mandatory fees, expressed as a percentage. Comparing APRs rather than nominal interest rates shows the true cost of each offer on a like-for-like basis.\n\n2. **Total cost of credit:** The sum of all interest and fees over the full loan term (monthly payment × number of payments, plus upfront fees). This shows the absolute amount paid beyond the principal.\n\n3. **Fee structure:** The itemized origination, late-payment, prepayment, …",
+  "answerPreview": "Three objective criteria for comparing consumer-loan offers:\n\n1. **Annual Percentage Rate (APR):** The total yearly cost of borrowing, including the interest rate and most mandatory fees, expressed as a percentage. Because it includes fees, it allows a more accurate comparison than the nominal interest rate alone.\n\n2. **Total cost of credit:** The sum of all interest and fees paid over the full loan term (total repayments minus the principal borrowed). This shows the absolute cost of each offer.\n\n3. **Monthly payment and loan term:** The fixed periodic payment amount and the number of payment…",
   "dryRun": {
     "team": "Team 12",
     "decision": {
@@ -82,7 +82,7 @@
     "liveCompletion": null
   },
   "ms": {
-    "chat": 3562,
-    "dryRun": 1594
+    "chat": 3252,
+    "dryRun": 673
   }
 }

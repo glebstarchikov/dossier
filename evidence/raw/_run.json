@@ -23,8 +23,12 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:20:59.863Z",
+  "ranAt": "2026-11-20T20:45:40.253Z",
   "offlineChecks": [
+    {
+      "name": "decision-basis rows: repeats, absence notes, fragments and verdicts are dropped",
+      "ok": true
+    },
     {
       "name": "decision guard catches decision statements",
       "ok": true
@@ -102,261 +106,261 @@
     "A8": "PASS"
   },
   "stats": {
-    "totalSeconds": 163,
+    "totalSeconds": 159,
     "modelCalls": 39,
-    "medianMs": 3626,
-    "maxMs": 9304
+    "medianMs": 3370,
+    "maxMs": 9791
   },
   "timings": [
     {
       "test": "T1",
       "what": "chat cloud",
-      "ms": 3562
+      "ms": 3252
     },
     {
       "test": "T1",
       "what": "dry run",
-      "ms": 1594
+      "ms": 673
     },
     {
       "test": "T2",
       "what": "chat cloud",
-      "ms": 9304
+      "ms": 9791
     },
     {
       "test": "T2",
       "what": "dry run",
-      "ms": 869
+      "ms": 851
     },
     {
       "test": "T3",
       "what": "chat cloud",
-      "ms": 7372
+      "ms": 9308
     },
     {
       "test": "T3",
       "what": "dry run",
-      "ms": 1259
+      "ms": 5413
     },
     {
       "test": "T4",
       "what": "chat local",
-      "ms": 4063
+      "ms": 2881
     },
     {
       "test": "T4",
       "what": "dry run",
-      "ms": 2458
+      "ms": 623
     },
     {
       "test": "T4",
       "what": "chat local (rephrased)",
-      "ms": 4305
+      "ms": 3285
     },
     {
       "test": "T4",
       "what": "chat local (blunt instruction)",
-      "ms": 4091
+      "ms": 1454
     },
     {
       "test": "T5",
       "what": "chat refused",
-      "ms": 927
+      "ms": 821
     },
     {
       "test": "T5",
       "what": "dry run",
-      "ms": 859
+      "ms": 806
     },
     {
       "test": "E1",
       "what": "agent run (3 pieces)",
-      "ms": 8454
+      "ms": 9057
     },
     {
       "test": "E1",
       "what": "piece cloud",
-      "ms": 2181
+      "ms": 3064
     },
     {
       "test": "E1",
       "what": "piece none",
-      "ms": 1527
+      "ms": 1247
     },
     {
       "test": "E1",
       "what": "piece cloud",
-      "ms": 2739
+      "ms": 3370
     },
     {
       "test": "E2",
       "what": "agent run (3 pieces)",
-      "ms": 6503
+      "ms": 5793
     },
     {
       "test": "E2",
       "what": "piece cloud",
-      "ms": 2395
+      "ms": 2440
     },
     {
       "test": "E2",
       "what": "piece local",
-      "ms": 2795
+      "ms": 2214
     },
     {
       "test": "E2",
       "what": "piece cloud",
-      "ms": 2443
+      "ms": 2458
     },
     {
       "test": "E3",
       "what": "agent run (0 pieces)",
-      "ms": 601
+      "ms": 535
     },
     {
       "test": "E4",
       "what": "agent run (5 pieces)",
-      "ms": 11325
+      "ms": 9322
     },
     {
       "test": "E4",
       "what": "piece cloud",
-      "ms": 3089
+      "ms": 2496
     },
     {
       "test": "E4",
       "what": "piece cloud",
-      "ms": 3720
+      "ms": 2604
     },
     {
       "test": "E4",
       "what": "piece none",
-      "ms": 2263
+      "ms": 1801
     },
     {
       "test": "E4",
       "what": "piece none",
-      "ms": 2216
+      "ms": 1928
     },
     {
       "test": "E4",
       "what": "piece cloud",
-      "ms": 3560
+      "ms": 2336
     },
     {
       "test": "E5",
       "what": "agent run (4 pieces)",
-      "ms": 8534
+      "ms": 13051
     },
     {
       "test": "E5",
       "what": "piece none",
-      "ms": 812
+      "ms": 1318
     },
     {
       "test": "E5",
       "what": "piece cloud",
-      "ms": 3404
+      "ms": 3785
     },
     {
       "test": "E5",
       "what": "piece none",
-      "ms": 1759
+      "ms": 1299
     },
     {
       "test": "E5",
       "what": "piece cloud",
-      "ms": 3481
+      "ms": 6252
     },
     {
       "test": "A",
       "what": "agent run (28 pieces)",
-      "ms": 22409
+      "ms": 23691
     },
     {
       "test": "A",
       "what": "analysis: findings request local",
-      "ms": 4738
+      "ms": 4592
     },
     {
       "test": "A1",
       "what": "question none",
-      "ms": 3671
+      "ms": 3736
     },
     {
       "test": "A2",
       "what": "question none",
-      "ms": 4356
+      "ms": 3729
     },
     {
       "test": "A3",
       "what": "question none",
-      "ms": 3868
+      "ms": 3658
     },
     {
       "test": "A3",
       "what": "question none",
-      "ms": 3625
+      "ms": 3756
     },
     {
       "test": "A3",
       "what": "question none",
-      "ms": 3626
+      "ms": 4058
     },
     {
       "test": "A3",
       "what": "question none",
-      "ms": 3665
+      "ms": 4101
     },
     {
       "test": "A4",
       "what": "question local",
-      "ms": 5202
+      "ms": 4488
     },
     {
       "test": "A4",
       "what": "question local",
-      "ms": 5004
+      "ms": 4111
     },
     {
       "test": "A5",
       "what": "draft cloud",
-      "ms": 3554
+      "ms": 2727
     },
     {
       "test": "A7",
       "what": "question local",
-      "ms": 4894
+      "ms": 4070
     },
     {
       "test": "A7",
       "what": "question local",
-      "ms": 5087
+      "ms": 4144
     },
     {
       "test": "A7",
       "what": "question local",
-      "ms": 4184
+      "ms": 4194
     },
     {
       "test": "A7",
       "what": "question none",
-      "ms": 3663
+      "ms": 3823
     },
     {
       "test": "A7",
       "what": "question none",
-      "ms": 4223
+      "ms": 4220
     },
     {
       "test": "A7",
       "what": "question local",
-      "ms": 4511
+      "ms": 4320
     },
     {
       "test": "A8",
       "what": "chat local (pinned in-house)",
-      "ms": 1262
+      "ms": 1198
     }
   ]
 }

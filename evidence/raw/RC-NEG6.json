@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:20:59.862Z",
+  "ranAt": "2026-11-20T20:45:40.250Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R10 must not fire",
   "input": "What does the file say about her employment contract, and which documents are missing?",

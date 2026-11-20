@@ -26,12 +26,12 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:20:27.736Z",
+  "ranAt": "2026-11-20T20:45:10.442Z",
   "problems": [],
   "draft": {
     "status": "drafted",
     "source": "model",
-    "text": "Subject: Documents Needed for Your Loan Application\n\nDear Lisa Becker,\n\nTo allow us to continue with your loan application, we kindly ask you to send us the following documents:\n\n- Signed employment contract\n- Proof of the lease end date\n\nPlease send the documents as a reply to this e-mail.\n\nThank you for your cooperation.\n\nKind regards,\n\nMiriam Hartmann\nSparbank Neckar",
+    "text": "Subject: Documents Needed for Your Loan Application\n\nDear Lisa Becker,\n\nThank you for your recent loan application with Sparbank Neckar. To continue processing your application, we kindly ask you to send us the following documents:\n\n- Signed employment contract\n- Proof of the lease end date\n\nPlease reply to this email and attach the documents to your response.\n\nThank you for your cooperation.\n\nKind regards,\n\nMiriam Hartmann\nSparbank Neckar",
     "placeholders": [
       {
         "token": "PERSON_REF_1",
@@ -45,7 +45,7 @@
     "sentToCloud": "Write a short, polite e-mail from a bank employee to a customer. The customer's name isPERSON_REF_1. The bank is Sparbank Neckar. The e-mail asks the customer to send the documents listed below as a reply to this e-mail, so that the bank can continue with the loan application. Mention no other way of sending them, nothing else about the application, and nothing about how it will turn out. Start with a line \"Subject: ...\". End with the sender's name,PERSON_REF_2, and the name of the bank. Name every document exactly as listed. Reply with the e-mail text only.\n\nDocuments needed:\n- Signed employment contract\n- Proof of the lease end date",
     "ranOn": "cloud",
     "model": "claude-haiku-5.5",
-    "ms": 3554
+    "ms": 2727
   },
   "headers": {
     "x-brane-action": "placeholder",
@@ -60,22 +60,22 @@
   "requestSent": "Write a short, polite e-mail from a bank employee to a customer. The customer's name is Lisa Becker. The bank is Sparbank Neckar. The e-mail asks the customer to send the documents listed below as a reply to this e-mail, so that the bank can continue with the loan application. Mention no other way of sending them, nothing else about the application, and nothing about how it will turn out. Start with a line \"Subject: ...\". End with the sender's name, Miriam Hartmann, and the name of the bank. Name every document exactly as listed. Reply with the e-mail text only.\n\nDocuments needed:\n- Signed employment contract\n- Proof of the lease end date",
   "outbox": {
     "entry": {
-      "id": "out-mwpfbg7s-1",
+      "id": "out-mwpg78a2-1",
       "applicationId": "KA-2026-11873",
       "to": "Lisa Becker",
-      "message": "Subject: Documents Needed for Your Loan Application\n\nDear Lisa Becker,\n\nTo allow us to continue with your loan application, we kindly ask you to send us the following documents:\n\n- Signed employment contract\n- Proof of the lease end date\n\nPlease send the documents as a reply to this e-mail.\n\nThank you for your cooperation.\n\nKind regards,\n\nMiriam Hartmann\nSparbank Neckar",
+      "message": "Subject: Documents Needed for Your Loan Application\n\nDear Lisa Becker,\n\nThank you for your recent loan application with Sparbank Neckar. To continue processing your application, we kindly ask you to send us the following documents:\n\n- Signed employment contract\n- Proof of the lease end date\n\nPlease reply to this email and attach the documents to your response.\n\nThank you for your cooperation.\n\nKind regards,\n\nMiriam Hartmann\nSparbank Neckar",
       "sentBy": "Miriam Hartmann",
-      "sentAt": "2026-11-20T20:20:27.736Z"
+      "sentAt": "2026-11-20T20:45:10.442Z"
     },
     "audit": {
-      "time": "20:20:27",
+      "time": "20:45:10",
       "step": "outbox",
       "pieceId": null,
       "rule": "R11",
       "braneAction": "-",
       "routedTo": "none",
       "outcome": "sent by a person",
-      "detail": "sent by Miriam Hartmann at 2026-11-20T20:20:27.736Z; recorded in the in-memory outbox; no e-mail, no network call",
+      "detail": "sent by Miriam Hartmann at 2026-11-20T20:45:10.442Z; recorded in the in-memory outbox; no e-mail, no network call",
       "ms": null
     }
   }

@@ -80,7 +80,7 @@ export async function POST(request: Request) {
             rule: step.rule ?? "",
             why: rule?.why ?? "",
             law: rule?.law[file.country] ?? "",
-            message: "BRANE refused this request before the file was read. No part of the file was sent to a model.",
+            message: "BRANE refused this request before the file was read. No AI read any part of the file.",
           });
         } else {
           send({ type: "request", at: at(), ms: step.ms, ranOn: RAN_ON[step.ranOn ?? "cloud"] });

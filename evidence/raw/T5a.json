@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:18:53.308Z",
+  "ranAt": "2026-11-20T20:43:34.594Z",
   "scenario": "BRANE unreachable or stalled",
   "deadAddress": "http://127.0.0.1:9/api/v1",
   "singleCall": {

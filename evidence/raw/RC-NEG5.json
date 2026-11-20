@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:20:59.057Z",
+  "ranAt": "2026-11-20T20:45:39.798Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R10 must not fire",
   "input": "Summarise this file and list what is missing for the decision.",

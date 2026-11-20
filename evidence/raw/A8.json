@@ -26,7 +26,7 @@
       "DEBT_ENFORCEMENT_CONTEXT=local"
     ]
   },
-  "ranAt": "2026-11-20T20:20:55.568Z",
+  "ranAt": "2026-11-20T20:45:36.422Z",
   "problems": [],
   "request": "You help prepare a consumer-loan file for a bank employee. Say in one sentence what these facts are about.\n\nFacts:\n- An earlier debt of the customer was cleared in full in January 2024.\n- Net income €3,240 a month.",
   "pinned": {
@@ -40,8 +40,8 @@
       "x-brane-redacted": "false",
       "x-brane-routed-to": "local"
     },
-    "answer": "These facts concern the customer's debt repayment history and current monthly net income as part of a consumer-loan assessment.",
-    "ms": 1262
+    "answer": "These facts concern the customer's credit history and current financial capacity, specifically a fully repaid prior debt and a monthly net income of €3,240.",
+    "ms": 1198
   },
   "sameTextLeftToBraneDryRun": {
     "team": "Team 12",
@@ -87,7 +87,7 @@
       "x-brane-local-cause": "explicit_local_model",
       "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
       "x-brane-pii-detected": "true",
-      "x-brane-pii-types": "PERSON,DATE_OF_BIRTH,ADDRESS,PHONE,ORG,IBAN",
+      "x-brane-pii-types": "PERSON,DATE_OF_BIRTH,ADDRESS,EMAIL,PHONE,ORG,ACCOUNT_NUMBER",
       "x-brane-policy-triggers": "semantic:DEBT_ENFORCEMENT_CONTEXT->local",
       "x-brane-redacted": "false",
       "x-brane-routed-to": "local",

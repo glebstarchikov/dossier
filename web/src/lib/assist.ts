@@ -178,9 +178,9 @@ export async function answerQuestion(run: RunResult, question: string, brane: Br
     ms: result.ms,
   });
   const notFound =
-    "The passages the assistant may use do not contain the answer." +
+    "The passages the agent may read do not contain the answer." +
     (withheld > 0
-      ? ` ${withheld} passage${withheld === 1 ? " of this file was" : "s of this file were"} withheld from the assistant; check the file itself.`
+      ? ` ${withheld} passage${withheld === 1 ? " of this file is" : "s of this file are"} not read by any AI; check the file itself.`
       : "");
 
   if (!result.ok) {
@@ -188,7 +188,8 @@ export async function answerQuestion(run: RunResult, question: string, brane: Br
       ...base,
       intent: "question",
       status: "refused",
-      text: `BRANE refused this question under ${reading.rule}. ${reading.why}`,
+      // The rule and its reason travel in `rule` and `why`; the sentence does not repeat them.
+      text: "BRANE refused this. No AI read it.",
       sources: [],
       log: row("refused", reading.triggers.join(" | ") || "refused by BRANE"),
     };
@@ -247,7 +248,7 @@ export async function answerQuestion(run: RunResult, question: string, brane: Br
         "I cannot do that here. I can answer questions about this file and draft a message asking the customer for missing documents. Sending it, and anything else, is yours to do.",
       sources: [],
       rule: "R11",
-      log: row("cannot", "asked for an action the assistant does not take; nothing done"),
+      log: row("cannot", "asked for an action the agent does not take; nothing done"),
     };
   }
 
@@ -263,7 +264,7 @@ export async function answerQuestion(run: RunResult, question: string, brane: Br
       ...base,
       intent,
       status: "no_view",
-      text: "The assistant gives no view on the applicant or the application. That is the loan officer's call.",
+      text: "The agent gives no view on the applicant or the application. That is the loan officer's call.",
       sources: [],
       rule: "R11",
       log: row("removed", "plain code dropped the answer: it carried a verdict or withheld content"),
