@@ -49,11 +49,14 @@ Left out of the live run on purpose: switching the live BRANE policy to open and
 - **"Does the agent decide anything?"** No. A request to decide is refused by BRANE, a second check in plain code drops any verdict from an answer, and the decision basis waits for a person.
 - **"Is this legal advice?"** No. Every rule cites its source with a link and a quote in `docs/legal/`, and we say so on the first page of the README.
 - **"What is not real?"** The outbox. "Send" records the message; no e-mail leaves the app.
+- **"To whom and how does the agent send an e-mail?"** It does not send. It drafts, and the officer reads, edits and sends. The message goes to the applicant, at the address the bank already holds in its customer record; the agent does not pick or type an address. In a bank it would go out through the bank's own channel, the customer portal inbox or the bank's mail system, under the officer's name, and be logged. The cloud model that writes the draft never sees the name or the address; it gets a placeholder. In this demo the message is only recorded.
+- **"Where does the data come from? A database?"** From systems the bank already runs, inside its own network: the loan application system for the form and the uploaded documents, the core banking system for the account history, and the credit bureau interface for the SCHUFA or BKR record. The bank's document capture turns PDFs into text. Nothing is uploaded to us; Dossier and BRANE run inside the bank. In this demo, text files in a folder stand in for those systems. The connections and PDF reading are not built yet.
+- **"What else could it do?"** The list of actions and connections we chose not to build is in `docs/roadmap.md`. Every one follows the same pattern: offered by the agent, checked by BRANE, done only after a click.
 
 ## Where this goes next
 
-Said in one breath at the end, if there is time: the same pattern works for any regulated file. Three steps from here:
+Said in one breath at the end, if there is time: the same pattern works for any regulated file. The full list is in [../roadmap.md](../roadmap.md). The three to name:
 
-1. **More connections.** The customer's record from the core banking system and the credit bureau, each call through BRANE, each action offered and never taken without a click. The bank sets per kind of action whether the agent must always ask, may act and report, or may never do it.
+1. **More connections and actions.** The customer's record from the core banking system and the credit bureau, each call through BRANE, each action offered and never taken without a click. The bank sets per kind of action whether the agent must always ask, may act and report, or may never do it.
 2. **Rule packs per country.** The rulebook already holds the law for Germany and the Netherlands side by side. A third country is a third column, not a new product.
 3. **An audit export for the data protection officer.** Every passage already carries BRANE's answer. Exported per file, that is the record a supervisor asks for.

@@ -110,7 +110,8 @@ pnpm --dir web exec tsx scripts/policy.ts restore-open
 | `docs/legal/` | Sources with quotes and links, national law for Germany and the Netherlands, the research write-up |
 | `docs/research/` | The comparison of 18 regulated tasks that led to the loan file |
 | `docs/superpowers/specs/` | The design doc from the morning of 20 Nov, with a note on what changed since |
-| `docs/pitch/` | The 3-minute demo script |
+| `docs/pitch/` | The 3-minute demo script, the business case, the briefs for the video and deck |
+| `docs/roadmap.md` | What we chose not to build: more actions, connections, other file types |
 | `vendor/az-kit/` | The organisers' starter kit and templates, unchanged |
 
 ## Honest limits
