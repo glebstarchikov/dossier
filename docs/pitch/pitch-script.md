@@ -25,12 +25,16 @@ The brief asks for: "a live run from synthetic input to BRANE decision, protecte
 | 1:50 | Scroll up to the next step, click **Draft it**. | "It does suggest the next step: two documents are missing. One click, and it drafts the message. The cloud model wrote it without knowing her name. Nothing is sent until Miriam sends it." |
 | 2:10 | Click **Approve basis**. | "And the decision basis is only a draft until she signs. That is the human handoff, on record." |
 | 2:20 | Open **Rules**. | "Eleven rules. Each one names the data, the law in Germany and in the Netherlands, and the BRANE setting that enforces it. Where BRANE cannot yet do what the law asks, we wrote that down too." |
-| 2:35 | Back to the file, or the number slide. | The number (see below). |
+| 2:35 | Back to the file. | "We timed it. By hand this file took one of us X minutes. Dossier took 25 seconds, and no health, religion or tax-ID data reached a model. For a bank with one percent of German instalment loans, that is roughly one full-time person a year. That is our estimate, and the page behind it shows every assumption." |
 | 2:50 | | "Twenty security tests pass on our policy, and we ran them three times: same verdict and same BRANE route every time. On an open policy most of them fail. Dossier: the agent prepares, BRANE protects, a person decides." |
 
 ## The number
 
-See [business-case.md](business-case.md). One sentence on stage, taken from there.
+X is our own stopwatch measurement, to be filled in before the pitch. We found no published minutes-per-file figure, so we do not borrow one. The measurement, the sources and the worked example are in [business-case.md](business-case.md).
+
+## The "before" picture
+
+Left out of the live run on purpose: switching the live BRANE policy to open and back in the middle of three minutes is the one step that can break everything after it. If the jury asks, open `evidence/open-baseline/test_evidence_run.csv`: on the open policy, 9 of the 12 tests in that run fail (it was recorded before the sample files grew, so it holds 12 tests, not 20).
 
 ## If something goes wrong
 
@@ -41,7 +45,7 @@ See [business-case.md](business-case.md). One sentence on stage, taken from ther
 ## Questions the jury may ask
 
 - **"Why sentence by sentence?"** BRANE applies its strictest rule to the whole request. One health remark would pull the entire file with it. Cut small, protection costs one sentence, not the file.
-- **"What if BRANE misses something?"** We added five custom rules for what the built-in detectors missed in our tests, such as tax IDs and indirect hints at health. Every gap we found is written into the rulebook, rule by rule.
+- **"What if BRANE misses something?"** We added six custom rules for what the built-in detectors missed in our tests, such as tax IDs, payments that reveal a religion or an illness, and indirect hints at health. Every gap we found is written into the rulebook, rule by rule.
 - **"Does the agent decide anything?"** No. A request to decide is refused by BRANE, a second check in plain code drops any verdict from an answer, and the decision basis waits for a person.
 - **"Is this legal advice?"** No. Every rule cites its source with a link and a quote in `docs/legal/`, and we say so on the first page of the README.
 - **"What is not real?"** The outbox. "Send" records the message; no e-mail leaves the app.

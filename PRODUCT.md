@@ -10,7 +10,7 @@ A loan officer at a bank, not technical, reviewing one consumer-loan application
 
 ## Product Purpose
 
-Lets a loan officer use an AI model on a customer file without customer data leaving the bank unprotected. The AI reads the file through the BRANE firewall and drafts a decision basis; the officer sees exactly what the AI was and was not shown, then approves, edits or rejects the draft. Success: the officer trusts the summary in under a minute, and anyone watching understands at a glance that the name was hidden and the health note was never sent.
+Dossier lets a loan officer use an AI model on a customer file without customer data leaving the bank unprotected. The agent reads the file through the BRANE firewall, works out the sums, points out contradictions and missing documents, answers questions, suggests the next step and drafts a decision basis; the officer sees exactly what the AI was and was not shown, then approves, edits or rejects the draft. Success: the officer trusts the summary in under a minute, and anyone watching understands at a glance that the name was hidden and the health note was never sent.
 
 ## Brand Personality
 
@@ -25,12 +25,12 @@ Calm, exact, trustworthy. The feel of a modern banking tool (Mercury, Ramp): lig
 
 ## Design Principles
 
-1. One thing at a time. A single focus per view; everything else is one click away.
+1. The agent is the main product. The application and the agent sit side by side, each can be resized or hidden, and every element has a reason for where it sits.
 2. Show the proof, do not describe it. What the bank holds sits next to what the AI saw.
-3. Speak the officer's language. Outcomes are "shared", "hidden", "stayed in the bank", "never sent".
+3. Speak the officer's language. Outcomes are "details replaced", "bank's own AI only", "no AI reads this".
 4. The person decides. The product prepares and never recommends approving or rejecting.
 5. It holds at every size. No layout that breaks when the window narrows.
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA contrast. Colour is never the only signal: every outcome has its own icon and words. Readable from the back of a room: 16px body minimum. Reduced motion respected.
+WCAG 2.2 AA contrast. Colour is never the only signal: every outcome has its own icon and words. Readable from the back of a room. The interface uses shadcn's sizes (14px body, 12px marks), so on a projector the browser is zoomed to 125% or more; the layout is built to hold at that zoom. Reduced motion respected.

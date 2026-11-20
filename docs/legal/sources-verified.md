@@ -40,7 +40,7 @@ Things in the brief that turned out wrong or imprecise.
 
 ## Could not verify
 
-1. **National transposition of CCD2.** No Member State's transposing law was checked (no jurisdiction was given). Whether a given Member State transposed on time, and with what wording, is open.
+1. **National transposition of CCD2.** Not checked in this pass, which covered EU sources only. Germany and the Netherlands were checked afterwards in [national-de-nl.md](national-de-nl.md); every other Member State is still open.
 2. **A final version of EDPB Guidelines 01/2025.** None is published on the EDPB page as of the check date. Whether one is pending, or how it will deal with C-413/23 P, is unknown.
 3. **Commission guidelines under AI Act Article 6(5)** on what is and is not high-risk (due "no later than 2 February 2026"). Not checked whether they were published or what they say about document-summarising assistants.
 4. **Comparison with the old Consumer Credit Directive 2008/48/EC** (its thresholds). Not read at source. Only CCD2's own text was verified.

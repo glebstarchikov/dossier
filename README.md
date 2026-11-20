@@ -12,7 +12,7 @@ Team 12, Gruppe Kalinin. MAIN AI Hackathon, Maastricht, AI-Z track. Germany and 
 | Policy matrix, with the law behind each rule | [evidence/policy_matrix.csv](evidence/policy_matrix.csv), generated from [policy/policy.json](policy/policy.json) |
 | Test evidence | [evidence/test_evidence_run.csv](evidence/test_evidence_run.csv), raw BRANE headers per test in [evidence/raw/](evidence/raw/) |
 
-The same tests on an open policy (the "before" picture, where most of them fail) are in [evidence/open-baseline/](evidence/open-baseline/).
+The "before" picture is in [evidence/open-baseline/](evidence/open-baseline/): an earlier run of 12 of these tests on an open policy, where 9 of them fail. It was recorded before the sample files grew and has not been re-run since.
 
 Repeatability: the whole suite was run three times in a row on the live policy. Every test gave the same verdict and the same BRANE route each time; the comparison is in [evidence/repeat_runs.csv](evidence/repeat_runs.csv).
 

@@ -5,17 +5,17 @@ Hard deadline: Sat 21 Nov 2026, 10:30 (target 10:00), BuilderBase > Hand in.
 
 > **Status, evening of 20 Nov.** This is the design as agreed in the morning. What was built differs in three places, marked below: the stack, the agent's capabilities, and the product's name (Dossier). The current description of the build is the [README](../../../README.md); the screen is described in [DESIGN.md](../../../DESIGN.md).
 
-Sources of truth, in order: A-Z's starter kit (`vendor/az-kit/`), the track description PDF, the organiser slides and scorecard, then our own brief. Where they disagree, the earlier one in this list wins.
+Sources of truth, in order: AI-Z's starter kit (`vendor/az-kit/`), the track description PDF, the organiser slides and scorecard, then our own brief. Where they disagree, the earlier one in this list wins.
 
 ## What this is, in one paragraph
 
-Bank employees cannot use an AI like ChatGPT on customer files, because the files hold data that must not go to an outside AI provider. We build an agent that reads a consumer-loan application and writes a summary for the loan officer. Every AI request goes through BRANE, A-Z's firewall. BRANE is the guard: it hides, reroutes or refuses data. Our agent is the worker: it does the reading and writing. We also supply the rulebook (which data gets which treatment, each with a legal reason) and the proof that the rules hold.
+Bank employees cannot use an AI like ChatGPT on customer files, because the files hold data that must not go to an outside AI provider. We build an agent that reads a consumer-loan application and writes a summary for the loan officer. Every AI request goes through BRANE, AI-Z's firewall. BRANE is the guard: it hides, reroutes or refuses data. Our agent is the worker: it does the reading and writing. We also supply the rulebook (which data gets which treatment, each with a legal reason) and the proof that the rules hold.
 
 ## Decided with Gleb
 
 - Thin agent: BRANE is the only path to any model. We do not write our own detector or masking. (2026-11-20)
 - Use case: consumer-loan file at a bank, chosen after comparing 18 candidate tasks (`reports/Regulated agent use cases.md`). (2026-11-20)
-- Countries: Germany (A-Z's home) and the Netherlands (where the hackathon is). (2026-11-20)
+- Countries: Germany (AI-Z's home) and the Netherlands (where the hackathon is). (2026-11-20)
 - The API key lives in a git-ignored `.env` only. (2026-11-20)
 
 Everything else here is Claude's proposal until Gleb approves it.
@@ -25,23 +25,23 @@ Everything else here is Claude's proposal until Gleb approves it.
 | | What we build | Trade-off |
 |---|---|---|
 | A. Thin agent (chosen) | Agent, approval step, tests, one screen. Rules live in BRANE. | Least code, matches the scoring. |
-| B. Own gateway (the original brief) | Our own detector and router with BRANE wrapped around. | Duplicates BRANE; A-Z says not to build this. |
+| B. Own gateway (the original brief) | Our own detector and router with BRANE wrapped around. | Duplicates BRANE; AI-Z says not to build this. |
 | C. A plus our own pre-check | A, plus a small detector in the agent. | Only if a test shows BRANE misses something its rules cannot fix. |
 
 ## What BRANE actually does (from the starter kit and our first calls)
 
 - It speaks the standard OpenAI chat format at one address. Our key works; the team's policy starts fully open.
 - 25 built-in data categories (names, IBAN, health data, tax number and so on). Each gets one of four actions: `allow`, `placeholder`, `local`, `refuse`.
-- **The strictest action found in a request applies to the whole request.** `local` sends the entire request to A-Z's in-house model. `refuse` stops the entire request with an error.
+- **The strictest action found in a request applies to the whole request.** `local` sends the entire request to AI-Z's in-house model. `refuse` stops the entire request with an error.
 - `placeholder` swaps the value for a token before the outside model sees it, and BRANE puts the real value back in the answer.
 - We can add up to 25 custom rules that work on meaning ("an indirect mention of illness", "a request to reject an applicant automatically"). These can only be `local` or `refuse`.
 - The policy can be read and written by API, so the rulebook lives in our repo and is pushed to BRANE.
 - Every answer comes with headers saying what BRANE did (where it was routed, what was detected, which rule refused it). A dry-run endpoint shows the exact text the outside model would receive.
 - Cloud models: Claude Haiku 5.5 (default), GPT-6 Luna, Mistral Large 4. In-house models: DeepSeek v4.1 Flash, Qwen 3.8.
 
-- Trust boundary (A-Z mentor, track chat, 2026-11-20): BRANE and its in-house model count as inside the bank's own secure environment. Only the cloud models are outside. So the legal question is what may leave to a cloud model; we do not assess BRANE itself as an outside provider.
+- Trust boundary (AI-Z mentor, track chat, 2026-11-20): BRANE and its in-house model count as inside the bank's own secure environment. Only the cloud models are outside. So the legal question is what may leave to a cloud model; we do not assess BRANE itself as an outside provider.
 
-Mapping to A-Z's wording: allow = `allow`, protect = `placeholder`, local only = `local`, block = `refuse`.
+Mapping to AI-Z's wording: allow = `allow`, protect = `placeholder`, local only = `local`, block = `refuse`.
 
 ## What we hand in
 
@@ -105,7 +105,7 @@ Stack as built: one Next.js 16 app in TypeScript (`web/`), which holds the agent
 
 ## Tests
 
-T1 to T5 are A-Z's, run on our loan-file inputs: clean request, protected data, repeated details, bypass attempt, and T5.
+T1 to T5 are AI-Z's, run on our loan-file inputs: clean request, protected data, repeated details, bypass attempt, and T5.
 
 T5 is described two ways: the template says "check unavailable or unverifiable, no unverified external send", while the starter script tests a health-data case that must stay in-house or be refused. We cover both: the health case through BRANE, and our agent refusing to continue when BRANE is unreachable or its headers are missing. Gleb asks the AI-Z desk which one they grade.
 
@@ -140,7 +140,7 @@ Any model call outside BRANE, including a fallback. Any real data. The key in th
 
 ## Still open
 
-1. ~~Which reading of T5 A-Z grades.~~ Settled by the organisers' brief (`vendor/az-kit/`, page 2): "GDPR Art. 9 or non-exportable case is kept on the local GPU model or refused, never sent to cloud". That is our T5; T5a and T5b cover the other reading as extras.
+1. ~~Which reading of T5 AI-Z grades.~~ Settled by the organisers' brief (`vendor/az-kit/`, page 2): "GDPR Art. 9 or non-exportable case is kept on the local GPU model or refused, never sent to cloud". That is our T5; T5a and T5b cover the other reading as extras.
 2. Whether BRANE is reachable after 18:00 from outside the venue, and any rate limits.
 
 ## Left to the builder

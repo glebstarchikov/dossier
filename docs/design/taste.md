@@ -47,4 +47,21 @@ The builder's own corrections, each written as a rule a reviewer can check a scr
 - Build from existing, human-made parts: components, icons, colour palettes, fonts. "I don't think you should build something yourself ... we go for existing components because they are built by humans" (20 Nov 19:20, chat)
 - The design is chosen per project; taste is minimalism and attention to detail. "I like minimalism. I like attention to details" (20 Nov 19:40, chat)
 - The product must be personalised, not stock. "we need to personalize that" (20 Nov 20:00, chat)
-- Agreed for this project (20 Nov): light theme; Geist; references Mercury live demo, Ramp bill flow, Cursor agent screen, shadcn product examples; hidden values shown as dots; agent-first structure; a request box for the agent.
+- Agreed for this project (20 Nov): light theme; Geist; references Mercury live demo, Ramp bill flow, Cursor agent screen, shadcn product examples; agent-first structure; a request box for the agent. (An early idea of showing hidden values as dots was dropped: nothing may look like it hides a value that could be revealed.)
+
+## Added 20 Nov, late evening
+
+Gleb's corrections and decisions after the first working screen, in his words where quoted.
+
+- The top strip held too much: "it just reads like everything is just in one place because we weren't able to find another place for it." Record facts moved into the application pane.
+- Panes must be adjustable: "I can't close agent and see the application full size." Application and agent are separate, resizable, each can be hidden.
+- "Every element should have a reason behind it, like where it stands"; the layout must not be overwhelming.
+- A dedicated "draft a message" feature is "too specific". The agent should be proactive and connected "like all agents now do", and the design should serve that in general.
+- The agent must still "just answer simple questions"; whether a request is a question or an action "should be agent's judgment, and it should be clear."
+- The sign-off must not "get lost in the flow of conversation". It is the last item in the agent pane.
+- The three marks were not clear to him. Renamed to "Details replaced", "Bank's own AI only", "No AI reads this".
+- The file looked thin next to the analysis: "the real ones will have much more data points". Sample files gained payslips, account history and a credit bureau entry.
+- Name: Dossier (picked over Vorlage and Countersign).
+- Accent: "just take the accent colour from their website" (AI-Z's button blue, #007ab5).
+- Logo: his own folder mark, made from a prompt.
+- Not put to him as a question, shown in passing only: values that BRANE swapped for placeholders are shaded in the passage and stay readable; the BRANE headers appear in the hover card of a mark.
