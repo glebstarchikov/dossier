@@ -20,7 +20,6 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { Suggestion, Suggestions } from "@/components/ai-elements/suggestion";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -32,7 +31,7 @@ import {
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
-import { DECISION_REQUEST, QUESTIONS, REVIEWER } from "@/lib/bank";
+import { REVIEWER, SUGGESTED } from "@/lib/bank";
 import type { Finding, LoanFileView } from "@/lib/run-events";
 import { Basis, NextStep, SignOff, Steps } from "./parts";
 import { isRead, type AppState, type Exchange, type Run } from "./state";
@@ -50,14 +49,10 @@ function Points({ title, findings }: { title: string; findings: Finding[] }) {
       <h3 className="font-medium">{title}</h3>
       <ul className="grid gap-3">
         {findings.map((finding) => (
-          <li key={finding.text} className="grid gap-1.5">
+          <li key={finding.text} className="grid gap-1">
             <span>{finding.text}</span>
-            <span className="flex flex-wrap gap-1.5">
-              {finding.sources.map((source) => (
-                <Badge key={source.pieceId} variant="outline">
-                  {source.label}
-                </Badge>
-              ))}
+            <span className="text-xs text-muted-foreground">
+              From {finding.sources.map((source) => source.label).join(", ")}
             </span>
           </li>
         ))}
@@ -74,7 +69,7 @@ function Analysis({ run }: { run: Run }) {
     <Card size="sm">
       <CardHeader>
         <CardTitle>Analysis</CardTitle>
-        <CardDescription>Sums and points to check. No rating, no recommendation.</CardDescription>
+        <CardDescription>Sums and points to check, from the passages the agent could use.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
         {sums && (
@@ -149,6 +144,9 @@ function Refusal({ rule, why, law, text }: { rule: string; why: string; law: str
   );
 }
 
+/** Said under every refusal. BRANE answers 422 before any model is called. */
+const REFUSED = "I can’t answer that. BRANE refused the request before any model saw it.";
+
 const READ_AS = {
   question: "Read as a question",
   customer_message: "Read as a request to write to the customer",
@@ -211,6 +209,7 @@ function DraftReply({
       <div>
         <Button
           size="sm"
+          variant="outline"
           onClick={() => onSend(exchange.text ?? "")}
           disabled={!exchange.text?.trim()}
         >
@@ -250,7 +249,7 @@ function Reply({
     );
   }
   if (answer.status === "refused") {
-    return <Refusal rule={answer.rule} why={answer.why} law={answer.law} text={answer.text} />;
+    return <Refusal rule={answer.rule} why={answer.why} law={answer.law} text={REFUSED} />;
   }
 
   return (
@@ -282,13 +281,8 @@ function Reply({
         <>
           <p className="whitespace-pre-line">{answer.text}</p>
           {answer.sources.length > 0 && (
-            <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-              From
-              {answer.sources.map((source) => (
-                <Badge key={source.label} variant="outline">
-                  {source.label}
-                </Badge>
-              ))}
+            <p className="text-xs text-muted-foreground">
+              From {answer.sources.map((source) => source.label).join(", ")}
             </p>
           )}
           {answer.status === "answered" && answer.ranOn === "in-house" && (
@@ -347,13 +341,13 @@ export function Copilot({
   }, [asked, state.exchanges.length, busy]);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-muted/40">
+    <div className="flex flex-col bg-muted/40 md:min-h-0 md:flex-1">
       <div
         ref={scroller}
         tabIndex={0}
         className="flex-1 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:min-h-0 md:overflow-y-auto"
       >
-        <div className="flex flex-col gap-4 p-4">
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-4">
           {!run ? (
             <Card size="sm">
               <CardHeader>
@@ -492,11 +486,14 @@ export function Copilot({
         </div>
       </div>
 
-      <div className="grid gap-3 border-t bg-background p-4">
+      <div className="border-t bg-background">
+        <div className="mx-auto grid w-full max-w-3xl gap-3 p-4">
         {read && !busy && (
-          <Suggestions>
-            {[...QUESTIONS, DECISION_REQUEST].map((question) => (
-              <Suggestion key={question} suggestion={question} onClick={ask} />
+          <Suggestions className="w-full flex-wrap">
+            {SUGGESTED.map((item) => (
+              <Suggestion key={item.question} suggestion={item.question} onClick={ask}>
+                {item.label}
+              </Suggestion>
             ))}
           </Suggestions>
         )}
@@ -524,6 +521,7 @@ export function Copilot({
             <PromptInputSubmit status={busy ? "streaming" : undefined} disabled={busy || !read} />
           </PromptInputFooter>
         </PromptInput>
+        </div>
       </div>
     </div>
   );

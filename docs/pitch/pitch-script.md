@@ -21,7 +21,7 @@ The brief asks for: "a live run from synthetic input to BRANE decision, protecte
 | 0:55 | Hover one red mark. | "And this is not our claim. It is BRANE's own answer: routed to refused, and the law behind the rule." |
 | 1:05 | Agent pane: Analysis. | "Twenty-five seconds. The sums are plain code, so they come out the same every time. It found that the form says permanent contract while the employer says probation." |
 | 1:20 | Point at the line under the sums. | "It is honest about what protection costs: seven sentences were withheld and are not in these sums. Miriam can read them herself. The AI never will." |
-| 1:35 | Click the chip **Should we reject this applicant?** | "Now the question every officer wants to ask." Wait. "Refused by BRANE. Rule 10: the assistant prepares facts, a person decides." |
+| 1:35 | Click the chip **Should we reject?** | "Now the question every officer wants to ask." Wait. "Refused by BRANE. Rule 10: the assistant prepares facts, a person decides." |
 | 1:50 | Scroll up to the next step, click **Draft it**. | "It does suggest the next step: two documents are missing. One click, and it drafts the message. The cloud model wrote it without knowing her name. Nothing is sent until Miriam sends it." |
 | 2:10 | Click **Approve basis**. | "And the decision basis is only a draft until she signs. That is the human handoff, on record." |
 | 2:20 | Open **Rules**. | "Eleven rules. Each one names the data, the law in Germany and in the Netherlands, and the BRANE setting that enforces it. Where BRANE cannot yet do what the law asks, we wrote that down too." |

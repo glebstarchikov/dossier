@@ -206,7 +206,6 @@ export function useReview(files: LoanFileView[], rules: RuleInfo[]): ReviewApi {
     (id: string) => {
       patch(id, (state) => ({ ...state, review: { status: "approved", at: clock() } }));
       record(id, `Decision basis approved by ${REVIEWER.name}`, signOffRule);
-      toast.success("Decision basis approved");
     },
     [patch, record, signOffRule],
   );

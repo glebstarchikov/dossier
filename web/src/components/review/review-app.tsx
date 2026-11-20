@@ -3,7 +3,7 @@
 import { PanelLeftCloseIcon, PanelLeftOpenIcon, PanelRightCloseIcon, PanelRightOpenIcon } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { type ReactNode, useState } from "react";
-import { usePanelRef } from "react-resizable-panels";
+import { useGroupRef, usePanelRef } from "react-resizable-panels";
 import { AppSidebar, type View } from "@/components/app-sidebar";
 import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
@@ -31,7 +31,7 @@ function Pane({
   children: ReactNode;
 }) {
   return (
-    <section aria-label={title} className="flex h-full min-h-0 flex-col">
+    <section aria-label={title} className="flex flex-col md:h-full md:min-h-0">
       <header className="flex h-11 shrink-0 items-center justify-between gap-2 border-b px-4">
         <h2 className="text-sm font-medium">{title}</h2>
         {action}
@@ -92,8 +92,19 @@ export function ReviewApp({ files, rules }: { files: LoanFileView[]; rules: Rule
   const isMobile = useIsMobile();
   const [view, setView] = useState<View>({ kind: "application", id: files[0].id });
   const [hidden, setHidden] = useState({ file: false, agent: false });
+  const group = useGroupRef();
   const filePanel = usePanelRef();
   const agentPanel = usePanelRef();
+  const only = { application: { application: 100, agent: 0 }, agent: { application: 0, agent: 100 } };
+  /** Hide one pane; the other takes the full width. */
+  const hide = (pane: "application" | "agent") =>
+    group.current?.setLayout(only[pane === "application" ? "agent" : "application"]);
+  /** Show a pane again. When the window has no room for both, the other one makes way. */
+  const show = (pane: "application" | "agent") => {
+    const panel = pane === "application" ? filePanel : agentPanel;
+    group.current?.setLayout({ application: 56, agent: 44 });
+    if (panel.current?.isCollapsed()) group.current?.setLayout(only[pane]);
+  };
 
   const application =
     view.kind === "application" ? files.find((item) => item.id === view.id) : undefined;
@@ -137,13 +148,13 @@ export function ReviewApp({ files, rules }: { files: LoanFileView[]; rules: Rule
               </AnimatePresence>
               <div className="ml-auto flex items-center gap-2">
                 {hidden.file && !isMobile && (
-                  <Button variant="outline" size="sm" onClick={() => filePanel.current?.expand()}>
+                  <Button variant="outline" size="sm" onClick={() => show("application")}>
                     <PanelLeftOpenIcon data-icon="inline-start" />
                     Show the application
                   </Button>
                 )}
                 {hidden.agent && !isMobile && (
-                  <Button variant="outline" size="sm" onClick={() => agentPanel.current?.expand()}>
+                  <Button variant="outline" size="sm" onClick={() => show("agent")}>
                     <PanelRightOpenIcon data-icon="inline-start" />
                     Show the agent
                   </Button>
@@ -167,7 +178,7 @@ export function ReviewApp({ files, rules }: { files: LoanFileView[]; rules: Rule
             <Pane title="Application">{file}</Pane>
           </div>
         ) : (
-          <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1">
+          <ResizablePanelGroup groupRef={group} orientation="horizontal" className="min-h-0 flex-1">
             <ResizablePanel
               id="application"
               panelRef={filePanel}
@@ -185,10 +196,7 @@ export function ReviewApp({ files, rules }: { files: LoanFileView[]; rules: Rule
                   <HideButton
                     label="Hide the application"
                     side="left"
-                    onClick={() => {
-                      agentPanel.current?.expand();
-                      filePanel.current?.collapse();
-                    }}
+                    onClick={() => hide("application")}
                   />
                 }
               >
@@ -215,10 +223,7 @@ export function ReviewApp({ files, rules }: { files: LoanFileView[]; rules: Rule
                   <HideButton
                     label="Hide the agent"
                     side="right"
-                    onClick={() => {
-                      filePanel.current?.expand();
-                      agentPanel.current?.collapse();
-                    }}
+                    onClick={() => hide("agent")}
                   />
                 }
               >

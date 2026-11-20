@@ -108,12 +108,12 @@ export function statusOf(state: AppState): Status {
 
 const WORDS: [Outcome, string][] = [
   ["shared", "sent as typed"],
-  ["hidden", "details replaced"],
+  ["hidden", "with details replaced"],
   ["kept", "bank’s own AI only"],
   ["withheld", "read by no AI"],
 ];
 
-/** "6 sent as typed, 4 details replaced, 1 bank’s own AI only, 5 read by no AI". */
+/** "6 sent as typed, 4 with details replaced, 1 bank’s own AI only, 5 read by no AI". */
 export const tallyCounts = (counts: Record<Outcome, number>) =>
   WORDS.filter(([outcome]) => counts[outcome] > 0)
     .map(([outcome, word]) => `${counts[outcome]} ${word}`)

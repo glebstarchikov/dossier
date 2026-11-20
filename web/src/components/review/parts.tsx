@@ -46,7 +46,7 @@ export function Steps({ file, run }: { file: LoanFileView; run: Run }) {
 
   return (
     // Open while the agent is reading; folds to one line once it is done so the analysis leads.
-    <ChainOfThought key={String(run.done)} defaultOpen={!run.done}>
+    <ChainOfThought key={String(run.done)} defaultOpen={!run.done} className="max-w-none">
       <ChainOfThoughtHeader>
         {run.done ? `Read ${total} passages through BRANE` : "Reading the file through BRANE"}
       </ChainOfThoughtHeader>
@@ -96,7 +96,8 @@ export function Basis({
   onDiscard: () => void;
 }) {
   const [draft, setDraft] = useState<BasisRow[]>(state.rows);
-  const leftOut = state.run?.basis?.leftOut;
+  // Rule ids belong on the marks and the Rules screen, not in a sentence.
+  const leftOut = state.run?.basis?.leftOut.replace(/\s*\(R\d+\)/g, "");
   const rows = editing ? draft : state.rows;
 
   return (
@@ -128,11 +129,11 @@ export function Basis({
                     }
                   />
                 ) : (
-                  row.value
+                  <span className="whitespace-pre-line">{row.value}</span>
                 )}
               </dd>
               {!editing && row.sources.length > 0 && (
-                <dd className="text-xs text-muted-foreground">From {row.sources.join(" · ")}</dd>
+                <dd className="text-xs text-muted-foreground">From {row.sources.join(", ")}</dd>
               )}
             </div>
           ))}

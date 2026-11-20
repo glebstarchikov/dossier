@@ -28,7 +28,7 @@ Components are used unmodified. One vendored file was touched: stale type annota
 
 ## Colour
 
-shadcn "neutral" theme, light only (`web/src/app/globals.css`), with one accent chosen by Gleb on 20 Nov 2026: the blue AI-Z uses for the buttons on its own website (`#007ab5`), because Dossier is built on their firewall. It is the `--primary` token, so it colours the primary button, the "Needs review" badge and the send button, and nothing else. White text on it has a contrast of 4.7:1. Besides the accent, colour carries meaning in one place only: the "No AI reads this" mark uses the theme's destructive tone.
+shadcn "neutral" theme, light only (`web/src/app/globals.css`), with one accent chosen by Gleb on 20 Nov 2026: the blue AI-Z uses for the buttons on its own website (`#007ab5`), because Dossier is built on their firewall. It is the `--primary` token, so it colours the primary button, the "Needs review" badge and the send button, and nothing else. White text on it has a contrast of 4.7:1. Besides the accent, the theme's destructive red (one step darker than shadcn ships, for readable 12px text) means "no": the "No AI reads this" mark, and rejecting a decision basis.
 
 ## Type
 
@@ -53,7 +53,7 @@ Tailwind's spacing scale and shadcn's radii, untouched. Pane padding is 16 (24 f
 | Read only by the model running inside the bank | Bank's own AI only | outline |
 | Read by no model at all | No AI reads this | destructive |
 
-Hovering a mark gives the rule and the law for the application's country. In a passage marked "Details replaced", the values BRANE swapped for placeholders are shaded with the same grey as the mark and stay fully readable; the hover names the placeholders. The same hover card ends with BRANE's own response headers for that passage (routed-to, action, redacted and so on), as proof for anyone who knows the firewall. Nothing may look like it hides a value that could be revealed.
+Hovering a mark gives the rule and the law for the application's country. In a passage marked "Details replaced", the values BRANE swapped for placeholders are shaded grey (`bg-foreground/10`) and stay fully readable; the hover names the placeholders. The same hover card ends with BRANE's own response headers for that passage (routed-to, action, redacted, placeholder types and what triggered the rule; no model names), as proof for anyone who knows the firewall. Nothing may look like it hides a value that could be revealed.
 
 ## Motion
 

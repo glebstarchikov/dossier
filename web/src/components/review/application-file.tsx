@@ -20,11 +20,9 @@ const PROOF = [
   ["x-brane-action", "X-Brane-Action"],
   ["x-brane-redacted", "X-Brane-Redacted"],
   ["x-brane-placeholder-types", "X-Brane-Placeholder-Types"],
-  ["x-brane-pii-types", "X-Brane-Pii-Types"],
   ["x-brane-semantic-matches", "X-Brane-Semantic-Matches"],
   ["x-brane-local-cause", "X-Brane-Local-Cause"],
   ["x-brane-refused-by", "X-Brane-Refused-By"],
-  ["x-brane-model-resolved", "X-Brane-Model-Resolved"],
 ] as const;
 
 /**
@@ -87,7 +85,7 @@ function Passage({ piece, read }: { piece: PlannedPiece; read?: PieceEvent }) {
         typeof part === "string" ? (
           part
         ) : (
-          <span key={at} className="-mx-0.5 rounded-sm bg-secondary box-decoration-clone px-0.5">
+          <span key={at} className="-mx-0.5 rounded-sm bg-foreground/10 box-decoration-clone px-0.5">
             {part.value}
           </span>
         ),
@@ -128,7 +126,7 @@ export function ApplicationFile({ file, run }: { file: LoanFileView; run?: Run }
                     <Passage piece={piece} read={read} />
                   </span>
                   {read && (
-                    <span className="relative flex">
+                    <span className="relative ml-auto flex">
                       <Mark piece={read} />
                     </span>
                   )}
