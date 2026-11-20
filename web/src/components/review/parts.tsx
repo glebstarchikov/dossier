@@ -266,11 +266,13 @@ export function SignOff({
 
   return (
     <>
-      <Confirmation approval={approval} state={confirmationState} className="bg-background">
+      <Confirmation
+        approval={approval}
+        state={confirmationState}
+        className="flex-row flex-wrap items-center justify-between gap-x-4 bg-background"
+      >
         <ConfirmationTitle>
-          <ConfirmationRequest>
-            Record this as the decision basis? Nothing is final until you approve it.
-          </ConfirmationRequest>
+          <ConfirmationRequest>Sign off the decision basis?</ConfirmationRequest>
           <ConfirmationAccepted>
             <span className="flex items-center gap-2 text-foreground">
               <CheckIcon className="size-4 shrink-0" />
@@ -287,7 +289,7 @@ export function SignOff({
             </span>
           </ConfirmationRejected>
         </ConfirmationTitle>
-        <ConfirmationActions>
+        <ConfirmationActions className="ml-auto self-auto">
           <ConfirmationAction variant="ghost" onClick={() => setRejecting(true)}>
             Reject
           </ConfirmationAction>

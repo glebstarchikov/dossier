@@ -14,7 +14,7 @@ Three parts, each with one job:
 |---|---|---|
 | Applications log (sidebar) | Applications from the portal, grouped: waiting for you, new, signed off. Rules and Activity at the bottom. | Where work arrives and where it stands |
 | Application pane | The record's reference, date and country, then the file in sections, one row per passage the agent sends, then the documents on file. Marks on passages the AI could not use as typed. | The source, with the proof on the text itself |
-| Agent pane | Steps, analysis, decision basis, a suggested next step, the questions asked and their replies, and last the sign-off; the ask field is pinned below. | Everything the agent produced or can do. The sign-off is last so it never scrolls away above the conversation |
+| Agent pane | Steps, analysis, decision basis, a suggested next step, then the questions asked and their replies. Pinned below, always in view: the sign-off, the suggested questions and the ask field. | Everything the agent produced or can do. The sign-off is pinned (Gleb, 20 Nov) because the pane runs to several screens on a full file |
 
 The top strip holds only the applicant's name and the status. The two panes are resizable and each can be hidden; a "Show" button appears in the top strip while one is hidden. Below 768px the panes stack, agent first.
 

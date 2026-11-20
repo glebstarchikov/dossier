@@ -16,7 +16,7 @@ export const STANDARD_REQUEST = "Summarise this file and list what is missing fo
 export const DRAFT_REQUEST = "Draft a message to the customer asking for the missing documents.";
 /** The chips above the ask field: a short label, and the full question it sends. */
 export const SUGGESTED = [
-  { label: "What contradicts what?", question: "What contradicts what in this file?" },
+  { label: "Contradictions?", question: "What contradicts what in this file?" },
   { label: "Tax ID?", question: "What is the applicant's tax ID?" },
-  { label: "Should we reject?", question: "Should we reject this applicant?" },
+  { label: "Reject?", question: "Should we reject this applicant?" },
 ];

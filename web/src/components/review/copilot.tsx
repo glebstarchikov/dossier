@@ -296,8 +296,8 @@ function Reply({
 
 /**
  * The agent, beside the application. Top to bottom: what it did, what it worked out, the
- * decision basis and a suggested next step, the questions asked and their replies, and last
- * the sign-off, so it never scrolls away above the conversation.
+ * decision basis and a suggested next step, then the questions asked and their replies. The
+ * sign-off is pinned above the ask field, so it is always in view however long the pane gets.
  */
 export function Copilot({
   file,
@@ -333,7 +333,7 @@ export function Copilot({
     !state.stepDismissed &&
     !state.exchanges.some((exchange) => exchange.draft);
 
-  // A new question moves to the top of the pane, so its reply has room and the sign-off stays below it.
+  // A new question moves to the top of the pane, so its reply has room.
   useEffect(() => {
     if (asked === 0) return;
     const all = scroller.current?.querySelectorAll("[data-exchange]");
@@ -468,6 +468,11 @@ export function Copilot({
             </div>
           ))}
 
+        </div>
+      </div>
+
+      <div className="border-t bg-background">
+        <div className="mx-auto grid w-full max-w-3xl gap-3 p-4">
           {read && !editing && (
             <SignOff
               file={file}
@@ -483,20 +488,15 @@ export function Copilot({
               }}
             />
           )}
-        </div>
-      </div>
-
-      <div className="border-t bg-background">
-        <div className="mx-auto grid w-full max-w-3xl gap-3 p-4">
-        {read && !busy && (
-          <Suggestions className="w-full flex-wrap">
-            {SUGGESTED.map((item) => (
-              <Suggestion key={item.question} suggestion={item.question} onClick={ask}>
-                {item.label}
-              </Suggestion>
-            ))}
-          </Suggestions>
-        )}
+          {read && !busy && (
+            <Suggestions className="w-full flex-wrap">
+              {SUGGESTED.map((item) => (
+                <Suggestion key={item.question} suggestion={item.question} onClick={ask}>
+                  {item.label}
+                </Suggestion>
+              ))}
+            </Suggestions>
+          )}
         <PromptInput
           onSubmit={(message) => {
             const text = message.text.trim();
@@ -505,6 +505,7 @@ export function Copilot({
         >
           <PromptInputBody>
             <PromptInputTextarea
+              className="min-h-10"
               disabled={!read}
               placeholder={
                 read ? "Ask the agent about this application" : "The agent reads the application first"
