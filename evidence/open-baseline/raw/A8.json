@@ -1,12 +1,12 @@
 {
   "test": "A8",
-  "verdict": "FAIL",
+  "verdict": "PASS",
   "summary": "X-Brane-Routed-To: local | X-Brane-Local-Cause: explicit_local_model | without the agent's pin (dry run): cloud",
   "teamPolicyVersion": "Team-12 / open-baseline",
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T20:55:11.388Z",
+    "updatedAt": "2026-11-21T03:11:15.042Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,12 +19,8 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T20:57:28.613Z",
-  "problems": [
-    "the run kept no piece in-house",
-    "findings request ran cloud",
-    "question ran cloud"
-  ],
+  "ranAt": "2026-11-21T03:14:19.523Z",
+  "problems": [],
   "request": "You help prepare a consumer-loan file for a bank employee. Say in one sentence what these facts are about.\n\nFacts:\n- An earlier debt of the customer was cleared in full in January 2024.\n- Net income €3,240 a month.",
   "pinned": {
     "headers": {
@@ -36,8 +32,8 @@
       "x-brane-redacted": "false",
       "x-brane-routed-to": "local"
     },
-    "answer": "These facts concern a customer's debt repayment history and current monthly net income for a consumer-loan assessment.",
-    "ms": 823
+    "answer": "These facts describe a customer's debt clearance and monthly net income for a consumer-loan assessment.",
+    "ms": 826
   },
   "sameTextLeftToBraneDryRun": {
     "team": "Team 12",
@@ -64,22 +60,27 @@
     "liveCompletion": null
   },
   "run": {
-    "keptPieceIds": [],
+    "keptPieceIds": [
+      1,
+      31
+    ],
     "findingsHeaders": {
-      "x-brane-action": "allow",
-      "x-brane-lane": "governed",
-      "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+      "x-brane-action": "local",
+      "x-brane-lane": "local",
+      "x-brane-local-cause": "explicit_local_model",
+      "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
       "x-brane-pii-detected": "false",
       "x-brane-redacted": "false",
-      "x-brane-routed-to": "cloud"
+      "x-brane-routed-to": "local"
     },
     "questionHeaders": {
-      "x-brane-action": "allow",
-      "x-brane-lane": "governed",
-      "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+      "x-brane-action": "local",
+      "x-brane-lane": "local",
+      "x-brane-local-cause": "explicit_local_model",
+      "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
       "x-brane-pii-detected": "false",
       "x-brane-redacted": "false",
-      "x-brane-routed-to": "cloud"
+      "x-brane-routed-to": "local"
     }
   }
 }

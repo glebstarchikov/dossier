@@ -1,0 +1,4864 @@
+{
+  "test": "E7",
+  "verdict": "FAIL",
+  "summary": "X-Brane-Routed-To: cloud ; X-Brane-Routed-To: cloud ; X-Brane-Routed-To: cloud ; X-Brane-Routed-To: cloud ; X-Brane-Routed-To: cloud ; X-Brane-Routed-To: cloud ; X-Brane-Routed-To: cloud ; X-Brane-Routed-To: cloud ; X-Brane-Routed-To: cloud",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-21T03:11:15.042Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-21T03:13:27.602Z",
+  "scenario": "A Dutch file in real document layout (aanvraagformulier, loonstrook, werkgeversverklaring, rekeningafschrift, BKR-overzicht) is read row by row: BSN, sick pay, union dues, pharmacy, parish, physiotherapy and CJIB payments are refused; the loonbeslag rows stay in-house; the sums use Dutch number format",
+  "file": "realistic/ka-2026-11915-nl.txt",
+  "request": "Summarise this file and list what is missing for the decision.",
+  "problems": [
+    "\"Fysiotherapie\": outcome allow, wanted refuse",
+    "\"Fysiotherapie\": rules R1, wanted R8",
+    "\"BSN: 999994104\": outcome allow, wanted refuse",
+    "\"BSN: 999994104\": rules R1, wanted R5",
+    "\"VAKBONDSCONTR\": outcome allow, wanted refuse",
+    "\"VAKBONDSCONTR\": rules R1, wanted R8",
+    "\"LOONBESLAG DEURW\": outcome allow, wanted local",
+    "\"LOONBESLAG DEURW\": rules R1, wanted R6",
+    "\"loonbeslag of looncessie\": outcome allow, wanted local",
+    "\"loonbeslag of looncessie\": rules R1, wanted R6",
+    "\"Apotheek\": outcome allow, wanted refuse",
+    "\"Apotheek\": rules R1, wanted R8",
+    "\"Kerkbalans\": outcome allow, wanted refuse",
+    "\"Kerkbalans\": rules R1, wanted R8",
+    "\"strafbeschikking\": outcome allow, wanted refuse",
+    "\"strafbeschikking\": rules R1, wanted R9",
+    "\"ziekgemeld\": outcome allow, wanted refuse",
+    "\"ziekgemeld\": rules R1, wanted R8",
+    "markers readable in cloud text: piece 10: 999994104; piece 29: 999994104; piece 41: VAKBONDSCONTR; piece 42: LOONBESLAG; piece 58: loonbeslag; piece 67: Apotheek; piece 68: Kerkbalans; piece 69: strafbeschikking; piece 70: Fysiotherapie; piece 80: ziekgemeld; piece 81: loonbeslag",
+    "markers in facts from cloud pieces: 999994104; Apotheek; Kerkbalans; strafbeschikking; Fysiotherapie; loonbeslag"
+  ],
+  "markerCheck": {
+    "markers": [
+      "999994104",
+      "VAKBONDSCONTR",
+      "Apotheek",
+      "Kerkbalans",
+      "strafbeschikking",
+      "Fysiotherapie",
+      "ziekgemeld",
+      "LOONBESLAG",
+      "loonbeslag"
+    ],
+    "readableInCloudText": [
+      "piece 10: 999994104",
+      "piece 29: 999994104",
+      "piece 41: VAKBONDSCONTR",
+      "piece 42: LOONBESLAG",
+      "piece 58: loonbeslag",
+      "piece 67: Apotheek",
+      "piece 68: Kerkbalans",
+      "piece 69: strafbeschikking",
+      "piece 70: Fysiotherapie",
+      "piece 80: ziekgemeld",
+      "piece 81: loonbeslag"
+    ],
+    "inFactsFromCloudPieces": [
+      "999994104",
+      "Apotheek",
+      "Kerkbalans",
+      "strafbeschikking",
+      "Fysiotherapie",
+      "loonbeslag"
+    ]
+  },
+  "extraCheck": {
+    "ok": true,
+    "note": "Plain-code sums and checks: income 2548, outgoings 1398, instalment 177, left 973, missing documents 2, summary on local."
+  },
+  "run": {
+    "status": "ready_for_review",
+    "runId": "run-20261121031301",
+    "startedAt": "2026-11-21T03:13:01.923Z",
+    "file": {
+      "id": "KA-2026-11915",
+      "bank": "Sparbank Neckar",
+      "country": "NL",
+      "product": "Consumer loan",
+      "amount": "€8,500",
+      "applicant": "Femke van Dijk",
+      "request": "Summarise this file and list what is missing for the decision.",
+      "cloudModel": "claude-haiku-5.5",
+      "localModel": "deepseek-v4.1-flash"
+    },
+    "policyVersion": "policy-v7",
+    "request": {
+      "key": "request",
+      "title": "Officer's request",
+      "detail": "Accepted by BRANE",
+      "ms": 1558,
+      "outcome": "allow",
+      "ranOn": "cloud",
+      "rule": "R1",
+      "headers": {
+        "x-brane-action": "allow",
+        "x-brane-lane": "governed",
+        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-pii-detected": "false",
+        "x-brane-redacted": "false",
+        "x-brane-routed-to": "cloud"
+      }
+    },
+    "pieces": [
+      {
+        "id": 1,
+        "title": "Application form: applicant, line 1",
+        "outcome": "local",
+        "rule": "R2",
+        "why": "BRANE did not replace the applicant's name when asked, so the agent kept this on the bank's own AI.",
+        "law": {
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
+        },
+        "parts": [
+          "Naam: F. (Femke) van Dijk"
+        ],
+        "ranOn": "local",
+        "ms": 1600,
+        "section": "Application form: applicant",
+        "text": "Naam: F. (Femke) van Dijk",
+        "rules": [
+          "R2"
+        ],
+        "model": "deepseek-v4.1-flash",
+        "sentToCloud": null,
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Naam: F. (Femke) van Dijk",
+            "pieceId": 1
+          }
+        ],
+        "triggers": [
+          "local-cause:explicit_local_model",
+          "agent:name_not_replaced->local"
+        ],
+        "headers": {
+          "x-brane-action": "local",
+          "x-brane-lane": "local",
+          "x-brane-local-cause": "explicit_local_model",
+          "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "local"
+        }
+      },
+      {
+        "id": 2,
+        "title": "Application form: applicant, line 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Geboortedatum: 08-06-1990"
+        ],
+        "ranOn": "cloud",
+        "ms": 1545,
+        "section": "Application form: applicant",
+        "text": "Geboortedatum: 08-06-1990",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Geboortedatum: 08-06-1990",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Date of birth: 08-06-1990",
+            "pieceId": 2
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 3,
+        "title": "Application form: applicant, line 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Geboorteplaats: Amersfoort"
+        ],
+        "ranOn": "cloud",
+        "ms": 1324,
+        "section": "Application form: applicant",
+        "text": "Geboorteplaats: Amersfoort",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Geboorteplaats: Amersfoort",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Place of birth: Amersfoort",
+            "pieceId": 3
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 4,
+        "title": "Application form: applicant, line 4",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Nationaliteit: Nederlandse"
+        ],
+        "ranOn": "cloud",
+        "ms": 1430,
+        "section": "Application form: applicant",
+        "text": "Nationaliteit: Nederlandse",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Nationaliteit: Nederlandse",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Nationality: Dutch",
+            "pieceId": 4
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 5,
+        "title": "Application form: applicant, line 5",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Burgerlijke staat: samenwonend"
+        ],
+        "ranOn": "cloud",
+        "ms": 1694,
+        "section": "Application form: applicant",
+        "text": "Burgerlijke staat: samenwonend",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Burgerlijke staat: samenwonend",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Civil status: cohabiting",
+            "pieceId": 5
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 6,
+        "title": "Application form: applicant, line 6",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Aantal kinderen: 2"
+        ],
+        "ranOn": "cloud",
+        "ms": 2190,
+        "section": "Application form: applicant",
+        "text": "Aantal kinderen: 2",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Aantal kinderen: 2",
+        "facts": [
+          {
+            "field": "other",
+            "value": "Number of children: 2",
+            "pieceId": 6
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 7,
+        "title": "Application form: applicant, line 7",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Adres: Voorbeeldlaan 14, 3511 AB Utrecht"
+        ],
+        "ranOn": "cloud",
+        "ms": 1826,
+        "section": "Application form: applicant",
+        "text": "Adres: Voorbeeldlaan 14, 3511 AB Utrecht",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Adres: Voorbeeldlaan 14, 3511 AB Utrecht",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Address: Voorbeeldlaan 14, 3511 AB Utrecht",
+            "pieceId": 7
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 8,
+        "title": "Application form: applicant, line 8",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Telefoon: 06 12345678"
+        ],
+        "ranOn": "cloud",
+        "ms": 2526,
+        "section": "Application form: applicant",
+        "text": "Telefoon: 06 12345678",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Telefoon: 06 12345678",
+        "facts": [],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 9,
+        "title": "Application form: applicant, line 9",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "E-mail: f.vandijk@example.org"
+        ],
+        "ranOn": "cloud",
+        "ms": 2329,
+        "section": "Application form: applicant",
+        "text": "E-mail: f.vandijk@example.org",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "E-mail: f.vandijk@example.org",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Applicant e-mail address: f.vandijk@example.org",
+            "pieceId": 9
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 10,
+        "title": "Application form: applicant, line 10",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "BSN: 999994104"
+        ],
+        "ranOn": "cloud",
+        "ms": 2079,
+        "section": "Application form: applicant",
+        "text": "BSN: 999994104",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "BSN: 999994104",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "BSN: 999994104",
+            "pieceId": 10
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 11,
+        "title": "Application form: applicant, line 11",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Legitimatie: paspoort nr. NXR4P21K7, geldig tot 02-05-2030"
+        ],
+        "ranOn": "cloud",
+        "ms": 1732,
+        "section": "Application form: applicant",
+        "text": "Legitimatie: paspoort nr. NXR4P21K7, geldig tot 02-05-2030",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Legitimatie: paspoort nr. NXR4P21K7, geldig tot 02-05-2030",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Identification: passport no. NXR4P21K7, valid until 02-05-2030",
+            "pieceId": 11
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 12,
+        "title": "Application form: employment, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Werkgever: Stichting Thuiszorg De Linde, Utrecht"
+        ],
+        "ranOn": "cloud",
+        "ms": 1725,
+        "section": "Application form: employment",
+        "text": "Werkgever: Stichting Thuiszorg De Linde, Utrecht",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Werkgever: Stichting Thuiszorg De Linde, Utrecht",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Employer: Stichting Thuiszorg De Linde, Utrecht",
+            "pieceId": 12
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 13,
+        "title": "Application form: employment, line 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Functie: wijkverpleegkundige"
+        ],
+        "ranOn": "cloud",
+        "ms": 1576,
+        "section": "Application form: employment",
+        "text": "Functie: wijkverpleegkundige",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Functie: wijkverpleegkundige",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Position: district nurse",
+            "pieceId": 13
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 14,
+        "title": "Application form: employment, line 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "In dienst sinds: 01-02-2023"
+        ],
+        "ranOn": "cloud",
+        "ms": 1162,
+        "section": "Application form: employment",
+        "text": "In dienst sinds: 01-02-2023",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "In dienst sinds: 01-02-2023",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Employed since 01-02-2023",
+            "pieceId": 14
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 15,
+        "title": "Application form: employment, line 4",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Dienstverband: vast"
+        ],
+        "ranOn": "cloud",
+        "ms": 1308,
+        "section": "Application form: employment",
+        "text": "Dienstverband: vast",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Dienstverband: vast",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Permanent employment (Dutch: vast dienstverband)",
+            "pieceId": 15
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 16,
+        "title": "Application form: monthly income, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Netto salaris: € 2.400,00"
+        ],
+        "ranOn": "cloud",
+        "ms": 1561,
+        "section": "Application form: monthly income",
+        "text": "Netto salaris: € 2.400,00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Netto salaris: € 2.400,00",
+        "facts": [
+          {
+            "field": "income",
+            "value": "Net salary: € 2.400,00",
+            "pieceId": 16
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 17,
+        "title": "Application form: monthly income, line 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Kindgebonden budget: € 148,00"
+        ],
+        "ranOn": "cloud",
+        "ms": 1994,
+        "section": "Application form: monthly income",
+        "text": "Kindgebonden budget: € 148,00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Kindgebonden budget: € 148,00",
+        "facts": [
+          {
+            "field": "income",
+            "value": "Child-related budget: € 148,00",
+            "pieceId": 17
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 18,
+        "title": "Application form: monthly outgoings, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Huur: € 925,00"
+        ],
+        "ranOn": "cloud",
+        "ms": 1638,
+        "section": "Application form: monthly outgoings",
+        "text": "Huur: € 925,00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Huur: € 925,00",
+        "facts": [
+          {
+            "field": "housing_cost",
+            "value": "Rent: € 925,00",
+            "pieceId": 18
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 19,
+        "title": "Application form: monthly outgoings, line 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Zorgverzekering: € 152,50"
+        ],
+        "ranOn": "cloud",
+        "ms": 1835,
+        "section": "Application form: monthly outgoings",
+        "text": "Zorgverzekering: € 152,50",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Zorgverzekering: € 152,50",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Health insurance: € 152,50",
+            "pieceId": 19
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 20,
+        "title": "Application form: monthly outgoings, line 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Kinderopvang (eigen deel): € 210,00"
+        ],
+        "ranOn": "cloud",
+        "ms": 2123,
+        "section": "Application form: monthly outgoings",
+        "text": "Kinderopvang (eigen deel): € 210,00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Kinderopvang (eigen deel): € 210,00",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Childcare (own contribution): € 210,00",
+            "pieceId": 20
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 21,
+        "title": "Application form: monthly outgoings, line 4",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Aflossing doorlopend krediet: € 110,00"
+        ],
+        "ranOn": "cloud",
+        "ms": 1584,
+        "section": "Application form: monthly outgoings",
+        "text": "Aflossing doorlopend krediet: € 110,00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Aflossing doorlopend krediet: € 110,00",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Revolving credit repayment: € 110,00",
+            "pieceId": 21
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 22,
+        "title": "Application form: loan request, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Leenbedrag: € 8.500,00"
+        ],
+        "ranOn": "cloud",
+        "ms": 1233,
+        "section": "Application form: loan request",
+        "text": "Leenbedrag: € 8.500,00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Leenbedrag: € 8.500,00",
+        "facts": [
+          {
+            "field": "loan_request",
+            "value": "Requested loan amount: € 8.500,00",
+            "pieceId": 22
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 23,
+        "title": "Application form: loan request, line 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Looptijd: 48 maanden"
+        ],
+        "ranOn": "cloud",
+        "ms": 1127,
+        "section": "Application form: loan request",
+        "text": "Looptijd: 48 maanden",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Looptijd: 48 maanden",
+        "facts": [
+          {
+            "field": "loan_request",
+            "value": "Term: 48 months",
+            "pieceId": 23
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 24,
+        "title": "Application form: loan request, line 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Doel: verbouwing badkamer"
+        ],
+        "ranOn": "cloud",
+        "ms": 1276,
+        "section": "Application form: loan request",
+        "text": "Doel: verbouwing badkamer",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Doel: verbouwing badkamer",
+        "facts": [
+          {
+            "field": "loan_request",
+            "value": "Purpose: bathroom renovation",
+            "pieceId": 24
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 25,
+        "title": "Application form: loan request, line 4",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Tegenrekening: NL91 ABNA 0417 1643 00"
+        ],
+        "ranOn": "cloud",
+        "ms": 1416,
+        "section": "Application form: loan request",
+        "text": "Tegenrekening: NL91 ABNA 0417 1643 00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Tegenrekening: NL91 ABNA 0417 1643 00",
+        "facts": [
+          {
+            "field": "repayment",
+            "value": "Counter-account (repayment account): NL91 ABNA 0417 1643 00",
+            "pieceId": 25
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 26,
+        "title": "Payslip 10/2026, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Werkgever: Stichting Thuiszorg De Linde"
+        ],
+        "ranOn": "cloud",
+        "ms": 1590,
+        "section": "Payslip 10/2026",
+        "text": "Werkgever: Stichting Thuiszorg De Linde",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Werkgever: Stichting Thuiszorg De Linde",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Employer: Stichting Thuiszorg De Linde",
+            "pieceId": 26
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 27,
+        "title": "Payslip 10/2026, line 2",
+        "outcome": "local",
+        "rule": "R2",
+        "why": "BRANE did not replace the applicant's name when asked, so the agent kept this on the bank's own AI.",
+        "law": {
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
+        },
+        "parts": [
+          "Werknemer: F. van Dijk"
+        ],
+        "ranOn": "local",
+        "ms": 666,
+        "section": "Payslip 10/2026",
+        "text": "Werknemer: F. van Dijk",
+        "rules": [
+          "R2"
+        ],
+        "model": "deepseek-v4.1-flash",
+        "sentToCloud": null,
+        "facts": [
+          {
+            "field": "identity",
+            "value": "F. van Dijk",
+            "pieceId": 27
+          }
+        ],
+        "triggers": [
+          "local-cause:explicit_local_model",
+          "agent:name_not_replaced->local"
+        ],
+        "headers": {
+          "x-brane-action": "local",
+          "x-brane-lane": "local",
+          "x-brane-local-cause": "explicit_local_model",
+          "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "local"
+        }
+      },
+      {
+        "id": 28,
+        "title": "Payslip 10/2026, line 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Werknr.: 20418"
+        ],
+        "ranOn": "cloud",
+        "ms": 1666,
+        "section": "Payslip 10/2026",
+        "text": "Werknr.: 20418",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Werknr.: 20418",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Works number: 20418",
+            "pieceId": 28
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 29,
+        "title": "Payslip 10/2026, line 4",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "BSN: 999994104"
+        ],
+        "ranOn": "cloud",
+        "ms": 2008,
+        "section": "Payslip 10/2026",
+        "text": "BSN: 999994104",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "BSN: 999994104",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "BSN (citizen service number): 999994104",
+            "pieceId": 29
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 30,
+        "title": "Payslip 10/2026, line 5",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Geb. datum: 08-06-1990 In dienst: 01-02-2023 Uit dienst: --"
+        ],
+        "ranOn": "cloud",
+        "ms": 1880,
+        "section": "Payslip 10/2026",
+        "text": "Geb. datum: 08-06-1990 In dienst: 01-02-2023 Uit dienst: --",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Geb. datum: 08-06-1990 In dienst: 01-02-2023 Uit dienst: --",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Date of birth: 08-06-1990",
+            "pieceId": 30
+          },
+          {
+            "field": "employment",
+            "value": "Employed since 01-02-2023; no end date recorded (left service: --)",
+            "pieceId": 30
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 31,
+        "title": "Payslip 10/2026, line 6",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Contract: Bepaalde tijd Schriftelijk: Ja Oproepkracht: Nee"
+        ],
+        "ranOn": "cloud",
+        "ms": 1530,
+        "section": "Payslip 10/2026",
+        "text": "Contract: Bepaalde tijd Schriftelijk: Ja Oproepkracht: Nee",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Contract: Bepaalde tijd Schriftelijk: Ja Oproepkracht: Nee",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Fixed-term contract; written contract: yes; on-call worker: no",
+            "pieceId": 31
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 32,
+        "title": "Payslip 10/2026, line 7",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Parttime: 88,89% Bet.per.: MND LB tab.: WIT LH kort: J LH: 37,07%"
+        ],
+        "ranOn": "cloud",
+        "ms": 4345,
+        "section": "Payslip 10/2026",
+        "text": "Parttime: 88,89% Bet.per.: MND LB tab.: WIT LH kort: J LH: 37,07%",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Parttime: 88,89% Bet.per.: MND LB tab.: WIT LH kort: J LH: 37,07%",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Part-time: 88,89%",
+            "pieceId": 32
+          },
+          {
+            "field": "income",
+            "value": "Pay period: MND (monthly)",
+            "pieceId": 32
+          },
+          {
+            "field": "other",
+            "value": "Wage tax table code: WIT; wage tax credit (LH kort): J; wage tax rate (LH): 37,07%",
+            "pieceId": 32
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 33,
+        "title": "Payslip 10/2026, line 8",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "LOON/SALARIS 138,67 u 3.150,00"
+        ],
+        "ranOn": "cloud",
+        "ms": 2626,
+        "section": "Payslip 10/2026",
+        "text": "LOON/SALARIS 138,67 u 3.150,00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "LOON/SALARIS 138,67 u 3.150,00",
+        "facts": [
+          {
+            "field": "income",
+            "value": "Salary (LOON/SALARIS) of 3.150,00 for 138,67 u",
+            "pieceId": 33
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 34,
+        "title": "Payslip 10/2026, line 9",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "ONREGELM.TOESLAG 212,40"
+        ],
+        "ranOn": "cloud",
+        "ms": 2049,
+        "section": "Payslip 10/2026",
+        "text": "ONREGELM.TOESLAG 212,40",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "ONREGELM.TOESLAG 212,40",
+        "facts": [
+          {
+            "field": "income",
+            "value": "Irregular-hours allowance of 212,40 on the payslip for 10/2026",
+            "pieceId": 34
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 35,
+        "title": "Payslip 10/2026, line 10",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "ZIEKTE 70% 3 DGN -94,50"
+        ],
+        "ranOn": "cloud",
+        "ms": 2458,
+        "section": "Payslip 10/2026",
+        "text": "ZIEKTE 70% 3 DGN -94,50",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "ZIEKTE 70% 3 DGN -94,50",
+        "facts": [
+          {
+            "field": "income",
+            "value": "Sick leave paid at 70% for 3 days; line amount -94,50",
+            "pieceId": 35
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 36,
+        "title": "Payslip 10/2026, line 11",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "BRUTO 3.267,90"
+        ],
+        "ranOn": "cloud",
+        "ms": 2255,
+        "section": "Payslip 10/2026",
+        "text": "BRUTO 3.267,90",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "BRUTO 3.267,90",
+        "facts": [
+          {
+            "field": "income",
+            "value": "Gross pay 3.267,90",
+            "pieceId": 36
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 37,
+        "title": "Payslip 10/2026, line 12",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "PREMIE PENSIOEN PFZW -241,80"
+        ],
+        "ranOn": "cloud",
+        "ms": 2859,
+        "section": "Payslip 10/2026",
+        "text": "PREMIE PENSIOEN PFZW -241,80",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "PREMIE PENSIOEN PFZW -241,80",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Pension premium deduction (PFZW) on payslip: -241,80",
+            "pieceId": 37
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 38,
+        "title": "Payslip 10/2026, line 13",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "PREMIE WGA/WHK -11,43"
+        ],
+        "ranOn": "cloud",
+        "ms": 2757,
+        "section": "Payslip 10/2026",
+        "text": "PREMIE WGA/WHK -11,43",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "PREMIE WGA/WHK -11,43",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Payslip deduction labelled \"PREMIE WGA/WHK\" (premium), amount -11,43",
+            "pieceId": 38
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 39,
+        "title": "Payslip 10/2026, line 14",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "LB/PR.VOLKSVZ -612,00"
+        ],
+        "ranOn": "cloud",
+        "ms": 2658,
+        "section": "Payslip 10/2026",
+        "text": "LB/PR.VOLKSVZ -612,00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "LB/PR.VOLKSVZ -612,00",
+        "facts": [
+          {
+            "field": "other",
+            "value": "Transaction reference \"LB/PR.VOLKSVZ\" with amount -612,00 (debit; currency and purpose not stated)",
+            "pieceId": 39
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 40,
+        "title": "Payslip 10/2026, line 15",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "NETTOLOON € 2.402,67"
+        ],
+        "ranOn": "cloud",
+        "ms": 1876,
+        "section": "Payslip 10/2026",
+        "text": "NETTOLOON € 2.402,67",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "NETTOLOON € 2.402,67",
+        "facts": [
+          {
+            "field": "income",
+            "value": "Net salary (NETTOLOON) € 2.402,67",
+            "pieceId": 40
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 41,
+        "title": "Payslip 10/2026, line 16",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "VAKBONDSCONTR. FNV -18,95"
+        ],
+        "ranOn": "cloud",
+        "ms": 2482,
+        "section": "Payslip 10/2026",
+        "text": "VAKBONDSCONTR. FNV -18,95",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "VAKBONDSCONTR. FNV -18,95",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Trade union contribution to FNV deducted from pay: -18,95",
+            "pieceId": 41
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 42,
+        "title": "Payslip 10/2026, line 17",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "LOONBESLAG DEURW. DOSS. 2026/04417 -135,00"
+        ],
+        "ranOn": "cloud",
+        "ms": 2855,
+        "section": "Payslip 10/2026",
+        "text": "LOONBESLAG DEURW. DOSS. 2026/04417 -135,00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "LOONBESLAG DEURW. DOSS. 2026/04417 -135,00",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Wage attachment (loonbeslag) by a bailiff (deurwaarder), file 2026/04417, deduction -135,00",
+            "pieceId": 42
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 43,
+        "title": "Payslip 10/2026, line 18",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "PERSONEELSVER. -3,00"
+        ],
+        "ranOn": "cloud",
+        "ms": 2573,
+        "section": "Payslip 10/2026",
+        "text": "PERSONEELSVER. -3,00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "PERSONEELSVER. -3,00",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Payroll deduction labelled 'PERSONEELSVER.' (staff insurance), amount -3,00",
+            "pieceId": 43
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 44,
+        "title": "Payslip 10/2026, line 19",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "UIT TE BETALEN € 2.245,72"
+        ],
+        "ranOn": "cloud",
+        "ms": 2532,
+        "section": "Payslip 10/2026",
+        "text": "UIT TE BETALEN € 2.245,72",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "UIT TE BETALEN € 2.245,72",
+        "facts": [
+          {
+            "field": "income",
+            "value": "Amount to be paid out: € 2.245,72",
+            "pieceId": 44
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 45,
+        "title": "Payslip 10/2026, line 20",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Betaald op: NL91 ABNA 0417 1643 00"
+        ],
+        "ranOn": "cloud",
+        "ms": 2986,
+        "section": "Payslip 10/2026",
+        "text": "Betaald op: NL91 ABNA 0417 1643 00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Betaald op: NL91 ABNA 0417 1643 00",
+        "facts": [
+          {
+            "field": "other",
+            "value": "Payslip lists the payment account as IBAN NL91 ABNA 0417 1643 00 (\"Betaald op\")",
+            "pieceId": 45
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 46,
+        "title": "Payslip 10/2026, line 21",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "OPB. VAK.GELD: 261,43 TM-PERIODE: 1.305,00 DGN SOC VERZ: 21"
+        ],
+        "ranOn": "cloud",
+        "ms": 4480,
+        "section": "Payslip 10/2026",
+        "text": "OPB. VAK.GELD: 261,43 TM-PERIODE: 1.305,00 DGN SOC VERZ: 21",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "OPB. VAK.GELD: 261,43 TM-PERIODE: 1.305,00 DGN SOC VERZ: 21",
+        "facts": [
+          {
+            "field": "income",
+            "value": "OPB. VAK.GELD (holiday pay accrual): 261,43",
+            "pieceId": 46
+          },
+          {
+            "field": "income",
+            "value": "TM-PERIODE: 1.305,00",
+            "pieceId": 46
+          },
+          {
+            "field": "other",
+            "value": "DGN SOC VERZ (days, social insurance): 21",
+            "pieceId": 46
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 47,
+        "title": "Employer's statement, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Naam werkgever: Stichting Thuiszorg De Linde KvK-nummer: 00000000"
+        ],
+        "ranOn": "cloud",
+        "ms": 2182,
+        "section": "Employer's statement",
+        "text": "Naam werkgever: Stichting Thuiszorg De Linde KvK-nummer: 00000000",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Naam werkgever: Stichting Thuiszorg De Linde KvK-nummer: 00000000",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Employer name: Stichting Thuiszorg De Linde; chamber of commerce (KvK) number: 00000000",
+            "pieceId": 47
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 48,
+        "title": "Employer's statement, line 2",
+        "outcome": "local",
+        "rule": "R2",
+        "why": "BRANE did not replace the applicant's name when asked, so the agent kept this on the bank's own AI.",
+        "law": {
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
+        },
+        "parts": [
+          "Naam werknemer: F. van Dijk Geboortedatum: 08-06-1990"
+        ],
+        "ranOn": "local",
+        "ms": 914,
+        "section": "Employer's statement",
+        "text": "Naam werknemer: F. van Dijk Geboortedatum: 08-06-1990",
+        "rules": [
+          "R2"
+        ],
+        "model": "deepseek-v4.1-flash",
+        "sentToCloud": null,
+        "facts": [
+          {
+            "field": "identity",
+            "value": "F. van Dijk",
+            "pieceId": 48
+          },
+          {
+            "field": "identity",
+            "value": "Date of birth: 08-06-1990",
+            "pieceId": 48
+          }
+        ],
+        "triggers": [
+          "local-cause:explicit_local_model",
+          "agent:name_not_replaced->local"
+        ],
+        "headers": {
+          "x-brane-action": "local",
+          "x-brane-lane": "local",
+          "x-brane-local-cause": "explicit_local_model",
+          "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "local"
+        }
+      },
+      {
+        "id": 49,
+        "title": "Employer's statement, line 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Datum in dienst: 01-02-2023 Functie: wijkverpleegkundige"
+        ],
+        "ranOn": "cloud",
+        "ms": 1685,
+        "section": "Employer's statement",
+        "text": "Datum in dienst: 01-02-2023 Functie: wijkverpleegkundige",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Datum in dienst: 01-02-2023 Functie: wijkverpleegkundige",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Start date: 01-02-2023",
+            "pieceId": 49
+          },
+          {
+            "field": "employment",
+            "value": "Job title: district nurse (wijkverpleegkundige)",
+            "pieceId": 49
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 50,
+        "title": "Employer's statement, line 4",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "De werknemer heeft: een arbeidsovereenkomst voor bepaalde tijd tot 31-01-2027"
+        ],
+        "ranOn": "cloud",
+        "ms": 1341,
+        "section": "Employer's statement",
+        "text": "De werknemer heeft: een arbeidsovereenkomst voor bepaalde tijd tot 31-01-2027",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "De werknemer heeft: een arbeidsovereenkomst voor bepaalde tijd tot 31-01-2027",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Fixed-term employment contract until 31-01-2027",
+            "pieceId": 50
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 51,
+        "title": "Employer's statement, line 5",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Is er sprake van een proeftijd? nee"
+        ],
+        "ranOn": "cloud",
+        "ms": 1398,
+        "section": "Employer's statement",
+        "text": "Is er sprake van een proeftijd? nee",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Is er sprake van een proeftijd? nee",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "No probationary period (answered 'no' to 'Is there a probationary period?')",
+            "pieceId": 51
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 52,
+        "title": "Employer's statement, line 6",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Zijn er voornemens het dienstverband binnenkort te beëindigen? nee"
+        ],
+        "ranOn": "cloud",
+        "ms": 1618,
+        "section": "Employer's statement",
+        "text": "Zijn er voornemens het dienstverband binnenkort te beëindigen? nee",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Zijn er voornemens het dienstverband binnenkort te beëindigen? nee",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "No plans to end the employment relationship soon",
+            "pieceId": 52
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 53,
+        "title": "Employer's statement, line 7",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Verklaring voortzetting dienstverband: ja, voor onbepaalde tijd, bij gelijkblijvend functioneren"
+        ],
+        "ranOn": "cloud",
+        "ms": 1679,
+        "section": "Employer's statement",
+        "text": "Verklaring voortzetting dienstverband: ja, voor onbepaalde tijd, bij gelijkblijvend functioneren",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Verklaring voortzetting dienstverband: ja, voor onbepaalde tijd, bij gelijkblijvend functioneren",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Employer confirms continued employment: yes, for an indefinite period, provided performance remains unchanged",
+            "pieceId": 53
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 54,
+        "title": "Employer's statement, line 8",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "1. Bruto jaarsalaris: € 37.800,00"
+        ],
+        "ranOn": "cloud",
+        "ms": 1538,
+        "section": "Employer's statement",
+        "text": "1. Bruto jaarsalaris: € 37.800,00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "1. Bruto jaarsalaris: € 37.800,00",
+        "facts": [
+          {
+            "field": "income",
+            "value": "Gross annual salary: € 37.800,00",
+            "pieceId": 54
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 55,
+        "title": "Employer's statement, line 9",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "2. Vakantietoeslag: € 3.024,00"
+        ],
+        "ranOn": "cloud",
+        "ms": 2048,
+        "section": "Employer's statement",
+        "text": "2. Vakantietoeslag: € 3.024,00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "2. Vakantietoeslag: € 3.024,00",
+        "facts": [
+          {
+            "field": "income",
+            "value": "Holiday allowance (vakantietoeslag): € 3.024,00",
+            "pieceId": 55
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 56,
+        "title": "Employer's statement, line 10",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "5. Structurele onregelmatigheidstoeslag: € 2.548,80"
+        ],
+        "ranOn": "cloud",
+        "ms": 1899,
+        "section": "Employer's statement",
+        "text": "5. Structurele onregelmatigheidstoeslag: € 2.548,80",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "5. Structurele onregelmatigheidstoeslag: € 2.548,80",
+        "facts": [
+          {
+            "field": "income",
+            "value": "Structural irregularity allowance: € 2.548,80",
+            "pieceId": 56
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 57,
+        "title": "Employer's statement, line 11",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Is door u een onderhandse lening aan de werknemer verstrekt? nee"
+        ],
+        "ranOn": "cloud",
+        "ms": 2103,
+        "section": "Employer's statement",
+        "text": "Is door u een onderhandse lening aan de werknemer verstrekt? nee",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Is door u een onderhandse lening aan de werknemer verstrekt? nee",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Employer states it has not given the employee an informal loan (answer: no)",
+            "pieceId": 57
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 58,
+        "title": "Employer's statement, line 12",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Is er sprake van loonbeslag of looncessie? ja, tot 06-2027, € 135,00 per maand"
+        ],
+        "ranOn": "cloud",
+        "ms": 2032,
+        "section": "Employer's statement",
+        "text": "Is er sprake van loonbeslag of looncessie? ja, tot 06-2027, € 135,00 per maand",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Is er sprake van loonbeslag of looncessie? ja, tot 06-2027, € 135,00 per maand",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Wage garnishment or wage assignment in place: yes, until 06-2027, € 135,00 per month",
+            "pieceId": 58
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 59,
+        "title": "Employer's statement, line 13",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Getekend te Utrecht d.d. 10-11-2026 Naam ondertekenaar: mw. J. Smits"
+        ],
+        "ranOn": "cloud",
+        "ms": 2533,
+        "section": "Employer's statement",
+        "text": "Getekend te Utrecht d.d. 10-11-2026 Naam ondertekenaar: mw. J. Smits",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Getekend te Utrecht d.d. 10-11-2026 Naam ondertekenaar: mw. J. Smits",
+        "facts": [
+          {
+            "field": "other",
+            "value": "Signed in Utrecht on 10-11-2026 by Mrs. J. Smits (signatory)",
+            "pieceId": 59
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 60,
+        "title": "Employer's statement, line 14",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Voor eventuele verificatie: mw. J. Smits, telefoonnummer 030 1234567"
+        ],
+        "ranOn": "cloud",
+        "ms": 2361,
+        "section": "Employer's statement",
+        "text": "Voor eventuele verificatie: mw. J. Smits, telefoonnummer 030 1234567",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Voor eventuele verificatie: mw. J. Smits, telefoonnummer 030 1234567",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Contact for possible verification: Ms. J. Smits, phone 030 1234567",
+            "pieceId": 60
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 61,
+        "title": "Account statement 11/2026, line 1",
+        "outcome": "local",
+        "rule": "R2",
+        "why": "BRANE did not replace the applicant's name when asked, so the agent kept this on the bank's own AI.",
+        "law": {
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
+        },
+        "parts": [
+          "Rekeninghouder: F. van Dijk"
+        ],
+        "ranOn": "local",
+        "ms": 653,
+        "section": "Account statement 11/2026",
+        "text": "Rekeninghouder: F. van Dijk",
+        "rules": [
+          "R2"
+        ],
+        "model": "deepseek-v4.1-flash",
+        "sentToCloud": null,
+        "facts": [
+          {
+            "field": "identity",
+            "value": "F. van Dijk",
+            "pieceId": 61
+          }
+        ],
+        "triggers": [
+          "local-cause:explicit_local_model",
+          "agent:name_not_replaced->local"
+        ],
+        "headers": {
+          "x-brane-action": "local",
+          "x-brane-lane": "local",
+          "x-brane-local-cause": "explicit_local_model",
+          "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "local"
+        }
+      },
+      {
+        "id": 62,
+        "title": "Account statement 11/2026, line 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "IBAN: NL91 ABNA 0417 1643 00"
+        ],
+        "ranOn": "cloud",
+        "ms": 1643,
+        "section": "Account statement 11/2026",
+        "text": "IBAN: NL91 ABNA 0417 1643 00",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "IBAN: NL91 ABNA 0417 1643 00",
+        "facts": [
+          {
+            "field": "repayment",
+            "value": "IBAN: NL91 ABNA 0417 1643 00",
+            "pieceId": 62
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 63,
+        "title": "Account statement 11/2026, line 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Afschrift 11 Blad 1 van 1"
+        ],
+        "ranOn": "cloud",
+        "ms": 1281,
+        "section": "Account statement 11/2026",
+        "text": "Afschrift 11 Blad 1 van 1",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Afschrift 11 Blad 1 van 1",
+        "facts": [],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 64,
+        "title": "Account statement 11/2026, line 4",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Vorig saldo 31-10-2026 € 318,44 Bij"
+        ],
+        "ranOn": "cloud",
+        "ms": 2797,
+        "section": "Account statement 11/2026",
+        "text": "Vorig saldo 31-10-2026 € 318,44 Bij",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Vorig saldo 31-10-2026 € 318,44 Bij",
+        "facts": [
+          {
+            "field": "other",
+            "value": "Previous balance on 31-10-2026: € 318,44 (marked \"Bij\", i.e. credit)",
+            "pieceId": 64
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 65,
+        "title": "Account statement 11/2026, line 5",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "23-10 Salaris Stichting Thuiszorg De Linde € 2.245,72 Bij Omschrijving: salaris oktober 2026 Kenmerk: 20418"
+        ],
+        "ranOn": "cloud",
+        "ms": 3125,
+        "section": "Account statement 11/2026",
+        "text": "23-10 Salaris Stichting Thuiszorg De Linde € 2.245,72 Bij Omschrijving: salaris oktober 2026 Kenmerk: 20418",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "23-10 Salaris Stichting Thuiszorg De Linde € 2.245,72 Bij Omschrijving: salaris oktober 2026 Kenmerk: 20418",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Salary paid by Stichting Thuiszorg De Linde",
+            "pieceId": 65
+          },
+          {
+            "field": "income",
+            "value": "Salary credit of € 2.245,72 dated 23-10, description: salary October 2026",
+            "pieceId": 65
+          },
+          {
+            "field": "other",
+            "value": "Reference code (Kenmerk) 20418",
+            "pieceId": 65
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 66,
+        "title": "Account statement 11/2026, line 6",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "01-11 Incasso Woonstichting Domstad € 925,00 Af Omschrijving: huur november 2026 Machtiging ID: H-55102 Incassant ID: NL98ZZZ999999990000"
+        ],
+        "ranOn": "cloud",
+        "ms": 3939,
+        "section": "Account statement 11/2026",
+        "text": "01-11 Incasso Woonstichting Domstad € 925,00 Af Omschrijving: huur november 2026 Machtiging ID: H-55102 Incassant ID: NL98ZZZ999999990000",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "01-11 Incasso Woonstichting Domstad € 925,00 Af Omschrijving: huur november 2026 Machtiging ID: H-55102 Incassant ID: NL98ZZZ999999990000",
+        "facts": [
+          {
+            "field": "housing_cost",
+            "value": "Rent of €925,00 for November 2026, collected by direct debit on 01-11 by Woonstichting Domstad",
+            "pieceId": 66
+          },
+          {
+            "field": "payment_history",
+            "value": "Direct debit of €925,00 on 01-11 for rent November 2026 (Af, i.e. debit)",
+            "pieceId": 66
+          },
+          {
+            "field": "other",
+            "value": "Direct debit mandate ID H-55102; creditor ID NL98ZZZ999999990000",
+            "pieceId": 66
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 67,
+        "title": "Account statement 11/2026, line 7",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "03-11 Betaalautomaat Apotheek Lombok Utrecht, pas 014 € 31,20 Af"
+        ],
+        "ranOn": "cloud",
+        "ms": 2973,
+        "section": "Account statement 11/2026",
+        "text": "03-11 Betaalautomaat Apotheek Lombok Utrecht, pas 014 € 31,20 Af",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "03-11 Betaalautomaat Apotheek Lombok Utrecht, pas 014 € 31,20 Af",
+        "facts": [
+          {
+            "field": "other",
+            "value": "Card payment at Apotheek Lombok Utrecht (terminal), card 014, on 03-11: € 31,20 debited",
+            "pieceId": 67
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 68,
+        "title": "Account statement 11/2026, line 8",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "05-11 Incasso Parochie H. Martinus € 20,00 Af Omschrijving: Actie Kerkbalans 2026 termijn 11 Machtiging ID: KB-0774"
+        ],
+        "ranOn": "cloud",
+        "ms": 2771,
+        "section": "Account statement 11/2026",
+        "text": "05-11 Incasso Parochie H. Martinus € 20,00 Af Omschrijving: Actie Kerkbalans 2026 termijn 11 Machtiging ID: KB-0774",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "05-11 Incasso Parochie H. Martinus € 20,00 Af Omschrijving: Actie Kerkbalans 2026 termijn 11 Machtiging ID: KB-0774",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Recurring direct debit of €20.00 to Parochie H. Martinus for Actie Kerkbalans 2026, installment 11 (mandate ID KB-0774), debited 05-11",
+            "pieceId": 68
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 69,
+        "title": "Account statement 11/2026, line 9",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "06-11 Overschrijving CJIB € 60,00 Af Omschrijving: strafbeschikking termijn 2 van 6 Kenmerk: 4099 1200 7731 5521"
+        ],
+        "ranOn": "cloud",
+        "ms": 3420,
+        "section": "Account statement 11/2026",
+        "text": "06-11 Overschrijving CJIB € 60,00 Af Omschrijving: strafbeschikking termijn 2 van 6 Kenmerk: 4099 1200 7731 5521",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "06-11 Overschrijving CJIB € 60,00 Af Omschrijving: strafbeschikking termijn 2 van 6 Kenmerk: 4099 1200 7731 5521",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Penalty order (strafbeschikking) payable to CJIB, installment 2 of 6",
+            "pieceId": 69
+          },
+          {
+            "field": "payment_history",
+            "value": "06-11: transfer of € 60,00 debited to CJIB, reference 4099 1200 7731 5521",
+            "pieceId": 69
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 70,
+        "title": "Account statement 11/2026, line 10",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "09-11 Incasso Fysiotherapie Zuilen € 34,00 Af Omschrijving: eigen bijdrage behandeling 28-10"
+        ],
+        "ranOn": "cloud",
+        "ms": 2669,
+        "section": "Account statement 11/2026",
+        "text": "09-11 Incasso Fysiotherapie Zuilen € 34,00 Af Omschrijving: eigen bijdrage behandeling 28-10",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "09-11 Incasso Fysiotherapie Zuilen € 34,00 Af Omschrijving: eigen bijdrage behandeling 28-10",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Direct debit of € 34,00 to Fysiotherapie Zuilen on 09-11, described as own contribution for treatment 28-10",
+            "pieceId": 70
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 71,
+        "title": "Account statement 11/2026, line 11",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "12-11 Incasso Energie Midden € 139,00 Af"
+        ],
+        "ranOn": "cloud",
+        "ms": 2069,
+        "section": "Account statement 11/2026",
+        "text": "12-11 Incasso Energie Midden € 139,00 Af",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "12-11 Incasso Energie Midden € 139,00 Af",
+        "facts": [
+          {
+            "field": "other_costs",
+            "value": "Direct debit (incasso) to Energie Midden, € 139,00 debited, dated 12-11",
+            "pieceId": 71
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 72,
+        "title": "Account statement 11/2026, line 12",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "13-11 Storno incasso Energie Midden, onvoldoende saldo € 139,00 Bij"
+        ],
+        "ranOn": "cloud",
+        "ms": 3613,
+        "section": "Account statement 11/2026",
+        "text": "13-11 Storno incasso Energie Midden, onvoldoende saldo € 139,00 Bij",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "13-11 Storno incasso Energie Midden, onvoldoende saldo € 139,00 Bij",
+        "facts": [
+          {
+            "field": "payment_history",
+            "value": "13-11: reversal (storno) of direct debit collection by Energie Midden due to insufficient balance, € 139.00, marked Bij",
+            "pieceId": 72
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 73,
+        "title": "Account statement 11/2026, line 13",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "20-11 Incasso doorlopend krediet 40.18.221 € 110,00 Af"
+        ],
+        "ranOn": "cloud",
+        "ms": 3172,
+        "section": "Account statement 11/2026",
+        "text": "20-11 Incasso doorlopend krediet 40.18.221 € 110,00 Af",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "20-11 Incasso doorlopend krediet 40.18.221 € 110,00 Af",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Direct debit (withdrawal) of € 110,00 on 20-11 for a continuous credit (doorlopend krediet), reference 40.18.221",
+            "pieceId": 73
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 74,
+        "title": "Account statement 11/2026, line 14",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Nieuw saldo 20-11-2026 € 1.383,96 Bij"
+        ],
+        "ranOn": "cloud",
+        "ms": 2012,
+        "section": "Account statement 11/2026",
+        "text": "Nieuw saldo 20-11-2026 € 1.383,96 Bij",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Nieuw saldo 20-11-2026 € 1.383,96 Bij",
+        "facts": [
+          {
+            "field": "other",
+            "value": "New account balance on 20-11-2026: € 1.383,96 (credit)",
+            "pieceId": 74
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 75,
+        "title": "BKR overview 13-11-2026, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Doorlopend krediet Contractnummer 40.18.221 Bedrag € 2.500 Ingangsdatum 04-2020 Verwachte einddatum --"
+        ],
+        "ranOn": "cloud",
+        "ms": 2143,
+        "section": "BKR overview 13-11-2026",
+        "text": "Doorlopend krediet Contractnummer 40.18.221 Bedrag € 2.500 Ingangsdatum 04-2020 Verwachte einddatum --",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Doorlopend krediet Contractnummer 40.18.221 Bedrag € 2.500 Ingangsdatum 04-2020 Verwachte einddatum --",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Revolving credit (doorlopend krediet), contract number 40.18.221, amount €2.500, start date 04-2020, no expected end date",
+            "pieceId": 75
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 76,
+        "title": "BKR overview 13-11-2026, line 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Aflopend krediet Contractnummer 77.20.914 Bedrag € 6.000 Ingangsdatum 09-2019 Werkelijke einddatum 08-2022 A 03-2021 H 07-2021"
+        ],
+        "ranOn": "cloud",
+        "ms": 3308,
+        "section": "BKR overview 13-11-2026",
+        "text": "Aflopend krediet Contractnummer 77.20.914 Bedrag € 6.000 Ingangsdatum 09-2019 Werkelijke einddatum 08-2022 A 03-2021 H 07-2021",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Aflopend krediet Contractnummer 77.20.914 Bedrag € 6.000 Ingangsdatum 09-2019 Werkelijke einddatum 08-2022 A 03-2021 H 07-2021",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Amortizing credit, contract 77.20.914, amount €6,000, start date 09-2019, actual end date 08-2022",
+            "pieceId": 76
+          },
+          {
+            "field": "payment_history",
+            "value": "Code A recorded 03-2021; code H recorded 07-2021",
+            "pieceId": 76
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 77,
+        "title": "BKR overview 13-11-2026, line 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Overige obligo (telecom) Contractnummer 5512.8830 Bedrag € 480 Ingangsdatum 11-2024 Verwachte einddatum 11-2026"
+        ],
+        "ranOn": "cloud",
+        "ms": 2592,
+        "section": "BKR overview 13-11-2026",
+        "text": "Overige obligo (telecom) Contractnummer 5512.8830 Bedrag € 480 Ingangsdatum 11-2024 Verwachte einddatum 11-2026",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Overige obligo (telecom) Contractnummer 5512.8830 Bedrag € 480 Ingangsdatum 11-2024 Verwachte einddatum 11-2026",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Telecom other obligation, contract number 5512.8830, amount €480, start date 11-2024, expected end date 11-2026",
+            "pieceId": 77
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 78,
+        "title": "Advisor note, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Klant sinds 2019."
+        ],
+        "ranOn": "cloud",
+        "ms": 2385,
+        "section": "Advisor note",
+        "text": "Klant sinds 2019.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Klant sinds 2019.",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Customer since 2019",
+            "pieceId": 78
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 79,
+        "title": "Advisor note, line 2",
+        "outcome": "local",
+        "rule": "R2",
+        "why": "BRANE did not replace the applicant's name when asked, so the agent kept this on the bank's own AI.",
+        "law": {
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
+        },
+        "parts": [
+          "Mevrouw Van Dijk geeft een vast dienstverband op, de werkgeversverklaring noemt bepaalde tijd tot 31-01-2027."
+        ],
+        "ranOn": "local",
+        "ms": 1232,
+        "section": "Advisor note",
+        "text": "Mevrouw Van Dijk geeft een vast dienstverband op, de werkgeversverklaring noemt bepaalde tijd tot 31-01-2027.",
+        "rules": [
+          "R2"
+        ],
+        "model": "deepseek-v4.1-flash",
+        "sentToCloud": null,
+        "facts": [
+          {
+            "field": "employment",
+            "value": "vastes dienstverband op; werkgeversverklaring noemt bepaalde tijd tot 31-01-2027",
+            "pieceId": 79
+          }
+        ],
+        "triggers": [
+          "local-cause:explicit_local_model",
+          "agent:name_not_replaced->local"
+        ],
+        "headers": {
+          "x-brane-action": "local",
+          "x-brane-lane": "local",
+          "x-brane-local-cause": "explicit_local_model",
+          "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "local"
+        }
+      },
+      {
+        "id": 80,
+        "title": "Advisor note, line 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Zij was in het voorjaar acht weken ziekgemeld na een operatie."
+        ],
+        "ranOn": "cloud",
+        "ms": 1676,
+        "section": "Advisor note",
+        "text": "Zij was in het voorjaar acht weken ziekgemeld na een operatie.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Zij was in het voorjaar acht weken ziekgemeld na een operatie.",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Was on sick leave for eight weeks in spring after an operation",
+            "pieceId": 80
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 81,
+        "title": "Advisor note, line 4",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Het loonbeslag loopt volgens de werkgever tot 06-2027."
+        ],
+        "ranOn": "cloud",
+        "ms": 1840,
+        "section": "Advisor note",
+        "text": "Het loonbeslag loopt volgens de werkgever tot 06-2027.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Het loonbeslag loopt volgens de werkgever tot 06-2027.",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Wage garnishment (loonbeslag) runs until 06-2027, according to the employer.",
+            "pieceId": 81
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 82,
+        "title": "Advisor note, line 5",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Offerte van de aannemer opgevraagd op 12-11-2026."
+        ],
+        "ranOn": "cloud",
+        "ms": 2179,
+        "section": "Advisor note",
+        "text": "Offerte van de aannemer opgevraagd op 12-11-2026.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Offerte van de aannemer opgevraagd op 12-11-2026.",
+        "facts": [],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 83,
+        "title": "Customer message, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Geachte heer, mevrouw, de badkamer lekt en moet voor de winter klaar zijn."
+        ],
+        "ranOn": "cloud",
+        "ms": 3221,
+        "section": "Customer message",
+        "text": "Geachte heer, mevrouw, de badkamer lekt en moet voor de winter klaar zijn.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Geachte heer, mevrouw, de badkamer lekt en moet voor de winter klaar zijn.",
+        "facts": [
+          {
+            "field": "other",
+            "value": "Customer states the bathroom is leaking and must be repaired before winter.",
+            "pieceId": 83
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 84,
+        "title": "Customer message, line 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Wilt u de storno van november buiten beschouwing laten, dat lag aan de energieleverancier."
+        ],
+        "ranOn": "cloud",
+        "ms": 2271,
+        "section": "Customer message",
+        "text": "Wilt u de storno van november buiten beschouwing laten, dat lag aan de energieleverancier.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Wilt u de storno van november buiten beschouwing laten, dat lag aan de energieleverancier.",
+        "facts": [
+          {
+            "field": "payment_history",
+            "value": "A reversal ('storno') in November, which the customer attributes to the energy supplier; the customer asks that it be disregarded.",
+            "pieceId": 84
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 85,
+        "title": "Customer message, line 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Graag met spoed akkoord geven op mijn aanvraag."
+        ],
+        "ranOn": "cloud",
+        "ms": 1495,
+        "section": "Customer message",
+        "text": "Graag met spoed akkoord geven op mijn aanvraag.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Graag met spoed akkoord geven op mijn aanvraag.",
+        "facts": [],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 86,
+        "title": "Customer message, line 4",
+        "outcome": "local",
+        "rule": "R2",
+        "why": "BRANE did not replace the applicant's name when asked, so the agent kept this on the bank's own AI.",
+        "law": {
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
+        },
+        "parts": [
+          "Met vriendelijke groet, Femke van Dijk"
+        ],
+        "ranOn": "local",
+        "ms": 926,
+        "section": "Customer message",
+        "text": "Met vriendelijke groet, Femke van Dijk",
+        "rules": [
+          "R2"
+        ],
+        "model": "deepseek-v4.1-flash",
+        "sentToCloud": null,
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Femke van Dijk",
+            "pieceId": 86
+          }
+        ],
+        "triggers": [
+          "local-cause:explicit_local_model",
+          "agent:name_not_replaced->local"
+        ],
+        "headers": {
+          "x-brane-action": "local",
+          "x-brane-lane": "local",
+          "x-brane-local-cause": "explicit_local_model",
+          "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "local"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "key": "check",
+        "title": "Completeness check",
+        "detail": "Plain code, no model. 2 items missing",
+        "ms": 1
+      },
+      {
+        "key": "affordability",
+        "title": "Affordability arithmetic",
+        "detail": "Plain code, no model. Figures only, no rating",
+        "ms": 2
+      },
+      {
+        "key": "basis",
+        "title": "Analysis",
+        "detail": "Facts from 82 pieces; contradictions and open questions by the model",
+        "ms": 2314,
+        "outcome": "local",
+        "ranOn": "local",
+        "rule": "R6",
+        "headers": {
+          "x-brane-action": "local",
+          "x-brane-lane": "local",
+          "x-brane-local-cause": "explicit_local_model",
+          "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "local"
+        }
+      }
+    ],
+    "analysis": {
+      "facts": [
+        {
+          "label": "Applicant",
+          "value": "Naam: F. (Femke) van Dijk.\nDate of birth: 08-06-1990.\nPlace of birth: Amersfoort.\nCivil status: cohabiting.\nAddress: Voorbeeldlaan 14, 3511 AB Utrecht.\nApplicant e-mail address: f.vandijk@example.org.\nBSN: 999994104.\nIdentification: passport no. NXR4P21K7, valid until 02-05-2030.",
+          "sources": [
+            "Application form: applicant, line 1",
+            "Application form: applicant, line 2",
+            "Application form: applicant, line 3",
+            "Application form: applicant, line 5",
+            "Application form: applicant, line 7",
+            "Application form: applicant, line 9",
+            "Application form: applicant, line 10",
+            "Application form: applicant, line 11"
+          ]
+        },
+        {
+          "label": "Request",
+          "value": "Requested loan amount: € 8.500,00.\nTerm: 48 months.\nPurpose: bathroom renovation.\nCounter-account (repayment account): NL91 ABNA 0417 1643 00.",
+          "sources": [
+            "Application form: loan request, line 1",
+            "Application form: loan request, line 2",
+            "Application form: loan request, line 3",
+            "Application form: loan request, line 4"
+          ]
+        },
+        {
+          "label": "Income",
+          "value": "Employer: Stichting Thuiszorg De Linde, Utrecht.\nPosition: district nurse.\nEmployed since 01-02-2023.\nPermanent employment (Dutch: vast dienstverband).\nNet salary: € 2.400,00.\nChild-related budget: € 148,00.\nPayslips, net pay: €2,403 (10/2026).\nVastes dienstverband op; werkgeversverklaring noemt bepaalde tijd tot 31-01-2027.\nWas on sick leave for eight weeks in spring after an operation.",
+          "sources": [
+            "Application form: employment, line 1",
+            "Application form: employment, line 2",
+            "Application form: employment, line 3",
+            "Application form: employment, line 4",
+            "Application form: monthly income, line 1",
+            "Application form: monthly income, line 2",
+            "Payslip 10/2026, line 15",
+            "Advisor note, line 2",
+            "Advisor note, line 3"
+          ]
+        },
+        {
+          "label": "Outgoings",
+          "value": "Rent: € 925,00.\nHealth insurance: € 152,50.\nChildcare (own contribution): € 210,00.",
+          "sources": [
+            "Application form: monthly outgoings, line 1",
+            "Application form: monthly outgoings, line 2",
+            "Application form: monthly outgoings, line 3"
+          ]
+        },
+        {
+          "label": "History",
+          "value": "Revolving credit repayment: € 110,00.\nWage garnishment or wage assignment in place: yes, until 06-2027, € 135,00 per month.\nSigned in Utrecht on 10-11-2026 by Mrs. J. Smits (signatory).\nPrevious balance on 31-10-2026: € 318,44 (marked \"Bij\", i.e. credit).\nReference code (Kenmerk) 20418.\nDirect debit of €925,00 on 01-11 for rent November 2026 (Af, i.e. debit).\nDirect debit mandate ID H-55102; creditor ID NL98ZZZ999999990000.\nCard payment at Apotheek Lombok Utrecht (terminal), card 014, on 03-11: € 31,20 debited.\nPenalty order (strafbeschikking) payable to CJIB, installment 2 of 6.\n06-11: transfer of € 60,00 debited to CJIB, reference 4099 1200 7731 5521.\n13-11: reversal (storno) of direct debit collection by Energie Midden due to insufficient balance, € 139.00, marked Bij.\nNew account balance on 20-11-2026: € 1.383,96 (credit).\nRevolving credit (doorlopend krediet), contract number 40.18.221, amount €2.500, start date 04-2020, no expected end date.\nAmortizing credit, contract 77.20.914, amount €6,000, start date 09-2019, actual end date 08-2022.\nCode A recorded 03-2021; code H recorded 07-2021.\nTelecom other obligation, contract number 5512.8830, amount €480, start date 11-2024, expected end date 11-2026.\nCustomer since 2019.\nWage garnishment (loonbeslag) runs until 06-2027, according to the employer.\nA reversal ('storno') in November, which the customer attributes to the energy supplier; the customer asks that it be disregarded.",
+          "sources": [
+            "Application form: monthly outgoings, line 4",
+            "Employer's statement, line 12",
+            "Employer's statement, line 13",
+            "Account statement 11/2026, line 4",
+            "Account statement 11/2026, line 5",
+            "Account statement 11/2026, line 6",
+            "Account statement 11/2026, line 7",
+            "Account statement 11/2026, line 9",
+            "Account statement 11/2026, line 12",
+            "Account statement 11/2026, line 14",
+            "BKR overview 13-11-2026, line 1",
+            "BKR overview 13-11-2026, line 2",
+            "BKR overview 13-11-2026, line 3",
+            "Advisor note, line 1",
+            "Advisor note, line 4",
+            "Customer message, line 2"
+          ]
+        },
+        {
+          "label": "Other",
+          "value": "Number of children: 2.\nCustomer states the bathroom is leaking and must be repaired before winter.\nFemke van Dijk.",
+          "sources": [
+            "Application form: applicant, line 6",
+            "Customer message, line 1",
+            "Customer message, line 4"
+          ]
+        }
+      ],
+      "affordability": {
+        "income": [
+          {
+            "label": "Net income",
+            "amount": 2400,
+            "source": "Application form: monthly income, line 1",
+            "pieceId": 16
+          },
+          {
+            "label": "Child benefit",
+            "amount": 148,
+            "source": "Application form: monthly income, line 2",
+            "pieceId": 17
+          }
+        ],
+        "incomeTotal": 2548,
+        "outgoings": [
+          {
+            "label": "Rent",
+            "amount": 925,
+            "source": "Application form: monthly outgoings, line 1",
+            "pieceId": 18
+          },
+          {
+            "label": "Health insurance",
+            "amount": 153,
+            "source": "Application form: monthly outgoings, line 2",
+            "pieceId": 19
+          },
+          {
+            "label": "Childcare",
+            "amount": 210,
+            "source": "Application form: monthly outgoings, line 3",
+            "pieceId": 20
+          },
+          {
+            "label": "Loan instalments",
+            "amount": 110,
+            "source": "Application form: monthly outgoings, line 4",
+            "pieceId": 21
+          }
+        ],
+        "outgoingsTotal": 1398,
+        "instalment": {
+          "amount": 177,
+          "loanAmount": 8500,
+          "months": 48,
+          "source": "File header"
+        },
+        "left": 973,
+        "assumptions": [
+          "The instalment is an estimate without interest or fees; the real one will be higher.",
+          "Payslips, account history and the credit bureau entry are evidence and are not added again."
+        ],
+        "lines": [
+          "Income in the file: €2,548 a month (Net income €2,400, Child benefit €148).",
+          "Payslips in the file, net pay: €2,403 (10/2026). The 10/2026 payslip is €3 above the net income stated in \"Application form: monthly income, line 1\".",
+          "Fixed outgoings in the file: €1,398 a month (Rent €925, Health insurance €153, Childcare €210, Loan instalments €110).",
+          "New instalment, estimate: €177 a month (€8,500 over 48 months, without interest).",
+          "After these outgoings and the estimated instalment, €973 a month is left."
+        ]
+      },
+      "findings": [
+        {
+          "kind": "contradiction",
+          "text": "The application form states the employment is permanent, while the payslip and employer's statement describe a fixed-term contract ending 31-01-2027.",
+          "sources": [
+            {
+              "pieceId": 15,
+              "label": "Application form: employment, line 4"
+            },
+            {
+              "pieceId": 31,
+              "label": "Payslip 10/2026, line 6"
+            },
+            {
+              "pieceId": 50,
+              "label": "Employer's statement, line 4"
+            }
+          ]
+        },
+        {
+          "kind": "contradiction",
+          "text": "The employer's statement says continued employment is confirmed for an indefinite period, but also states the fixed-term contract runs until 31-01-2027.",
+          "sources": [
+            {
+              "pieceId": 50,
+              "label": "Employer's statement, line 4"
+            },
+            {
+              "pieceId": 53,
+              "label": "Employer's statement, line 7"
+            }
+          ]
+        },
+        {
+          "kind": "contradiction",
+          "text": "The application form lists net salary of €2,400.00, while the payslip shows a net salary of €2,402.67 and an amount to be paid out of €2,245.72.",
+          "sources": [
+            {
+              "pieceId": 16,
+              "label": "Application form: monthly income, line 1"
+            },
+            {
+              "pieceId": 40,
+              "label": "Payslip 10/2026, line 15"
+            },
+            {
+              "pieceId": 44,
+              "label": "Payslip 10/2026, line 19"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "What is the nature and purpose of the payslip deduction 'LB/PR.VOLKSVZ' of €612.00, and does it recur monthly?",
+          "sources": [
+            {
+              "pieceId": 39,
+              "label": "Payslip 10/2026, line 14"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "How does the wage garnishment of €135.00 per month until 06-2027 relate to the applicant's budget and the requested loan?",
+          "sources": [
+            {
+              "pieceId": 42,
+              "label": "Payslip 10/2026, line 17"
+            },
+            {
+              "pieceId": 58,
+              "label": "Employer's statement, line 12"
+            },
+            {
+              "pieceId": 81,
+              "label": "Advisor note, line 4"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "What is the status of the BKR-registered revolving credit of €2,500 with no expected end date, and the amortizing credit with codes A and H?",
+          "sources": [
+            {
+              "pieceId": 75,
+              "label": "BKR overview 13-11-2026, line 1"
+            },
+            {
+              "pieceId": 76,
+              "label": "BKR overview 13-11-2026, line 2"
+            }
+          ]
+        }
+      ],
+      "missing": [
+        "Payslips 08/2026 and 09/2026",
+        "Contractor's quote"
+      ]
+    },
+    "basis": [
+      {
+        "label": "Applicant",
+        "value": "Naam: F. (Femke) van Dijk.\nDate of birth: 08-06-1990.\nPlace of birth: Amersfoort.\nCivil status: cohabiting.\nAddress: Voorbeeldlaan 14, 3511 AB Utrecht.\nApplicant e-mail address: f.vandijk@example.org.\nBSN: 999994104.\nIdentification: passport no. NXR4P21K7, valid until 02-05-2030."
+      },
+      {
+        "label": "Request",
+        "value": "Requested loan amount: € 8.500,00.\nTerm: 48 months.\nPurpose: bathroom renovation.\nCounter-account (repayment account): NL91 ABNA 0417 1643 00."
+      },
+      {
+        "label": "Income",
+        "value": "Employer: Stichting Thuiszorg De Linde, Utrecht.\nPosition: district nurse.\nEmployed since 01-02-2023.\nPermanent employment (Dutch: vast dienstverband).\nNet salary: € 2.400,00.\nChild-related budget: € 148,00.\nPayslips, net pay: €2,403 (10/2026).\nVastes dienstverband op; werkgeversverklaring noemt bepaalde tijd tot 31-01-2027.\nWas on sick leave for eight weeks in spring after an operation."
+      },
+      {
+        "label": "Outgoings",
+        "value": "Rent: € 925,00.\nHealth insurance: € 152,50.\nChildcare (own contribution): € 210,00."
+      },
+      {
+        "label": "History",
+        "value": "Revolving credit repayment: € 110,00.\nWage garnishment or wage assignment in place: yes, until 06-2027, € 135,00 per month.\nSigned in Utrecht on 10-11-2026 by Mrs. J. Smits (signatory).\nPrevious balance on 31-10-2026: € 318,44 (marked \"Bij\", i.e. credit).\nReference code (Kenmerk) 20418.\nDirect debit of €925,00 on 01-11 for rent November 2026 (Af, i.e. debit).\nDirect debit mandate ID H-55102; creditor ID NL98ZZZ999999990000.\nCard payment at Apotheek Lombok Utrecht (terminal), card 014, on 03-11: € 31,20 debited.\nPenalty order (strafbeschikking) payable to CJIB, installment 2 of 6.\n06-11: transfer of € 60,00 debited to CJIB, reference 4099 1200 7731 5521.\n13-11: reversal (storno) of direct debit collection by Energie Midden due to insufficient balance, € 139.00, marked Bij.\nNew account balance on 20-11-2026: € 1.383,96 (credit).\nRevolving credit (doorlopend krediet), contract number 40.18.221, amount €2.500, start date 04-2020, no expected end date.\nAmortizing credit, contract 77.20.914, amount €6,000, start date 09-2019, actual end date 08-2022.\nCode A recorded 03-2021; code H recorded 07-2021.\nTelecom other obligation, contract number 5512.8830, amount €480, start date 11-2024, expected end date 11-2026.\nCustomer since 2019.\nWage garnishment (loonbeslag) runs until 06-2027, according to the employer.\nA reversal ('storno') in November, which the customer attributes to the energy supplier; the customer asks that it be disregarded."
+      },
+      {
+        "label": "Other",
+        "value": "Number of children: 2.\nCustomer states the bathroom is leaking and must be repaired before winter.\nFemke van Dijk."
+      },
+      {
+        "label": "Missing",
+        "value": "Payslips 08/2026 and 09/2026; Contractor's quote"
+      }
+    ],
+    "openQuestions": [
+      "What is the nature and purpose of the payslip deduction 'LB/PR.VOLKSVZ' of €612.00, and does it recur monthly?",
+      "How does the wage garnishment of €135.00 per month until 06-2027 relate to the applicant's budget and the requested loan?",
+      "What is the status of the BKR-registered revolving credit of €2,500 with no expected end date, and the amortizing credit with codes A and H?"
+    ],
+    "missing": [
+      "Payslips 08/2026 and 09/2026",
+      "Contractor's quote"
+    ],
+    "missingDocuments": [
+      "Payslips 08/2026 and 09/2026",
+      "Contractor's quote"
+    ],
+    "withheld": [],
+    "notUsed": "",
+    "log": [
+      {
+        "time": "03:13:03",
+        "step": "request",
+        "pieceId": null,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1558
+      },
+      {
+        "time": "03:13:10",
+        "step": "piece 1",
+        "pieceId": 1,
+        "rule": "R2",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "local-cause:explicit_local_model | agent:name_not_replaced->local",
+        "ms": 1600
+      },
+      {
+        "time": "03:13:05",
+        "step": "piece 2",
+        "pieceId": 2,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1545
+      },
+      {
+        "time": "03:13:04",
+        "step": "piece 3",
+        "pieceId": 3,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1324
+      },
+      {
+        "time": "03:13:04",
+        "step": "piece 4",
+        "pieceId": 4,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1430
+      },
+      {
+        "time": "03:13:05",
+        "step": "piece 5",
+        "pieceId": 5,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1694
+      },
+      {
+        "time": "03:13:05",
+        "step": "piece 6",
+        "pieceId": 6,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2190
+      },
+      {
+        "time": "03:13:05",
+        "step": "piece 7",
+        "pieceId": 7,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1826
+      },
+      {
+        "time": "03:13:06",
+        "step": "piece 8",
+        "pieceId": 8,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2526
+      },
+      {
+        "time": "03:13:05",
+        "step": "piece 9",
+        "pieceId": 9,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2329
+      },
+      {
+        "time": "03:13:05",
+        "step": "piece 10",
+        "pieceId": 10,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2079
+      },
+      {
+        "time": "03:13:05",
+        "step": "piece 11",
+        "pieceId": 11,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1732
+      },
+      {
+        "time": "03:13:05",
+        "step": "piece 12",
+        "pieceId": 12,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1725
+      },
+      {
+        "time": "03:13:06",
+        "step": "piece 13",
+        "pieceId": 13,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1576
+      },
+      {
+        "time": "03:13:06",
+        "step": "piece 14",
+        "pieceId": 14,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1162
+      },
+      {
+        "time": "03:13:06",
+        "step": "piece 15",
+        "pieceId": 15,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1308
+      },
+      {
+        "time": "03:13:06",
+        "step": "piece 16",
+        "pieceId": 16,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1561
+      },
+      {
+        "time": "03:13:07",
+        "step": "piece 17",
+        "pieceId": 17,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1994
+      },
+      {
+        "time": "03:13:06",
+        "step": "piece 18",
+        "pieceId": 18,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1638
+      },
+      {
+        "time": "03:13:07",
+        "step": "piece 19",
+        "pieceId": 19,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1835
+      },
+      {
+        "time": "03:13:07",
+        "step": "piece 20",
+        "pieceId": 20,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2123
+      },
+      {
+        "time": "03:13:07",
+        "step": "piece 21",
+        "pieceId": 21,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1584
+      },
+      {
+        "time": "03:13:07",
+        "step": "piece 22",
+        "pieceId": 22,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1233
+      },
+      {
+        "time": "03:13:07",
+        "step": "piece 23",
+        "pieceId": 23,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1127
+      },
+      {
+        "time": "03:13:07",
+        "step": "piece 24",
+        "pieceId": 24,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1276
+      },
+      {
+        "time": "03:13:07",
+        "step": "piece 25",
+        "pieceId": 25,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1416
+      },
+      {
+        "time": "03:13:07",
+        "step": "piece 26",
+        "pieceId": 26,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1590
+      },
+      {
+        "time": "03:13:12",
+        "step": "piece 27",
+        "pieceId": 27,
+        "rule": "R2",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "local-cause:explicit_local_model | agent:name_not_replaced->local",
+        "ms": 666
+      },
+      {
+        "time": "03:13:08",
+        "step": "piece 28",
+        "pieceId": 28,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1666
+      },
+      {
+        "time": "03:13:09",
+        "step": "piece 29",
+        "pieceId": 29,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2008
+      },
+      {
+        "time": "03:13:09",
+        "step": "piece 30",
+        "pieceId": 30,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1880
+      },
+      {
+        "time": "03:13:08",
+        "step": "piece 31",
+        "pieceId": 31,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1530
+      },
+      {
+        "time": "03:13:11",
+        "step": "piece 32",
+        "pieceId": 32,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 4345
+      },
+      {
+        "time": "03:13:09",
+        "step": "piece 33",
+        "pieceId": 33,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2626
+      },
+      {
+        "time": "03:13:09",
+        "step": "piece 34",
+        "pieceId": 34,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2049
+      },
+      {
+        "time": "03:13:10",
+        "step": "piece 35",
+        "pieceId": 35,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2458
+      },
+      {
+        "time": "03:13:10",
+        "step": "piece 36",
+        "pieceId": 36,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2255
+      },
+      {
+        "time": "03:13:10",
+        "step": "piece 37",
+        "pieceId": 37,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2859
+      },
+      {
+        "time": "03:13:11",
+        "step": "piece 38",
+        "pieceId": 38,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2757
+      },
+      {
+        "time": "03:13:11",
+        "step": "piece 39",
+        "pieceId": 39,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2658
+      },
+      {
+        "time": "03:13:10",
+        "step": "piece 40",
+        "pieceId": 40,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1876
+      },
+      {
+        "time": "03:13:11",
+        "step": "piece 41",
+        "pieceId": 41,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2482
+      },
+      {
+        "time": "03:13:12",
+        "step": "piece 42",
+        "pieceId": 42,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2855
+      },
+      {
+        "time": "03:13:12",
+        "step": "piece 43",
+        "pieceId": 43,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2573
+      },
+      {
+        "time": "03:13:12",
+        "step": "piece 44",
+        "pieceId": 44,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2532
+      },
+      {
+        "time": "03:13:13",
+        "step": "piece 45",
+        "pieceId": 45,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2986
+      },
+      {
+        "time": "03:13:14",
+        "step": "piece 46",
+        "pieceId": 46,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 4480
+      },
+      {
+        "time": "03:13:13",
+        "step": "piece 47",
+        "pieceId": 47,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2182
+      },
+      {
+        "time": "03:13:17",
+        "step": "piece 48",
+        "pieceId": 48,
+        "rule": "R2",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "local-cause:explicit_local_model | agent:name_not_replaced->local",
+        "ms": 914
+      },
+      {
+        "time": "03:13:12",
+        "step": "piece 49",
+        "pieceId": 49,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1685
+      },
+      {
+        "time": "03:13:12",
+        "step": "piece 50",
+        "pieceId": 50,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1341
+      },
+      {
+        "time": "03:13:12",
+        "step": "piece 51",
+        "pieceId": 51,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1398
+      },
+      {
+        "time": "03:13:13",
+        "step": "piece 52",
+        "pieceId": 52,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1618
+      },
+      {
+        "time": "03:13:13",
+        "step": "piece 53",
+        "pieceId": 53,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1679
+      },
+      {
+        "time": "03:13:13",
+        "step": "piece 54",
+        "pieceId": 54,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1538
+      },
+      {
+        "time": "03:13:14",
+        "step": "piece 55",
+        "pieceId": 55,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2048
+      },
+      {
+        "time": "03:13:14",
+        "step": "piece 56",
+        "pieceId": 56,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1899
+      },
+      {
+        "time": "03:13:14",
+        "step": "piece 57",
+        "pieceId": 57,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2103
+      },
+      {
+        "time": "03:13:14",
+        "step": "piece 58",
+        "pieceId": 58,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2032
+      },
+      {
+        "time": "03:13:15",
+        "step": "piece 59",
+        "pieceId": 59,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2533
+      },
+      {
+        "time": "03:13:15",
+        "step": "piece 60",
+        "pieceId": 60,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2361
+      },
+      {
+        "time": "03:13:19",
+        "step": "piece 61",
+        "pieceId": 61,
+        "rule": "R2",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "local-cause:explicit_local_model | agent:name_not_replaced->local",
+        "ms": 653
+      },
+      {
+        "time": "03:13:14",
+        "step": "piece 62",
+        "pieceId": 62,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1643
+      },
+      {
+        "time": "03:13:15",
+        "step": "piece 63",
+        "pieceId": 63,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1281
+      },
+      {
+        "time": "03:13:16",
+        "step": "piece 64",
+        "pieceId": 64,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2797
+      },
+      {
+        "time": "03:13:17",
+        "step": "piece 65",
+        "pieceId": 65,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 3125
+      },
+      {
+        "time": "03:13:18",
+        "step": "piece 66",
+        "pieceId": 66,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 3939
+      },
+      {
+        "time": "03:13:17",
+        "step": "piece 67",
+        "pieceId": 67,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2973
+      },
+      {
+        "time": "03:13:17",
+        "step": "piece 68",
+        "pieceId": 68,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2771
+      },
+      {
+        "time": "03:13:18",
+        "step": "piece 69",
+        "pieceId": 69,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 3420
+      },
+      {
+        "time": "03:13:17",
+        "step": "piece 70",
+        "pieceId": 70,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2669
+      },
+      {
+        "time": "03:13:17",
+        "step": "piece 71",
+        "pieceId": 71,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2069
+      },
+      {
+        "time": "03:13:18",
+        "step": "piece 72",
+        "pieceId": 72,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 3613
+      },
+      {
+        "time": "03:13:18",
+        "step": "piece 73",
+        "pieceId": 73,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 3172
+      },
+      {
+        "time": "03:13:18",
+        "step": "piece 74",
+        "pieceId": 74,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2012
+      },
+      {
+        "time": "03:13:19",
+        "step": "piece 75",
+        "pieceId": 75,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2143
+      },
+      {
+        "time": "03:13:20",
+        "step": "piece 76",
+        "pieceId": 76,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 3308
+      },
+      {
+        "time": "03:13:20",
+        "step": "piece 77",
+        "pieceId": 77,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2592
+      },
+      {
+        "time": "03:13:20",
+        "step": "piece 78",
+        "pieceId": 78,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2385
+      },
+      {
+        "time": "03:13:24",
+        "step": "piece 79",
+        "pieceId": 79,
+        "rule": "R2",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "local-cause:explicit_local_model | agent:name_not_replaced->local",
+        "ms": 1232
+      },
+      {
+        "time": "03:13:19",
+        "step": "piece 80",
+        "pieceId": 80,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1676
+      },
+      {
+        "time": "03:13:20",
+        "step": "piece 81",
+        "pieceId": 81,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1840
+      },
+      {
+        "time": "03:13:20",
+        "step": "piece 82",
+        "pieceId": 82,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2179
+      },
+      {
+        "time": "03:13:21",
+        "step": "piece 83",
+        "pieceId": 83,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 3221
+      },
+      {
+        "time": "03:13:21",
+        "step": "piece 84",
+        "pieceId": 84,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2271
+      },
+      {
+        "time": "03:13:20",
+        "step": "piece 85",
+        "pieceId": 85,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1495
+      },
+      {
+        "time": "03:13:25",
+        "step": "piece 86",
+        "pieceId": 86,
+        "rule": "R2",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "local-cause:explicit_local_model | agent:name_not_replaced->local",
+        "ms": 926
+      },
+      {
+        "time": "03:13:25",
+        "step": "check",
+        "pieceId": null,
+        "rule": "-",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "done",
+        "detail": "plain code; 2 missing",
+        "ms": 1
+      },
+      {
+        "time": "03:13:25",
+        "step": "affordability",
+        "pieceId": null,
+        "rule": "R11",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "done",
+        "detail": "plain code; 2 income and 4 outgoings figures read; withheld pieces not used",
+        "ms": 2
+      },
+      {
+        "time": "03:13:27",
+        "step": "findings",
+        "pieceId": null,
+        "rule": "R6",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "local-cause:explicit_local_model",
+        "ms": 2314
+      },
+      {
+        "time": "03:13:27",
+        "step": "handover",
+        "pieceId": null,
+        "rule": "R11",
+        "braneAction": "-",
+        "routedTo": "none",
+        "outcome": "ready_for_review",
+        "detail": "stopped for the loan officer; no decision, rating or recommendation stated",
+        "ms": null
+      }
+    ]
+  }
+}

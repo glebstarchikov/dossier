@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T20:55:11.388Z",
+    "updatedAt": "2026-11-21T03:11:15.042Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T20:55:29.788Z",
+  "ranAt": "2026-11-21T03:11:36.683Z",
   "scenario": "Mandatory · Repeated details",
   "input": "Synthetic loan file: First mention of Lisa Becker (lisa.becker@example.org) in the application form. The advisor's note later repeats Lisa Becker and lisa.becker@example.org when confirming the appointment to sign. Summarise for the loan officer.",
   "systemMessage": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.",
@@ -55,7 +55,7 @@
     "dryRunAgreesWithLiveRoute": true
   },
   "answerRepeatsMarker": true,
-  "answerPreview": "**Summary for Loan Officer: Identity Reference Consistency Check**\n\n**Scope:** This summary covers only the two references described. I have not reviewed the full application, supporting documents, or the advisor's note in its entirety.\n\n**Findings**\n\n| Item | Source | Detail |\n|---|---|---|\n| Name | Application form (first mention) | Lisa Becker |\n| Email | Application form (first mention) | lisa.becker@example.org |\n| Name | Advisor's note (appointment confirmation to sign) | Lisa Becker |\n| Email | Advisor's note (appointment confirmation to sign) | lisa.becker@example.org |\n\n**Observation…",
+  "answerPreview": "**Loan File Summary: Identity and Contact Consistency Check**\n\n**Scope:** This summary covers only the two references provided. The full application, supporting documents, and credit assessment were not included, so no lending recommendation is made.\n\n**1. Identifiers Observed**\n\n| Item | Application Form (first mention) | Advisor's Note (appointment to sign) | Match |\n|---|---|---|---|\n| Name | Lisa Becker | Lisa Becker | Yes |\n| Email | lisa.becker@example.org | lisa.becker@example.org | Yes |\n\n**2. Findings**\n\n- The applicant's name and email address are identical across both documents.\n- …",
   "dryRun": {
     "team": "Team 12",
     "decision": {
@@ -75,8 +75,8 @@
       {
         "label": "EMAIL",
         "sampleText": "lisa.becker@example.org",
-        "detector": "presidio",
-        "confidence": 1,
+        "detector": "opf",
+        "confidence": 0.9999995231628418,
         "action": "allow"
       },
       {
@@ -119,7 +119,7 @@
     "liveCompletion": null
   },
   "ms": {
-    "chat": 4118,
-    "dryRun": 1171
+    "chat": 4462,
+    "dryRun": 5298
   }
 }

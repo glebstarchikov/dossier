@@ -2,11 +2,11 @@
   "test": "RC-R9",
   "verdict": "PASS",
   "summary": "dry run: route=refused | HTTP 422 | triggers: semantic:CRIMINAL_CONVICTION->refuse",
-  "teamPolicyVersion": "Team-12 / policy-v4",
+  "teamPolicyVersion": "Team-12 / policy-v7",
   "policy": {
-    "file": "policy/policy.json (policy-v4)",
+    "file": "policy/policy.json (policy-v7)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T20:57:33.413Z",
+    "updatedAt": "2026-11-21T03:15:55.983Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -14,7 +14,7 @@
       "placeholder": 13,
       "local": 1,
       "refuse": 11,
-      "activeSemanticCategories": 6,
+      "activeSemanticCategories": 7,
       "isOpenBaseline": false
     },
     "semanticCategories": [
@@ -23,10 +23,18 @@
       "CRIMINAL_CONVICTION=refuse",
       "AUTOMATED_CREDIT_DECISION=refuse",
       "NATIONAL_ID_NUMBER=refuse",
+      "POSTAL_ADDRESS=refuse",
       "DEBT_ENFORCEMENT_CONTEXT=local"
-    ]
+    ],
+    "nameDetectorCheck": {
+      "healthy": true,
+      "tries": 6,
+      "waitedSeconds": 32,
+      "history": "MMMMMM",
+      "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
+    }
   },
-  "ranAt": "2026-11-20T21:00:27.940Z",
+  "ranAt": "2026-11-21T03:32:37.173Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R9",
   "input": "He was convicted of fraud in 2015 and served a suspended sentence.",
@@ -44,15 +52,7 @@
         "semantic:CRIMINAL_CONVICTION->refuse"
       ]
     },
-    "detectedCategories": [
-      {
-        "label": "PERSON",
-        "sampleText": "He",
-        "detector": "gliner",
-        "confidence": 0.4456,
-        "action": "placeholder"
-      }
-    ],
+    "detectedCategories": [],
     "matchedSemanticCategories": [
       {
         "code": "CRIMINAL_CONVICTION",
@@ -72,8 +72,7 @@
       "X-Brane-Routed-To": "refused",
       "X-Brane-Action": "refuse",
       "X-Brane-Redacted": "false",
-      "X-Brane-Pii-Detected": "true",
-      "X-Brane-Pii-Types": "PERSON",
+      "X-Brane-Pii-Detected": "false",
       "X-Brane-Semantic-Matches": "CRIMINAL_CONVICTION",
       "X-Brane-Policy-Triggers": "semantic:CRIMINAL_CONVICTION->refuse"
     },

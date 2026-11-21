@@ -4,16 +4,18 @@ The brief asks for "one measurable benefit" and "clear improvement over the manu
 
 ## The one number
 
-> On an open firewall policy, **16 of our 20 security tests fail**: the tax ID, the sick leave, the union dues and the church tax reach a model. With Dossier's rules **none fail**, three runs in a row. Dossier reads the whole file in **25 seconds**.
+> On an open firewall policy, **16 of our 23 security tests fail**: the tax ID, the sick leave, the union dues and the church tax reach a model. With Dossier's rules **none fail**, three runs in a row. Dossier reads the whole file in about **45 seconds**.
 
 All three figures are our own measurements on the live firewall, and each has a file behind it:
 
 | Measured on the same synthetic inputs | Result | Where |
 |---|---|---|
-| The 20 tests on an open policy (the baseline) | 16 fail | `evidence/open-baseline/` |
-| The same 20 tests on Dossier's policy | 20 pass | `evidence/test_evidence_run.csv` |
+| The 23 tests on an open policy (the baseline) | 16 fail, 7 pass | `evidence/open-baseline/` |
+| The same 23 tests on Dossier's policy (policy-v7) | 23 pass | `evidence/test_evidence_run.csv` |
 | The suite three times in a row | Same verdict and same BRANE route every time | `evidence/repeat_runs.csv` |
-| One full read of Lisa Becker's file (28 passages), 20 Nov 2026 | 25 s (26.8 s and 24.1 s on the two open files) | Shown live in the app |
+| One full read of Lisa Becker's file (35 rows, German document layout), 21 Nov 2026 | 45.0 s (45.2 s for the Dutch file) | Shown live in the app |
+
+The seven tests that pass on the open policy do not depend on it: the clean control, the two fail-closed checks, an ordinary question, and three where the agent itself keeps the material inside the bank. The read time depends on BRANE: it answered in about 6.5 seconds per request that night.
 
 **What we did not measure:** how long a person needs for the same file. We found no published figure for staff minutes per consumer loan file, and we did not time ourselves, so we state no "X minutes by hand". The worked example below shows what each saved minute is worth instead, so a bank can put in its own figure.
 

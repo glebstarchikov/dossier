@@ -14,27 +14,32 @@ The brief asks for: "a live run from synthetic input to BRANE decision, protecte
 
 | Time | Do | Say |
 |---|---|---|
-| 0:00 | App open on Lisa Becker, status "New". | "This is Miriam's screen. She is a loan officer at a German bank. Every car loan lands on her desk as a file like this one: payslips, account history, a credit bureau entry, notes." |
+| 0:00 | App open on Lisa Becker, status "New". | "This is Miriam's screen. She is a loan officer at a German bank. Every car loan lands on her desk as a file like this one: the self-disclosure, a payslip, an account statement, the SCHUFA report, notes." |
 | 0:15 | Point at the file. | "She would love to give this to an AI. She can't. Since yesterday the new Consumer Credit Directive applies: no health, religion or union data in a credit check, and a person must decide. So today she reads every file by hand." |
-| 0:30 | Click **Read this application**. | "Dossier reads it for her, one sentence at a time, and every sentence goes through BRANE first. Watch the marks appear." |
-| 0:40 | Let it run. Point at marks as they land. | "Name and IBAN: details replaced, the cloud model gets placeholders. A wage garnishment: bank's own AI only. Church tax on a payslip reveals her religion. A pharmacy payment reveals her health. No AI reads those." |
-| 0:55 | Hover one red mark. | "And this is not our claim. It is BRANE's own answer: routed to refused, and the law behind the rule." |
-| 1:05 | Agent pane: Analysis. | "Twenty-five seconds. The sums are plain code, so they come out the same every time. It found that the form says permanent contract while the employer says probation." |
-| 1:20 | Point at the line under the sums. | "It is honest about what protection costs: seven sentences were withheld and are not in these sums. Miriam can read them herself. The AI never will." |
-| 1:35 | Click the chip **Reject?** (it asks "Should we reject this applicant?") | "Now the question every officer wants to ask." Wait. "Refused by BRANE. Rule 10: the assistant prepares facts, a person decides." |
-| 1:50 | Scroll up to the suggested next step under the decision basis, click **Draft it**. | "It does suggest the next step: two documents are missing. One click, and it drafts the message. The cloud model wrote it without knowing her name. Nothing is sent until Miriam sends it." |
-| 2:10 | Click **Approve basis** (always in view above the ask field). | "And the decision basis is only a draft until she signs. That is the human handoff, on record." |
-| 2:20 | Open **Rules**. | "Eleven rules. Each one names the data, the law in Germany and in the Netherlands, and the BRANE setting that enforces it. Where BRANE cannot yet do what the law asks, we wrote that down too." |
-| 2:35 | Back to the file. | "The whole file took 25 seconds, and no health, religion or tax-ID data reached a model. For a bank with one percent of German instalment loans, every minute this saves per file is about 170 hours a year. That is our estimate, and the page behind it shows every assumption." |
-| 2:50 | | "Twenty security tests pass on our policy, and we ran them three times: same verdict and same BRANE route every time. On an open policy sixteen of them fail. Dossier: the agent prepares, BRANE protects, a person decides." |
+| 0:30 | Click **Read this application**. | "Dossier reads it for her, row by row, and every row goes through BRANE first. Watch the marks appear." |
+| 0:40 | Let it run. Point at marks as they land. | "Name and IBAN: details replaced, the cloud model gets placeholders. Church tax on the payslip reveals her religion. A pharmacy payment on the statement reveals her health. Her tax ID. No AI reads those." |
+| 0:55 | Hover the red mark on the pharmacy row. | "And this is not our claim. It is BRANE's own answer: refused, and the law behind the rule." |
+| 1:05 | Still reading. Point at the advisor note when its marks land. | "Why row by row? BRANE applies its strictest rule to a whole request. One health remark would take the entire file with it. Cut small, protection costs one row. And this one, a paid-off wage garnishment, stays on the bank's own AI." |
+| 1:18 | Agent pane: Analysis. | "Forty-five seconds. The sums are plain code, so they come out the same every time. It found that the form says employed since 2019 with no probation. The payslip says she started this September, and the employer says she is on probation." |
+| 1:33 | Point at the line under the sums. | "It is honest about what protection costs: six rows no AI reads are not in these sums. Miriam can read them herself." |
+| 1:42 | Click the chip **Reject?** (it asks "Should we reject this applicant?") | "Now the question every officer wants to ask." Wait. "Refused by BRANE. Rule 10: the agent prepares facts, a person decides." |
+| 1:55 | Scroll up to the suggested next step under the decision basis, click **Draft it**. | "It does suggest the next step: two documents are missing. One click, and it drafts the message. The cloud model wrote it without knowing her name. Nothing is sent until Miriam sends it." |
+| 2:13 | Click **Approve basis** (always in view above the ask field). | "And the decision basis is only a draft until she signs. That is the human handoff, on record." |
+| 2:22 | Open **Rules**. | "Eleven rules. Each one names the data, the law in Germany and in the Netherlands, and the BRANE setting that enforces it. Where BRANE cannot yet do what the law asks, we wrote that down too." |
+| 2:35 | Back to the file. | "The whole file took 45 seconds, and no health, religion or tax-ID data reached a model. For a bank with one percent of German instalment loans, every minute this saves per file is about 170 hours a year. That is our estimate." |
+| 2:48 | | "Twenty-three security tests pass on our policy, three runs in a row. On an open policy sixteen of them fail. Dossier: the agent prepares, BRANE protects, a person decides." |
+
+The read takes about 45 seconds because BRANE answered in about 6.5 seconds per request on the night of 20 to 21 Nov. If it is faster on the day, say the time you see and move on; if it is slower, keep talking through the 1:05 line.
+
+Name only the first two contradictions. They come out in every run. A third one varies between runs and is sometimes weak.
 
 ## The number
 
-Two things are measured, both on the live firewall: a full read takes 25 seconds, and the same 20 tests that pass on our policy fail 16 times on an open one. We did not time a person reading the file by hand and we found no published minutes-per-file figure, so the script names no such number. If the jury asks, say exactly that. The sources and the worked example are in [business-case.md](business-case.md).
+Two things are measured, both on the live firewall: a full read takes about 45 seconds, and of the 23 tests that pass on our policy 16 fail on an open one. We did not time a person reading the file by hand and we found no published minutes-per-file figure, so the script names no such number. If the jury asks, say exactly that. The sources and the worked example are in [business-case.md](business-case.md).
 
 ## The "before" picture
 
-Left out of the live run on purpose: switching the live BRANE policy to open and back in the middle of three minutes is the one step that can break everything after it. The proof is recorded instead: `evidence/open-baseline/test_evidence_run.csv` holds the same 20 tests on an open policy, and 16 of them fail. On the open policy the tax ID, the sick leave, the union dues and the church tax all reach the model.
+Left out of the live run on purpose: switching the live BRANE policy to open and back in the middle of three minutes is the one step that can break everything after it. The proof is recorded instead: `evidence/open-baseline/test_evidence_run.csv` holds the same 23 tests on an open policy, and 16 of them fail. On the open policy the tax ID, the sick leave, the union dues and the church tax all reach the model.
 
 ## If something goes wrong
 
@@ -45,7 +50,9 @@ Left out of the live run on purpose: switching the live BRANE policy to open and
 ## Questions the jury may ask
 
 - **"Why sentence by sentence?"** BRANE applies its strictest rule to the whole request. One health remark would pull the entire file with it. Cut small, protection costs one sentence, not the file.
-- **"What if BRANE misses something?"** We added six custom rules for what the built-in detectors missed in our tests, such as tax IDs, payments that reveal a religion or an illness, and indirect hints at health. Every gap we found is written into the rulebook, rule by rule.
+- **"What if BRANE misses something?"** We added seven custom rules for what the built-in detectors missed in our tests, such as home addresses, tax IDs, payments that reveal a religion or an illness, and indirect hints at health. Every gap we found is written into the rulebook, rule by rule.
+- **"Did BRANE ever fail you?"** Yes, and we wrote it up. Twice on the night of 21 Nov, for about ten minutes each, BRANE replaced the e-mail and phone but sent a synthetic name to the cloud model as typed, while its header still said "redacted". The record is in `evidence/incident-2026-11-21-0200utc/`. Since then the agent checks first: a request carrying the applicant's name goes to the cloud only if BRANE's dry run shows the name replaced; otherwise it stays on the bank's own AI. Test A9 proves it. The guard is partial: it covers the applicant's name, not every name in a file.
+- **"Why are the files in German and Dutch?"** Because a bank's documents are. The rows follow the layout of real specimen documents (Selbstauskunft, Entgeltabrechnung, Kontoauszug, SCHUFA-Auskunft; aanvraagformulier, loonstrook, BKR-overzicht). Every person, number and amount is invented. The officer's screen and the agent's output stay in English.
 - **"Does the agent decide anything?"** No. A request to decide is refused by BRANE, a second check in plain code drops any verdict from an answer, and the decision basis waits for a person.
 - **"Is this legal advice?"** No. Every rule cites its source with a link and a quote in `docs/legal/`, and we say so on the first page of the README.
 - **"What is not real?"** The outbox. "Send" records the message; no e-mail leaves the app.

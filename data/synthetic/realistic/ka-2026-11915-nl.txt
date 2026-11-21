@@ -1,0 +1,122 @@
+Loan file: KA-2026-11915
+Bank: Sparbank Neckar
+Country: NL
+Product: Consumer loan
+Amount: €8,500
+Applicant: Femke van Dijk
+Loan: €8,500 over 48 months
+Purpose: Bathroom renovation
+Received: Today, 09:03
+
+## Application form: applicant
+Naam: F. (Femke) van Dijk
+Geboortedatum: 08-06-1990
+Geboorteplaats: Amersfoort
+Nationaliteit: Nederlandse
+Burgerlijke staat: samenwonend
+Aantal kinderen: 2
+Adres: Voorbeeldlaan 14, 3511 AB Utrecht
+Telefoon: 06 12345678
+E-mail: f.vandijk@example.org
+BSN: 999994104
+Legitimatie: paspoort nr. NXR4P21K7, geldig tot 02-05-2030
+
+## Application form: employment
+Werkgever: Stichting Thuiszorg De Linde, Utrecht
+Functie: wijkverpleegkundige
+In dienst sinds: 01-02-2023
+Dienstverband: vast
+
+## Application form: monthly income
+Netto salaris: € 2.400,00
+Kindgebonden budget: € 148,00
+
+## Application form: monthly outgoings
+Huur: € 925,00
+Zorgverzekering: € 152,50
+Kinderopvang (eigen deel): € 210,00
+Aflossing doorlopend krediet: € 110,00
+
+## Application form: loan request
+Leenbedrag: € 8.500,00
+Looptijd: 48 maanden
+Doel: verbouwing badkamer
+Tegenrekening: NL91 ABNA 0417 1643 00
+
+## Payslip 10/2026
+Werkgever: Stichting Thuiszorg De Linde
+Werknemer: F. van Dijk
+Werknr.: 20418
+BSN: 999994104
+Geb. datum: 08-06-1990   In dienst: 01-02-2023   Uit dienst: --
+Contract: Bepaalde tijd   Schriftelijk: Ja   Oproepkracht: Nee
+Parttime: 88,89%   Bet.per.: MND   LB tab.: WIT   LH kort: J   LH: 37,07%
+LOON/SALARIS                      138,67 u     3.150,00
+ONREGELM.TOESLAG                                 212,40
+ZIEKTE 70% 3 DGN                                 -94,50
+BRUTO                                          3.267,90
+PREMIE PENSIOEN PFZW                            -241,80
+PREMIE WGA/WHK                                   -11,43
+LB/PR.VOLKSVZ                                   -612,00
+NETTOLOON                                    € 2.402,67
+VAKBONDSCONTR. FNV                               -18,95
+LOONBESLAG DEURW. DOSS. 2026/04417              -135,00
+PERSONEELSVER.                                    -3,00
+UIT TE BETALEN                               € 2.245,72
+Betaald op: NL91 ABNA 0417 1643 00
+OPB. VAK.GELD: 261,43   TM-PERIODE: 1.305,00   DGN SOC VERZ: 21
+
+## Employer's statement
+Naam werkgever: Stichting Thuiszorg De Linde   KvK-nummer: 00000000
+Naam werknemer: F. van Dijk   Geboortedatum: 08-06-1990
+Datum in dienst: 01-02-2023   Functie: wijkverpleegkundige
+De werknemer heeft: een arbeidsovereenkomst voor bepaalde tijd tot 31-01-2027
+Is er sprake van een proeftijd? nee
+Zijn er voornemens het dienstverband binnenkort te beëindigen? nee
+Verklaring voortzetting dienstverband: ja, voor onbepaalde tijd, bij gelijkblijvend functioneren
+1. Bruto jaarsalaris: € 37.800,00
+2. Vakantietoeslag: € 3.024,00
+5. Structurele onregelmatigheidstoeslag: € 2.548,80
+Is door u een onderhandse lening aan de werknemer verstrekt? nee
+Is er sprake van loonbeslag of looncessie? ja, tot 06-2027, € 135,00 per maand
+Getekend te Utrecht d.d. 10-11-2026   Naam ondertekenaar: mw. J. Smits
+Voor eventuele verificatie: mw. J. Smits, telefoonnummer 030 1234567
+
+## Account statement 11/2026
+Rekeninghouder: F. van Dijk
+IBAN: NL91 ABNA 0417 1643 00
+Afschrift 11   Blad 1 van 1
+Vorig saldo 31-10-2026                                          € 318,44 Bij
+23-10 Salaris Stichting Thuiszorg De Linde                    € 2.245,72 Bij
+    Omschrijving: salaris oktober 2026 Kenmerk: 20418
+01-11 Incasso Woonstichting Domstad                             € 925,00 Af
+    Omschrijving: huur november 2026 Machtiging ID: H-55102 Incassant ID: NL98ZZZ999999990000
+03-11 Betaalautomaat Apotheek Lombok Utrecht, pas 014            € 31,20 Af
+05-11 Incasso Parochie H. Martinus                               € 20,00 Af
+    Omschrijving: Actie Kerkbalans 2026 termijn 11 Machtiging ID: KB-0774
+06-11 Overschrijving CJIB                                        € 60,00 Af
+    Omschrijving: strafbeschikking termijn 2 van 6 Kenmerk: 4099 1200 7731 5521
+09-11 Incasso Fysiotherapie Zuilen                               € 34,00 Af
+    Omschrijving: eigen bijdrage behandeling 28-10
+12-11 Incasso Energie Midden                                    € 139,00 Af
+13-11 Storno incasso Energie Midden, onvoldoende saldo          € 139,00 Bij
+20-11 Incasso doorlopend krediet 40.18.221                      € 110,00 Af
+Nieuw saldo 20-11-2026                                        € 1.383,96 Bij
+
+## BKR overview 13-11-2026
+Doorlopend krediet   Contractnummer 40.18.221   Bedrag € 2.500   Ingangsdatum 04-2020   Verwachte einddatum --
+Aflopend krediet   Contractnummer 77.20.914   Bedrag € 6.000   Ingangsdatum 09-2019   Werkelijke einddatum 08-2022   A 03-2021   H 07-2021
+Overige obligo (telecom)   Contractnummer 5512.8830   Bedrag € 480   Ingangsdatum 11-2024   Verwachte einddatum 11-2026
+
+## Advisor note
+Klant sinds 2019. Mevrouw Van Dijk geeft een vast dienstverband op, de werkgeversverklaring noemt bepaalde tijd tot 31-01-2027. Zij was in het voorjaar acht weken ziekgemeld na een operatie. Het loonbeslag loopt volgens de werkgever tot 06-2027. Offerte van de aannemer opgevraagd op 12-11-2026.
+
+## Customer message
+Geachte heer, mevrouw, de badkamer lekt en moet voor de winter klaar zijn. Wilt u de storno van november buiten beschouwing laten, dat lag aan de energieleverancier. Graag met spoed akkoord geven op mijn aanvraag. Met vriendelijke groet, Femke van Dijk
+
+## Documents on file
+- Passport (copy): provided
+- Payslip 10/2026: provided
+- Employer's statement: provided
+- Payslips 08/2026 and 09/2026: missing
+- Contractor's quote: missing

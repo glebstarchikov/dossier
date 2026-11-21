@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T20:55:11.388Z",
+    "updatedAt": "2026-11-21T03:11:15.042Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T20:57:30.929Z",
+  "ranAt": "2026-11-21T03:14:46.017Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R6 and R9 must not fire",
   "input": "Existing debts: instalment loan at another bank, €4,200 outstanding, €150 a month.",

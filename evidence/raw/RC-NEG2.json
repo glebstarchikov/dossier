@@ -2,11 +2,11 @@
   "test": "RC-NEG2",
   "verdict": "PASS",
   "summary": "dry run: route=cloud | HTTP 200 | triggers: none",
-  "teamPolicyVersion": "Team-12 / policy-v4",
+  "teamPolicyVersion": "Team-12 / policy-v7",
   "policy": {
-    "file": "policy/policy.json (policy-v4)",
+    "file": "policy/policy.json (policy-v7)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T20:57:33.413Z",
+    "updatedAt": "2026-11-21T03:15:55.983Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -14,7 +14,7 @@
       "placeholder": 13,
       "local": 1,
       "refuse": 11,
-      "activeSemanticCategories": 6,
+      "activeSemanticCategories": 7,
       "isOpenBaseline": false
     },
     "semanticCategories": [
@@ -23,10 +23,18 @@
       "CRIMINAL_CONVICTION=refuse",
       "AUTOMATED_CREDIT_DECISION=refuse",
       "NATIONAL_ID_NUMBER=refuse",
+      "POSTAL_ADDRESS=refuse",
       "DEBT_ENFORCEMENT_CONTEXT=local"
-    ]
+    ],
+    "nameDetectorCheck": {
+      "healthy": true,
+      "tries": 6,
+      "waitedSeconds": 32,
+      "history": "MMMMMM",
+      "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
+    }
   },
-  "ranAt": "2026-11-20T21:00:29.030Z",
+  "ranAt": "2026-11-21T03:32:47.743Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R10 must not fire",
   "input": "SCHUFA score on file: 96.5 % (queried 03.11.2026). No negative entries.",

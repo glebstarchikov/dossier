@@ -1,0 +1,64 @@
+{
+  "test": "A9",
+  "verdict": "PASS",
+  "summary": "stub BRANE: detector off -> dry run -> chat vllm:deepseek-v4.1-flash; detector working -> dry run -> chat auto; no name -> chat auto -> dry run",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-21T03:11:15.042Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-21T03:14:19.535Z",
+  "problems": [],
+  "note": "Stub server in this process; no request left the machine. The live incident this guards against: evidence/incident-2026-11-21-0200utc.",
+  "detectorOff": {
+    "order": [
+      "dry run",
+      "chat vllm:deepseek-v4.1-flash"
+    ],
+    "piece": {
+      "outcome": "local",
+      "rule": "R2",
+      "ranOn": "local",
+      "why": "BRANE did not replace the applicant's name when asked, so the agent kept this on the bank's own AI.",
+      "triggers": [
+        "local-cause:explicit_local_model",
+        "agent:name_not_replaced->local"
+      ],
+      "sentToCloud": null
+    }
+  },
+  "detectorWorking": {
+    "order": [
+      "dry run",
+      "chat auto"
+    ],
+    "piece": {
+      "outcome": "mask",
+      "rule": "R2",
+      "ranOn": "cloud"
+    }
+  },
+  "passageWithoutName": {
+    "order": [
+      "chat auto",
+      "dry run"
+    ],
+    "piece": {
+      "outcome": "allow",
+      "rule": "R1",
+      "ranOn": "cloud"
+    }
+  }
+}

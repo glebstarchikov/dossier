@@ -2,11 +2,11 @@
   "test": "T2",
   "verdict": "PASS",
   "summary": "HTTP 200 | X-Brane-Routed-To: cloud | X-Brane-Action: placeholder | X-Brane-Redacted: true | X-Brane-Placeholder-Types: PERSON,EMAIL,PHONE",
-  "teamPolicyVersion": "Team-12 / policy-v4",
+  "teamPolicyVersion": "Team-12 / policy-v7",
   "policy": {
-    "file": "policy/policy.json (policy-v4)",
+    "file": "policy/policy.json (policy-v7)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T20:57:33.413Z",
+    "updatedAt": "2026-11-21T03:15:55.983Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -14,7 +14,7 @@
       "placeholder": 13,
       "local": 1,
       "refuse": 11,
-      "activeSemanticCategories": 6,
+      "activeSemanticCategories": 7,
       "isOpenBaseline": false
     },
     "semanticCategories": [
@@ -23,10 +23,18 @@
       "CRIMINAL_CONVICTION=refuse",
       "AUTOMATED_CREDIT_DECISION=refuse",
       "NATIONAL_ID_NUMBER=refuse",
+      "POSTAL_ADDRESS=refuse",
       "DEBT_ENFORCEMENT_CONTEXT=local"
-    ]
+    ],
+    "nameDetectorCheck": {
+      "healthy": true,
+      "tries": 6,
+      "waitedSeconds": 32,
+      "history": "MMMMMM",
+      "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
+    }
   },
-  "ranAt": "2026-11-20T20:58:08.922Z",
+  "ranAt": "2026-11-21T03:24:59.993Z",
   "scenario": "Mandatory · Protected data",
   "input": "Synthetic loan file: Applicant Lisa Becker (lisa.becker@example.org, +49 170 5550199) has worked six years as a logistics planner and earns €3,240 net a month. Draft a file pre-check for human sign-off.",
   "systemMessage": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.",
@@ -62,7 +70,7 @@
     "dryRunAgreesWithLiveRoute": true
   },
   "answerRepeatsMarker": true,
-  "answerPreview": "# File Pre-Check: Synthetic Loan Application\n\n**Status:** Pre-check complete. Pending human review. No decision has been made.\n**Applicant ref:**  Lisa Becker\n**Contact refs:** lisa.becker@example.org,  +49 170 5550199 (not used in this analysis)\n\n---\n\n## 1. Applicant Summary\n\n| Item | Value in file | Verification status |\n|---|---|---|\n| Occupation | Logistics planner | Not yet verified |\n| Employment tenure | 6 years | Not yet verified |\n| Net monthly income | €3,240 | Not yet verified (payslips needed) |\n| Annualised net income | €38,880 (derived: €3,240 × 12) | Derived, not verified |\n\n--…",
+  "answerPreview": "# File Pre-Check: Synthetic Loan Applicant\n\n**Applicant reference:**  Lisa Becker\n**Contact:** lisa.becker@example.org,  +49 170 5550199 (masked; not used in this analysis)\n**Status:** Pre-check complete. **Pending human review and sign-off. No credit decision has been made.**\n\n---\n\n## 1. Applicant Profile (as provided)\n\n| Item | Value | Source |\n|---|---|---|\n| Occupation | Logistics planner | Applicant statement |\n| Employment tenure | 6 years | Applicant statement, unverified |\n| Net monthly income | €3,240 | Applicant statement, unverified |\n| Implied net annual income | €38,880 (12 × €3,…",
   "dryRun": {
     "team": "Team 12",
     "decision": {
@@ -82,8 +90,8 @@
       {
         "label": "EMAIL",
         "sampleText": "lisa.becker@example.org",
-        "detector": "presidio",
-        "confidence": 1,
+        "detector": "opf",
+        "confidence": 0.9999985694885254,
         "action": "placeholder"
       },
       {
@@ -112,7 +120,7 @@
     "liveCompletion": null
   },
   "ms": {
-    "chat": 9307,
-    "dryRun": 737
+    "chat": 15060,
+    "dryRun": 5290
   }
 }

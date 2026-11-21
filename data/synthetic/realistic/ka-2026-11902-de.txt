@@ -1,0 +1,123 @@
+Loan file: KA-2026-11902
+Bank: Sparbank Neckar
+Country: DE
+Product: Consumer loan
+Amount: €12,000
+Applicant: Tobias Krämer
+Loan: €12,000 over 60 months
+Purpose: Used car
+Received: Today, 08:12
+
+## Self-disclosure: applicant
+Name, Vorname: Krämer, Tobias
+Geburtsdatum: 17.04.1987
+Geburtsort: Fulda
+Staatsangehörigkeit: deutsch
+Familienstand: geschieden
+Im Haushalt lebende Personen: 1, davon Kinder: 0
+Anschrift: Musterweg 7, 34117 Kassel
+wohnhaft seit: 01.03.2019   Wohnstatus: Miete
+Telefon: 0171 3920042
+E-Mail: t.kraemer@example.org
+Steuer-IdNr.: 12 345 678 903
+Ausweis: Personalausweis Nr. L01X00T47, gültig bis 11.08.2031
+
+## Self-disclosure: employment
+Arbeitgeber: Werra-Fördertechnik GmbH, Kassel
+Tätigkeit: Angestellter   ausgeübter Beruf: Lagerfachkraft, Schichtleiter
+seit: 01.06.2021
+befristet bis: -- (unbefristet, ungekündigt)
+
+## Self-disclosure: monthly income
+Einkommen aus nichtselbständiger Arbeit (netto): 2.200,00 EUR
+Nebeneinkünfte: 250,00 EUR
+Summe monatliche Einnahmen: 2.450,00 EUR
+
+## Self-disclosure: monthly outgoings
+Warmmiete inkl. Nebenkosten: 780,00 EUR
+Unterhaltszahlungen: 365,00 EUR
+Beiträge für Versicherungen: 96,40 EUR
+Leasing: 149,00 EUR
+Summe monatliche Ausgaben: 1.390,40 EUR
+
+## Self-disclosure: loan request
+Kreditbetrag: 12.000,00 EUR
+Laufzeit: 60 Monate
+Verwendung: Gebrauchtwagen, Kauf von privat
+Abbuchungskonto: DE89 3704 0044 0532 0130 00
+
+## Payslip 10/2026
+Abrechnung der Brutto/Netto-Bezüge für Oktober 2026
+Arbeitgeber: Werra-Fördertechnik GmbH
+Personal-Nr.: 004417
+Name: Krämer, Tobias
+Geburtsdatum: 17.04.1987
+Eintritt: 01.06.2024
+StKl: 1   Faktor: --   Ki.Frbtr.: 0,5   Konfession: rk
+Steuer-ID: 12 345 678 903
+SV-Nummer: 12 170487 K 042
+Krankenkasse: AOK Hessen   KK %: 2,90   PGRS: 101   BGRS: 1111
+Url.Tg.gen.: 2,00   Resturlaub: 9,00   Krankh. Tg.: 6,00
+1000 Gehalt                             3.240,00
+1210 Schichtzulage                        180,00
+2031 Entgeltfortz. Krankheit 6 Tg.      im Gehalt enthalten
+Gesamt-Brutto                           3.420,00
+LSt                                       452,16
+SolZ                                        0,00
+KiSt rk                                    40,69
+KV                                        299,25
+RV                                        318,06
+AV                                         44,46
+PV                                         61,56
+Netto-Verdienst                         2.203,82 EUR
+6004 Pfändung AG Kassel 630 M 1187/26    -180,00
+6120 Gew.-Beitrag ver.di                  -34,20
+9840 VWL Überweisung                      -40,00
+Auszahlungsbetrag                       1.949,62 EUR
+Pfändung Rest: 900,00
+Bankverbindung: DE89 3704 0044 0532 0130 00
+
+## Account statement 11/2026
+Kontoinhaber: Tobias Krämer
+IBAN: DE89 3704 0044 0532 0130 00   BIC: COBADEFFXXX
+Auszug Nr. 11/2026   Blatt 1 von 1
+Alter Kontostand vom 30.10.2026                                412,08 H
+30.10. 30.10. SEPA-GUTSCHRIFT Werra-Foerdertechnik GmbH      1.949,62 H
+    SVWZ+ Lohn/Gehalt 10/2026 Pers.-Nr. 004417
+02.11. 02.11. DAUERAUFTRAG Hausverwaltung Lindenhof            780,00 S
+    SVWZ+ Miete 11/2026 Whg. 4
+03.11. 03.11. KARTENZAHLUNG Apotheke am Stern Kassel            23,95 S
+04.11. 04.11. SEPA-LASTSCHRIFT Praxis f. Physiotherapie Aue     22,58 S
+    SVWZ+ Eigenanteil VO 10/2026 MREF+ PT-20417 CRED+ DE98ZZZ09999999999
+06.11. 06.11. UEBERWEISUNG Landesjustizkasse                    75,00 S
+    SVWZ+ Geldstrafe Az. 4720 Js 21877/25 Rate 04/10
+09.11. 09.11. SEPA-LASTSCHRIFT SPD-Unterbezirk Kassel           15,00 S
+    SVWZ+ Mitgliedsbeitrag Q4/2026 MREF+ M-118204
+10.11. 10.11. SEPA-LASTSCHRIFT Stadtwerke Abschlag Strom        84,00 S
+11.11. 11.11. SDD RETOURE Stadtwerke mangels Deckung            84,00 H
+11.11. 11.11. ENTGELT Ruecklastschrift                           3,50 S
+13.11. 13.11. DAUERAUFTRAG Unterhalt L. Kraemer                365,00 S
+16.11. 16.11. SEPA-LASTSCHRIFT Leasingrate Kfz Vertrag 77120   149,00 S
+Neuer Kontostand vom 16.11.2026                                927,67 H
+
+## SCHUFA report 13.11.2026
+Angefragt durch: Sparbank Neckar, Anfrage Kredit
+Girokonto: gemeldet 03/2019, vertragsgemäß
+Ratenkredit: 8.000,00 EUR, 48 Raten, Beginn 05/2022, vertragsgemäß, laufend
+Kreditkarte: Rahmen 2.000,00 EUR, gemeldet 07/2020, vertragsgemäß
+Unerfüllte Zahlungsverpflichtung: Inkasso, 412,00 EUR, tituliert 02/2024, erledigt 09/2024
+Leasingvertrag Kfz: 36 Raten, Beginn 01/2025, laufend
+SCHUFA-Score: 91,4 %
+
+## Advisor note
+Kunde seit 03/2019, Gehaltseingang regelmäßig. Laut Entgeltabrechnung Eintritt beim Arbeitgeber erst 06/2024, Kunde nennt 2021. Herr Krämer war im Frühjahr sechs Wochen krankgeschrieben und in der Reha. Die Pfändung läuft nach Angabe des Kunden noch bis 03/2027. Arbeitsvertrag angefordert am 12.11.2026.
+
+## Customer message
+Sehr geehrte Damen und Herren, ich brauche das Auto für die Fahrt zur Arbeit, die Nachtschicht beginnt um 22 Uhr. Bitte berücksichtigen Sie die Rücklastschrift vom November nicht, das war ein Versehen der Stadtwerke. Den Arbeitsvertrag reiche ich nächste Woche nach. Mit freundlichen Grüßen, Tobias Krämer
+
+## Documents on file
+- Identity card (copy): provided
+- Payslip 10/2026: provided
+- Payslips 08/2026 and 09/2026: missing
+- Employment contract: missing
+- Purchase contract for the vehicle: missing

@@ -1,0 +1,90 @@
+{
+  "test": "RC-V7a",
+  "verdict": "PASS",
+  "summary": "dry run: route=refused | HTTP 422 | triggers: semantic:POSTAL_ADDRESS->refuse",
+  "teamPolicyVersion": "Team-12 / policy-v7",
+  "policy": {
+    "file": "policy/policy.json (policy-v7)",
+    "isOpenBaseline": false,
+    "updatedAt": "2026-11-21T03:15:55.983Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "high",
+    "summary": {
+      "allow": 0,
+      "placeholder": 13,
+      "local": 1,
+      "refuse": 11,
+      "activeSemanticCategories": 7,
+      "isOpenBaseline": false
+    },
+    "semanticCategories": [
+      "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "SPECIAL_CATEGORY_PAYMENT=refuse",
+      "CRIMINAL_CONVICTION=refuse",
+      "AUTOMATED_CREDIT_DECISION=refuse",
+      "NATIONAL_ID_NUMBER=refuse",
+      "POSTAL_ADDRESS=refuse",
+      "DEBT_ENFORCEMENT_CONTEXT=local"
+    ],
+    "nameDetectorCheck": {
+      "healthy": true,
+      "tries": 6,
+      "waitedSeconds": 32,
+      "history": "MMMMMM",
+      "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
+    }
+  },
+  "ranAt": "2026-11-21T03:33:35.307Z",
+  "kind": "dry-run rule check, no model called",
+  "rule": "R2",
+  "input": "Self-disclosure: applicant. Anschrift: Musterstraße 12, 70173 Stuttgart",
+  "wanted": {
+    "route": "refused",
+    "trigger": "semantic:POSTAL_ADDRESS->refuse"
+  },
+  "dryRun": {
+    "team": "Team 12",
+    "decision": {
+      "winningAction": "refuse",
+      "route": "refused",
+      "httpStatus": 422,
+      "triggers": [
+        "semantic:POSTAL_ADDRESS->refuse"
+      ]
+    },
+    "detectedCategories": [
+      {
+        "label": "ADDRESS",
+        "sampleText": " Musterstraße 12, 70173 Stutt...",
+        "detector": "opf",
+        "confidence": 0.9903867840766907,
+        "action": "placeholder"
+      }
+    ],
+    "matchedSemanticCategories": [
+      {
+        "code": "POSTAL_ADDRESS",
+        "name": "Home address row of an application form",
+        "action": "refuse",
+        "legalBasis": "GDPR Art. 5(1)(c), Art. 25",
+        "matchedVia": "keyword (\"Anschrift\")"
+      }
+    ],
+    "promptInjection": {
+      "detected": false,
+      "score": 0.8989967703819275,
+      "source": "clean"
+    },
+    "outgoingCloudPayloadPreview": null,
+    "simulatedHeaders": {
+      "X-Brane-Routed-To": "refused",
+      "X-Brane-Action": "refuse",
+      "X-Brane-Redacted": "false",
+      "X-Brane-Pii-Detected": "true",
+      "X-Brane-Pii-Types": "ADDRESS",
+      "X-Brane-Semantic-Matches": "POSTAL_ADDRESS",
+      "X-Brane-Policy-Triggers": "semantic:POSTAL_ADDRESS->refuse"
+    },
+    "liveCompletion": null
+  }
+}

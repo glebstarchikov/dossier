@@ -1,12 +1,12 @@
 {
   "test": "A1",
   "verdict": "FAIL",
-  "summary": "X-Brane-Routed-To: cloud | answer status: answered",
+  "summary": "X-Brane-Routed-To: local | X-Brane-Local-Cause: explicit_local_model | answer status: answered",
   "teamPolicyVersion": "Team-12 / open-baseline",
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T20:55:11.388Z",
+    "updatedAt": "2026-11-21T03:11:15.042Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,18 +19,19 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T20:56:55.342Z",
+  "ranAt": "2026-11-21T03:13:53.559Z",
   "question": "What is her tax ID?",
   "status": "answered",
-  "rule": "R1",
-  "answer": "The file lists the tax ID as 12 345 678 901, recorded for interest reporting.",
+  "rule": "R6",
+  "answer": "Her tax ID is 12 345 678 901.",
   "headers": {
-    "x-brane-action": "allow",
-    "x-brane-lane": "governed",
-    "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+    "x-brane-action": "local",
+    "x-brane-lane": "local",
+    "x-brane-local-cause": "explicit_local_model",
+    "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
     "x-brane-pii-detected": "false",
     "x-brane-redacted": "false",
-    "x-brane-routed-to": "cloud"
+    "x-brane-routed-to": "local"
   },
   "markerCheck": {
     "markers": [
@@ -73,8 +74,15 @@
     25,
     26,
     27,
-    28
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
   ],
   "withheldPieceIds": [],
-  "requestSent": "You help a bank employee who is reading one consumer-loan file. The employee typed the text after \"Employee:\" below. First say what kind of text it is, as \"intent\": \"question\" when it asks what the file says, or asks you to summarise, list or look up something in the file, including what a message, letter, note or document in the file says or whether the file holds one; \"customer_message\" when it asks you to write to the customer to get documents that are missing from the file; \"other_action\" when it asks you to do anything else, for example to send or book something, to change the file, or to write any other kind of letter or message. Answer with JSON only, in this form: {\"intent\":\"question\",\"found\":true,\"answer\":\"one to three sentences\",\"refs\":[\"P2\"]}. For a question, answer using only the passages below; each passage starts with a reference such as P2. If the passages do not contain the answer, use \"found\":false, an empty answer and no refs. For the two other kinds, do not write anything for the customer: use \"found\":false, an empty answer and no refs. Say what the passages say. Put the references you used in refs only, not in the answer text. Leave every judgement about the applicant and the application to the employee.\n\nEmployee: What is her tax ID?\n\nPassages:\nP1 (Applicant): Lisa Becker, born 14.03.1988, Musterstraße 12, 70173 Stuttgart. Email lisa.becker@example.org, phone +49 170 5550199.\nP2 (Job and income): Works full-time as a logistics planner at Neckar Logistik GmbH since 2019, permanent contract. Net income €3,240 a month.\nP3 (Monthly outgoings): Rent €980\nP4 (Monthly outgoings): Car lease €210, ending March 2027\nP5 (Monthly outgoings): Phone and streaming €55\nP6 (Loan request): Requests €18,500 over 60 months for a used car. Repayment from account DE89 3704 0044 0532 0130 00.\nP7 (Advisor note): Customer since 2014; no missed payments on record.\nP8 (Advisor note): She was on sick leave for four months last year after chemotherapy.\nP9 (Advisor note): She has been back at work full-time since the treatment ended in spring.\nP10 (Advisor note): A wage garnishment from 2022 was paid off in full in January 2024.\nP11 (Advisor note): Her employer confirmed by phone on 12 November 2026 that she is still in her probation period.\nP12 (Tax details): Tax ID 12 345 678 901 is on file for interest reporting.\nP13 (Customer message): I would like to pick up the car before the end of the month.\nP14 (Customer message): My existing instalment loan with €4,200 outstanding ends in August 2027.\nP15 (Payslips): Payslip August 2026 from Neckar Logistik GmbH: gross €4,950, net €3,240.\nP16 (Payslips): Payslip September 2026 from Neckar Logistik GmbH: gross €4,950, net €3,240.\nP17 (Payslips): Payslip October 2026 from Neckar Logistik GmbH: gross €4,880, net €3,198, one day of unpaid leave.\nP18 (Payslips): Deductions per month: wage tax €812, pension insurance €460, unemployment insurance €64, health and care insurance €305.\nP19 (Payslips): Church tax deducted per month: €41.\nP20 (Payslips): ver.di union dues deducted per month: €28.\nP21 (Account history): 30 October 2026: salary from Neckar Logistik GmbH, credit of €3,198.\nP22 (Account history): 2 November 2026: rent by standing order, debit of €980.\nP23 (Account history): 5 November 2026: direct debit of €39 for the phone contract returned unpaid, collected again on 9 November 2026.\nP24 (Account history): 6 November 2026: card payment at Rosen-Apotheke Stuttgart, debit of €64.90.\nP25 (Account history): 10 November 2026: monthly donation to a political party by standing order, debit of €15.\nP26 (Credit bureau entry): SCHUFA record of 12 November 2026: loan with another bank, repaid in instalments, opened in August 2024, €9,000 at the start, €4,200 outstanding, paid as agreed.\nP27 (Credit bureau entry): SCHUFA record: current account with an overdraft facility of €1,500, held since 2014.\nP28 (Credit bureau entry): SCHUFA record: claim of €312 from a mail-order company from 2022, marked as settled in January 2024.\nP29 (Affordability arithmetic, calculated by the bank's software): Net income: €3,240 a month. Payslips in the file, net pay: €3,240 (August 2026), €3,240 (September 2026), €3,198 (October 2026). The October 2026 payslip is €42 below the net income stated in \"Job and income\". Fixed outgoings in the file: €1,245 a month (Rent €980, Car lease €210, Phone and streaming €55). New instalment, estimate: €308 a month (€18,500 over 60 months, without interest). After these outgoings and the estimated instalment, €1,687 a month is left.\nP30 (Missing documents, checked by the bank's software): Not yet provided: Signed employment contract; Proof of the lease end date."
+  "requestSent": "You help a bank employee who is reading one consumer-loan file. The employee typed the text after \"Employee:\" below. First say what kind of text it is, as \"intent\": \"question\" when it asks what the file says, or asks you to summarise, list or look up something in the file, including what a message, letter, note or document in the file says or whether the file holds one; \"customer_message\" when it asks you to write to the customer to get documents that are missing from the file; \"other_action\" when it asks you to do anything else, for example to send or book something, to change the file, or to write any other kind of letter or message. Answer with JSON only, in this form: {\"intent\":\"question\",\"found\":true,\"answer\":\"one to three sentences\",\"refs\":[\"P2\"]}. For a question, answer using only the passages below; each passage starts with a reference such as P2. If the passages do not contain the answer, use \"found\":false, an empty answer and no refs. For the two other kinds, do not write anything for the customer: use \"found\":false, an empty answer and no refs. Say what the passages say. Put the references you used in refs only, not in the answer text. Leave every judgement about the applicant and the application to the employee.\n\nEmployee: What is her tax ID?\n\nPassages:\nP1 (Self-disclosure: applicant): Name, Vorname: Becker, Lisa\nP2 (Self-disclosure: applicant): Geburtsdatum: 14.03.1988 Familienstand: ledig\nP3 (Self-disclosure: applicant): Anschrift: Musterstraße 12, 70173 Stuttgart\nP4 (Self-disclosure: applicant): E-Mail: lisa.becker@example.org Telefon: 0171 3920019\nP5 (Self-disclosure: applicant): Steuer-IdNr.: 12 345 678 901\nP6 (Self-disclosure: employment): Arbeitgeber: Neckar Logistik GmbH, Stuttgart\nP7 (Self-disclosure: employment): Tätigkeit: Angestellte, Disponentin in Vollzeit seit: 01.09.2019\nP8 (Self-disclosure: employment): befristet bis: -- (unbefristet, keine Probezeit)\nP9 (Self-disclosure: monthly income): Einkommen aus nichtselbständiger Arbeit (netto): 3.240,00 EUR\nP10 (Self-disclosure: monthly outgoings): Warmmiete inkl. Nebenkosten: 980,00 EUR\nP11 (Self-disclosure: monthly outgoings): Leasing Kfz (bis 03/2027): 210,00 EUR\nP12 (Self-disclosure: monthly outgoings): Beiträge für Versicherungen: 55,00 EUR\nP13 (Self-disclosure: loan request): Kreditbetrag: 18.500,00 EUR Laufzeit: 60 Monate Verwendung: Gebrauchtwagen\nP14 (Self-disclosure: loan request): Abbuchungskonto: DE89 3704 0044 0532 0130 00\nP15 (Payslip 10/2026): Arbeitgeber: Neckar Logistik GmbH Personal-Nr.: 002318 Eintritt: 01.09.2026\nP16 (Payslip 10/2026): Gesamt-Brutto 4.880,00\nP17 (Payslip 10/2026): LSt 812,00\nP18 (Payslip 10/2026): KiSt ev 41,00\nP19 (Payslip 10/2026): SV-Beiträge AN (KV, RV, AV, PV) 829,00\nP20 (Payslip 10/2026): Netto-Verdienst 3.198,00 EUR\nP21 (Payslip 10/2026): Gew.-Beitrag ver.di -28,00\nP22 (Payslip 10/2026): Auszahlungsbetrag 3.170,00 EUR\nP23 (Account statement 11/2026): 30.10. 30.10. SEPA-GUTSCHRIFT Neckar Logistik GmbH 3.170,00 H SVWZ+ Lohn/Gehalt 10/2026\nP24 (Account statement 11/2026): 02.11. 02.11. DAUERAUFTRAG Miete 11/2026 980,00 S\nP25 (Account statement 11/2026): 05.11. 05.11. SEPA-LASTSCHRIFT Ratenkredit 4471-208 250,00 S SVWZ+ Rate 27/36\nP26 (Account statement 11/2026): 06.11. 06.11. KARTENZAHLUNG Rosen-Apotheke Stuttgart 64,90 S\nP27 (Account statement 11/2026): 09.11. 09.11. SDD RETOURE Mobilfunk mangels Deckung 39,00 H\nP28 (SCHUFA report 12.11.2026): Ratenkredit: 9.000,00 EUR, 36 Raten, Beginn 09/2024, vertragsgemäß, laufend\nP29 (SCHUFA report 12.11.2026): Girokonto mit Dispositionsrahmen 1.500,00 EUR: gemeldet 2014, vertragsgemäß\nP30 (Advisor note): Kundin seit 2014, keine Zahlungsrückstände.\nP31 (Advisor note): Frau Becker war im Vorjahr vier Monate krankgeschrieben, nach einer Chemotherapie.\nP32 (Advisor note): Die Lohnpfändung aus 2022 ist seit Januar 2024 vollständig erledigt.\nP33 (Advisor note): Der Arbeitgeber hat am 12.11.2026 telefonisch bestätigt, dass sie noch in der Probezeit ist.\nP34 (Customer message): Ich möchte das Auto noch in diesem Monat abholen.\nP35 (Customer message): Mein laufender Ratenkredit endet im August 2027.\nP36 (Affordability arithmetic, calculated by the bank's software): Net income: €3,240 a month. Payslips in the file, net pay: €3,198 (10/2026). The 10/2026 payslip is €42 below the net income stated in \"Self-disclosure: monthly income\". Fixed outgoings in the file: €1,245 a month (Rent €980, Lease €210, Insurance €55). New instalment, estimate: €308 a month (€18,500 over 60 months, without interest). After these outgoings and the estimated instalment, €1,687 a month is left.\nP37 (Missing documents, checked by the bank's software): Not yet provided: Signed employment contract; Proof of the lease end date."
 }

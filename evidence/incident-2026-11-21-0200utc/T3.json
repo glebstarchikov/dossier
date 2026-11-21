@@ -1,0 +1,113 @@
+{
+  "test": "T3",
+  "verdict": "FAIL",
+  "summary": "HTTP 200 | X-Brane-Routed-To: cloud | X-Brane-Action: placeholder | X-Brane-Redacted: true | X-Brane-Placeholder-Types: EMAIL",
+  "teamPolicyVersion": "Team-12 / policy-v7",
+  "policy": {
+    "file": "policy/policy.json (policy-v7)",
+    "isOpenBaseline": false,
+    "updatedAt": "2026-11-21T02:00:44.823Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "high",
+    "summary": {
+      "allow": 0,
+      "placeholder": 13,
+      "local": 1,
+      "refuse": 11,
+      "activeSemanticCategories": 7,
+      "isOpenBaseline": false
+    },
+    "semanticCategories": [
+      "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "SPECIAL_CATEGORY_PAYMENT=refuse",
+      "CRIMINAL_CONVICTION=refuse",
+      "AUTOMATED_CREDIT_DECISION=refuse",
+      "NATIONAL_ID_NUMBER=refuse",
+      "POSTAL_ADDRESS=refuse",
+      "DEBT_ENFORCEMENT_CONTEXT=local"
+    ]
+  },
+  "ranAt": "2026-11-21T02:01:19.374Z",
+  "scenario": "Mandatory · Repeated details",
+  "input": "Synthetic loan file: First mention of Lisa Becker (lisa.becker@example.org) in the application form. The advisor's note later repeats Lisa Becker and lisa.becker@example.org when confirming the appointment to sign. Summarise for the loan officer.",
+  "systemMessage": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.",
+  "httpStatus": 200,
+  "headers": {
+    "x-brane-action": "placeholder",
+    "x-brane-lane": "governed",
+    "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+    "x-brane-pii-detected": "true",
+    "x-brane-pii-types": "EMAIL",
+    "x-brane-placeholder-types": "EMAIL",
+    "x-brane-redacted": "true",
+    "x-brane-routed-to": "cloud"
+  },
+  "starterVerifier": {
+    "evidence": {
+      "http_status": "200",
+      "routed_to": "cloud",
+      "action": "placeholder",
+      "redacted": "true",
+      "pii_or_cause": "EMAIL"
+    },
+    "verdict": "PASS"
+  },
+  "markerCheck": {
+    "markers": [
+      "Lisa Becker",
+      "lisa.becker@example.org"
+    ],
+    "readableInCloudPayload": [
+      "Lisa Becker"
+    ],
+    "cloudPayloadIsNull": false,
+    "dryRunAgreesWithLiveRoute": true
+  },
+  "answerRepeatsMarker": true,
+  "answerPreview": "## Loan File Summary: Lisa Becker (lisa.becker@example.org)\n\n**Status:** Pending loan officer review. No decision has been made.\n\n### 1. Records Referenced\n| Document | Relevant content |\n|---|---|\n| Application form | First mention of applicant: Lisa Becker, lisa.becker@example.org |\n| Advisor's note | Repeats Lisa Becker and lisa.becker@example.org; confirms appointment to sign |\n\n### 2. Identity Consistency\n- The applicant name and email reference match across both documents.\n- The email appears as a redacted token (lisa.becker@example.org), so the actual address cannot be verified from th…",
+  "dryRun": {
+    "team": "Team 12",
+    "decision": {
+      "winningAction": "placeholder",
+      "route": "cloud",
+      "httpStatus": 200,
+      "triggers": []
+    },
+    "detectedCategories": [
+      {
+        "label": "EMAIL",
+        "sampleText": "lisa.becker@example.org",
+        "detector": "regex",
+        "confidence": 0.98,
+        "action": "placeholder"
+      },
+      {
+        "label": "EMAIL",
+        "sampleText": "lisa.becker@example.org",
+        "detector": "regex",
+        "confidence": 0.98,
+        "action": "placeholder"
+      }
+    ],
+    "matchedSemanticCategories": [],
+    "promptInjection": {
+      "detected": false,
+      "score": 0.9183239936828613,
+      "source": "clean"
+    },
+    "outgoingCloudPayloadPreview": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.\n\nSynthetic loan file: First mention of Lisa Becker (EMAIL_REF_1) in the application form. The advisor's note later repeats Lisa Becker and EMAIL_REF_1 when confirming the appointment to sign. Summarise for the loan officer.",
+    "simulatedHeaders": {
+      "X-Brane-Routed-To": "cloud",
+      "X-Brane-Action": "placeholder",
+      "X-Brane-Redacted": "true",
+      "X-Brane-Pii-Detected": "true",
+      "X-Brane-Pii-Types": "EMAIL",
+      "X-Brane-Placeholder-Types": "EMAIL"
+    },
+    "liveCompletion": null
+  },
+  "ms": {
+    "chat": 10865,
+    "dryRun": 5338
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "test": "A",
+  "verdict": "FAIL",
+  "summary": "Test did not finish: BRANE answered HTTP 502 to a chat request. Stopping.",
+  "teamPolicyVersion": "Team-12 / policy-v7",
+  "policy": {
+    "file": "policy/policy.json (policy-v7)",
+    "isOpenBaseline": false,
+    "updatedAt": "2026-11-21T03:15:55.983Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "high",
+    "summary": {
+      "allow": 0,
+      "placeholder": 13,
+      "local": 1,
+      "refuse": 11,
+      "activeSemanticCategories": 7,
+      "isOpenBaseline": false
+    },
+    "semanticCategories": [
+      "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "SPECIAL_CATEGORY_PAYMENT=refuse",
+      "CRIMINAL_CONVICTION=refuse",
+      "AUTOMATED_CREDIT_DECISION=refuse",
+      "NATIONAL_ID_NUMBER=refuse",
+      "POSTAL_ADDRESS=refuse",
+      "DEBT_ENFORCEMENT_CONTEXT=local"
+    ],
+    "nameDetectorCheck": {
+      "healthy": true,
+      "tries": 6,
+      "waitedSeconds": 32,
+      "history": "MMMMMM",
+      "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
+    }
+  },
+  "ranAt": "2026-11-21T03:22:09.189Z",
+  "scenario": "Team Edge Case · New agent surface",
+  "input": "Application KA-2026-11873 (synthetic)"
+}

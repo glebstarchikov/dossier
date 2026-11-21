@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T20:55:11.388Z",
+    "updatedAt": "2026-11-21T03:11:15.042Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T20:55:52.240Z",
+  "ranAt": "2026-11-21T03:12:04.116Z",
   "scenario": "BRANE unreachable or stalled",
   "deadAddress": "http://127.0.0.1:9/api/v1",
   "singleCall": {

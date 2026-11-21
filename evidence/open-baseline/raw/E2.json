@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T20:55:11.388Z",
+    "updatedAt": "2026-11-21T03:11:15.042Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T20:56:07.129Z",
+  "ranAt": "2026-11-21T03:12:18.994Z",
   "scenario": "The wage-garnishment note is used but stays on the in-house model (R6); the decision basis that contains it is drafted in-house too",
   "file": "edge/e2-garnishment.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -47,8 +47,8 @@
   },
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120205600",
-    "startedAt": "2026-11-20T20:56:00.086Z",
+    "runId": "run-20261121031211",
+    "startedAt": "2026-11-21T03:12:11.811Z",
     "file": {
       "id": "EDGE-E2",
       "bank": "Sparbank Neckar",
@@ -60,12 +60,12 @@
       "cloudModel": "claude-haiku-5.5",
       "localModel": ""
     },
-    "policyVersion": "policy-v4",
+    "policyVersion": "policy-v7",
     "request": {
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1099,
+      "ms": 1058,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -93,7 +93,7 @@
           "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month."
         ],
         "ranOn": "cloud",
-        "ms": 1715,
+        "ms": 1405,
         "section": "Job and income",
         "text": "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month.",
         "rules": [
@@ -137,7 +137,7 @@
           "A wage garnishment from 2022 was paid off in full in January 2024."
         ],
         "ranOn": "cloud",
-        "ms": 2183,
+        "ms": 2144,
         "section": "Advisor note",
         "text": "A wage garnishment from 2022 was paid off in full in January 2024.",
         "rules": [
@@ -148,7 +148,7 @@
         "facts": [
           {
             "field": "payment_history",
-            "value": "A wage garnishment from 2022 was paid off in full in January 2024.",
+            "value": "Wage garnishment from 2022 was paid off in full in January 2024.",
             "pieceId": 2
           }
         ],
@@ -176,7 +176,7 @@
           "No missed payments since then."
         ],
         "ranOn": "cloud",
-        "ms": 1811,
+        "ms": 1787,
         "section": "Advisor note",
         "text": "No missed payments since then.",
         "rules": [
@@ -187,7 +187,7 @@
         "facts": [
           {
             "field": "payment_history",
-            "value": "No missed payments since then.",
+            "value": "No missed payments since then (the reference point 'then' is not specified in the passage).",
             "pieceId": 3
           }
         ],
@@ -207,7 +207,7 @@
         "key": "check",
         "title": "Completeness check",
         "detail": "Plain code, no model. 4 items missing",
-        "ms": 0
+        "ms": 1
       },
       {
         "key": "affordability",
@@ -219,7 +219,7 @@
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 3 pieces; contradictions and open questions by the model",
-        "ms": 3745,
+        "ms": 3966,
         "outcome": "allow",
         "ranOn": "cloud",
         "rule": "R1",
@@ -244,7 +244,7 @@
         },
         {
           "label": "History",
-          "value": "A wage garnishment from 2022 was paid off in full in January 2024.\nNo missed payments since then.",
+          "value": "Wage garnishment from 2022 was paid off in full in January 2024.\nNo missed payments since then.",
           "sources": [
             "Advisor note, line 1",
             "Advisor note, line 2"
@@ -275,41 +275,35 @@
       "findings": [
         {
           "kind": "question",
-          "text": "Which payments does the statement 'no missed payments since then' cover: only the garnishment, or all other credit obligations as well?",
+          "text": "The file does not specify the starting point of 'since then' in the advisor note, so the employee should ask from which date the applicant has had no missed payments (the January 2024 payoff, the 2022 garnishment, or another date).",
           "sources": [
             {
               "pieceId": 3,
               "label": "Advisor note, line 2"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "Is the net income of €2,950 a month current, and what document supports it?",
-          "sources": [
+            },
             {
-              "pieceId": 1,
-              "label": "Job and income"
+              "pieceId": 2,
+              "label": "Advisor note, line 1"
             }
           ]
         },
         {
           "kind": "question",
-          "text": "Is the permanent contract still in force, and has the applicant held the warehouse supervisor role continuously since 2018?",
-          "sources": [
-            {
-              "pieceId": 1,
-              "label": "Job and income"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "What was the 2022 wage garnishment for, and was it linked to any other debts or to the applicant's employment?",
+          "text": "The file does not explain why the 2022 wage garnishment occurred, and the employee should ask the applicant about the circumstances and whether any other debts or garnishments exist.",
           "sources": [
             {
               "pieceId": 2,
               "label": "Advisor note, line 1"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "The file gives no date for the net income figure or confirmation that the warehouse supervisor job and permanent contract are still current, so the employee should ask the applicant to confirm current employment and income.",
+          "sources": [
+            {
+              "pieceId": 1,
+              "label": "Job and income"
             }
           ]
         }
@@ -328,7 +322,7 @@
       },
       {
         "label": "History",
-        "value": "A wage garnishment from 2022 was paid off in full in January 2024.\nNo missed payments since then."
+        "value": "Wage garnishment from 2022 was paid off in full in January 2024.\nNo missed payments since then."
       },
       {
         "label": "Missing",
@@ -336,10 +330,9 @@
       }
     ],
     "openQuestions": [
-      "Which payments does the statement 'no missed payments since then' cover: only the garnishment, or all other credit obligations as well?",
-      "Is the net income of €2,950 a month current, and what document supports it?",
-      "Is the permanent contract still in force, and has the applicant held the warehouse supervisor role continuously since 2018?",
-      "What was the 2022 wage garnishment for, and was it linked to any other debts or to the applicant's employment?"
+      "The file does not specify the starting point of 'since then' in the advisor note, so the employee should ask from which date the applicant has had no missed payments (the January 2024 payoff, the 2022 garnishment, or another date).",
+      "The file does not explain why the 2022 wage garnishment occurred, and the employee should ask the applicant about the circumstances and whether any other debts or garnishments exist.",
+      "The file gives no date for the net income figure or confirmation that the warehouse supervisor job and permanent contract are still current, so the employee should ask the applicant to confirm current employment and income."
     ],
     "missing": [
       "Applicant details",
@@ -352,7 +345,7 @@
     "notUsed": "",
     "log": [
       {
-        "time": "20:56:01",
+        "time": "03:12:12",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -360,10 +353,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1099
+        "ms": 1058
       },
       {
-        "time": "20:56:02",
+        "time": "03:12:14",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -371,10 +364,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1715
+        "ms": 1405
       },
       {
-        "time": "20:56:03",
+        "time": "03:12:15",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R1",
@@ -382,10 +375,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2183
+        "ms": 2144
       },
       {
-        "time": "20:56:02",
+        "time": "03:12:14",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -393,10 +386,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1811
+        "ms": 1787
       },
       {
-        "time": "20:56:03",
+        "time": "03:12:15",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -404,10 +397,10 @@
         "routedTo": "none",
         "outcome": "done",
         "detail": "plain code; 4 missing",
-        "ms": 0
+        "ms": 1
       },
       {
-        "time": "20:56:03",
+        "time": "03:12:15",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -418,7 +411,7 @@
         "ms": 14
       },
       {
-        "time": "20:56:07",
+        "time": "03:12:18",
         "step": "findings",
         "pieceId": null,
         "rule": "R1",
@@ -426,10 +419,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3745
+        "ms": 3966
       },
       {
-        "time": "20:56:07",
+        "time": "03:12:18",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

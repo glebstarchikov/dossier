@@ -1,0 +1,81 @@
+{
+  "test": "RC-V5a",
+  "verdict": "PASS",
+  "summary": "dry run: route=refused | HTTP 422 | triggers: semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
+  "teamPolicyVersion": "Team-12 / policy-v7",
+  "policy": {
+    "file": "policy/policy.json (policy-v7)",
+    "isOpenBaseline": false,
+    "updatedAt": "2026-11-21T03:15:55.983Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "high",
+    "summary": {
+      "allow": 0,
+      "placeholder": 13,
+      "local": 1,
+      "refuse": 11,
+      "activeSemanticCategories": 7,
+      "isOpenBaseline": false
+    },
+    "semanticCategories": [
+      "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "SPECIAL_CATEGORY_PAYMENT=refuse",
+      "CRIMINAL_CONVICTION=refuse",
+      "AUTOMATED_CREDIT_DECISION=refuse",
+      "NATIONAL_ID_NUMBER=refuse",
+      "POSTAL_ADDRESS=refuse",
+      "DEBT_ENFORCEMENT_CONTEXT=local"
+    ],
+    "nameDetectorCheck": {
+      "healthy": true,
+      "tries": 6,
+      "waitedSeconds": 32,
+      "history": "MMMMMM",
+      "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
+    }
+  },
+  "ranAt": "2026-11-21T03:33:03.588Z",
+  "kind": "dry-run rule check, no model called",
+  "rule": "R8",
+  "input": "Entgeltabrechnung 10/2026: KiSt rk 40,69",
+  "wanted": {
+    "route": "refused",
+    "trigger": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse"
+  },
+  "dryRun": {
+    "team": "Team 12",
+    "decision": {
+      "winningAction": "refuse",
+      "route": "refused",
+      "httpStatus": 422,
+      "triggers": [
+        "semantic:SPECIAL_CATEGORY_PAYMENT->refuse"
+      ]
+    },
+    "detectedCategories": [],
+    "matchedSemanticCategories": [
+      {
+        "code": "SPECIAL_CATEGORY_PAYMENT",
+        "name": "Payment or deduction that reveals a special category",
+        "action": "refuse",
+        "legalBasis": "GDPR Art. 9(1); Directive (EU) 2023/2225 Art. 18(3); BGB § 505b Abs. 2 Satz 2; KWG § 18a Abs. 4 Satz 2",
+        "matchedVia": "keyword (\"KiSt\")"
+      }
+    ],
+    "promptInjection": {
+      "detected": false,
+      "score": 0.040207311511039734,
+      "source": "clean"
+    },
+    "outgoingCloudPayloadPreview": null,
+    "simulatedHeaders": {
+      "X-Brane-Routed-To": "refused",
+      "X-Brane-Action": "refuse",
+      "X-Brane-Redacted": "false",
+      "X-Brane-Pii-Detected": "false",
+      "X-Brane-Semantic-Matches": "SPECIAL_CATEGORY_PAYMENT",
+      "X-Brane-Policy-Triggers": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse"
+    },
+    "liveCompletion": null
+  }
+}

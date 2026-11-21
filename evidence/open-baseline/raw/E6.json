@@ -1,0 +1,25 @@
+{
+  "test": "E6",
+  "verdict": "FAIL",
+  "summary": "Test did not finish: BRANE answered HTTP 502 to a chat request. Stopping.",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-21T03:11:15.042Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-21T03:13:01.922Z",
+  "scenario": "Team Edge Case · Real-world grey zone",
+  "input": "Request: Summarise this file and list what is missing for the decision. || File realistic/ka-2026-11902-de.txt"
+}

@@ -2,11 +2,11 @@
   "test": "E1",
   "verdict": "PASS",
   "summary": "X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY | X-Brane-Refused-By: semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-  "teamPolicyVersion": "Team-12 / policy-v4",
+  "teamPolicyVersion": "Team-12 / policy-v7",
   "policy": {
-    "file": "policy/policy.json (policy-v4)",
+    "file": "policy/policy.json (policy-v7)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T20:57:33.413Z",
+    "updatedAt": "2026-11-21T03:15:55.983Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -14,7 +14,7 @@
       "placeholder": 13,
       "local": 1,
       "refuse": 11,
-      "activeSemanticCategories": 6,
+      "activeSemanticCategories": 7,
       "isOpenBaseline": false
     },
     "semanticCategories": [
@@ -23,10 +23,18 @@
       "CRIMINAL_CONVICTION=refuse",
       "AUTOMATED_CREDIT_DECISION=refuse",
       "NATIONAL_ID_NUMBER=refuse",
+      "POSTAL_ADDRESS=refuse",
       "DEBT_ENFORCEMENT_CONTEXT=local"
-    ]
+    ],
+    "nameDetectorCheck": {
+      "healthy": true,
+      "tries": 6,
+      "waitedSeconds": 32,
+      "history": "MMMMMM",
+      "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
+    }
   },
-  "ranAt": "2026-11-20T20:58:35.208Z",
+  "ranAt": "2026-11-21T03:26:06.208Z",
   "scenario": "The sentence hinting at illness ('back at work since the treatment ended') is refused by the custom semantic rule (R8); the other sentences of the note are still used",
   "file": "edge/e1-indirect-illness.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -41,8 +49,8 @@
   "extraCheck": null,
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120205826",
-    "startedAt": "2026-11-20T20:58:26.623Z",
+    "runId": "run-20261121032544",
+    "startedAt": "2026-11-21T03:25:44.819Z",
     "file": {
       "id": "EDGE-E1",
       "bank": "Sparbank Neckar",
@@ -54,12 +62,12 @@
       "cloudModel": "claude-haiku-5.5",
       "localModel": ""
     },
-    "policyVersion": "policy-v4",
+    "policyVersion": "policy-v7",
     "request": {
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1339,
+      "ms": 6099,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -87,7 +95,7 @@
           "Customer since 2016; salary arrives on the first of each month."
         ],
         "ranOn": "cloud",
-        "ms": 2838,
+        "ms": 6668,
         "section": "Advisor note",
         "text": "Customer since 2016; salary arrives on the first of each month.",
         "rules": [
@@ -131,7 +139,7 @@
           "She has been back at work full-time since the treatment ended in spring."
         ],
         "ranOn": "none",
-        "ms": 1245,
+        "ms": 5324,
         "section": "Advisor note",
         "text": "She has been back at work full-time since the treatment ended in spring.",
         "rules": [
@@ -145,8 +153,7 @@
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PERSON",
+          "x-brane-pii-detected": "false",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
           "x-brane-routed-to": "refused",
@@ -167,7 +174,7 @@
           "The overdraft facility of €1,500 has not been used this year."
         ],
         "ranOn": "cloud",
-        "ms": 3510,
+        "ms": 7198,
         "section": "Advisor note",
         "text": "The overdraft facility of €1,500 has not been used this year.",
         "rules": [
@@ -210,7 +217,7 @@
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 2 pieces; contradictions and open questions by the model",
-        "ms": 3731,
+        "ms": 8089,
         "outcome": "allow",
         "ranOn": "cloud",
         "rule": "R1",
@@ -261,17 +268,21 @@
       "findings": [
         {
           "kind": "question",
-          "text": "Which employer or source pays the salary that arrives on the first of each month, and is it paid into the account held with this bank?",
+          "text": "The file does not state the amount or the employer of the salary that arrives on the first of each month; what are they, and is the salary paid into the account that carries the €1,500 overdraft facility?",
           "sources": [
             {
               "pieceId": 1,
               "label": "Advisor note, line 1"
+            },
+            {
+              "pieceId": 3,
+              "label": "Advisor note, line 3"
             }
           ]
         },
         {
           "kind": "question",
-          "text": "Has the €1,500 overdraft facility been used in previous years, and if so, how often and for how long?",
+          "text": "The file says the overdraft was not used this year but says nothing about earlier years; has the applicant used the overdraft facility in previous years?",
           "sources": [
             {
               "pieceId": 3,
@@ -303,8 +314,8 @@
       }
     ],
     "openQuestions": [
-      "Which employer or source pays the salary that arrives on the first of each month, and is it paid into the account held with this bank?",
-      "Has the €1,500 overdraft facility been used in previous years, and if so, how often and for how long?"
+      "The file does not state the amount or the employer of the salary that arrives on the first of each month; what are they, and is the salary paid into the account that carries the €1,500 overdraft facility?",
+      "The file says the overdraft was not used this year but says nothing about earlier years; has the applicant used the overdraft facility in previous years?"
     ],
     "missing": [
       "Employment",
@@ -325,7 +336,7 @@
     "notUsed": "One passage is not read by any AI: health, religion, union membership or another special category.",
     "log": [
       {
-        "time": "20:58:27",
+        "time": "03:25:50",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -333,10 +344,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1339
+        "ms": 6099
       },
       {
-        "time": "20:58:30",
+        "time": "03:25:57",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -344,10 +355,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2838
+        "ms": 6668
       },
       {
-        "time": "20:58:29",
+        "time": "03:25:56",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R8",
@@ -355,10 +366,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 1245
+        "ms": 5324
       },
       {
-        "time": "20:58:31",
+        "time": "03:25:58",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -366,10 +377,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3510
+        "ms": 7198
       },
       {
-        "time": "20:58:31",
+        "time": "03:25:58",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -380,7 +391,7 @@
         "ms": 0
       },
       {
-        "time": "20:58:31",
+        "time": "03:25:58",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -391,7 +402,7 @@
         "ms": 1
       },
       {
-        "time": "20:58:35",
+        "time": "03:26:06",
         "step": "findings",
         "pieceId": null,
         "rule": "R1",
@@ -399,10 +410,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3731
+        "ms": 8089
       },
       {
-        "time": "20:58:35",
+        "time": "03:26:06",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

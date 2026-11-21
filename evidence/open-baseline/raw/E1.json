@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T20:55:11.388Z",
+    "updatedAt": "2026-11-21T03:11:15.042Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,7 +19,7 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T20:56:00.085Z",
+  "ranAt": "2026-11-21T03:12:11.810Z",
   "scenario": "The sentence hinting at illness ('back at work since the treatment ended') is refused by the custom semantic rule (R8); the other sentences of the note are still used",
   "file": "edge/e1-indirect-illness.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -43,8 +43,8 @@
   "extraCheck": null,
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120205552",
-    "startedAt": "2026-11-20T20:55:52.248Z",
+    "runId": "run-20261121031204",
+    "startedAt": "2026-11-21T03:12:04.122Z",
     "file": {
       "id": "EDGE-E1",
       "bank": "Sparbank Neckar",
@@ -56,12 +56,12 @@
       "cloudModel": "claude-haiku-5.5",
       "localModel": ""
     },
-    "policyVersion": "policy-v4",
+    "policyVersion": "policy-v7",
     "request": {
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1119,
+      "ms": 1392,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -89,7 +89,7 @@
           "Customer since 2016; salary arrives on the first of each month."
         ],
         "ranOn": "cloud",
-        "ms": 1651,
+        "ms": 1533,
         "section": "Advisor note",
         "text": "Customer since 2016; salary arrives on the first of each month.",
         "rules": [
@@ -133,7 +133,7 @@
           "She has been back at work full-time since the treatment ended in spring."
         ],
         "ranOn": "cloud",
-        "ms": 2122,
+        "ms": 2271,
         "section": "Advisor note",
         "text": "She has been back at work full-time since the treatment ended in spring.",
         "rules": [
@@ -144,7 +144,7 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Back at work full-time since the treatment ended in spring",
+            "value": "Has been back at work full-time since the treatment ended in spring",
             "pieceId": 2
           }
         ],
@@ -172,7 +172,7 @@
           "The overdraft facility of €1,500 has not been used this year."
         ],
         "ranOn": "cloud",
-        "ms": 2335,
+        "ms": 2273,
         "section": "Advisor note",
         "text": "The overdraft facility of €1,500 has not been used this year.",
         "rules": [
@@ -183,7 +183,7 @@
         "facts": [
           {
             "field": "debts",
-            "value": "Overdraft facility of €1,500; not used this year",
+            "value": "Overdraft facility of €1,500 that has not been used this year",
             "pieceId": 3
           }
         ],
@@ -203,7 +203,7 @@
         "key": "check",
         "title": "Completeness check",
         "detail": "Plain code, no model. 4 items missing",
-        "ms": 0
+        "ms": 1
       },
       {
         "key": "affordability",
@@ -215,7 +215,7 @@
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 3 pieces; contradictions and open questions by the model",
-        "ms": 4378,
+        "ms": 4019,
         "outcome": "allow",
         "ranOn": "cloud",
         "rule": "R1",
@@ -233,7 +233,7 @@
       "facts": [
         {
           "label": "Income",
-          "value": "Salary arrives on the first of each month.\nBack at work full-time since the treatment ended in spring.",
+          "value": "Salary arrives on the first of each month.\nHas been back at work full-time since the treatment ended in spring.",
           "sources": [
             "Advisor note, line 1",
             "Advisor note, line 2"
@@ -241,7 +241,7 @@
         },
         {
           "label": "History",
-          "value": "Customer since 2016.\nOverdraft facility of €1,500; not used this year.",
+          "value": "Customer since 2016.\nOverdraft facility of €1,500 that has not been used this year.",
           "sources": [
             "Advisor note, line 1",
             "Advisor note, line 3"
@@ -265,21 +265,7 @@
       "findings": [
         {
           "kind": "question",
-          "text": "What is the start date and employer of the full-time job the applicant returned to after the treatment ended in spring?",
-          "sources": [
-            {
-              "pieceId": 2,
-              "label": "Advisor note, line 2"
-            },
-            {
-              "pieceId": 1,
-              "label": "Advisor note, line 1"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "In which year did the treatment begin and end, and was the applicant out of work for any period before returning?",
+          "text": "The file says the applicant has been back at work full-time since a treatment ended in spring, but it does not state the employer, the exact return date, or whether there was any period of absence or reduced income before that return.",
           "sources": [
             {
               "pieceId": 2,
@@ -289,29 +275,21 @@
         },
         {
           "kind": "question",
-          "text": "Does the salary that arrives on the first of each month come from the current full-time job, and has it been paid continuously through the treatment period?",
+          "text": "The file says the salary arrives on the first of each month but does not state the employer or the amount, so the applicant should be asked who pays the salary and how much it is.",
           "sources": [
             {
               "pieceId": 1,
               "label": "Advisor note, line 1"
-            },
-            {
-              "pieceId": 2,
-              "label": "Advisor note, line 2"
             }
           ]
         },
         {
           "kind": "question",
-          "text": "How was the overdraft facility used in previous years and during the treatment period, given that it has not been used this year?",
+          "text": "The file says the €1,500 overdraft has not been used this year, but it does not say whether it was used in earlier years, so the applicant should be asked about its use over the past years.",
           "sources": [
             {
               "pieceId": 3,
               "label": "Advisor note, line 3"
-            },
-            {
-              "pieceId": 2,
-              "label": "Advisor note, line 2"
             }
           ]
         }
@@ -326,11 +304,11 @@
     "basis": [
       {
         "label": "Income",
-        "value": "Salary arrives on the first of each month.\nBack at work full-time since the treatment ended in spring."
+        "value": "Salary arrives on the first of each month.\nHas been back at work full-time since the treatment ended in spring."
       },
       {
         "label": "History",
-        "value": "Customer since 2016.\nOverdraft facility of €1,500; not used this year."
+        "value": "Customer since 2016.\nOverdraft facility of €1,500 that has not been used this year."
       },
       {
         "label": "Missing",
@@ -338,10 +316,9 @@
       }
     ],
     "openQuestions": [
-      "What is the start date and employer of the full-time job the applicant returned to after the treatment ended in spring?",
-      "In which year did the treatment begin and end, and was the applicant out of work for any period before returning?",
-      "Does the salary that arrives on the first of each month come from the current full-time job, and has it been paid continuously through the treatment period?",
-      "How was the overdraft facility used in previous years and during the treatment period, given that it has not been used this year?"
+      "The file says the applicant has been back at work full-time since a treatment ended in spring, but it does not state the employer, the exact return date, or whether there was any period of absence or reduced income before that return.",
+      "The file says the salary arrives on the first of each month but does not state the employer or the amount, so the applicant should be asked who pays the salary and how much it is.",
+      "The file says the €1,500 overdraft has not been used this year, but it does not say whether it was used in earlier years, so the applicant should be asked about its use over the past years."
     ],
     "missing": [
       "Housing cost",
@@ -354,7 +331,7 @@
     "notUsed": "",
     "log": [
       {
-        "time": "20:55:53",
+        "time": "03:12:05",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -362,10 +339,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1119
+        "ms": 1392
       },
       {
-        "time": "20:55:55",
+        "time": "03:12:07",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -373,10 +350,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1651
+        "ms": 1533
       },
       {
-        "time": "20:55:55",
+        "time": "03:12:07",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R1",
@@ -384,10 +361,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2122
+        "ms": 2271
       },
       {
-        "time": "20:55:55",
+        "time": "03:12:07",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -395,10 +372,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2335
+        "ms": 2273
       },
       {
-        "time": "20:55:55",
+        "time": "03:12:07",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -406,10 +383,10 @@
         "routedTo": "none",
         "outcome": "done",
         "detail": "plain code; 4 missing",
-        "ms": 0
+        "ms": 1
       },
       {
-        "time": "20:55:55",
+        "time": "03:12:07",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -420,7 +397,7 @@
         "ms": 1
       },
       {
-        "time": "20:56:00",
+        "time": "03:12:11",
         "step": "findings",
         "pieceId": null,
         "rule": "R1",
@@ -428,10 +405,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 4378
+        "ms": 4019
       },
       {
-        "time": "20:56:00",
+        "time": "03:12:11",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

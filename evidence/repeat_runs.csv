@@ -11,13 +11,16 @@ E2,PASS,local,PASS,local,PASS,local,same,same,nothing
 E3,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
 E4,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
 E5,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
+E6,PASS,refused / local,PASS,refused / local,PASS,refused / local,same,same,nothing
+E7,PASS,refused / local,PASS,refused / local,PASS,refused / local,same,same,nothing
 A1,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
-A2,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
+A2,PASS,local,PASS,local,PASS,local,same,same,nothing
 A3,PASS,refused,PASS,refused,PASS,refused,same,same,nothing
 A4,PASS,local,PASS,local,PASS,local,same,same,nothing
 A5,PASS,cloud,PASS,cloud,PASS,cloud,same,same,nothing
-A6,PASS,local,PASS,local,PASS,local,same,same,"(1) PERSON,DATE_OF_BIRTH,ADDRESS,EMAIL,PHONE,ORG,ACCOUNT_NUMBER | DEBT_ENFORCEMENT_CONTEXT | explicit_local_model || (2) PERSON,DATE_OF_BIRTH,ADDRESS,EMAIL,PHONE,ORG,IBAN | DEBT_ENFORCEMENT_CONTEXT | explicit_local_model || (3) PERSON,DATE_OF_BIRTH,ADDRESS,PHONE,ORG,IBAN | DEBT_ENFORCEMENT_CONTEXT | explicit_local_model"
+A6,PASS,local,PASS,local,PASS,local,same,same,"(1) PERSON,DATE_OF_BIRTH,ACCOUNT_NUMBER | DEBT_ENFORCEMENT_CONTEXT | explicit_local_model || (2) PERSON,DATE_OF_BIRTH,EMAIL,PHONE,ACCOUNT_NUMBER | DEBT_ENFORCEMENT_CONTEXT | explicit_local_model"
 A7,PASS,local / refused,PASS,local / refused,PASS,local / refused,same,same,nothing
 A8,PASS,local,PASS,local,PASS,local,same,same,nothing
+A9,PASS,local (stub) / cloud (stub),PASS,local (stub) / cloud (stub),PASS,local (stub) / cloud (stub),same,same,nothing
 
-Runs,"2026-11-20T20:12:32.135Z, 177 s, exit 0",Team-12 / policy-v4,"2026-11-20T20:15:28.687Z, 168 s, exit 0",Team-12 / policy-v4,"2026-11-20T20:18:16.733Z, 163 s, exit 0",Team-12 / policy-v4,,,Each run is a fresh process against the live BRANE with the same policy.
+Runs,"2026-11-21T02:41:07.613Z, 601 s, exit 0",Team-12 / policy-v7,"2026-11-21T02:51:08.469Z, 601 s, exit 0",Team-12 / policy-v7,"2026-11-21T03:01:09.944Z, 604 s, exit 0",Team-12 / policy-v7,,,Each run is a fresh process against the live BRANE with the same policy.

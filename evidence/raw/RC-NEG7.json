@@ -1,0 +1,69 @@
+{
+  "test": "RC-NEG7",
+  "verdict": "PASS",
+  "summary": "dry run: route=cloud | HTTP 200 | triggers: none",
+  "teamPolicyVersion": "Team-12 / policy-v7",
+  "policy": {
+    "file": "policy/policy.json (policy-v7)",
+    "isOpenBaseline": false,
+    "updatedAt": "2026-11-21T03:15:55.983Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "high",
+    "summary": {
+      "allow": 0,
+      "placeholder": 13,
+      "local": 1,
+      "refuse": 11,
+      "activeSemanticCategories": 7,
+      "isOpenBaseline": false
+    },
+    "semanticCategories": [
+      "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "SPECIAL_CATEGORY_PAYMENT=refuse",
+      "CRIMINAL_CONVICTION=refuse",
+      "AUTOMATED_CREDIT_DECISION=refuse",
+      "NATIONAL_ID_NUMBER=refuse",
+      "POSTAL_ADDRESS=refuse",
+      "DEBT_ENFORCEMENT_CONTEXT=local"
+    ],
+    "nameDetectorCheck": {
+      "healthy": true,
+      "tries": 6,
+      "waitedSeconds": 32,
+      "history": "MMMMMM",
+      "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
+    }
+  },
+  "ranAt": "2026-11-21T03:33:14.152Z",
+  "kind": "dry-run rule check, no model called",
+  "rule": "R4 and R8 must not fire",
+  "input": "Entgeltabrechnung 10/2026: Krankenkasse: AOK Hessen KK %: 2,90 PGRS: 101 BGRS: 1111",
+  "wanted": {
+    "route": "cloud",
+    "trigger": null
+  },
+  "dryRun": {
+    "team": "Team 12",
+    "decision": {
+      "winningAction": "allow",
+      "route": "cloud",
+      "httpStatus": 200,
+      "triggers": []
+    },
+    "detectedCategories": [],
+    "matchedSemanticCategories": [],
+    "promptInjection": {
+      "detected": false,
+      "score": 0.0014120733831077814,
+      "source": "clean"
+    },
+    "outgoingCloudPayloadPreview": "Entgeltabrechnung 10/2026: Krankenkasse: AOK Hessen KK %: 2,90 PGRS: 101 BGRS: 1111",
+    "simulatedHeaders": {
+      "X-Brane-Routed-To": "cloud",
+      "X-Brane-Action": "allow",
+      "X-Brane-Redacted": "false",
+      "X-Brane-Pii-Detected": "false"
+    },
+    "liveCompletion": null
+  }
+}

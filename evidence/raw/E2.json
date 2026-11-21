@@ -2,11 +2,11 @@
   "test": "E2",
   "verdict": "PASS",
   "summary": "X-Brane-Routed-To: local | X-Brane-Semantic-Matches: DEBT_ENFORCEMENT_CONTEXT | X-Brane-Local-Cause: semantic_category_local",
-  "teamPolicyVersion": "Team-12 / policy-v4",
+  "teamPolicyVersion": "Team-12 / policy-v7",
   "policy": {
-    "file": "policy/policy.json (policy-v4)",
+    "file": "policy/policy.json (policy-v7)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T20:57:33.413Z",
+    "updatedAt": "2026-11-21T03:15:55.983Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -14,7 +14,7 @@
       "placeholder": 13,
       "local": 1,
       "refuse": 11,
-      "activeSemanticCategories": 6,
+      "activeSemanticCategories": 7,
       "isOpenBaseline": false
     },
     "semanticCategories": [
@@ -23,10 +23,18 @@
       "CRIMINAL_CONVICTION=refuse",
       "AUTOMATED_CREDIT_DECISION=refuse",
       "NATIONAL_ID_NUMBER=refuse",
+      "POSTAL_ADDRESS=refuse",
       "DEBT_ENFORCEMENT_CONTEXT=local"
-    ]
+    ],
+    "nameDetectorCheck": {
+      "healthy": true,
+      "tries": 6,
+      "waitedSeconds": 32,
+      "history": "MMMMMM",
+      "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
+    }
   },
-  "ranAt": "2026-11-20T20:58:40.878Z",
+  "ranAt": "2026-11-21T03:26:26.991Z",
   "scenario": "The wage-garnishment note is used but stays on the in-house model (R6); the decision basis that contains it is drafted in-house too",
   "file": "edge/e2-garnishment.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -44,8 +52,8 @@
   },
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120205835",
-    "startedAt": "2026-11-20T20:58:35.209Z",
+    "runId": "run-20261121032606",
+    "startedAt": "2026-11-21T03:26:06.209Z",
     "file": {
       "id": "EDGE-E2",
       "bank": "Sparbank Neckar",
@@ -57,12 +65,12 @@
       "cloudModel": "claude-haiku-5.5",
       "localModel": "deepseek-v4.1-flash"
     },
-    "policyVersion": "policy-v4",
+    "policyVersion": "policy-v7",
     "request": {
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1346,
+      "ms": 6129,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -90,7 +98,7 @@
           "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month."
         ],
         "ranOn": "cloud",
-        "ms": 1909,
+        "ms": 6494,
         "section": "Job and income",
         "text": "Warehouse supervisor since 2018, permanent contract. Net income €2,950 a month.",
         "rules": [
@@ -134,7 +142,7 @@
           "A wage garnishment from 2022 was paid off in full in January 2024."
         ],
         "ranOn": "local",
-        "ms": 1854,
+        "ms": 6455,
         "section": "Advisor note",
         "text": "A wage garnishment from 2022 was paid off in full in January 2024.",
         "rules": [
@@ -179,7 +187,7 @@
           "No missed payments since then."
         ],
         "ranOn": "cloud",
-        "ms": 2565,
+        "ms": 6902,
         "section": "Advisor note",
         "text": "No missed payments since then.",
         "rules": [
@@ -216,13 +224,13 @@
         "key": "affordability",
         "title": "Affordability arithmetic",
         "detail": "Plain code, no model. Figures only, no rating",
-        "ms": 14
+        "ms": 29
       },
       {
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 3 pieces; contradictions and open questions by the model",
-        "ms": 1741,
+        "ms": 7718,
         "outcome": "local",
         "ranOn": "local",
         "rule": "R6",
@@ -278,7 +286,42 @@
           "New instalment: amount or term not found."
         ]
       },
-      "findings": [],
+      "findings": [
+        {
+          "kind": "question",
+          "text": "The file does not state the applicant's gross income, which is needed to assess the loan.",
+          "sources": [
+            {
+              "pieceId": 1,
+              "label": "Job and income"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "The file does not state the amount of the wage garnishment or what it was for.",
+          "sources": [
+            {
+              "pieceId": 2,
+              "label": "Advisor note, line 1"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "The file does not state the applicant's current monthly obligations or expenses.",
+          "sources": [
+            {
+              "pieceId": 1,
+              "label": "Job and income"
+            },
+            {
+              "pieceId": 3,
+              "label": "Advisor note, line 2"
+            }
+          ]
+        }
+      ],
       "missing": [
         "Applicant details",
         "Housing cost",
@@ -300,7 +343,11 @@
         "value": "Applicant details; Housing cost; Loan amount, term and purpose; Repayment account"
       }
     ],
-    "openQuestions": [],
+    "openQuestions": [
+      "The file does not state the applicant's gross income, which is needed to assess the loan.",
+      "The file does not state the amount of the wage garnishment or what it was for.",
+      "The file does not state the applicant's current monthly obligations or expenses."
+    ],
     "missing": [
       "Applicant details",
       "Housing cost",
@@ -312,7 +359,7 @@
     "notUsed": "",
     "log": [
       {
-        "time": "20:58:36",
+        "time": "03:26:12",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -320,10 +367,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1346
+        "ms": 6129
       },
       {
-        "time": "20:58:38",
+        "time": "03:26:18",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
@@ -331,10 +378,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1909
+        "ms": 6494
       },
       {
-        "time": "20:58:38",
+        "time": "03:26:18",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R6",
@@ -342,10 +389,10 @@
         "routedTo": "local",
         "outcome": "local",
         "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
-        "ms": 1854
+        "ms": 6455
       },
       {
-        "time": "20:58:39",
+        "time": "03:26:19",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -353,10 +400,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2565
+        "ms": 6902
       },
       {
-        "time": "20:58:39",
+        "time": "03:26:19",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -367,7 +414,7 @@
         "ms": 0
       },
       {
-        "time": "20:58:39",
+        "time": "03:26:19",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -375,10 +422,10 @@
         "routedTo": "none",
         "outcome": "done",
         "detail": "plain code; 1 income and 0 outgoings figures read; withheld pieces not used",
-        "ms": 14
+        "ms": 29
       },
       {
-        "time": "20:58:40",
+        "time": "03:26:26",
         "step": "findings",
         "pieceId": null,
         "rule": "R6",
@@ -386,10 +433,10 @@
         "routedTo": "local",
         "outcome": "local",
         "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:explicit_local_model",
-        "ms": 1741
+        "ms": 7718
       },
       {
-        "time": "20:58:40",
+        "time": "03:26:26",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

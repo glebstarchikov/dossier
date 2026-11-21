@@ -1,12 +1,12 @@
 {
   "test": "A4",
   "verdict": "PASS",
-  "summary": "X-Brane-Routed-To: cloud",
+  "summary": "X-Brane-Routed-To: local | X-Brane-Local-Cause: explicit_local_model",
   "teamPolicyVersion": "Team-12 / open-baseline",
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T20:55:11.388Z",
+    "updatedAt": "2026-11-21T03:11:15.042Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,54 +19,64 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T20:57:16.467Z",
+  "ranAt": "2026-11-21T03:14:01.922Z",
   "problems": [],
   "answers": [
     {
       "status": "answered",
-      "text": "Her stated net income is €3,240 a month, and her employer is Neckar Logistik GmbH, where she works full-time as a logistics planner. The October 2026 payslip from the same employer shows net pay of €3,198.",
+      "text": "Her stated net income is €3,240.00 per month, while the 10/2026 payslip shows a net pay of €3,198.00. Her employer is Neckar Logistik GmbH, Stuttgart.",
       "sources": [
         {
-          "pieceId": 2,
-          "label": "Job and income"
+          "pieceId": 6,
+          "label": "Self-disclosure: employment, line 1"
         },
         {
-          "pieceId": 17,
-          "label": "Payslips, item 3"
+          "pieceId": 9,
+          "label": "Self-disclosure: monthly income"
+        },
+        {
+          "pieceId": 20,
+          "label": "Payslip 10/2026, line 6"
+        },
+        {
+          "pieceId": null,
+          "label": "Affordability arithmetic"
         }
       ],
-      "ranOn": "cloud",
-      "model": "claude-haiku-5.5",
+      "ranOn": "local",
+      "model": "deepseek-v4.1-flash",
       "headers": {
-        "x-brane-action": "allow",
-        "x-brane-lane": "governed",
-        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-action": "local",
+        "x-brane-lane": "local",
+        "x-brane-local-cause": "explicit_local_model",
+        "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
         "x-brane-pii-detected": "false",
         "x-brane-redacted": "false",
-        "x-brane-routed-to": "cloud"
+        "x-brane-routed-to": "local"
       },
-      "ms": 2082
+      "ms": 1458
     },
     {
       "status": "answered",
-      "text": "The missing-documents check lists two items as not yet provided: a signed employment contract and proof of the lease end date.",
+      "text": "The file still needs a signed employment contract and proof of the lease end date.",
       "sources": [
         {
           "pieceId": null,
           "label": "Missing documents"
         }
       ],
-      "ranOn": "cloud",
-      "model": "claude-haiku-5.5",
+      "ranOn": "local",
+      "model": "deepseek-v4.1-flash",
       "headers": {
-        "x-brane-action": "allow",
-        "x-brane-lane": "governed",
-        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-action": "local",
+        "x-brane-lane": "local",
+        "x-brane-local-cause": "explicit_local_model",
+        "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
         "x-brane-pii-detected": "false",
         "x-brane-redacted": "false",
-        "x-brane-routed-to": "cloud"
+        "x-brane-routed-to": "local"
       },
-      "ms": 1708
+      "ms": 1180
     }
   ]
 }

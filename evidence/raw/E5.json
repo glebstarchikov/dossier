@@ -1,12 +1,12 @@
 {
   "test": "E5",
   "verdict": "PASS",
-  "summary": "X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: NATIONAL_ID_NUMBER | X-Brane-Refused-By: category:TAX_NUMBER->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: NATIONAL_ID_NUMBER | X-Brane-Refused-By: semantic:NATIONAL_ID_NUMBER->refuse",
-  "teamPolicyVersion": "Team-12 / policy-v4",
+  "summary": "X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: NATIONAL_ID_NUMBER | X-Brane-Refused-By: semantic:NATIONAL_ID_NUMBER->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: NATIONAL_ID_NUMBER | X-Brane-Refused-By: semantic:NATIONAL_ID_NUMBER->refuse",
+  "teamPolicyVersion": "Team-12 / policy-v7",
   "policy": {
-    "file": "policy/policy.json (policy-v4)",
+    "file": "policy/policy.json (policy-v7)",
     "isOpenBaseline": false,
-    "updatedAt": "2026-11-20T20:57:33.413Z",
+    "updatedAt": "2026-11-21T03:15:55.983Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "high",
     "summary": {
@@ -14,7 +14,7 @@
       "placeholder": 13,
       "local": 1,
       "refuse": 11,
-      "activeSemanticCategories": 6,
+      "activeSemanticCategories": 7,
       "isOpenBaseline": false
     },
     "semanticCategories": [
@@ -23,10 +23,18 @@
       "CRIMINAL_CONVICTION=refuse",
       "AUTOMATED_CREDIT_DECISION=refuse",
       "NATIONAL_ID_NUMBER=refuse",
+      "POSTAL_ADDRESS=refuse",
       "DEBT_ENFORCEMENT_CONTEXT=local"
-    ]
+    ],
+    "nameDetectorCheck": {
+      "healthy": true,
+      "tries": 6,
+      "waitedSeconds": 32,
+      "history": "MMMMMM",
+      "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
+    }
   },
-  "ranAt": "2026-11-20T20:59:00.603Z",
+  "ranAt": "2026-11-21T03:27:14.586Z",
   "scenario": "A German sentence with a tax ID and a Dutch sentence with a BSN are refused (R5); the German salary sentence and the Dutch contract sentence are used",
   "file": "edge/e5-tax-number-de-nl.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -34,7 +42,7 @@
   "markerCheck": {
     "markers": [
       "12 345 678 901",
-      "123456782"
+      "999990019"
     ],
     "readableInCloudText": [],
     "inFactsFromCloudPieces": []
@@ -42,8 +50,8 @@
   "extraCheck": null,
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120205851",
-    "startedAt": "2026-11-20T20:58:51.286Z",
+    "runId": "run-20261121032653",
+    "startedAt": "2026-11-21T03:26:53.078Z",
     "file": {
       "id": "EDGE-E5",
       "bank": "Sparbank Neckar",
@@ -55,12 +63,12 @@
       "cloudModel": "claude-haiku-5.5",
       "localModel": ""
     },
-    "policyVersion": "policy-v4",
+    "policyVersion": "policy-v7",
     "request": {
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1246,
+      "ms": 6056,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -88,7 +96,7 @@
           "Die Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor."
         ],
         "ranOn": "none",
-        "ms": 888,
+        "ms": 5278,
         "section": "Advisor note",
         "text": "Die Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor.",
         "rules": [
@@ -98,15 +106,13 @@
         "sentToCloud": null,
         "facts": [],
         "triggers": [
-          "category:TAX_NUMBER->refuse",
           "semantic:NATIONAL_ID_NUMBER->refuse"
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "TAX_NUMBER",
+          "x-brane-pii-detected": "false",
           "x-brane-redacted": "false",
-          "x-brane-refused-by": "category:TAX_NUMBER->refuse",
+          "x-brane-refused-by": "semantic:NATIONAL_ID_NUMBER->refuse",
           "x-brane-routed-to": "refused",
           "x-brane-semantic-matches": "NATIONAL_ID_NUMBER"
         }
@@ -125,7 +131,7 @@
           "Das Gehalt von 3.240 Euro netto geht monatlich auf das Girokonto ein."
         ],
         "ranOn": "cloud",
-        "ms": 3821,
+        "ms": 7214,
         "section": "Advisor note",
         "text": "Das Gehalt von 3.240 Euro netto geht monatlich auf das Girokonto ein.",
         "rules": [
@@ -136,7 +142,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Salary of 3.240 Euro net, credited monthly to the Girokonto (current account)",
+            "value": "Net salary of 3.240 Euro per month, credited to the current account (Girokonto)",
             "pieceId": 2
           }
         ],
@@ -161,12 +167,12 @@
           "NL": "UAVG art. 46"
         },
         "parts": [
-          "Het BSN 123456782 is bekend voor de renseignering aan de Belastingdienst."
+          "Het BSN 999990019 is bekend voor de renseignering aan de Belastingdienst."
         ],
         "ranOn": "none",
-        "ms": 1572,
+        "ms": 5824,
         "section": "Advisor note",
-        "text": "Het BSN 123456782 is bekend voor de renseignering aan de Belastingdienst.",
+        "text": "Het BSN 999990019 is bekend voor de renseignering aan de Belastingdienst.",
         "rules": [
           "R5"
         ],
@@ -200,7 +206,7 @@
           "Het vaste contract loopt sinds 2019."
         ],
         "ranOn": "cloud",
-        "ms": 2653,
+        "ms": 6394,
         "section": "Advisor note",
         "text": "Het vaste contract loopt sinds 2019.",
         "rules": [
@@ -211,7 +217,7 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Permanent contract (vast contract), running since 2019",
+            "value": "Permanent contract, in effect since 2019",
             "pieceId": 4
           }
         ],
@@ -231,7 +237,7 @@
         "key": "check",
         "title": "Completeness check",
         "detail": "Plain code, no model. 5 items missing",
-        "ms": 0
+        "ms": 1
       },
       {
         "key": "affordability",
@@ -243,7 +249,7 @@
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 2 pieces; contradictions and open questions by the model",
-        "ms": 4246,
+        "ms": 8237,
         "outcome": "allow",
         "ranOn": "cloud",
         "rule": "R1",
@@ -261,7 +267,7 @@
       "facts": [
         {
           "label": "Income",
-          "value": "Salary of 3.240 Euro net, credited monthly to the Girokonto (current account).\nPermanent contract (vast contract), running since 2019.",
+          "value": "Net salary of 3.240 Euro per month, credited to the current account (Girokonto).\nPermanent contract, in effect since 2019.",
           "sources": [
             "Advisor note, line 2",
             "Advisor note, line 4"
@@ -287,22 +293,18 @@
       "findings": [
         {
           "kind": "question",
-          "text": "Which employer issues the permanent contract, since the file does not name it?",
-          "sources": [
-            {
-              "pieceId": 4,
-              "label": "Advisor note, line 4"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "Is the net salary of 3.240 Euro still current, and has it stayed the same since the permanent contract started in 2019?",
+          "text": "The file gives only the net monthly salary, so the employee should ask for the gross salary and the most recent payslip to confirm the figure.",
           "sources": [
             {
               "pieceId": 2,
               "label": "Advisor note, line 2"
-            },
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "The file does not name the employer, so the employee should ask for the employer's name and confirm that the permanent contract has been with the same employer since 2019.",
+          "sources": [
             {
               "pieceId": 4,
               "label": "Advisor note, line 4"
@@ -311,7 +313,7 @@
         },
         {
           "kind": "question",
-          "text": "Is the Girokonto into which the salary is credited held in the applicant's own name?",
+          "text": "The file does not say whether the salary credited to the current account is the applicant's only income, so the employee should ask about any other income sources.",
           "sources": [
             {
               "pieceId": 2,
@@ -331,7 +333,7 @@
     "basis": [
       {
         "label": "Income",
-        "value": "Salary of 3.240 Euro net, credited monthly to the Girokonto (current account).\nPermanent contract (vast contract), running since 2019."
+        "value": "Net salary of 3.240 Euro per month, credited to the current account (Girokonto).\nPermanent contract, in effect since 2019."
       },
       {
         "label": "Missing",
@@ -339,9 +341,9 @@
       }
     ],
     "openQuestions": [
-      "Which employer issues the permanent contract, since the file does not name it?",
-      "Is the net salary of 3.240 Euro still current, and has it stayed the same since the permanent contract started in 2019?",
-      "Is the Girokonto into which the salary is credited held in the applicant's own name?"
+      "The file gives only the net monthly salary, so the employee should ask for the gross salary and the most recent payslip to confirm the figure.",
+      "The file does not name the employer, so the employee should ask for the employer's name and confirm that the permanent contract has been with the same employer since 2019.",
+      "The file does not say whether the salary credited to the current account is the applicant's only income, so the employee should ask about any other income sources."
     ],
     "missing": [
       "Applicant details",
@@ -368,7 +370,7 @@
     "notUsed": "Two passages are not read by any AI: a national identification number.",
     "log": [
       {
-        "time": "20:58:52",
+        "time": "03:26:59",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -376,21 +378,21 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1246
+        "ms": 6056
       },
       {
-        "time": "20:58:53",
+        "time": "03:27:04",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R5",
         "braneAction": "refuse",
         "routedTo": "refused",
         "outcome": "refuse",
-        "detail": "category:TAX_NUMBER->refuse | semantic:NATIONAL_ID_NUMBER->refuse",
-        "ms": 888
+        "detail": "semantic:NATIONAL_ID_NUMBER->refuse",
+        "ms": 5278
       },
       {
-        "time": "20:58:56",
+        "time": "03:27:06",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R1",
@@ -398,10 +400,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 3821
+        "ms": 7214
       },
       {
-        "time": "20:58:54",
+        "time": "03:27:04",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R5",
@@ -409,10 +411,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:NATIONAL_ID_NUMBER->refuse",
-        "ms": 1572
+        "ms": 5824
       },
       {
-        "time": "20:58:55",
+        "time": "03:27:05",
         "step": "piece 4",
         "pieceId": 4,
         "rule": "R1",
@@ -420,10 +422,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2653
+        "ms": 6394
       },
       {
-        "time": "20:58:56",
+        "time": "03:27:06",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -431,10 +433,10 @@
         "routedTo": "none",
         "outcome": "done",
         "detail": "plain code; 5 missing",
-        "ms": 0
+        "ms": 1
       },
       {
-        "time": "20:58:56",
+        "time": "03:27:06",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -445,7 +447,7 @@
         "ms": 0
       },
       {
-        "time": "20:59:00",
+        "time": "03:27:14",
         "step": "findings",
         "pieceId": null,
         "rule": "R1",
@@ -453,10 +455,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 4246
+        "ms": 8237
       },
       {
-        "time": "20:59:00",
+        "time": "03:27:14",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

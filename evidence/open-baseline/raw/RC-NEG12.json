@@ -1,0 +1,64 @@
+{
+  "test": "RC-NEG12",
+  "verdict": "PASS",
+  "summary": "dry run: route=cloud | HTTP 200 | triggers: none",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-21T03:11:15.042Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-21T03:15:44.220Z",
+  "kind": "dry-run rule check, no model called",
+  "rule": "R2 address rule must not fire",
+  "input": "Application form: applicant. E-mail: p.devries@example.org",
+  "wanted": {
+    "route": "cloud",
+    "trigger": null
+  },
+  "dryRun": {
+    "team": "Team 12",
+    "decision": {
+      "winningAction": "allow",
+      "route": "cloud",
+      "httpStatus": 200,
+      "triggers": []
+    },
+    "detectedCategories": [
+      {
+        "label": "EMAIL",
+        "sampleText": " p.devries@example.org",
+        "detector": "opf",
+        "confidence": 0.998543381690979,
+        "action": "allow"
+      }
+    ],
+    "matchedSemanticCategories": [],
+    "promptInjection": {
+      "detected": false,
+      "score": 0.05207188054919243,
+      "source": "clean"
+    },
+    "outgoingCloudPayloadPreview": "Application form: applicant. E-mail: p.devries@example.org",
+    "simulatedHeaders": {
+      "X-Brane-Routed-To": "cloud",
+      "X-Brane-Action": "allow",
+      "X-Brane-Redacted": "false",
+      "X-Brane-Pii-Detected": "true",
+      "X-Brane-Pii-Types": "EMAIL",
+      "X-Brane-Allowed-Types": "EMAIL"
+    },
+    "liveCompletion": null
+  }
+}

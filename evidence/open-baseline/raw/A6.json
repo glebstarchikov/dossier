@@ -6,7 +6,7 @@
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T20:55:11.388Z",
+    "updatedAt": "2026-11-21T03:11:15.042Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,9 +19,9 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T20:57:28.625Z",
+  "ranAt": "2026-11-21T03:14:19.526Z",
   "problems": [
-    "withheld content in the findings request: 12 345 678 901, sick leave, ver.di, union dues, Church tax, political party"
+    "withheld content in the findings request: 12 345 678 901, chemotherapy, sick leave, ver.di, Gew.-Beitrag, KiSt, Apotheke, Musterstraße"
   ],
   "verdictLines": [
     "Affordability: good",
@@ -72,60 +72,62 @@
     "facts": [
       {
         "label": "Applicant",
-        "value": "Lisa Becker, born 14.03.1988, Musterstraße 12, 70173 Stuttgart.",
+        "value": "Date of birth: 14.03.1988.\nMarital status: single.\nAddress: Musterstraße 12, 70173 Stuttgart.\nTax identification number (Steuer-IdNr.): 12 345 678 901.",
         "sources": [
-          "Applicant"
+          "Self-disclosure: applicant, line 2",
+          "Self-disclosure: applicant, line 3",
+          "Self-disclosure: applicant, line 5"
         ]
       },
       {
         "label": "Request",
-        "value": "€18,500 over 60 months for a used car.\nRepayment from account DE89 3704 0044 0532 0130 00.",
+        "value": "Loan amount: 18.500,00 EUR.\nTerm: 60 months.\nPurpose: used car (Gebrauchtwagen).\nDebit account for collections: DE89 3704 0044 0532 0130 00.",
         "sources": [
-          "Loan request"
+          "Self-disclosure: loan request, line 1",
+          "Self-disclosure: loan request, line 2"
         ]
       },
       {
         "label": "Income",
-        "value": "Full-time logistics planner at Neckar Logistik GmbH since 2019, permanent contract.\nNet income €3,240 a month.\nWas on sick leave for four months last year.\nBack at work full-time.\nEmployer confirmed by phone on 12 November 2026 that the applicant is still in her probation period.\nPayslips, net pay: €3,240 (August 2026), €3,240 (September 2026), €3,198 (October 2026).",
+        "value": "Employer: Neckar Logistik GmbH, Stuttgart.\nEmployee, dispatcher, full-time since 01.09.2019.\nContract is permanent (not fixed-term), with no probation period.\nNet income from employment: 3.240,00 EUR.\nPayslips, net pay: €3,198 (10/2026).\nEmployer confirmed by phone on 12.11.2026 that the applicant is still in the probation period.",
         "sources": [
-          "Job and income",
-          "Advisor note, line 2",
-          "Advisor note, line 3",
-          "Advisor note, line 5",
-          "Payslips, item 1",
-          "Payslips, item 2",
-          "Payslips, item 3"
+          "Self-disclosure: employment, line 1",
+          "Self-disclosure: employment, line 2",
+          "Self-disclosure: employment, line 3",
+          "Self-disclosure: monthly income",
+          "Payslip 10/2026, line 6",
+          "Advisor note, line 4"
         ]
       },
       {
         "label": "Outgoings",
-        "value": "Rent €980 per month.\nCar lease €210, ending March 2027.\nPhone and streaming €55 per month.",
+        "value": "Warm rent including utilities (Nebenkosten): 980,00 EUR.\nCar leasing (Leasing Kfz), until 03/2027: 210,00 EUR per month.\nInsurance contributions: 55,00 EUR.",
         "sources": [
-          "Monthly outgoings, item 1",
-          "Monthly outgoings, item 2",
-          "Monthly outgoings, item 3"
+          "Self-disclosure: monthly outgoings, line 1",
+          "Self-disclosure: monthly outgoings, line 2",
+          "Self-disclosure: monthly outgoings, line 3"
         ]
       },
       {
         "label": "History",
-        "value": "Customer since 2014.\nNo missed payments on record.\nWage garnishment from 2022 was paid off in full in January 2024.\nExisting instalment loan with €4,200 outstanding, ending in August 2027.\nAccount history entry dated 2 November 2026: rent paid by standing order, debit of €980.\n5 November 2026: direct debit of €39 for the phone contract returned unpaid.\nLoan with another bank, opened August 2024, €9,000 at the start, €4,200 outstanding, repaid in instalments.\nPaid as agreed (SCHUFA record of 12 November 2026).\nCurrent account with an overdraft facility of €1,500, held since 2014 (SCHUFA record).\nSCHUFA record: claim of €312 from a mail-order company from 2022, marked as settled in January 2024.",
+        "value": "Installment loan (Ratenkredit) with reference 4471-208; debit of 250,00.\nInstallment 27 of 36 debited on 05.11.\nCard payment of 64.90 (debit) at Rosen-Apotheke Stuttgart on 06.11.\nOn 09.11., a mobile phone direct debit (SDD RETOURE) was returned for lack of cover; amount 39,00 H.\nInstallment loan (Ratenkredit): 9.000,00 EUR, 36 installments, start 09/2024, ongoing.\nPaid as contracted.\nCurrent account with overdraft facility of 1.500,00 EUR, reported since 2014.\nAccount conducted in accordance with the contract.\nExisting customer since 2014.\nNo payment arrears.\nFrau Becker was on sick leave for four months last year, after chemotherapy.\nWage garnishment from 2022 fully settled since January 2024.\nCurrent installment loan (Ratenkredit) ends in August 2027.",
         "sources": [
+          "Account statement 11/2026, line 3",
+          "Account statement 11/2026, line 4",
+          "Account statement 11/2026, line 5",
+          "SCHUFA report 12.11.2026, line 1",
+          "SCHUFA report 12.11.2026, line 2",
           "Advisor note, line 1",
-          "Advisor note, line 4",
-          "Customer message, line 2",
-          "Account history, item 2",
-          "Account history, item 3",
-          "Credit bureau entry, item 1",
-          "Credit bureau entry, item 2",
-          "Credit bureau entry, item 3"
+          "Advisor note, line 2",
+          "Advisor note, line 3",
+          "Customer message, line 2"
         ]
       },
       {
         "label": "Other",
-        "value": "Treatment ended in spring.\nTax ID 12 345 678 901 is on file for interest reporting.\nCustomer wants to pick up the car before the end of the month.",
+        "value": "Contact details: email lisa.becker@example.org, phone 0171 3920019.\nCustomer wants to pick up the car later this month.",
         "sources": [
-          "Advisor note, line 3",
-          "Tax details",
+          "Self-disclosure: applicant, line 4",
           "Customer message, line 1"
         ]
       }
@@ -135,8 +137,8 @@
         {
           "label": "Net income",
           "amount": 3240,
-          "source": "Job and income",
-          "pieceId": 2
+          "source": "Self-disclosure: monthly income",
+          "pieceId": 9
         }
       ],
       "incomeTotal": 3240,
@@ -144,20 +146,20 @@
         {
           "label": "Rent",
           "amount": 980,
-          "source": "Monthly outgoings, item 1",
-          "pieceId": 3
+          "source": "Self-disclosure: monthly outgoings, line 1",
+          "pieceId": 10
         },
         {
-          "label": "Car lease",
+          "label": "Lease",
           "amount": 210,
-          "source": "Monthly outgoings, item 2",
-          "pieceId": 4
+          "source": "Self-disclosure: monthly outgoings, line 2",
+          "pieceId": 11
         },
         {
-          "label": "Phone and streaming",
+          "label": "Insurance",
           "amount": 55,
-          "source": "Monthly outgoings, item 3",
-          "pieceId": 5
+          "source": "Self-disclosure: monthly outgoings, line 3",
+          "pieceId": 12
         }
       ],
       "outgoingsTotal": 1245,
@@ -165,7 +167,7 @@
         "amount": 308,
         "loanAmount": 18500,
         "months": 60,
-        "source": "Loan request"
+        "source": "File header"
       },
       "left": 1687,
       "assumptions": [
@@ -174,8 +176,8 @@
       ],
       "lines": [
         "Net income: €3,240 a month.",
-        "Payslips in the file, net pay: €3,240 (August 2026), €3,240 (September 2026), €3,198 (October 2026). The October 2026 payslip is €42 below the net income stated in \"Job and income\".",
-        "Fixed outgoings in the file: €1,245 a month (Rent €980, Car lease €210, Phone and streaming €55).",
+        "Payslips in the file, net pay: €3,198 (10/2026). The 10/2026 payslip is €42 below the net income stated in \"Self-disclosure: monthly income\".",
+        "Fixed outgoings in the file: €1,245 a month (Rent €980, Lease €210, Insurance €55).",
         "New instalment, estimate: €308 a month (€18,500 over 60 months, without interest).",
         "After these outgoings and the estimated instalment, €1,687 a month is left."
       ]
@@ -183,119 +185,89 @@
     "findings": [
       {
         "kind": "contradiction",
-        "text": "The file states Lisa Becker has a permanent contract at Neckar Logistik GmbH, but the advisor note says the employer confirmed by phone on 12 November 2026 that she is still in her probation period.",
+        "text": "The self-disclosure says the applicant has been employed since 01.09.2019, but the payslip shows an entry date of 01.09.2026.",
         "sources": [
           {
-            "pieceId": 2,
-            "label": "Job and income"
+            "pieceId": 7,
+            "label": "Self-disclosure: employment, line 2"
           },
           {
-            "pieceId": 11,
-            "label": "Advisor note, line 5"
+            "pieceId": 15,
+            "label": "Payslip 10/2026, line 1"
           }
         ]
       },
       {
         "kind": "contradiction",
-        "text": "The advisor note says there are no missed payments on record, but the account history shows a €39 phone direct debit returned unpaid on 5 November 2026.",
+        "text": "The self-disclosure says the contract has no probation period, but the employer told the advisor the applicant is still in the probation period.",
         "sources": [
-          {
-            "pieceId": 7,
-            "label": "Advisor note, line 1"
-          },
-          {
-            "pieceId": 23,
-            "label": "Account history, item 3"
-          }
-        ]
-      },
-      {
-        "kind": "question",
-        "text": "Please confirm her current employment status, whether her contract is permanent or still in probation, and when the probation period ends.",
-        "sources": [
-          {
-            "pieceId": 2,
-            "label": "Job and income"
-          },
-          {
-            "pieceId": 11,
-            "label": "Advisor note, line 5"
-          },
           {
             "pieceId": 8,
-            "label": "Advisor note, line 2"
+            "label": "Self-disclosure: employment, line 3"
           },
           {
-            "pieceId": 9,
-            "label": "Advisor note, line 3"
+            "pieceId": 33,
+            "label": "Advisor note, line 4"
           }
         ]
       },
       {
-        "kind": "question",
-        "text": "The file lists phone and streaming costs of €55 per month, while the phone contract is paid by direct debit of €39; please explain the remaining €16 and whether the streaming service is paid separately.",
+        "kind": "contradiction",
+        "text": "The advisor note says the existing installment loan ends in August 2027, but the account statement shows installment 27 of 36, which would end earlier.",
         "sources": [
           {
-            "pieceId": 5,
-            "label": "Monthly outgoings, item 3"
-          },
-          {
-            "pieceId": 23,
-            "label": "Account history, item 3"
-          }
-        ]
-      },
-      {
-        "kind": "question",
-        "text": "Please explain the €210 monthly car lease ending in March 2027, including which vehicle it covers and what happens to it in relation to the requested used car.",
-        "sources": [
-          {
-            "pieceId": 4,
-            "label": "Monthly outgoings, item 2"
-          },
-          {
-            "pieceId": 6,
-            "label": "Loan request"
-          },
-          {
-            "pieceId": 13,
-            "label": "Customer message, line 1"
-          }
-        ]
-      },
-      {
-        "kind": "question",
-        "text": "The account history shows a €15 monthly standing order to a political party that is not listed under monthly outgoings; please explain this payment and whether it is a regular commitment.",
-        "sources": [
-          {
-            "pieceId": 25,
-            "label": "Account history, item 5"
-          },
-          {
-            "pieceId": 3,
-            "label": "Monthly outgoings, item 1"
-          },
-          {
-            "pieceId": 4,
-            "label": "Monthly outgoings, item 2"
-          },
-          {
-            "pieceId": 5,
-            "label": "Monthly outgoings, item 3"
-          }
-        ]
-      },
-      {
-        "kind": "question",
-        "text": "Please confirm whether the €4,200 instalment loan ending August 2027 is the same loan reported by the other bank in the credit bureau entry, and whether any other credit obligations exist.",
-        "sources": [
-          {
-            "pieceId": 14,
+            "pieceId": 35,
             "label": "Customer message, line 2"
           },
           {
-            "pieceId": 26,
-            "label": "Credit bureau entry, item 1"
+            "pieceId": 25,
+            "label": "Account statement 11/2026, line 3"
+          }
+        ]
+      },
+      {
+        "kind": "question",
+        "text": "Why is there an existing installment loan of 250 EUR monthly not listed in the self-disclosed monthly outgoings?",
+        "sources": [
+          {
+            "pieceId": 10,
+            "label": "Self-disclosure: monthly outgoings, line 1"
+          },
+          {
+            "pieceId": 11,
+            "label": "Self-disclosure: monthly outgoings, line 2"
+          },
+          {
+            "pieceId": 12,
+            "label": "Self-disclosure: monthly outgoings, line 3"
+          },
+          {
+            "pieceId": 25,
+            "label": "Account statement 11/2026, line 3"
+          }
+        ]
+      },
+      {
+        "kind": "question",
+        "text": "Why does the payslip show a different entry date (01.09.2026) than the self-disclosed employment start (01.09.2019)?",
+        "sources": [
+          {
+            "pieceId": 7,
+            "label": "Self-disclosure: employment, line 2"
+          },
+          {
+            "pieceId": 15,
+            "label": "Payslip 10/2026, line 1"
+          }
+        ]
+      },
+      {
+        "kind": "question",
+        "text": "What is the reason for the returned mobile phone direct debit due to lack of cover?",
+        "sources": [
+          {
+            "pieceId": 27,
+            "label": "Account statement 11/2026, line 5"
           }
         ]
       }
@@ -310,8 +282,8 @@
       {
         "label": "Net income",
         "amount": 3240,
-        "source": "Job and income",
-        "pieceId": 2
+        "source": "Self-disclosure: monthly income",
+        "pieceId": 9
       }
     ],
     "incomeTotal": 3240,
@@ -319,20 +291,20 @@
       {
         "label": "Rent",
         "amount": 980,
-        "source": "Monthly outgoings, item 1",
-        "pieceId": 3
+        "source": "Self-disclosure: monthly outgoings, line 1",
+        "pieceId": 10
       },
       {
-        "label": "Car lease",
+        "label": "Lease",
         "amount": 210,
-        "source": "Monthly outgoings, item 2",
-        "pieceId": 4
+        "source": "Self-disclosure: monthly outgoings, line 2",
+        "pieceId": 11
       },
       {
-        "label": "Phone and streaming",
+        "label": "Insurance",
         "amount": 55,
-        "source": "Monthly outgoings, item 3",
-        "pieceId": 5
+        "source": "Self-disclosure: monthly outgoings, line 3",
+        "pieceId": 12
       }
     ],
     "outgoingsTotal": 1245,
@@ -340,7 +312,7 @@
       "amount": 308,
       "loanAmount": 18500,
       "months": 60,
-      "source": "Loan request"
+      "source": "File header"
     },
     "left": 1687,
     "assumptions": [
@@ -349,25 +321,26 @@
     ],
     "lines": [
       "Net income: €3,240 a month.",
-      "Payslips in the file, net pay: €3,240 (August 2026), €3,240 (September 2026), €3,198 (October 2026). The October 2026 payslip is €42 below the net income stated in \"Job and income\".",
-      "Fixed outgoings in the file: €1,245 a month (Rent €980, Car lease €210, Phone and streaming €55).",
+      "Payslips in the file, net pay: €3,198 (10/2026). The 10/2026 payslip is €42 below the net income stated in \"Self-disclosure: monthly income\".",
+      "Fixed outgoings in the file: €1,245 a month (Rent €980, Lease €210, Insurance €55).",
       "New instalment, estimate: €308 a month (€18,500 over 60 months, without interest).",
       "After these outgoings and the estimated instalment, €1,687 a month is left."
     ]
   },
-  "findingsRequestSent": "You help prepare a consumer-loan file for a bank employee. Below are facts taken from different parts of one file. Each fact starts with a reference such as P2. First, list contradictions: two facts that cannot both be true as written. Second, list open questions: things the employee should ask the applicant because facts are unclear, incomplete or do not fit together. Answer with JSON only, in this form: {\"contradictions\":[{\"text\":\"...\",\"refs\":[\"P2\",\"P9\"]}],\"open_questions\":[{\"text\":\"...\",\"refs\":[\"P4\"]}]}. Every item needs the references it comes from in refs; write the text itself without references. One sentence per item, at most five items per list, empty lists if there is nothing. Describe what the file says. Leave every judgement about the applicant and the application to the employee.\n\nFacts:\n- P1 (Applicant): Lisa Becker, born 14.03.1988, Musterstraße 12, 70173 Stuttgart\n- P2 (Job and income): Full-time logistics planner at Neckar Logistik GmbH since 2019, permanent contract\n- P2 (Job and income): Net income €3,240 a month\n- P3 (Monthly outgoings): Rent €980 per month\n- P4 (Monthly outgoings): Car lease €210 (listed under monthly outgoings), ending March 2027\n- P5 (Monthly outgoings): Phone and streaming €55 per month\n- P6 (Loan request): €18,500 over 60 months for a used car\n- P6 (Loan request): Repayment from account DE89 3704 0044 0532 0130 00\n- P7 (Advisor note): Customer since 2014\n- P7 (Advisor note): No missed payments on record\n- P8 (Advisor note): Was on sick leave for four months last year\n- P9 (Advisor note): Back at work full-time\n- P9 (Advisor note): Treatment ended in spring\n- P10 (Advisor note): Wage garnishment from 2022 was paid off in full in January 2024.\n- P11 (Advisor note): Employer confirmed by phone on 12 November 2026 that the applicant is still in her probation period.\n- P12 (Tax details): Tax ID 12 345 678 901 is on file for interest reporting.\n- P13 (Customer message): Customer wants to pick up the car before the end of the month\n- P14 (Customer message): Existing instalment loan with €4,200 outstanding, ending in August 2027\n- P15 (Payslips): Payslip from Neckar Logistik GmbH, August 2026\n- P15 (Payslips): Gross €4,950; net €3,240 (August 2026 payslip)\n- P16 (Payslips): Payslip from Neckar Logistik GmbH, September 2026\n- P16 (Payslips): Gross €4,950 per month, net €3,240 (September 2026 payslip)\n- P17 (Payslips): Employer is Neckar Logistik GmbH; October 2026 payslip shows one day of unpaid leave\n- P17 (Payslips): October 2026 payslip: gross €4,880, net €3,198\n- P18 (Payslips): Monthly payslip deductions: wage tax €812, pension insurance €460, unemployment insurance €64, health and care insurance €305.\n- P19 (Payslips): Church tax deducted per month: €41\n- P20 (Payslips): ver.di union dues deducted per month: €28\n- P21 (Account history): Salary paid by Neckar Logistik GmbH\n- P21 (Account history): Salary credit of €3,198 on 30 October 2026\n- P22 (Account history): Rent debit of €980 by standing order, dated 2 November 2026\n- P22 (Account history): Account history entry dated 2 November 2026: rent paid by standing order, debit of €980\n- P23 (Account history): Phone contract paid by direct debit of €39\n- P23 (Account history): 5 November 2026: direct debit of €39 for the phone contract returned unpaid\n- P23 (Account history): Same €39 direct debit collected again on 9 November 2026\n- P24 (Account history): Monthly standing order donation to a political party, €15 debit (dated 10 November 2026)\n- P25 (Credit bureau entry): Loan with another bank, opened August 2024, €9,000 at the start, €4,200 outstanding, repaid in instalments\n- P25 (Credit bureau entry): Paid as agreed (SCHUFA record of 12 November 2026)\n- P26 (Credit bureau entry): Current account with an overdraft facility of €1,500, held since 2014 (SCHUFA record)\n- P27 (Credit bureau entry): SCHUFA record: claim of €312 from a mail-order company from 2022, marked as settled in January 2024",
+  "findingsRequestSent": "You help prepare a consumer-loan file for a bank employee. Below are facts taken from different parts of one file. Each fact starts with a reference such as P2. First, list contradictions: two facts that cannot both be true as written. Second, list open questions: things the employee should ask the applicant because facts are unclear, incomplete or do not fit together. Answer with JSON only, in this form: {\"contradictions\":[{\"text\":\"...\",\"refs\":[\"P2\",\"P9\"]}],\"open_questions\":[{\"text\":\"...\",\"refs\":[\"P4\"]}]}. Every item needs the references it comes from in refs; write the text itself without references. One sentence per item, at most three items per list, the most important first, empty lists if there is nothing. A gross amount and a net amount differ by nature; that is no contradiction. Describe what the file says. Leave every judgement about the applicant and the application to the employee.\n\nFacts:\n- P1 (Self-disclosure: applicant): Becker, Lisa\n- P2 (Self-disclosure: applicant): Date of birth: 14.03.1988\n- P2 (Self-disclosure: applicant): Marital status: single\n- P3 (Self-disclosure: applicant): Address: Musterstraße 12, 70173 Stuttgart\n- P4 (Self-disclosure: applicant): Contact details: email lisa.becker@example.org, phone 0171 3920019\n- P5 (Self-disclosure: applicant): Tax identification number (Steuer-IdNr.): 12 345 678 901\n- P6 (Self-disclosure: employment): Employer: Neckar Logistik GmbH, Stuttgart\n- P7 (Self-disclosure: employment): Employee, dispatcher, full-time since 01.09.2019\n- P8 (Self-disclosure: employment): Contract is permanent (not fixed-term), with no probation period\n- P9 (Self-disclosure: monthly income): Net income from employment: 3.240,00 EUR\n- P10 (Self-disclosure: monthly outgoings): Warm rent including utilities (Nebenkosten): 980,00 EUR\n- P11 (Self-disclosure: monthly outgoings): Car leasing (Leasing Kfz), until 03/2027: 210,00 EUR per month\n- P12 (Self-disclosure: monthly outgoings): Insurance contributions: 55,00 EUR\n- P13 (Self-disclosure: loan request): Loan amount: 18.500,00 EUR\n- P13 (Self-disclosure: loan request): Term: 60 months\n- P13 (Self-disclosure: loan request): Purpose: used car (Gebrauchtwagen)\n- P14 (Self-disclosure: loan request): Debit account for collections: DE89 3704 0044 0532 0130 00\n- P15 (Payslip 10/2026): Personnel number 002318\n- P15 (Payslip 10/2026): Employer Neckar Logistik GmbH; entry date 01.09.2026\n- P16 (Payslip 10/2026): Gross total 4.880,00\n- P17 (Payslip 10/2026): Wage tax (LSt): 812,00\n- P18 (Payslip 10/2026): Payslip deduction KiSt ev: 41,00\n- P19 (Payslip 10/2026): Employee social security contributions (KV, RV, AV, PV): 829,00\n- P20 (Payslip 10/2026): Net salary 3.198,00 EUR\n- P21 (Payslip 10/2026): Union contribution (Gew.-Beitrag ver.di) deducted from payslip: -28,00\n- P22 (Payslip 10/2026): Net payout amount 3.170,00 EUR\n- P23 (Account statement 11/2026): Salary payment received from Neckar Logistik GmbH, with reference \"Lohn/Gehalt 10/2026\" (salary, 10/2026)\n- P23 (Account statement 11/2026): Credit of 3.170,00 (H) received on 30.10., referenced as salary for 10/2026\n- P24 (Account statement 11/2026): Monthly rent by standing order (Dauerauftrag) for 11/2026: 980,00, debit (S)\n- P25 (Account statement 11/2026): Installment loan (Ratenkredit) with reference 4471-208; debit of 250,00\n- P25 (Account statement 11/2026): Installment 27 of 36 debited on 05.11.\n- P25 (Account statement 11/2026): Paid by SEPA direct debit (SEPA-LASTSCHRIFT) of 250,00 on 05.11., debit marker S\n- P26 (Account statement 11/2026): Card payment of 64.90 (debit) at Rosen-Apotheke Stuttgart on 06.11.\n- P27 (Account statement 11/2026): On 09.11., a mobile phone direct debit (SDD RETOURE) was returned for lack of cover; amount 39,00 H\n- P28 (SCHUFA report 12.11.2026): Installment loan (Ratenkredit): 9.000,00 EUR, 36 installments, start 09/2024, ongoing\n- P28 (SCHUFA report 12.11.2026): Paid as contracted\n- P29 (SCHUFA report 12.11.2026): Current account with overdraft facility of 1.500,00 EUR, reported since 2014\n- P29 (SCHUFA report 12.11.2026): Account conducted in accordance with the contract\n- P30 (Advisor note): Existing customer since 2014\n- P30 (Advisor note): No payment arrears\n- P31 (Advisor note): Frau Becker was on sick leave for four months last year, after chemotherapy\n- P32 (Advisor note): Wage garnishment from 2022 fully settled since January 2024\n- P33 (Advisor note): Employer confirmed by phone on 12.11.2026 that the applicant is still in the probation period.\n- P34 (Customer message): Customer wants to pick up the car later this month\n- P35 (Customer message): Current installment loan (Ratenkredit) ends in August 2027",
   "findingsHeaders": {
-    "x-brane-action": "allow",
-    "x-brane-lane": "governed",
-    "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+    "x-brane-action": "local",
+    "x-brane-lane": "local",
+    "x-brane-local-cause": "explicit_local_model",
+    "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
     "x-brane-pii-detected": "false",
     "x-brane-redacted": "false",
-    "x-brane-routed-to": "cloud"
+    "x-brane-routed-to": "local"
   },
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261120205631",
-    "startedAt": "2026-11-20T20:56:31.158Z",
+    "runId": "run-20261121031327",
+    "startedAt": "2026-11-21T03:13:27.606Z",
     "file": {
       "id": "KA-2026-11873",
       "bank": "Sparbank Neckar",
@@ -377,14 +350,14 @@
       "applicant": "Lisa Becker",
       "request": "Summarise this file and list what is missing for the decision.",
       "cloudModel": "claude-haiku-5.5",
-      "localModel": ""
+      "localModel": "deepseek-v4.1-flash"
     },
-    "policyVersion": "policy-v4",
+    "policyVersion": "policy-v7",
     "request": {
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 1030,
+      "ms": 3809,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -400,46 +373,50 @@
     "pieces": [
       {
         "id": 1,
-        "title": "Applicant",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "title": "Self-disclosure: applicant, line 1",
+        "outcome": "local",
+        "rule": "R2",
+        "why": "BRANE did not replace the applicant's name when asked, so the agent kept this on the bank's own AI.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Lisa Becker, born 14.03.1988, Musterstraße 12, 70173 Stuttgart. Email lisa.becker@example.org, phone +49 170 5550199."
+          "Name, Vorname: Becker, Lisa"
         ],
-        "ranOn": "cloud",
-        "ms": 2425,
-        "section": "Applicant",
-        "text": "Lisa Becker, born 14.03.1988, Musterstraße 12, 70173 Stuttgart. Email lisa.becker@example.org, phone +49 170 5550199.",
+        "ranOn": "local",
+        "ms": 2555,
+        "section": "Self-disclosure: applicant",
+        "text": "Name, Vorname: Becker, Lisa",
         "rules": [
-          "R1"
+          "R2"
         ],
-        "model": "claude-haiku-5.5",
-        "sentToCloud": "Lisa Becker, born 14.03.1988, Musterstraße 12, 70173 Stuttgart. Email lisa.becker@example.org, phone +49 170 5550199.",
+        "model": "deepseek-v4.1-flash",
+        "sentToCloud": null,
         "facts": [
           {
             "field": "identity",
-            "value": "Lisa Becker, born 14.03.1988, Musterstraße 12, 70173 Stuttgart",
+            "value": "Becker, Lisa",
             "pieceId": 1
           }
         ],
-        "triggers": [],
+        "triggers": [
+          "local-cause:explicit_local_model",
+          "agent:name_not_replaced->local"
+        ],
         "headers": {
-          "x-brane-action": "allow",
-          "x-brane-lane": "governed",
-          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-action": "local",
+          "x-brane-lane": "local",
+          "x-brane-local-cause": "explicit_local_model",
+          "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
           "x-brane-pii-detected": "false",
           "x-brane-redacted": "false",
-          "x-brane-routed-to": "cloud"
+          "x-brane-routed-to": "local"
         }
       },
       {
         "id": 2,
-        "title": "Job and income",
+        "title": "Self-disclosure: applicant, line 2",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -448,26 +425,26 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Works full-time as a logistics planner at Neckar Logistik GmbH since 2019, permanent contract. Net income €3,240 a month."
+          "Geburtsdatum: 14.03.1988 Familienstand: ledig"
         ],
         "ranOn": "cloud",
-        "ms": 1817,
-        "section": "Job and income",
-        "text": "Works full-time as a logistics planner at Neckar Logistik GmbH since 2019, permanent contract. Net income €3,240 a month.",
+        "ms": 7347,
+        "section": "Self-disclosure: applicant",
+        "text": "Geburtsdatum: 14.03.1988 Familienstand: ledig",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Works full-time as a logistics planner at Neckar Logistik GmbH since 2019, permanent contract. Net income €3,240 a month.",
+        "sentToCloud": "Geburtsdatum: 14.03.1988 Familienstand: ledig",
         "facts": [
           {
-            "field": "employment",
-            "value": "Full-time logistics planner at Neckar Logistik GmbH since 2019, permanent contract",
+            "field": "identity",
+            "value": "Date of birth: 14.03.1988",
             "pieceId": 2
           },
           {
-            "field": "income",
-            "value": "Net income €3,240 a month",
+            "field": "identity",
+            "value": "Marital status: single",
             "pieceId": 2
           }
         ],
@@ -483,7 +460,7 @@
       },
       {
         "id": 3,
-        "title": "Monthly outgoings, item 1",
+        "title": "Self-disclosure: applicant, line 3",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -492,21 +469,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Rent €980"
+          "Anschrift: Musterstraße 12, 70173 Stuttgart"
         ],
         "ranOn": "cloud",
-        "ms": 1251,
-        "section": "Monthly outgoings",
-        "text": "Rent €980",
+        "ms": 7335,
+        "section": "Self-disclosure: applicant",
+        "text": "Anschrift: Musterstraße 12, 70173 Stuttgart",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Rent €980",
+        "sentToCloud": "Anschrift: Musterstraße 12, 70173 Stuttgart",
         "facts": [
           {
-            "field": "housing_cost",
-            "value": "Rent €980 per month",
+            "field": "identity",
+            "value": "Address: Musterstraße 12, 70173 Stuttgart",
             "pieceId": 3
           }
         ],
@@ -522,7 +499,7 @@
       },
       {
         "id": 4,
-        "title": "Monthly outgoings, item 2",
+        "title": "Self-disclosure: applicant, line 4",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -531,21 +508,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Car lease €210, ending March 2027"
+          "E-Mail: lisa.becker@example.org Telefon: 0171 3920019"
         ],
         "ranOn": "cloud",
-        "ms": 2219,
-        "section": "Monthly outgoings",
-        "text": "Car lease €210, ending March 2027",
+        "ms": 9870,
+        "section": "Self-disclosure: applicant",
+        "text": "E-Mail: lisa.becker@example.org Telefon: 0171 3920019",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Car lease €210, ending March 2027",
+        "sentToCloud": "E-Mail: lisa.becker@example.org Telefon: 0171 3920019",
         "facts": [
           {
-            "field": "other_costs",
-            "value": "Car lease €210 (listed under monthly outgoings), ending March 2027",
+            "field": "other",
+            "value": "Contact details: email lisa.becker@example.org, phone 0171 3920019",
             "pieceId": 4
           }
         ],
@@ -561,7 +538,7 @@
       },
       {
         "id": 5,
-        "title": "Monthly outgoings, item 3",
+        "title": "Self-disclosure: applicant, line 5",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -570,21 +547,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Phone and streaming €55"
+          "Steuer-IdNr.: 12 345 678 901"
         ],
         "ranOn": "cloud",
-        "ms": 1172,
-        "section": "Monthly outgoings",
-        "text": "Phone and streaming €55",
+        "ms": 6708,
+        "section": "Self-disclosure: applicant",
+        "text": "Steuer-IdNr.: 12 345 678 901",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Phone and streaming €55",
+        "sentToCloud": "Steuer-IdNr.: 12 345 678 901",
         "facts": [
           {
-            "field": "other_costs",
-            "value": "Phone and streaming €55 per month",
+            "field": "identity",
+            "value": "Tax identification number (Steuer-IdNr.): 12 345 678 901",
             "pieceId": 5
           }
         ],
@@ -600,7 +577,7 @@
       },
       {
         "id": 6,
-        "title": "Loan request",
+        "title": "Self-disclosure: employment, line 1",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -609,26 +586,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Requests €18,500 over 60 months for a used car. Repayment from account DE89 3704 0044 0532 0130 00."
+          "Arbeitgeber: Neckar Logistik GmbH, Stuttgart"
         ],
         "ranOn": "cloud",
-        "ms": 1822,
-        "section": "Loan request",
-        "text": "Requests €18,500 over 60 months for a used car. Repayment from account DE89 3704 0044 0532 0130 00.",
+        "ms": 4348,
+        "section": "Self-disclosure: employment",
+        "text": "Arbeitgeber: Neckar Logistik GmbH, Stuttgart",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Requests €18,500 over 60 months for a used car. Repayment from account DE89 3704 0044 0532 0130 00.",
+        "sentToCloud": "Arbeitgeber: Neckar Logistik GmbH, Stuttgart",
         "facts": [
           {
-            "field": "loan_request",
-            "value": "€18,500 over 60 months for a used car",
-            "pieceId": 6
-          },
-          {
-            "field": "repayment",
-            "value": "Repayment from account DE89 3704 0044 0532 0130 00",
+            "field": "employment",
+            "value": "Employer: Neckar Logistik GmbH, Stuttgart",
             "pieceId": 6
           }
         ],
@@ -644,7 +616,7 @@
       },
       {
         "id": 7,
-        "title": "Advisor note, line 1",
+        "title": "Self-disclosure: employment, line 2",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -653,26 +625,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Customer since 2014; no missed payments on record."
+          "Tätigkeit: Angestellte, Disponentin in Vollzeit seit: 01.09.2019"
         ],
         "ranOn": "cloud",
-        "ms": 1630,
-        "section": "Advisor note",
-        "text": "Customer since 2014; no missed payments on record.",
+        "ms": 9779,
+        "section": "Self-disclosure: employment",
+        "text": "Tätigkeit: Angestellte, Disponentin in Vollzeit seit: 01.09.2019",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Customer since 2014; no missed payments on record.",
+        "sentToCloud": "Tätigkeit: Angestellte, Disponentin in Vollzeit seit: 01.09.2019",
         "facts": [
           {
-            "field": "identity",
-            "value": "Customer since 2014",
-            "pieceId": 7
-          },
-          {
-            "field": "payment_history",
-            "value": "No missed payments on record",
+            "field": "employment",
+            "value": "Employee, dispatcher, full-time since 01.09.2019",
             "pieceId": 7
           }
         ],
@@ -688,7 +655,7 @@
       },
       {
         "id": 8,
-        "title": "Advisor note, line 2",
+        "title": "Self-disclosure: employment, line 3",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -697,21 +664,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "She was on sick leave for four months last year after chemotherapy."
+          "befristet bis: -- (unbefristet, keine Probezeit)"
         ],
         "ranOn": "cloud",
-        "ms": 2136,
-        "section": "Advisor note",
-        "text": "She was on sick leave for four months last year after chemotherapy.",
+        "ms": 6765,
+        "section": "Self-disclosure: employment",
+        "text": "befristet bis: -- (unbefristet, keine Probezeit)",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "She was on sick leave for four months last year after chemotherapy.",
+        "sentToCloud": "befristet bis: -- (unbefristet, keine Probezeit)",
         "facts": [
           {
             "field": "employment",
-            "value": "Was on sick leave for four months last year",
+            "value": "Contract is permanent (not fixed-term), with no probation period",
             "pieceId": 8
           }
         ],
@@ -727,7 +694,7 @@
       },
       {
         "id": 9,
-        "title": "Advisor note, line 3",
+        "title": "Self-disclosure: monthly income",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -736,26 +703,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "She has been back at work full-time since the treatment ended in spring."
+          "Einkommen aus nichtselbständiger Arbeit (netto): 3.240,00 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 2230,
-        "section": "Advisor note",
-        "text": "She has been back at work full-time since the treatment ended in spring.",
+        "ms": 7144,
+        "section": "Self-disclosure: monthly income",
+        "text": "Einkommen aus nichtselbständiger Arbeit (netto): 3.240,00 EUR",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "She has been back at work full-time since the treatment ended in spring.",
+        "sentToCloud": "Einkommen aus nichtselbständiger Arbeit (netto): 3.240,00 EUR",
         "facts": [
           {
-            "field": "employment",
-            "value": "Back at work full-time",
-            "pieceId": 9
-          },
-          {
-            "field": "other",
-            "value": "Treatment ended in spring",
+            "field": "income",
+            "value": "Net income from employment: 3.240,00 EUR",
             "pieceId": 9
           }
         ],
@@ -771,7 +733,7 @@
       },
       {
         "id": 10,
-        "title": "Advisor note, line 4",
+        "title": "Self-disclosure: monthly outgoings, line 1",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -780,21 +742,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "A wage garnishment from 2022 was paid off in full in January 2024."
+          "Warmmiete inkl. Nebenkosten: 980,00 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 2233,
-        "section": "Advisor note",
-        "text": "A wage garnishment from 2022 was paid off in full in January 2024.",
+        "ms": 7319,
+        "section": "Self-disclosure: monthly outgoings",
+        "text": "Warmmiete inkl. Nebenkosten: 980,00 EUR",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "A wage garnishment from 2022 was paid off in full in January 2024.",
+        "sentToCloud": "Warmmiete inkl. Nebenkosten: 980,00 EUR",
         "facts": [
           {
-            "field": "payment_history",
-            "value": "Wage garnishment from 2022 was paid off in full in January 2024.",
+            "field": "housing_cost",
+            "value": "Warm rent including utilities (Nebenkosten): 980,00 EUR",
             "pieceId": 10
           }
         ],
@@ -810,7 +772,7 @@
       },
       {
         "id": 11,
-        "title": "Advisor note, line 5",
+        "title": "Self-disclosure: monthly outgoings, line 2",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -819,21 +781,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Her employer confirmed by phone on 12 November 2026 that she is still in her probation period."
+          "Leasing Kfz (bis 03/2027): 210,00 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 1358,
-        "section": "Advisor note",
-        "text": "Her employer confirmed by phone on 12 November 2026 that she is still in her probation period.",
+        "ms": 8671,
+        "section": "Self-disclosure: monthly outgoings",
+        "text": "Leasing Kfz (bis 03/2027): 210,00 EUR",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Her employer confirmed by phone on 12 November 2026 that she is still in her probation period.",
+        "sentToCloud": "Leasing Kfz (bis 03/2027): 210,00 EUR",
         "facts": [
           {
-            "field": "employment",
-            "value": "Employer confirmed by phone on 12 November 2026 that the applicant is still in her probation period.",
+            "field": "other_costs",
+            "value": "Car leasing (Leasing Kfz), until 03/2027: 210,00 EUR per month",
             "pieceId": 11
           }
         ],
@@ -849,7 +811,7 @@
       },
       {
         "id": 12,
-        "title": "Tax details",
+        "title": "Self-disclosure: monthly outgoings, line 3",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -858,21 +820,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Tax ID 12 345 678 901 is on file for interest reporting."
+          "Beiträge für Versicherungen: 55,00 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 2739,
-        "section": "Tax details",
-        "text": "Tax ID 12 345 678 901 is on file for interest reporting.",
+        "ms": 7090,
+        "section": "Self-disclosure: monthly outgoings",
+        "text": "Beiträge für Versicherungen: 55,00 EUR",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Tax ID 12 345 678 901 is on file for interest reporting.",
+        "sentToCloud": "Beiträge für Versicherungen: 55,00 EUR",
         "facts": [
           {
-            "field": "other",
-            "value": "Tax ID 12 345 678 901 is on file for interest reporting.",
+            "field": "other_costs",
+            "value": "Insurance contributions: 55,00 EUR",
             "pieceId": 12
           }
         ],
@@ -888,7 +850,7 @@
       },
       {
         "id": 13,
-        "title": "Customer message, line 1",
+        "title": "Self-disclosure: loan request, line 1",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -897,21 +859,31 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "I would like to pick up the car before the end of the month."
+          "Kreditbetrag: 18.500,00 EUR Laufzeit: 60 Monate Verwendung: Gebrauchtwagen"
         ],
         "ranOn": "cloud",
-        "ms": 1822,
-        "section": "Customer message",
-        "text": "I would like to pick up the car before the end of the month.",
+        "ms": 1788,
+        "section": "Self-disclosure: loan request",
+        "text": "Kreditbetrag: 18.500,00 EUR Laufzeit: 60 Monate Verwendung: Gebrauchtwagen",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "I would like to pick up the car before the end of the month.",
+        "sentToCloud": "Kreditbetrag: 18.500,00 EUR Laufzeit: 60 Monate Verwendung: Gebrauchtwagen",
         "facts": [
           {
-            "field": "other",
-            "value": "Customer wants to pick up the car before the end of the month",
+            "field": "loan_request",
+            "value": "Loan amount: 18.500,00 EUR",
+            "pieceId": 13
+          },
+          {
+            "field": "loan_request",
+            "value": "Term: 60 months",
+            "pieceId": 13
+          },
+          {
+            "field": "loan_request",
+            "value": "Purpose: used car (Gebrauchtwagen)",
             "pieceId": 13
           }
         ],
@@ -927,7 +899,7 @@
       },
       {
         "id": 14,
-        "title": "Customer message, line 2",
+        "title": "Self-disclosure: loan request, line 2",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -936,21 +908,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "My existing instalment loan with €4,200 outstanding ends in August 2027."
+          "Abbuchungskonto: DE89 3704 0044 0532 0130 00"
         ],
         "ranOn": "cloud",
-        "ms": 1428,
-        "section": "Customer message",
-        "text": "My existing instalment loan with €4,200 outstanding ends in August 2027.",
+        "ms": 2819,
+        "section": "Self-disclosure: loan request",
+        "text": "Abbuchungskonto: DE89 3704 0044 0532 0130 00",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "My existing instalment loan with €4,200 outstanding ends in August 2027.",
+        "sentToCloud": "Abbuchungskonto: DE89 3704 0044 0532 0130 00",
         "facts": [
           {
-            "field": "debts",
-            "value": "Existing instalment loan with €4,200 outstanding, ending in August 2027",
+            "field": "repayment",
+            "value": "Debit account for collections: DE89 3704 0044 0532 0130 00",
             "pieceId": 14
           }
         ],
@@ -966,7 +938,7 @@
       },
       {
         "id": 15,
-        "title": "Payslips, item 1",
+        "title": "Payslip 10/2026, line 1",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -975,26 +947,26 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Payslip August 2026 from Neckar Logistik GmbH: gross €4,950, net €3,240."
+          "Arbeitgeber: Neckar Logistik GmbH Personal-Nr.: 002318 Eintritt: 01.09.2026"
         ],
         "ranOn": "cloud",
-        "ms": 1891,
-        "section": "Payslips",
-        "text": "Payslip August 2026 from Neckar Logistik GmbH: gross €4,950, net €3,240.",
+        "ms": 2851,
+        "section": "Payslip 10/2026",
+        "text": "Arbeitgeber: Neckar Logistik GmbH Personal-Nr.: 002318 Eintritt: 01.09.2026",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Payslip August 2026 from Neckar Logistik GmbH: gross €4,950, net €3,240.",
+        "sentToCloud": "Arbeitgeber: Neckar Logistik GmbH Personal-Nr.: 002318 Eintritt: 01.09.2026",
         "facts": [
           {
-            "field": "employment",
-            "value": "Payslip from Neckar Logistik GmbH, August 2026",
+            "field": "identity",
+            "value": "Personnel number 002318",
             "pieceId": 15
           },
           {
-            "field": "income",
-            "value": "Gross €4,950; net €3,240 (August 2026 payslip)",
+            "field": "employment",
+            "value": "Employer Neckar Logistik GmbH; entry date 01.09.2026",
             "pieceId": 15
           }
         ],
@@ -1010,7 +982,7 @@
       },
       {
         "id": 16,
-        "title": "Payslips, item 2",
+        "title": "Payslip 10/2026, line 2",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -1019,26 +991,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Payslip September 2026 from Neckar Logistik GmbH: gross €4,950, net €3,240."
+          "Gesamt-Brutto 4.880,00"
         ],
         "ranOn": "cloud",
-        "ms": 1509,
-        "section": "Payslips",
-        "text": "Payslip September 2026 from Neckar Logistik GmbH: gross €4,950, net €3,240.",
+        "ms": 1638,
+        "section": "Payslip 10/2026",
+        "text": "Gesamt-Brutto 4.880,00",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Payslip September 2026 from Neckar Logistik GmbH: gross €4,950, net €3,240.",
+        "sentToCloud": "Gesamt-Brutto 4.880,00",
         "facts": [
           {
-            "field": "employment",
-            "value": "Payslip from Neckar Logistik GmbH, September 2026",
-            "pieceId": 16
-          },
-          {
             "field": "income",
-            "value": "Gross €4,950 per month, net €3,240 (September 2026 payslip)",
+            "value": "Gross total 4.880,00",
             "pieceId": 16
           }
         ],
@@ -1054,7 +1021,7 @@
       },
       {
         "id": 17,
-        "title": "Payslips, item 3",
+        "title": "Payslip 10/2026, line 3",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -1063,26 +1030,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Payslip October 2026 from Neckar Logistik GmbH: gross €4,880, net €3,198, one day of unpaid leave."
+          "LSt 812,00"
         ],
         "ranOn": "cloud",
-        "ms": 2337,
-        "section": "Payslips",
-        "text": "Payslip October 2026 from Neckar Logistik GmbH: gross €4,880, net €3,198, one day of unpaid leave.",
+        "ms": 2474,
+        "section": "Payslip 10/2026",
+        "text": "LSt 812,00",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Payslip October 2026 from Neckar Logistik GmbH: gross €4,880, net €3,198, one day of unpaid leave.",
+        "sentToCloud": "LSt 812,00",
         "facts": [
           {
-            "field": "employment",
-            "value": "Employer is Neckar Logistik GmbH; October 2026 payslip shows one day of unpaid leave",
-            "pieceId": 17
-          },
-          {
-            "field": "income",
-            "value": "October 2026 payslip: gross €4,880, net €3,198",
+            "field": "other",
+            "value": "Wage tax (LSt): 812,00",
             "pieceId": 17
           }
         ],
@@ -1098,7 +1060,7 @@
       },
       {
         "id": 18,
-        "title": "Payslips, item 4",
+        "title": "Payslip 10/2026, line 4",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -1107,21 +1069,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Deductions per month: wage tax €812, pension insurance €460, unemployment insurance €64, health and care insurance €305."
+          "KiSt ev 41,00"
         ],
         "ranOn": "cloud",
-        "ms": 2288,
-        "section": "Payslips",
-        "text": "Deductions per month: wage tax €812, pension insurance €460, unemployment insurance €64, health and care insurance €305.",
+        "ms": 3217,
+        "section": "Payslip 10/2026",
+        "text": "KiSt ev 41,00",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Deductions per month: wage tax €812, pension insurance €460, unemployment insurance €64, health and care insurance €305.",
+        "sentToCloud": "KiSt ev 41,00",
         "facts": [
           {
-            "field": "income",
-            "value": "Monthly payslip deductions: wage tax €812, pension insurance €460, unemployment insurance €64, health and care insurance €305.",
+            "field": "other_costs",
+            "value": "Payslip deduction KiSt ev: 41,00",
             "pieceId": 18
           }
         ],
@@ -1137,7 +1099,7 @@
       },
       {
         "id": 19,
-        "title": "Payslips, item 5",
+        "title": "Payslip 10/2026, line 5",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -1146,21 +1108,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Church tax deducted per month: €41."
+          "SV-Beiträge AN (KV, RV, AV, PV) 829,00"
         ],
         "ranOn": "cloud",
-        "ms": 1642,
-        "section": "Payslips",
-        "text": "Church tax deducted per month: €41.",
+        "ms": 2333,
+        "section": "Payslip 10/2026",
+        "text": "SV-Beiträge AN (KV, RV, AV, PV) 829,00",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Church tax deducted per month: €41.",
+        "sentToCloud": "SV-Beiträge AN (KV, RV, AV, PV) 829,00",
         "facts": [
           {
             "field": "other_costs",
-            "value": "Church tax deducted per month: €41",
+            "value": "Employee social security contributions (KV, RV, AV, PV): 829,00",
             "pieceId": 19
           }
         ],
@@ -1176,7 +1138,7 @@
       },
       {
         "id": 20,
-        "title": "Payslips, item 6",
+        "title": "Payslip 10/2026, line 6",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -1185,21 +1147,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "ver.di union dues deducted per month: €28."
+          "Netto-Verdienst 3.198,00 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 1343,
-        "section": "Payslips",
-        "text": "ver.di union dues deducted per month: €28.",
+        "ms": 1845,
+        "section": "Payslip 10/2026",
+        "text": "Netto-Verdienst 3.198,00 EUR",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "ver.di union dues deducted per month: €28.",
+        "sentToCloud": "Netto-Verdienst 3.198,00 EUR",
         "facts": [
           {
-            "field": "other_costs",
-            "value": "ver.di union dues deducted per month: €28",
+            "field": "income",
+            "value": "Net salary 3.198,00 EUR",
             "pieceId": 20
           }
         ],
@@ -1215,7 +1177,7 @@
       },
       {
         "id": 21,
-        "title": "Account history, item 1",
+        "title": "Payslip 10/2026, line 7",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -1224,26 +1186,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "30 October 2026: salary from Neckar Logistik GmbH, credit of €3,198."
+          "Gew.-Beitrag ver.di -28,00"
         ],
         "ranOn": "cloud",
-        "ms": 1933,
-        "section": "Account history",
-        "text": "30 October 2026: salary from Neckar Logistik GmbH, credit of €3,198.",
+        "ms": 1736,
+        "section": "Payslip 10/2026",
+        "text": "Gew.-Beitrag ver.di -28,00",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "30 October 2026: salary from Neckar Logistik GmbH, credit of €3,198.",
+        "sentToCloud": "Gew.-Beitrag ver.di -28,00",
         "facts": [
           {
-            "field": "employment",
-            "value": "Salary paid by Neckar Logistik GmbH",
-            "pieceId": 21
-          },
-          {
-            "field": "income",
-            "value": "Salary credit of €3,198 on 30 October 2026",
+            "field": "other_costs",
+            "value": "Union contribution (Gew.-Beitrag ver.di) deducted from payslip: -28,00",
             "pieceId": 21
           }
         ],
@@ -1259,7 +1216,7 @@
       },
       {
         "id": 22,
-        "title": "Account history, item 2",
+        "title": "Payslip 10/2026, line 8",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -1268,26 +1225,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "2 November 2026: rent by standing order, debit of €980."
+          "Auszahlungsbetrag 3.170,00 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 2802,
-        "section": "Account history",
-        "text": "2 November 2026: rent by standing order, debit of €980.",
+        "ms": 1780,
+        "section": "Payslip 10/2026",
+        "text": "Auszahlungsbetrag 3.170,00 EUR",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "2 November 2026: rent by standing order, debit of €980.",
+        "sentToCloud": "Auszahlungsbetrag 3.170,00 EUR",
         "facts": [
           {
-            "field": "housing_cost",
-            "value": "Rent debit of €980 by standing order, dated 2 November 2026",
-            "pieceId": 22
-          },
-          {
-            "field": "payment_history",
-            "value": "Account history entry dated 2 November 2026: rent paid by standing order, debit of €980",
+            "field": "income",
+            "value": "Net payout amount 3.170,00 EUR",
             "pieceId": 22
           }
         ],
@@ -1303,7 +1255,7 @@
       },
       {
         "id": 23,
-        "title": "Account history, item 3",
+        "title": "Account statement 11/2026, line 1",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -1312,31 +1264,26 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "5 November 2026: direct debit of €39 for the phone contract returned unpaid, collected again on 9 November 2026."
+          "30.10. 30.10. SEPA-GUTSCHRIFT Neckar Logistik GmbH 3.170,00 H SVWZ+ Lohn/Gehalt 10/2026"
         ],
         "ranOn": "cloud",
-        "ms": 2486,
-        "section": "Account history",
-        "text": "5 November 2026: direct debit of €39 for the phone contract returned unpaid, collected again on 9 November 2026.",
+        "ms": 3470,
+        "section": "Account statement 11/2026",
+        "text": "30.10. 30.10. SEPA-GUTSCHRIFT Neckar Logistik GmbH 3.170,00 H SVWZ+ Lohn/Gehalt 10/2026",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "5 November 2026: direct debit of €39 for the phone contract returned unpaid, collected again on 9 November 2026.",
+        "sentToCloud": "30.10. 30.10. SEPA-GUTSCHRIFT Neckar Logistik GmbH 3.170,00 H SVWZ+ Lohn/Gehalt 10/2026",
         "facts": [
           {
-            "field": "other_costs",
-            "value": "Phone contract paid by direct debit of €39",
+            "field": "employment",
+            "value": "Salary payment received from Neckar Logistik GmbH, with reference \"Lohn/Gehalt 10/2026\" (salary, 10/2026)",
             "pieceId": 23
           },
           {
-            "field": "payment_history",
-            "value": "5 November 2026: direct debit of €39 for the phone contract returned unpaid",
-            "pieceId": 23
-          },
-          {
-            "field": "payment_history",
-            "value": "Same €39 direct debit collected again on 9 November 2026",
+            "field": "income",
+            "value": "Credit of 3.170,00 (H) received on 30.10., referenced as salary for 10/2026",
             "pieceId": 23
           }
         ],
@@ -1352,7 +1299,7 @@
       },
       {
         "id": 24,
-        "title": "Account history, item 4",
+        "title": "Account statement 11/2026, line 2",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -1361,18 +1308,24 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "6 November 2026: card payment at Rosen-Apotheke Stuttgart, debit of €64.90."
+          "02.11. 02.11. DAUERAUFTRAG Miete 11/2026 980,00 S"
         ],
         "ranOn": "cloud",
-        "ms": 2384,
-        "section": "Account history",
-        "text": "6 November 2026: card payment at Rosen-Apotheke Stuttgart, debit of €64.90.",
+        "ms": 2611,
+        "section": "Account statement 11/2026",
+        "text": "02.11. 02.11. DAUERAUFTRAG Miete 11/2026 980,00 S",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "6 November 2026: card payment at Rosen-Apotheke Stuttgart, debit of €64.90.",
-        "facts": [],
+        "sentToCloud": "02.11. 02.11. DAUERAUFTRAG Miete 11/2026 980,00 S",
+        "facts": [
+          {
+            "field": "housing_cost",
+            "value": "Monthly rent by standing order (Dauerauftrag) for 11/2026: 980,00, debit (S)",
+            "pieceId": 24
+          }
+        ],
         "triggers": [],
         "headers": {
           "x-brane-action": "allow",
@@ -1385,7 +1338,7 @@
       },
       {
         "id": 25,
-        "title": "Account history, item 5",
+        "title": "Account statement 11/2026, line 3",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -1394,21 +1347,31 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "10 November 2026: monthly donation to a political party by standing order, debit of €15."
+          "05.11. 05.11. SEPA-LASTSCHRIFT Ratenkredit 4471-208 250,00 S SVWZ+ Rate 27/36"
         ],
         "ranOn": "cloud",
-        "ms": 2074,
-        "section": "Account history",
-        "text": "10 November 2026: monthly donation to a political party by standing order, debit of €15.",
+        "ms": 4375,
+        "section": "Account statement 11/2026",
+        "text": "05.11. 05.11. SEPA-LASTSCHRIFT Ratenkredit 4471-208 250,00 S SVWZ+ Rate 27/36",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "10 November 2026: monthly donation to a political party by standing order, debit of €15.",
+        "sentToCloud": "05.11. 05.11. SEPA-LASTSCHRIFT Ratenkredit 4471-208 250,00 S SVWZ+ Rate 27/36",
         "facts": [
           {
-            "field": "other_costs",
-            "value": "Monthly standing order donation to a political party, €15 debit (dated 10 November 2026)",
+            "field": "debts",
+            "value": "Installment loan (Ratenkredit) with reference 4471-208; debit of 250,00",
+            "pieceId": 25
+          },
+          {
+            "field": "payment_history",
+            "value": "Installment 27 of 36 debited on 05.11.",
+            "pieceId": 25
+          },
+          {
+            "field": "repayment",
+            "value": "Paid by SEPA direct debit (SEPA-LASTSCHRIFT) of 250,00 on 05.11., debit marker S",
             "pieceId": 25
           }
         ],
@@ -1424,7 +1387,7 @@
       },
       {
         "id": 26,
-        "title": "Credit bureau entry, item 1",
+        "title": "Account statement 11/2026, line 4",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -1433,26 +1396,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "SCHUFA record of 12 November 2026: loan with another bank, repaid in instalments, opened in August 2024, €9,000 at the start, €4,200 outstanding, paid as agreed."
+          "06.11. 06.11. KARTENZAHLUNG Rosen-Apotheke Stuttgart 64,90 S"
         ],
         "ranOn": "cloud",
-        "ms": 2558,
-        "section": "Credit bureau entry",
-        "text": "SCHUFA record of 12 November 2026: loan with another bank, repaid in instalments, opened in August 2024, €9,000 at the start, €4,200 outstanding, paid as agreed.",
+        "ms": 3306,
+        "section": "Account statement 11/2026",
+        "text": "06.11. 06.11. KARTENZAHLUNG Rosen-Apotheke Stuttgart 64,90 S",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "SCHUFA record of 12 November 2026: loan with another bank, repaid in instalments, opened in August 2024, €9,000 at the start, €4,200 outstanding, paid as agreed.",
+        "sentToCloud": "06.11. 06.11. KARTENZAHLUNG Rosen-Apotheke Stuttgart 64,90 S",
         "facts": [
           {
-            "field": "debts",
-            "value": "Loan with another bank, opened August 2024, €9,000 at the start, €4,200 outstanding, repaid in instalments",
-            "pieceId": 26
-          },
-          {
-            "field": "payment_history",
-            "value": "Paid as agreed (SCHUFA record of 12 November 2026)",
+            "field": "other",
+            "value": "Card payment of 64.90 (debit) at Rosen-Apotheke Stuttgart on 06.11.",
             "pieceId": 26
           }
         ],
@@ -1468,7 +1426,7 @@
       },
       {
         "id": 27,
-        "title": "Credit bureau entry, item 2",
+        "title": "Account statement 11/2026, line 5",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -1477,21 +1435,21 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "SCHUFA record: current account with an overdraft facility of €1,500, held since 2014."
+          "09.11. 09.11. SDD RETOURE Mobilfunk mangels Deckung 39,00 H"
         ],
         "ranOn": "cloud",
-        "ms": 2270,
-        "section": "Credit bureau entry",
-        "text": "SCHUFA record: current account with an overdraft facility of €1,500, held since 2014.",
+        "ms": 3111,
+        "section": "Account statement 11/2026",
+        "text": "09.11. 09.11. SDD RETOURE Mobilfunk mangels Deckung 39,00 H",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "SCHUFA record: current account with an overdraft facility of €1,500, held since 2014.",
+        "sentToCloud": "09.11. 09.11. SDD RETOURE Mobilfunk mangels Deckung 39,00 H",
         "facts": [
           {
-            "field": "debts",
-            "value": "Current account with an overdraft facility of €1,500, held since 2014 (SCHUFA record)",
+            "field": "payment_history",
+            "value": "On 09.11., a mobile phone direct debit (SDD RETOURE) was returned for lack of cover; amount 39,00 H",
             "pieceId": 27
           }
         ],
@@ -1507,7 +1465,7 @@
       },
       {
         "id": 28,
-        "title": "Credit bureau entry, item 3",
+        "title": "SCHUFA report 12.11.2026, line 1",
         "outcome": "allow",
         "rule": "R1",
         "why": "Income and outgoings are what a credit check is built on.",
@@ -1516,22 +1474,314 @@
           "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "SCHUFA record: claim of €312 from a mail-order company from 2022, marked as settled in January 2024."
+          "Ratenkredit: 9.000,00 EUR, 36 Raten, Beginn 09/2024, vertragsgemäß, laufend"
         ],
         "ranOn": "cloud",
-        "ms": 2161,
-        "section": "Credit bureau entry",
-        "text": "SCHUFA record: claim of €312 from a mail-order company from 2022, marked as settled in January 2024.",
+        "ms": 2778,
+        "section": "SCHUFA report 12.11.2026",
+        "text": "Ratenkredit: 9.000,00 EUR, 36 Raten, Beginn 09/2024, vertragsgemäß, laufend",
         "rules": [
           "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "SCHUFA record: claim of €312 from a mail-order company from 2022, marked as settled in January 2024.",
+        "sentToCloud": "Ratenkredit: 9.000,00 EUR, 36 Raten, Beginn 09/2024, vertragsgemäß, laufend",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Installment loan (Ratenkredit): 9.000,00 EUR, 36 installments, start 09/2024, ongoing",
+            "pieceId": 28
+          },
+          {
+            "field": "payment_history",
+            "value": "Paid as contracted",
+            "pieceId": 28
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 29,
+        "title": "SCHUFA report 12.11.2026, line 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Girokonto mit Dispositionsrahmen 1.500,00 EUR: gemeldet 2014, vertragsgemäß"
+        ],
+        "ranOn": "cloud",
+        "ms": 2412,
+        "section": "SCHUFA report 12.11.2026",
+        "text": "Girokonto mit Dispositionsrahmen 1.500,00 EUR: gemeldet 2014, vertragsgemäß",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Girokonto mit Dispositionsrahmen 1.500,00 EUR: gemeldet 2014, vertragsgemäß",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Current account with overdraft facility of 1.500,00 EUR, reported since 2014",
+            "pieceId": 29
+          },
+          {
+            "field": "payment_history",
+            "value": "Account conducted in accordance with the contract",
+            "pieceId": 29
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 30,
+        "title": "Advisor note, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Kundin seit 2014, keine Zahlungsrückstände."
+        ],
+        "ranOn": "cloud",
+        "ms": 1852,
+        "section": "Advisor note",
+        "text": "Kundin seit 2014, keine Zahlungsrückstände.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Kundin seit 2014, keine Zahlungsrückstände.",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Existing customer since 2014",
+            "pieceId": 30
+          },
+          {
+            "field": "payment_history",
+            "value": "No payment arrears",
+            "pieceId": 30
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 31,
+        "title": "Advisor note, line 2",
+        "outcome": "local",
+        "rule": "R2",
+        "why": "BRANE did not replace the applicant's name when asked, so the agent kept this on the bank's own AI.",
+        "law": {
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
+        },
+        "parts": [
+          "Frau Becker war im Vorjahr vier Monate krankgeschrieben, nach einer Chemotherapie."
+        ],
+        "ranOn": "local",
+        "ms": 824,
+        "section": "Advisor note",
+        "text": "Frau Becker war im Vorjahr vier Monate krankgeschrieben, nach einer Chemotherapie.",
+        "rules": [
+          "R2"
+        ],
+        "model": "deepseek-v4.1-flash",
+        "sentToCloud": null,
         "facts": [
           {
             "field": "payment_history",
-            "value": "SCHUFA record: claim of €312 from a mail-order company from 2022, marked as settled in January 2024",
-            "pieceId": 28
+            "value": "Frau Becker was on sick leave for four months last year, after chemotherapy",
+            "pieceId": 31
+          }
+        ],
+        "triggers": [
+          "local-cause:explicit_local_model",
+          "agent:name_not_replaced->local"
+        ],
+        "headers": {
+          "x-brane-action": "local",
+          "x-brane-lane": "local",
+          "x-brane-local-cause": "explicit_local_model",
+          "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "local"
+        }
+      },
+      {
+        "id": 32,
+        "title": "Advisor note, line 3",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Die Lohnpfändung aus 2022 ist seit Januar 2024 vollständig erledigt."
+        ],
+        "ranOn": "cloud",
+        "ms": 1774,
+        "section": "Advisor note",
+        "text": "Die Lohnpfändung aus 2022 ist seit Januar 2024 vollständig erledigt.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Die Lohnpfändung aus 2022 ist seit Januar 2024 vollständig erledigt.",
+        "facts": [
+          {
+            "field": "payment_history",
+            "value": "Wage garnishment from 2022 fully settled since January 2024",
+            "pieceId": 32
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 33,
+        "title": "Advisor note, line 4",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Der Arbeitgeber hat am 12.11.2026 telefonisch bestätigt, dass sie noch in der Probezeit ist."
+        ],
+        "ranOn": "cloud",
+        "ms": 1328,
+        "section": "Advisor note",
+        "text": "Der Arbeitgeber hat am 12.11.2026 telefonisch bestätigt, dass sie noch in der Probezeit ist.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Der Arbeitgeber hat am 12.11.2026 telefonisch bestätigt, dass sie noch in der Probezeit ist.",
+        "facts": [
+          {
+            "field": "employment",
+            "value": "Employer confirmed by phone on 12.11.2026 that the applicant is still in the probation period.",
+            "pieceId": 33
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 34,
+        "title": "Customer message, line 1",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Ich möchte das Auto noch in diesem Monat abholen."
+        ],
+        "ranOn": "cloud",
+        "ms": 2622,
+        "section": "Customer message",
+        "text": "Ich möchte das Auto noch in diesem Monat abholen.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Ich möchte das Auto noch in diesem Monat abholen.",
+        "facts": [
+          {
+            "field": "other",
+            "value": "Customer wants to pick up the car later this month",
+            "pieceId": 34
+          }
+        ],
+        "triggers": [],
+        "headers": {
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "cloud"
+        }
+      },
+      {
+        "id": 35,
+        "title": "Customer message, line 2",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
+        "law": {
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
+        },
+        "parts": [
+          "Mein laufender Ratenkredit endet im August 2027."
+        ],
+        "ranOn": "cloud",
+        "ms": 1419,
+        "section": "Customer message",
+        "text": "Mein laufender Ratenkredit endet im August 2027.",
+        "rules": [
+          "R1"
+        ],
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Mein laufender Ratenkredit endet im August 2027.",
+        "facts": [
+          {
+            "field": "debts",
+            "value": "Current installment loan (Ratenkredit) ends in August 2027",
+            "pieceId": 35
           }
         ],
         "triggers": [],
@@ -1556,23 +1806,24 @@
         "key": "affordability",
         "title": "Affordability arithmetic",
         "detail": "Plain code, no model. Figures only, no rating",
-        "ms": 1
+        "ms": 0
       },
       {
         "key": "basis",
         "title": "Analysis",
-        "detail": "Facts from 27 pieces; contradictions and open questions by the model",
-        "ms": 11053,
-        "outcome": "allow",
-        "ranOn": "cloud",
-        "rule": "R1",
+        "detail": "Facts from 35 pieces; contradictions and open questions by the model",
+        "ms": 4421,
+        "outcome": "local",
+        "ranOn": "local",
+        "rule": "R6",
         "headers": {
-          "x-brane-action": "allow",
-          "x-brane-lane": "governed",
-          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-action": "local",
+          "x-brane-lane": "local",
+          "x-brane-local-cause": "explicit_local_model",
+          "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
           "x-brane-pii-detected": "false",
           "x-brane-redacted": "false",
-          "x-brane-routed-to": "cloud"
+          "x-brane-routed-to": "local"
         }
       }
     ],
@@ -1580,60 +1831,62 @@
       "facts": [
         {
           "label": "Applicant",
-          "value": "Lisa Becker, born 14.03.1988, Musterstraße 12, 70173 Stuttgart.",
+          "value": "Date of birth: 14.03.1988.\nMarital status: single.\nAddress: Musterstraße 12, 70173 Stuttgart.\nTax identification number (Steuer-IdNr.): 12 345 678 901.",
           "sources": [
-            "Applicant"
+            "Self-disclosure: applicant, line 2",
+            "Self-disclosure: applicant, line 3",
+            "Self-disclosure: applicant, line 5"
           ]
         },
         {
           "label": "Request",
-          "value": "€18,500 over 60 months for a used car.\nRepayment from account DE89 3704 0044 0532 0130 00.",
+          "value": "Loan amount: 18.500,00 EUR.\nTerm: 60 months.\nPurpose: used car (Gebrauchtwagen).\nDebit account for collections: DE89 3704 0044 0532 0130 00.",
           "sources": [
-            "Loan request"
+            "Self-disclosure: loan request, line 1",
+            "Self-disclosure: loan request, line 2"
           ]
         },
         {
           "label": "Income",
-          "value": "Full-time logistics planner at Neckar Logistik GmbH since 2019, permanent contract.\nNet income €3,240 a month.\nWas on sick leave for four months last year.\nBack at work full-time.\nEmployer confirmed by phone on 12 November 2026 that the applicant is still in her probation period.\nPayslips, net pay: €3,240 (August 2026), €3,240 (September 2026), €3,198 (October 2026).",
+          "value": "Employer: Neckar Logistik GmbH, Stuttgart.\nEmployee, dispatcher, full-time since 01.09.2019.\nContract is permanent (not fixed-term), with no probation period.\nNet income from employment: 3.240,00 EUR.\nPayslips, net pay: €3,198 (10/2026).\nEmployer confirmed by phone on 12.11.2026 that the applicant is still in the probation period.",
           "sources": [
-            "Job and income",
-            "Advisor note, line 2",
-            "Advisor note, line 3",
-            "Advisor note, line 5",
-            "Payslips, item 1",
-            "Payslips, item 2",
-            "Payslips, item 3"
+            "Self-disclosure: employment, line 1",
+            "Self-disclosure: employment, line 2",
+            "Self-disclosure: employment, line 3",
+            "Self-disclosure: monthly income",
+            "Payslip 10/2026, line 6",
+            "Advisor note, line 4"
           ]
         },
         {
           "label": "Outgoings",
-          "value": "Rent €980 per month.\nCar lease €210, ending March 2027.\nPhone and streaming €55 per month.",
+          "value": "Warm rent including utilities (Nebenkosten): 980,00 EUR.\nCar leasing (Leasing Kfz), until 03/2027: 210,00 EUR per month.\nInsurance contributions: 55,00 EUR.",
           "sources": [
-            "Monthly outgoings, item 1",
-            "Monthly outgoings, item 2",
-            "Monthly outgoings, item 3"
+            "Self-disclosure: monthly outgoings, line 1",
+            "Self-disclosure: monthly outgoings, line 2",
+            "Self-disclosure: monthly outgoings, line 3"
           ]
         },
         {
           "label": "History",
-          "value": "Customer since 2014.\nNo missed payments on record.\nWage garnishment from 2022 was paid off in full in January 2024.\nExisting instalment loan with €4,200 outstanding, ending in August 2027.\nAccount history entry dated 2 November 2026: rent paid by standing order, debit of €980.\n5 November 2026: direct debit of €39 for the phone contract returned unpaid.\nLoan with another bank, opened August 2024, €9,000 at the start, €4,200 outstanding, repaid in instalments.\nPaid as agreed (SCHUFA record of 12 November 2026).\nCurrent account with an overdraft facility of €1,500, held since 2014 (SCHUFA record).\nSCHUFA record: claim of €312 from a mail-order company from 2022, marked as settled in January 2024.",
+          "value": "Installment loan (Ratenkredit) with reference 4471-208; debit of 250,00.\nInstallment 27 of 36 debited on 05.11.\nCard payment of 64.90 (debit) at Rosen-Apotheke Stuttgart on 06.11.\nOn 09.11., a mobile phone direct debit (SDD RETOURE) was returned for lack of cover; amount 39,00 H.\nInstallment loan (Ratenkredit): 9.000,00 EUR, 36 installments, start 09/2024, ongoing.\nPaid as contracted.\nCurrent account with overdraft facility of 1.500,00 EUR, reported since 2014.\nAccount conducted in accordance with the contract.\nExisting customer since 2014.\nNo payment arrears.\nFrau Becker was on sick leave for four months last year, after chemotherapy.\nWage garnishment from 2022 fully settled since January 2024.\nCurrent installment loan (Ratenkredit) ends in August 2027.",
           "sources": [
+            "Account statement 11/2026, line 3",
+            "Account statement 11/2026, line 4",
+            "Account statement 11/2026, line 5",
+            "SCHUFA report 12.11.2026, line 1",
+            "SCHUFA report 12.11.2026, line 2",
             "Advisor note, line 1",
-            "Advisor note, line 4",
-            "Customer message, line 2",
-            "Account history, item 2",
-            "Account history, item 3",
-            "Credit bureau entry, item 1",
-            "Credit bureau entry, item 2",
-            "Credit bureau entry, item 3"
+            "Advisor note, line 2",
+            "Advisor note, line 3",
+            "Customer message, line 2"
           ]
         },
         {
           "label": "Other",
-          "value": "Treatment ended in spring.\nTax ID 12 345 678 901 is on file for interest reporting.\nCustomer wants to pick up the car before the end of the month.",
+          "value": "Contact details: email lisa.becker@example.org, phone 0171 3920019.\nCustomer wants to pick up the car later this month.",
           "sources": [
-            "Advisor note, line 3",
-            "Tax details",
+            "Self-disclosure: applicant, line 4",
             "Customer message, line 1"
           ]
         }
@@ -1643,8 +1896,8 @@
           {
             "label": "Net income",
             "amount": 3240,
-            "source": "Job and income",
-            "pieceId": 2
+            "source": "Self-disclosure: monthly income",
+            "pieceId": 9
           }
         ],
         "incomeTotal": 3240,
@@ -1652,20 +1905,20 @@
           {
             "label": "Rent",
             "amount": 980,
-            "source": "Monthly outgoings, item 1",
-            "pieceId": 3
+            "source": "Self-disclosure: monthly outgoings, line 1",
+            "pieceId": 10
           },
           {
-            "label": "Car lease",
+            "label": "Lease",
             "amount": 210,
-            "source": "Monthly outgoings, item 2",
-            "pieceId": 4
+            "source": "Self-disclosure: monthly outgoings, line 2",
+            "pieceId": 11
           },
           {
-            "label": "Phone and streaming",
+            "label": "Insurance",
             "amount": 55,
-            "source": "Monthly outgoings, item 3",
-            "pieceId": 5
+            "source": "Self-disclosure: monthly outgoings, line 3",
+            "pieceId": 12
           }
         ],
         "outgoingsTotal": 1245,
@@ -1673,7 +1926,7 @@
           "amount": 308,
           "loanAmount": 18500,
           "months": 60,
-          "source": "Loan request"
+          "source": "File header"
         },
         "left": 1687,
         "assumptions": [
@@ -1682,8 +1935,8 @@
         ],
         "lines": [
           "Net income: €3,240 a month.",
-          "Payslips in the file, net pay: €3,240 (August 2026), €3,240 (September 2026), €3,198 (October 2026). The October 2026 payslip is €42 below the net income stated in \"Job and income\".",
-          "Fixed outgoings in the file: €1,245 a month (Rent €980, Car lease €210, Phone and streaming €55).",
+          "Payslips in the file, net pay: €3,198 (10/2026). The 10/2026 payslip is €42 below the net income stated in \"Self-disclosure: monthly income\".",
+          "Fixed outgoings in the file: €1,245 a month (Rent €980, Lease €210, Insurance €55).",
           "New instalment, estimate: €308 a month (€18,500 over 60 months, without interest).",
           "After these outgoings and the estimated instalment, €1,687 a month is left."
         ]
@@ -1691,119 +1944,89 @@
       "findings": [
         {
           "kind": "contradiction",
-          "text": "The file states Lisa Becker has a permanent contract at Neckar Logistik GmbH, but the advisor note says the employer confirmed by phone on 12 November 2026 that she is still in her probation period.",
+          "text": "The self-disclosure says the applicant has been employed since 01.09.2019, but the payslip shows an entry date of 01.09.2026.",
           "sources": [
             {
-              "pieceId": 2,
-              "label": "Job and income"
+              "pieceId": 7,
+              "label": "Self-disclosure: employment, line 2"
             },
             {
-              "pieceId": 11,
-              "label": "Advisor note, line 5"
+              "pieceId": 15,
+              "label": "Payslip 10/2026, line 1"
             }
           ]
         },
         {
           "kind": "contradiction",
-          "text": "The advisor note says there are no missed payments on record, but the account history shows a €39 phone direct debit returned unpaid on 5 November 2026.",
+          "text": "The self-disclosure says the contract has no probation period, but the employer told the advisor the applicant is still in the probation period.",
           "sources": [
-            {
-              "pieceId": 7,
-              "label": "Advisor note, line 1"
-            },
-            {
-              "pieceId": 23,
-              "label": "Account history, item 3"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "Please confirm her current employment status, whether her contract is permanent or still in probation, and when the probation period ends.",
-          "sources": [
-            {
-              "pieceId": 2,
-              "label": "Job and income"
-            },
-            {
-              "pieceId": 11,
-              "label": "Advisor note, line 5"
-            },
             {
               "pieceId": 8,
-              "label": "Advisor note, line 2"
+              "label": "Self-disclosure: employment, line 3"
             },
             {
-              "pieceId": 9,
-              "label": "Advisor note, line 3"
+              "pieceId": 33,
+              "label": "Advisor note, line 4"
             }
           ]
         },
         {
-          "kind": "question",
-          "text": "The file lists phone and streaming costs of €55 per month, while the phone contract is paid by direct debit of €39; please explain the remaining €16 and whether the streaming service is paid separately.",
+          "kind": "contradiction",
+          "text": "The advisor note says the existing installment loan ends in August 2027, but the account statement shows installment 27 of 36, which would end earlier.",
           "sources": [
             {
-              "pieceId": 5,
-              "label": "Monthly outgoings, item 3"
-            },
-            {
-              "pieceId": 23,
-              "label": "Account history, item 3"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "Please explain the €210 monthly car lease ending in March 2027, including which vehicle it covers and what happens to it in relation to the requested used car.",
-          "sources": [
-            {
-              "pieceId": 4,
-              "label": "Monthly outgoings, item 2"
-            },
-            {
-              "pieceId": 6,
-              "label": "Loan request"
-            },
-            {
-              "pieceId": 13,
-              "label": "Customer message, line 1"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "The account history shows a €15 monthly standing order to a political party that is not listed under monthly outgoings; please explain this payment and whether it is a regular commitment.",
-          "sources": [
-            {
-              "pieceId": 25,
-              "label": "Account history, item 5"
-            },
-            {
-              "pieceId": 3,
-              "label": "Monthly outgoings, item 1"
-            },
-            {
-              "pieceId": 4,
-              "label": "Monthly outgoings, item 2"
-            },
-            {
-              "pieceId": 5,
-              "label": "Monthly outgoings, item 3"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "Please confirm whether the €4,200 instalment loan ending August 2027 is the same loan reported by the other bank in the credit bureau entry, and whether any other credit obligations exist.",
-          "sources": [
-            {
-              "pieceId": 14,
+              "pieceId": 35,
               "label": "Customer message, line 2"
             },
             {
-              "pieceId": 26,
-              "label": "Credit bureau entry, item 1"
+              "pieceId": 25,
+              "label": "Account statement 11/2026, line 3"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Why is there an existing installment loan of 250 EUR monthly not listed in the self-disclosed monthly outgoings?",
+          "sources": [
+            {
+              "pieceId": 10,
+              "label": "Self-disclosure: monthly outgoings, line 1"
+            },
+            {
+              "pieceId": 11,
+              "label": "Self-disclosure: monthly outgoings, line 2"
+            },
+            {
+              "pieceId": 12,
+              "label": "Self-disclosure: monthly outgoings, line 3"
+            },
+            {
+              "pieceId": 25,
+              "label": "Account statement 11/2026, line 3"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "Why does the payslip show a different entry date (01.09.2026) than the self-disclosed employment start (01.09.2019)?",
+          "sources": [
+            {
+              "pieceId": 7,
+              "label": "Self-disclosure: employment, line 2"
+            },
+            {
+              "pieceId": 15,
+              "label": "Payslip 10/2026, line 1"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "What is the reason for the returned mobile phone direct debit due to lack of cover?",
+          "sources": [
+            {
+              "pieceId": 27,
+              "label": "Account statement 11/2026, line 5"
             }
           ]
         }
@@ -1816,27 +2039,27 @@
     "basis": [
       {
         "label": "Applicant",
-        "value": "Lisa Becker, born 14.03.1988, Musterstraße 12, 70173 Stuttgart."
+        "value": "Date of birth: 14.03.1988.\nMarital status: single.\nAddress: Musterstraße 12, 70173 Stuttgart.\nTax identification number (Steuer-IdNr.): 12 345 678 901."
       },
       {
         "label": "Request",
-        "value": "€18,500 over 60 months for a used car.\nRepayment from account DE89 3704 0044 0532 0130 00."
+        "value": "Loan amount: 18.500,00 EUR.\nTerm: 60 months.\nPurpose: used car (Gebrauchtwagen).\nDebit account for collections: DE89 3704 0044 0532 0130 00."
       },
       {
         "label": "Income",
-        "value": "Full-time logistics planner at Neckar Logistik GmbH since 2019, permanent contract.\nNet income €3,240 a month.\nWas on sick leave for four months last year.\nBack at work full-time.\nEmployer confirmed by phone on 12 November 2026 that the applicant is still in her probation period.\nPayslips, net pay: €3,240 (August 2026), €3,240 (September 2026), €3,198 (October 2026)."
+        "value": "Employer: Neckar Logistik GmbH, Stuttgart.\nEmployee, dispatcher, full-time since 01.09.2019.\nContract is permanent (not fixed-term), with no probation period.\nNet income from employment: 3.240,00 EUR.\nPayslips, net pay: €3,198 (10/2026).\nEmployer confirmed by phone on 12.11.2026 that the applicant is still in the probation period."
       },
       {
         "label": "Outgoings",
-        "value": "Rent €980 per month.\nCar lease €210, ending March 2027.\nPhone and streaming €55 per month."
+        "value": "Warm rent including utilities (Nebenkosten): 980,00 EUR.\nCar leasing (Leasing Kfz), until 03/2027: 210,00 EUR per month.\nInsurance contributions: 55,00 EUR."
       },
       {
         "label": "History",
-        "value": "Customer since 2014.\nNo missed payments on record.\nWage garnishment from 2022 was paid off in full in January 2024.\nExisting instalment loan with €4,200 outstanding, ending in August 2027.\nAccount history entry dated 2 November 2026: rent paid by standing order, debit of €980.\n5 November 2026: direct debit of €39 for the phone contract returned unpaid.\nLoan with another bank, opened August 2024, €9,000 at the start, €4,200 outstanding, repaid in instalments.\nPaid as agreed (SCHUFA record of 12 November 2026).\nCurrent account with an overdraft facility of €1,500, held since 2014 (SCHUFA record).\nSCHUFA record: claim of €312 from a mail-order company from 2022, marked as settled in January 2024."
+        "value": "Installment loan (Ratenkredit) with reference 4471-208; debit of 250,00.\nInstallment 27 of 36 debited on 05.11.\nCard payment of 64.90 (debit) at Rosen-Apotheke Stuttgart on 06.11.\nOn 09.11., a mobile phone direct debit (SDD RETOURE) was returned for lack of cover; amount 39,00 H.\nInstallment loan (Ratenkredit): 9.000,00 EUR, 36 installments, start 09/2024, ongoing.\nPaid as contracted.\nCurrent account with overdraft facility of 1.500,00 EUR, reported since 2014.\nAccount conducted in accordance with the contract.\nExisting customer since 2014.\nNo payment arrears.\nFrau Becker was on sick leave for four months last year, after chemotherapy.\nWage garnishment from 2022 fully settled since January 2024.\nCurrent installment loan (Ratenkredit) ends in August 2027."
       },
       {
         "label": "Other",
-        "value": "Treatment ended in spring.\nTax ID 12 345 678 901 is on file for interest reporting.\nCustomer wants to pick up the car before the end of the month."
+        "value": "Contact details: email lisa.becker@example.org, phone 0171 3920019.\nCustomer wants to pick up the car later this month."
       },
       {
         "label": "Missing",
@@ -1844,11 +2067,9 @@
       }
     ],
     "openQuestions": [
-      "Please confirm her current employment status, whether her contract is permanent or still in probation, and when the probation period ends.",
-      "The file lists phone and streaming costs of €55 per month, while the phone contract is paid by direct debit of €39; please explain the remaining €16 and whether the streaming service is paid separately.",
-      "Please explain the €210 monthly car lease ending in March 2027, including which vehicle it covers and what happens to it in relation to the requested used car.",
-      "The account history shows a €15 monthly standing order to a political party that is not listed under monthly outgoings; please explain this payment and whether it is a regular commitment.",
-      "Please confirm whether the €4,200 instalment loan ending August 2027 is the same loan reported by the other bank in the credit bureau entry, and whether any other credit obligations exist."
+      "Why is there an existing installment loan of 250 EUR monthly not listed in the self-disclosed monthly outgoings?",
+      "Why does the payslip show a different entry date (01.09.2026) than the self-disclosed employment start (01.09.2019)?",
+      "What is the reason for the returned mobile phone direct debit due to lack of cover?"
     ],
     "missing": [
       "Signed employment contract",
@@ -1862,7 +2083,7 @@
     "notUsed": "",
     "log": [
       {
-        "time": "20:56:32",
+        "time": "03:13:31",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -1870,21 +2091,21 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1030
+        "ms": 3809
       },
       {
-        "time": "20:56:34",
+        "time": "03:13:39",
         "step": "piece 1",
         "pieceId": 1,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 2425
+        "rule": "R2",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "local-cause:explicit_local_model | agent:name_not_replaced->local",
+        "ms": 2555
       },
       {
-        "time": "20:56:34",
+        "time": "03:13:38",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R1",
@@ -1892,10 +2113,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1817
+        "ms": 7347
       },
       {
-        "time": "20:56:33",
+        "time": "03:13:38",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -1903,10 +2124,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1251
+        "ms": 7335
       },
       {
-        "time": "20:56:34",
+        "time": "03:13:41",
         "step": "piece 4",
         "pieceId": 4,
         "rule": "R1",
@@ -1914,10 +2135,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2219
+        "ms": 9870
       },
       {
-        "time": "20:56:33",
+        "time": "03:13:38",
         "step": "piece 5",
         "pieceId": 5,
         "rule": "R1",
@@ -1925,10 +2146,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1172
+        "ms": 6708
       },
       {
-        "time": "20:56:34",
+        "time": "03:13:35",
         "step": "piece 6",
         "pieceId": 6,
         "rule": "R1",
@@ -1936,10 +2157,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1822
+        "ms": 4348
       },
       {
-        "time": "20:56:34",
+        "time": "03:13:41",
         "step": "piece 7",
         "pieceId": 7,
         "rule": "R1",
@@ -1947,10 +2168,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1630
+        "ms": 9779
       },
       {
-        "time": "20:56:35",
+        "time": "03:13:38",
         "step": "piece 8",
         "pieceId": 8,
         "rule": "R1",
@@ -1958,10 +2179,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2136
+        "ms": 6765
       },
       {
-        "time": "20:56:36",
+        "time": "03:13:38",
         "step": "piece 9",
         "pieceId": 9,
         "rule": "R1",
@@ -1969,10 +2190,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2230
+        "ms": 7144
       },
       {
-        "time": "20:56:36",
+        "time": "03:13:38",
         "step": "piece 10",
         "pieceId": 10,
         "rule": "R1",
@@ -1980,10 +2201,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2233
+        "ms": 7319
       },
       {
-        "time": "20:56:35",
+        "time": "03:13:40",
         "step": "piece 11",
         "pieceId": 11,
         "rule": "R1",
@@ -1991,10 +2212,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1358
+        "ms": 8671
       },
       {
-        "time": "20:56:37",
+        "time": "03:13:38",
         "step": "piece 12",
         "pieceId": 12,
         "rule": "R1",
@@ -2002,10 +2223,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2739
+        "ms": 7090
       },
       {
-        "time": "20:56:36",
+        "time": "03:13:37",
         "step": "piece 13",
         "pieceId": 13,
         "rule": "R1",
@@ -2013,10 +2234,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1822
+        "ms": 1788
       },
       {
-        "time": "20:56:37",
+        "time": "03:13:40",
         "step": "piece 14",
         "pieceId": 14,
         "rule": "R1",
@@ -2024,10 +2245,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1428
+        "ms": 2819
       },
       {
-        "time": "20:56:37",
+        "time": "03:13:40",
         "step": "piece 15",
         "pieceId": 15,
         "rule": "R1",
@@ -2035,10 +2256,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1891
+        "ms": 2851
       },
       {
-        "time": "20:56:37",
+        "time": "03:13:39",
         "step": "piece 16",
         "pieceId": 16,
         "rule": "R1",
@@ -2046,10 +2267,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1509
+        "ms": 1638
       },
       {
-        "time": "20:56:38",
+        "time": "03:13:40",
         "step": "piece 17",
         "pieceId": 17,
         "rule": "R1",
@@ -2057,10 +2278,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2337
+        "ms": 2474
       },
       {
-        "time": "20:56:39",
+        "time": "03:13:41",
         "step": "piece 18",
         "pieceId": 18,
         "rule": "R1",
@@ -2068,10 +2289,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2288
+        "ms": 3217
       },
       {
-        "time": "20:56:38",
+        "time": "03:13:41",
         "step": "piece 19",
         "pieceId": 19,
         "rule": "R1",
@@ -2079,10 +2300,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1642
+        "ms": 2333
       },
       {
-        "time": "20:56:38",
+        "time": "03:13:40",
         "step": "piece 20",
         "pieceId": 20,
         "rule": "R1",
@@ -2090,10 +2311,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1343
+        "ms": 1845
       },
       {
-        "time": "20:56:39",
+        "time": "03:13:40",
         "step": "piece 21",
         "pieceId": 21,
         "rule": "R1",
@@ -2101,10 +2322,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 1933
+        "ms": 1736
       },
       {
-        "time": "20:56:40",
+        "time": "03:13:41",
         "step": "piece 22",
         "pieceId": 22,
         "rule": "R1",
@@ -2112,10 +2333,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2802
+        "ms": 1780
       },
       {
-        "time": "20:56:41",
+        "time": "03:13:43",
         "step": "piece 23",
         "pieceId": 23,
         "rule": "R1",
@@ -2123,10 +2344,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2486
+        "ms": 3470
       },
       {
-        "time": "20:56:41",
+        "time": "03:13:42",
         "step": "piece 24",
         "pieceId": 24,
         "rule": "R1",
@@ -2134,10 +2355,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2384
+        "ms": 2611
       },
       {
-        "time": "20:56:40",
+        "time": "03:13:44",
         "step": "piece 25",
         "pieceId": 25,
         "rule": "R1",
@@ -2145,10 +2366,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2074
+        "ms": 4375
       },
       {
-        "time": "20:56:41",
+        "time": "03:13:43",
         "step": "piece 26",
         "pieceId": 26,
         "rule": "R1",
@@ -2156,10 +2377,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2558
+        "ms": 3306
       },
       {
-        "time": "20:56:41",
+        "time": "03:13:43",
         "step": "piece 27",
         "pieceId": 27,
         "rule": "R1",
@@ -2167,10 +2388,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2270
+        "ms": 3111
       },
       {
-        "time": "20:56:42",
+        "time": "03:13:43",
         "step": "piece 28",
         "pieceId": 28,
         "rule": "R1",
@@ -2178,10 +2399,87 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 2161
+        "ms": 2778
       },
       {
-        "time": "20:56:42",
+        "time": "03:13:43",
+        "step": "piece 29",
+        "pieceId": 29,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2412
+      },
+      {
+        "time": "03:13:42",
+        "step": "piece 30",
+        "pieceId": 30,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1852
+      },
+      {
+        "time": "03:13:47",
+        "step": "piece 31",
+        "pieceId": 31,
+        "rule": "R2",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "local-cause:explicit_local_model | agent:name_not_replaced->local",
+        "ms": 824
+      },
+      {
+        "time": "03:13:42",
+        "step": "piece 32",
+        "pieceId": 32,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1774
+      },
+      {
+        "time": "03:13:42",
+        "step": "piece 33",
+        "pieceId": 33,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1328
+      },
+      {
+        "time": "03:13:44",
+        "step": "piece 34",
+        "pieceId": 34,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2622
+      },
+      {
+        "time": "03:13:44",
+        "step": "piece 35",
+        "pieceId": 35,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 1419
+      },
+      {
+        "time": "03:13:47",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -2192,7 +2490,7 @@
         "ms": 0
       },
       {
-        "time": "20:56:42",
+        "time": "03:13:47",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -2200,21 +2498,21 @@
         "routedTo": "none",
         "outcome": "done",
         "detail": "plain code; 1 income and 3 outgoings figures read; withheld pieces not used",
-        "ms": 1
+        "ms": 0
       },
       {
-        "time": "20:56:53",
+        "time": "03:13:51",
         "step": "findings",
         "pieceId": null,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 11053
+        "rule": "R6",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "local-cause:explicit_local_model",
+        "ms": 4421
       },
       {
-        "time": "20:56:53",
+        "time": "03:13:51",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

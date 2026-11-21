@@ -284,8 +284,10 @@ export interface PieceInput {
   text: string;
 }
 
-const DOCUMENTS_SECTION = /^documents\b/i;
-const FREE_TEXT_SECTION = /\b(note|notes|message|remark|notiz|vermerk|nachricht|notitie|bericht)\b/i;
+// Section names also in German and Dutch: a real file names its parts "Unterlagen", "Kundennachricht",
+// "Notitie adviseur". German builds compounds, so those words are matched inside a word too.
+const DOCUMENTS_SECTION = /^(documents\b|unterlagen|dokumente|documenten|stukken)/i;
+const FREE_TEXT_SECTION = /\b(note|notes|message|remark)\b|notiz|vermerk|nachricht|notitie|bericht/i;
 
 export const syntheticDir = () => path.join(repoRoot(), "data", "synthetic");
 
@@ -374,6 +376,20 @@ function bulletItems(body: string): string[] {
     .map((line) => line.replace(/^[-*•]\s+/, ""));
 }
 
+/**
+ * Rows of a form or table section ("Label: value" lines, payslip and statement rows). A line that
+ * starts with white space continues the row above it, as the second line of a statement entry does.
+ */
+export function tableRows(body: string): string[] {
+  const rows: string[] = [];
+  for (const line of body.split("\n")) {
+    if (!line.trim()) continue;
+    if (/^\s/.test(line) && rows.length > 0) rows[rows.length - 1] += " " + line.trim();
+    else rows.push(line.trim());
+  }
+  return rows.map((row) => row.replace(/\s+/g, " "));
+}
+
 const ABBREVIATION = /(?:^|[\s(])(?:Nr|No|ca|approx|incl|excl|z\.\s?B|bzw|vgl|Dr|Prof|Mr|Mrs|Ms|St|bijv|o\.a|t\.a\.v|d\.d|e\.g|i\.e)\.$/i;
 
 /** Sentence splitter for advisor notes and customer messages. Dates like 14.03.1988 hold no space, so they stay whole. */
@@ -414,7 +430,10 @@ export function splitIntoPieces(file: LoanFile): PieceInput[] {
         add(sentences.length > 1 ? `${section.title}, line ${i + 1}` : section.title, section.title, sentence),
       );
     } else {
-      add(section.title, section.title, section.body.replace(/\s+/g, " ").trim());
+      // A form or a table: one row is one piece. Otherwise the tax ID on a payslip costs the whole payslip.
+      const rows = tableRows(section.body);
+      if (rows.length > 1) rows.forEach((row, i) => add(`${section.title}, line ${i + 1}`, section.title, row));
+      else add(section.title, section.title, section.body.replace(/\s+/g, " ").trim());
     }
   }
   return pieces;
@@ -444,7 +463,8 @@ const EXTRACT_INSTRUCTION =
   "regular costs, existing debts, payment history, the requested loan, the repayment account. " +
   'Answer with JSON only, in this form: {"facts":[{"field":"income","value":"short statement"}]}. ' +
   `Allowed field names: ${FACT_FIELDS.join(", ")}. ` +
-  "Use an empty list if the passage holds no such fact. Copy names, numbers and codes unchanged. " +
+  "Use an empty list if the passage holds no such fact. Write each value in English, whatever language " +
+  "the passage is in. Copy names, numbers and codes unchanged. The section name is context, not a fact. " +
   "Add nothing that is not in the passage.";
 
 export function extractionPrompt(piece: PieceInput): { prompt: string; passageOffset: number } {
@@ -469,8 +489,8 @@ const FINDINGS_INSTRUCTION =
   'Answer with JSON only, in this form: {"contradictions":[{"text":"...","refs":["P2","P9"]}],' +
   '"open_questions":[{"text":"...","refs":["P4"]}]}. ' +
   "Every item needs the references it comes from in refs; write the text itself without references. " +
-  "One sentence per item, at most five items per list, " +
-  "empty lists if there is nothing. Describe what the file says. Leave every judgement about the applicant " +
+  "One sentence per item, at most three items per list, the most important first, " +
+  "empty lists if there is nothing. A gross amount and a net amount differ by nature; that is no contradiction. Describe what the file says. Leave every judgement about the applicant " +
   "and the application to the employee.";
 
 /**
@@ -731,8 +751,19 @@ const CHECKLIST: { field: FactField; label: string }[] = [
   { field: "payment_history", label: "Payment history" },
 ];
 
-export function completeness(facts: Fact[], file: LoanFile): string[] {
-  const have = new Set(facts.map((f) => f.field));
+export function completeness(facts: Fact[], file: LoanFile, pieces: Pick<Piece, "outcome" | "text" | "section">[] = []): string[] {
+  const have = new Set<FactField>(facts.map((f) => f.field));
+  // A form row names its field ("Abbuchungskonto:", "Huur:"). That must not depend on how a model
+  // labelled the fact it read from the row, least of all when the value was replaced by a placeholder.
+  const usable = pieces.filter((p) => p.outcome !== "refuse");
+  const row = (label: RegExp) => usable.some((p) => label.test(p.text));
+  if (row(/^(Name, Vorname|Naam)\b/i)) have.add("identity");
+  if (row(/^(Arbeitgeber|Werkgever)\b/i)) have.add("employment");
+  if (usable.some((p) => INCOME_SECTION.test(p.section) && EURO.test(p.text))) have.add("income");
+  if (row(/^(Warmmiete|Miete|Huur)\b/i)) have.add("housing_cost");
+  if (row(/^(Kreditbetrag|Leenbedrag)\b/i)) have.add("loan_request");
+  if (row(/^(Abbuchungskonto|Tegenrekening)\b/i)) have.add("repayment");
+  if (usable.some((p) => /\b(SCHUFA|BKR|credit bureau)\b/i.test(p.section))) have.add("payment_history");
   const missing = CHECKLIST.filter((item) => !have.has(item.field)).map((item) => item.label);
   for (const doc of file.documents) if (!doc.provided) missing.push(doc.name);
   return missing;
@@ -789,7 +820,29 @@ const OUTGOINGS_SECTION = /\b(outgoings|expenses|costs|Ausgaben|uitgaven|lasten)
 const LOAN_TERMS = /€\s?(\d[\d.,]*)\s+over\s+(\d{1,3})\s+months/i;
 // Sections that hold evidence, not figures for the sums. A payslip's net pay repeats the stated net
 // income and an account line for the rent repeats the stated rent; adding them would count twice.
-const EVIDENCE_SECTION = /\b(payslips?|pay statements?|account history|bank statements?|credit bureau|SCHUFA|BKR)\b/i;
+const EVIDENCE_SECTION =
+  /\b(payslips?|pay statements?|account history|bank statements?|credit bureau|SCHUFA|BKR|account statements?|employer'?s statement|Entgeltabrechnung|Gehaltsabrechnung|Lohnabrechnung|Kontoauszug|loonstrook|salarisspecificatie|rekeningafschrift|bankafschrift|werkgeversverklaring)\b/i;
+// A form block that lists income line by line ("Monatliche Einnahmen", "Inkomsten per maand").
+const INCOME_SECTION = /\b(monthly income|Einnahmen|Einkünfte|inkomsten)\b/i;
+const TOTAL_ROW = /^(summe|gesamt|totaal|total)\b/i;
+// The net-pay row of a German or Dutch payslip; the month comes from the section name.
+const PAYSLIP_SECTION = /\b(?:payslip|Entgeltabrechnung|Gehaltsabrechnung|Lohnabrechnung|loonstrook|salarisspecificatie)\s+(.+)$/i;
+const NET_PAY_ROW = /^(Netto-?Verdienst|Nettolohn|Netto ?loon)\b/i;
+// Labels of the German and Dutch application forms, for the sums the officer reads in English.
+const FORM_LABELS: [RegExp, string][] = [
+  [/zorgverzekering|krankenversicherung/i, "Health insurance"],
+  [/^(warm)?miete|^huur\b/i, "Rent"],
+  [/^leasing/i, "Lease"],
+  [/versicherung|verzekering/i, "Insurance"],
+  [/^unterhalt|alimentatie/i, "Maintenance"],
+  [/kinderopvang|kinderbetreuung/i, "Childcare"],
+  [/openbaar vervoer|nahverkehr/i, "Public transport"],
+  [/^raten\b|ratenkredit|aflossing|krediet/i, "Loan instalments"],
+  [/nebeneink|nebentätig|bijverdien/i, "Side income"],
+  [/kindgebonden|kindergeld|kinderbijslag/i, "Child benefit"],
+  [/einkommen aus nichtselbst|netto ?salaris|nettoeinkommen|netto ?loon/i, "Net income"],
+];
+const englishLabel = (label: string): string => FORM_LABELS.find(([re]) => re.test(label))?.[1] ?? label;
 const PAYSLIP = /\bpayslip\s+([A-Za-zäöüÄÖÜ]+(?:\s+\d{4})?)\b[^.]*?\bnet\s+€\s?(\d[\d.,]*)/i;
 
 /** "18,500" / "3.240" / "1,050.50" -> number. */
@@ -819,6 +872,7 @@ export function affordability(pieces: Piece[], file: LoanFile): Affordability {
   let instalment: Affordability["instalment"] = null;
 
   const payslips: { month: string; net: number }[] = [];
+  let statedNet: MoneyLine | null = null;
 
   for (const piece of usable) {
     if (EVIDENCE_SECTION.test(piece.section)) {
@@ -826,6 +880,23 @@ export function affordability(pieces: Piece[], file: LoanFile): Affordability {
       const slip = PAYSLIP.exec(piece.text);
       const net = slip ? parseAmount(slip[2]) : null;
       if (slip && net !== null) payslips.push({ month: slip[1], net: Math.round(net) });
+      const month = PAYSLIP_SECTION.exec(piece.section);
+      const netRow = month && NET_PAY_ROW.test(piece.text) ? EURO.exec(piece.text) : null;
+      const netPay = netRow ? parseAmount(netRow[1] ?? netRow[2]) : null;
+      if (month && netPay !== null) payslips.push({ month: month[1], net: Math.round(netPay) });
+      continue;
+    }
+    if (TOTAL_ROW.test(piece.text) && (INCOME_SECTION.test(piece.section) || OUTGOINGS_SECTION.test(piece.section))) continue; // the form's own sum
+    if (INCOME_SECTION.test(piece.section)) {
+      const amount = EURO.exec(piece.text);
+      const value = amount ? parseAmount(amount[1] ?? amount[2]) : null;
+      if (amount && value !== null && value > 0) {
+        const original = piece.text.slice(0, amount.index).replace(/[\s,:;–-]+$/, "").trim() || "Income";
+        const label = englishLabel(original);
+        const line = { label, amount: Math.round(value), source: piece.title, pieceId: piece.id };
+        income.push(line);
+        if (/netto/i.test(original) && !statedNet) statedNet = line;
+      }
       continue;
     }
     const incomeAt = INCOME_WORDS.exec(piece.text);
@@ -851,7 +922,7 @@ export function affordability(pieces: Piece[], file: LoanFile): Affordability {
     if (value === null || !(OUTGOINGS_SECTION.test(piece.section) || MONTHLY.test(after))) continue;
     // Only regular costs: a section of outgoings, or a figure the text itself calls monthly.
     if (!OUTGOINGS_SECTION.test(piece.section) && !/\b(rent|lease|instalment|loan|insurance|Miete|huur)\b/i.test(piece.text)) continue;
-    const label = piece.text.slice(0, amount.index).replace(/[\s,:;–-]+$/, "").trim() || piece.title;
+    const label = englishLabel(piece.text.slice(0, amount.index).replace(/[\s,:;–-]+$/, "").trim() || piece.title);
     outgoings.push({ label, amount: Math.round(value), source: piece.title, pieceId: piece.id });
   }
 
@@ -879,11 +950,17 @@ export function affordability(pieces: Piece[], file: LoanFile): Affordability {
   }
 
   const lines: string[] = [];
-  lines.push(incomeTotal !== null ? `Net income: ${euro(incomeTotal)} a month.` : "Net income: not found in the passages the agent may read.");
+  lines.push(
+    incomeTotal === null
+      ? "Net income: not found in the passages the agent may read."
+      : income.length > 1
+        ? `Income in the file: ${euro(incomeTotal)} a month (${income.map((line) => `${line.label} ${euro(line.amount)}`).join(", ")}).`
+        : `Net income: ${euro(incomeTotal)} a month.`,
+  );
   if (payslips.length > 0) {
     // Point out, do not rate: how the payslips compare with the income the file states.
     const listed = payslips.map((slip) => `${euro(slip.net)} (${slip.month})`).join(", ");
-    const stated = income.length === 1 ? income[0] : null;
+    const stated = income.length === 1 ? income[0] : statedNet;
     const differing = stated ? payslips.filter((slip) => slip.net !== stated.amount) : [];
     const comparison = !stated
       ? ""
@@ -931,6 +1008,9 @@ const ROW_ORDER = ["Applicant", "Request", "Income", "Outgoings", "History", "Ot
 // Tidying the rows is plain code, no model: what a model wrote is only ever shortened or dropped here.
 const NOTE_ABOUT_ABSENCE =
   /\b(not (stated|specified|mentioned|given|provided|indicated|known|available|disclosed|included|listed)|unspecified|unknown|no (information|details?|data|mention|stated|specified|given|further)\b|n\/a)\b|\b(the|this) passage\b|\bno\b[^.;]{0,40}\b(is|are|was|were) (stated|given|specified|mentioned|provided|named)\b|\bno\b[^.;()]{0,60}\b(stated|given|specified|mentioned|provided)\b|\b(role|purpose|reason|amount|date|term|name)\s+not\b|\b(is|are) mentioned\b|\bunnamed\b|\brefers to\b/i;
+// A model's remark about the document instead of a fact from it ("Section: Entgeltabrechnung 10/2026").
+const ABOUT_THE_DOCUMENT =
+  /^section\b|\bsection (reference|heading)\b|^application form for\b|\bwhich the text does not explain\b|^(applicant|application form|self-disclosure)\b[^;:]{0,30}\b(reference|section)\b|^applicant applicant$|^account statement for\b|^statement line begins with\b|^(field|entry) \S+ has value\b/i;
 const SECTION_REMARK = /\s*\((?:as\s+)?(?:listed|stated|mentioned|shown|given|noted)\b[^)]*\)|,?\s+(?:as\s+)?(?:listed|stated|mentioned|shown|noted)\s+(?:under|in)\s+[^.;,)]*/gi;
 const MONEY = /€\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|EUR\b|Euro\b)/gi;
 const OTHER_LANGUAGE = new Set(
@@ -981,8 +1061,13 @@ export function factRows(
 
   // The payslips as one line, from the passages themselves.
   const slips = pieces.flatMap((p) => {
-    const slip = /payslip/i.test(p.section ?? "") && p.text ? PAYSLIP.exec(p.text) : null;
-    return slip && facts.some((f) => f.pieceId === p.id) ? [{ title: p.title, month: slip[1], net: slip[2] }] : [];
+    if (!/payslip/i.test(p.section ?? "") || !p.text || !facts.some((f) => f.pieceId === p.id)) return [];
+    const slip = PAYSLIP.exec(p.text);
+    if (slip) return [{ title: p.title, month: slip[1], net: slip[2] }];
+    // A payslip in its own layout: the net-pay row, the month from the section name.
+    const month = PAYSLIP_SECTION.exec(p.section ?? "");
+    const net = month && NET_PAY_ROW.test(p.text) ? EURO.exec(p.text) : null;
+    return month && net ? [{ title: p.title, month: month[1], net: net[1] ?? net[2] }] : [];
   });
   const sectionNames = [...new Set(pieces.map((p) => p.section ?? "").filter(Boolean))].map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   let slipsShown = false;
@@ -1014,11 +1099,11 @@ export function factRows(
     // A clause that only says something is absent goes; what is left of the fact stays.
     value = value
       .split(/;\s+/)
-      .filter((clause) => !NOTE_ABOUT_ABSENCE.test(clause))
+      .filter((clause) => !NOTE_ABOUT_ABSENCE.test(clause) && !ABOUT_THE_DOCUMENT.test(clause.trim()))
       .join("; ")
       .replace(/\s+/g, " ")
       .trim();
-    if (!value) continue;
+    if (!value || ABOUT_THE_DOCUMENT.test(value)) continue;
     if (value.split(/\s+/).length < 3 && !/\d/.test(value)) continue;
     value = value[0].toUpperCase() + value.slice(1);
     if (!/[.!?]$/.test(value)) value += ".";
@@ -1065,12 +1150,43 @@ export function factRows(
  * even when a model has reworded the fact and BRANE's detectors no longer recognise it.
  * BRANE cannot be told "this fact is local-only from now on"; this is how the agent remembers it.
  */
-export async function chatAbout(prompt: string, carriesInHouseMaterial: boolean, brane: BraneOptions = {}): Promise<ChatResult> {
-  const result = await chat([{ role: "user", content: prompt }], carriesInHouseMaterial ? { ...brane, model: IN_HOUSE_MODEL } : brane);
-  if (carriesInHouseMaterial && result.evidence.routedTo === "cloud") {
-    throw new BraneError("unexpected_status", "A request with in-house material was answered by a cloud model. Stopping.", result.evidence.httpStatus);
+export async function chatAbout(
+  prompt: string,
+  carriesInHouseMaterial: boolean,
+  brane: BraneOptions = {},
+  names: string[] = [],
+): Promise<ChatResult & { keptForName: boolean }> {
+  // In-house material is pinned anyway; otherwise ask first whether BRANE would replace the applicant's name.
+  const keptForName = carriesInHouseMaterial ? false : (await nameGuard(prompt, names, brane)).keepInHouse;
+  const inHouse = carriesInHouseMaterial || keptForName;
+  const result = await chat([{ role: "user", content: prompt }], inHouse ? { ...brane, model: IN_HOUSE_MODEL } : brane);
+  if (inHouse && result.evidence.routedTo === "cloud") {
+    throw new BraneError("unexpected_status", "A request that had to stay in-house was answered by a cloud model. Stopping.", result.evidence.httpStatus);
   }
-  return result;
+  return { ...result, keptForName };
+}
+
+/** What plain code knows about who the applicant is: the name in the case system's header, whole and in parts. */
+export function knownNames(applicant: string): string[] {
+  const parts = applicant.split(/\s+/).filter((word) => word.length >= 3 && /^\p{Lu}/u.test(word));
+  return [...new Set([applicant.trim(), ...parts])].filter((name) => name.length >= 3);
+}
+
+export const NAME_KEPT_WHY = "BRANE did not replace the applicant's name when asked, so the agent kept this on the bank's own AI.";
+
+/**
+ * BRANE's name detector can be off for minutes: on 21 Nov 2026, for about ten minutes after a policy
+ * change, it replaced e-mail and phone and sent the name as typed, with "redacted: true" in the headers.
+ * The agent cannot see what a live call sent, so it asks first. A request that carries the applicant's
+ * name goes to a cloud model only if BRANE's dry run shows the name replaced; otherwise the agent names
+ * the in-house model. A dry run that would not leave the bank (in-house or refused) needs no change.
+ */
+export async function nameGuard(prompt: string, names: string[], brane: BraneOptions = {}): Promise<{ keepInHouse: boolean; dry: DryRun | null }> {
+  if (!names.some((name) => prompt.includes(name))) return { keepInHouse: false, dry: null };
+  const dry = await policyTest(prompt, brane);
+  const preview = dry.outgoingCloudPayloadPreview;
+  const keepInHouse = dry.decision.route === "cloud" && (preview === null || names.some((name) => preview.includes(name)));
+  return { keepInHouse, dry };
 }
 
 /** Read the model's contradictions and open questions. Items without a valid source or with a verdict are dropped. */
@@ -1135,14 +1251,19 @@ function logRow(step: string, pieceId: number | null, reading: Reading, result: 
 }
 
 /** One piece through BRANE: the real call decides; a dry run shows which values a cloud model did not get. */
-export async function processPiece(input: PieceInput, brane: BraneOptions = {}): Promise<{ piece: Piece; log: LogRow }> {
+export async function processPiece(input: PieceInput, brane: BraneOptions = {}, names: string[] = []): Promise<{ piece: Piece; log: LogRow }> {
   const { prompt, passageOffset } = extractionPrompt(input);
+  // A passage with the applicant's name: ask BRANE first whether it would replace the name (see nameGuard).
+  const guard = await nameGuard(prompt, names, brane);
   // The real call decides. A dry run is only needed to see which values BRANE replaced, so it is
   // made only when BRANE says it replaced something on the way to the cloud. (BRANE answers every
   // request slower under parallel load, so a second request per piece costs real time.)
-  const result = await chat([{ role: "user", content: prompt }], brane);
+  const result = await chat([{ role: "user", content: prompt }], guard.keepInHouse ? { ...brane, model: IN_HOUSE_MODEL } : brane);
+  if (guard.keepInHouse && result.evidence.routedTo === "cloud") {
+    throw new BraneError("unexpected_status", "A passage that had to stay in-house was answered by a cloud model. Stopping.", result.evidence.httpStatus);
+  }
   const replaced = result.evidence.routedTo === "cloud" && result.evidence.redacted;
-  const dry = replaced ? await policyTest(prompt, brane) : null;
+  const dry = replaced ? (guard.dry ?? (await policyTest(prompt, brane))) : null;
 
   let parts: Part[] = [input.text];
   let sentToCloud: string | null = null;
@@ -1163,7 +1284,12 @@ export async function processPiece(input: PieceInput, brane: BraneOptions = {}):
     const marker = outgoing.lastIndexOf("Passage:");
     sentToCloud = marker >= 0 ? outgoing.slice(marker + "Passage:".length).trim() : outgoing;
   }
-  const reading = readDecision(result.evidence, dry, passageLabels);
+  let reading = readDecision(result.evidence, dry, passageLabels);
+  if (guard.keepInHouse && result.evidence.routedTo === "local") {
+    // Kept in-house by the agent, not by a BRANE rule: say so, under the rule that protects the name.
+    const r2 = loadRulebook().rules.find((rule) => rule.id === "R2");
+    reading = { ...reading, rule: "R2", rules: ["R2"], why: NAME_KEPT_WHY, law: r2?.ui.law ?? reading.law, triggers: [...reading.triggers, "agent:name_not_replaced->local"] };
+  }
 
   let facts = result.ok ? parseFacts(result.answer, input.id) : [];
   if (reading.outcome === "local" && facts.length === 0) {
@@ -1199,10 +1325,11 @@ export async function processPiece(input: PieceInput, brane: BraneOptions = {}):
 }
 
 /**
- * Pieces sent to BRANE at the same time. Measured on 20 Nov 2026 with a 28-piece file: BRANE
- * answers each request slower the more are open, so beyond this value a read gets no shorter.
+ * Pieces sent to BRANE at the same time. Measured on 21 Nov 2026 with 35-row and 89-row files: BRANE
+ * took about 6.5 s per request whether 6 or 12 were open, so 12 at a time halves the read. (On
+ * 20 Nov, with a 28-piece file, more than 6 at a time brought nothing; BRANE's speed varies by the hour.)
  */
-export const DEFAULT_CONCURRENCY = 6;
+export const DEFAULT_CONCURRENCY = 12;
 
 async function pool<T, R>(items: T[], size: number, work: (item: T) => Promise<R>): Promise<R[]> {
   const results = new Array<R>(items.length);
@@ -1225,6 +1352,7 @@ function notUsedSentence(withheld: Withheld[]): string {
   // What the passages hold, in the officer's words. Rule ids are in the `rule` fields, not in the sentence.
   const special = "health, religion, union membership or another special category";
   const what: Record<string, string> = {
+    R2: "a home address",
     R4: special,
     R8: special,
     R5: "a national identification number",
@@ -1284,7 +1412,8 @@ export async function runAgent(fileText: string, request: string, options: RunOp
   };
 
   // 1. The request itself. A request to decide, score or rank is refused here (R10) and nothing else is sent.
-  const asked = await chat([{ role: "user", content: requestPrompt(request) }], brane);
+  const names = knownNames(file.applicant);
+  const asked = await chatAbout(requestPrompt(request), false, brane, names);
   const askedReading = readDecision(asked.evidence, null);
   result.request = {
     key: "request",
@@ -1307,7 +1436,7 @@ export async function runAgent(fileText: string, request: string, options: RunOp
   // 2 + 3. Split, then each piece through BRANE.
   const inputs = splitIntoPieces(file);
   const done = await pool(inputs, options.concurrency ?? DEFAULT_CONCURRENCY, async (input) => {
-    const processed = await processPiece(input, brane);
+    const processed = await processPiece(input, brane, names);
     emit({ type: "piece", piece: processed.piece });
     return processed;
   });
@@ -1324,7 +1453,7 @@ export async function runAgent(fileText: string, request: string, options: RunOp
   // 4. Completeness. Plain code.
   const checkStarted = Date.now();
   const facts = result.pieces.flatMap((p) => p.facts);
-  result.missing = completeness(facts, file);
+  result.missing = completeness(facts, file, result.pieces);
   result.missingDocuments = file.documents.filter((doc) => !doc.provided).map((doc) => doc.name);
   const check: Step = {
     key: "check",
@@ -1374,7 +1503,7 @@ export async function runAgent(fileText: string, request: string, options: RunOp
   const grouped = factRows(facts, result.pieces);
   const usedPieces = new Set(facts.map((f) => f.pieceId)).size;
   const inHouseFacts = result.pieces.some((p) => p.ranOn === "local");
-  const asked2 = await chatAbout(findingsPrompt(facts, result.pieces), inHouseFacts, brane);
+  const asked2 = await chatAbout(findingsPrompt(facts, result.pieces), inHouseFacts, brane, names);
   const findingsReading = readDecision(asked2.evidence, null);
   const basisStep: Step = {
     key: "basis",

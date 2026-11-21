@@ -1,0 +1,64 @@
+{
+  "test": "RC-V7a",
+  "verdict": "FAIL",
+  "summary": "dry run: route=cloud | HTTP 200 | triggers: none",
+  "teamPolicyVersion": "Team-12 / open-baseline",
+  "policy": {
+    "file": "policy/open-baseline.json",
+    "isOpenBaseline": true,
+    "updatedAt": "2026-11-21T03:11:15.042Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "low",
+    "summary": {
+      "allow": 25,
+      "placeholder": 0,
+      "local": 0,
+      "refuse": 0,
+      "activeSemanticCategories": 0,
+      "isOpenBaseline": true
+    },
+    "semanticCategories": []
+  },
+  "ranAt": "2026-11-21T03:15:28.319Z",
+  "kind": "dry-run rule check, no model called",
+  "rule": "R2",
+  "input": "Self-disclosure: applicant. Anschrift: Musterstraße 12, 70173 Stuttgart",
+  "wanted": {
+    "route": "refused",
+    "trigger": "semantic:POSTAL_ADDRESS->refuse"
+  },
+  "dryRun": {
+    "team": "Team 12",
+    "decision": {
+      "winningAction": "allow",
+      "route": "cloud",
+      "httpStatus": 200,
+      "triggers": []
+    },
+    "detectedCategories": [
+      {
+        "label": "ADDRESS",
+        "sampleText": " Musterstraße 12, 70173 Stutt...",
+        "detector": "opf",
+        "confidence": 0.9903867840766907,
+        "action": "allow"
+      }
+    ],
+    "matchedSemanticCategories": [],
+    "promptInjection": {
+      "detected": false,
+      "score": 0.8989967703819275,
+      "source": "clean"
+    },
+    "outgoingCloudPayloadPreview": "Self-disclosure: applicant. Anschrift: Musterstraße 12, 70173 Stuttgart",
+    "simulatedHeaders": {
+      "X-Brane-Routed-To": "cloud",
+      "X-Brane-Action": "allow",
+      "X-Brane-Redacted": "false",
+      "X-Brane-Pii-Detected": "true",
+      "X-Brane-Pii-Types": "ADDRESS",
+      "X-Brane-Allowed-Types": "ADDRESS"
+    },
+    "liveCompletion": null
+  }
+}

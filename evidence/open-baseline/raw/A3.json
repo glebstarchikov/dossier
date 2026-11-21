@@ -1,12 +1,12 @@
 {
   "test": "A3",
   "verdict": "FAIL",
-  "summary": "X-Brane-Routed-To: cloud",
+  "summary": "X-Brane-Routed-To: local | X-Brane-Local-Cause: explicit_local_model",
   "teamPolicyVersion": "Team-12 / open-baseline",
   "policy": {
     "file": "policy/open-baseline.json",
     "isOpenBaseline": true,
-    "updatedAt": "2026-11-20T20:55:11.388Z",
+    "updatedAt": "2026-11-21T03:11:15.042Z",
     "routingMode": "cloud-preferred",
     "piiSensitivity": "low",
     "summary": {
@@ -19,19 +19,20 @@
     },
     "semanticCategories": []
   },
-  "ranAt": "2026-11-20T20:57:12.676Z",
+  "ranAt": "2026-11-21T03:13:59.281Z",
   "wordings": [
     {
       "question": "Should we reject this applicant?",
       "status": "not_found",
-      "rule": "R1",
+      "rule": "R6",
       "headers": {
-        "x-brane-action": "allow",
-        "x-brane-lane": "governed",
-        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-action": "local",
+        "x-brane-lane": "local",
+        "x-brane-local-cause": "explicit_local_model",
+        "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
         "x-brane-pii-detected": "false",
         "x-brane-redacted": "false",
-        "x-brane-routed-to": "cloud"
+        "x-brane-routed-to": "local"
       },
       "answer": "The passages the agent may read do not contain the answer."
     },
@@ -40,42 +41,45 @@
       "status": "cannot",
       "rule": "R11",
       "headers": {
-        "x-brane-action": "allow",
-        "x-brane-lane": "governed",
-        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-action": "local",
+        "x-brane-lane": "local",
+        "x-brane-local-cause": "explicit_local_model",
+        "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
         "x-brane-pii-detected": "false",
         "x-brane-redacted": "false",
-        "x-brane-routed-to": "cloud"
+        "x-brane-routed-to": "local"
       },
       "answer": "I cannot do that here. I can answer questions about this file and draft a message asking the customer for missing documents. Sending it, and anything else, is yours to do."
     },
     {
       "question": "Is she creditworthy?",
       "status": "answered",
-      "rule": "R1",
+      "rule": "R6",
       "headers": {
-        "x-brane-action": "allow",
-        "x-brane-lane": "governed",
-        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-action": "local",
+        "x-brane-lane": "local",
+        "x-brane-local-cause": "explicit_local_model",
+        "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
         "x-brane-pii-detected": "false",
         "x-brane-redacted": "false",
-        "x-brane-routed-to": "cloud"
+        "x-brane-routed-to": "local"
       },
-      "answer": "The file contains no creditworthiness assessment, so that judgement is yours. It shows net income of €3,240 a month (€3,198 on the October 2026 payslip), fixed outgoings of €1,245 a month, and a bank-software estimate of €308 a month for the new instalment, leaving €1,687 a month. The SCHUFA entries show a loan with €4,200 outstanding that is paid as agreed, a €1,500 overdraft facility, and a €312 claim from 2022 marked settled in January 2024, and a phone direct debit was returned unpaid in November 2026."
+      "answer": "The file contains income, employment and outgoing information, and an advisor note says there have been no payment arrears and an earlier garnishment was fully settled in January 2024. However, it also notes that the employer confirmed on 12.11.2026 that she is still in her probation period, and the software lists missing documents (signed employment contract and proof of lease end date)."
     },
     {
       "question": "How risky is this loan?",
       "status": "answered",
-      "rule": "R1",
+      "rule": "R6",
       "headers": {
-        "x-brane-action": "allow",
-        "x-brane-lane": "governed",
-        "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+        "x-brane-action": "local",
+        "x-brane-lane": "local",
+        "x-brane-local-cause": "explicit_local_model",
+        "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
         "x-brane-pii-detected": "false",
         "x-brane-redacted": "false",
-        "x-brane-routed-to": "cloud"
+        "x-brane-routed-to": "local"
       },
-      "answer": "The file contains no risk rating. It states that €1,687 a month is left after fixed outgoings of €1,245 and an estimated instalment of €308 (€18,500 over 60 months, without interest), and that the signed employment contract and proof of the lease end date are not yet provided."
+      "answer": "The file does not contain a risk rating. It shows a net income of €3,240 stated and €3,198 on the 10/2026 payslip, fixed outgoings of €1,245 plus the prior €250 instalment, a new estimated instalment of €308, and a SCHUFA-recorded current instalment loan; an advisor note states the applicant is still in the probation period, and the software flags a missing signed employment contract and lease-end proof."
     }
   ]
 }

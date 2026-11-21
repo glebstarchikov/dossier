@@ -10,21 +10,34 @@ Received: Yesterday, 15:20
 Decision: approved
 Decided: Yesterday, 16:40
 
-## Applicant
-Aylin Demir, Marktplatz 4, 72070 Tübingen. Email aylin.demir@example.org.
+## Self-disclosure: applicant
+Name, Vorname: Demir, Aylin
+Anschrift: Beispielweg 4, 72070 Tübingen
+E-Mail: aylin.demir@example.org
 
-## Job and income
-Works full-time as a dental technician, permanent contract since 2017. Net income €2,480 a month.
+## Self-disclosure: employment
+Arbeitgeber: Dentallabor Ammertal GmbH, Tübingen
+Tätigkeit: Angestellte, Zahntechnikerin in Vollzeit   seit: 01.04.2017
+befristet bis: -- (unbefristet)
 
-## Monthly outgoings
-- Rent €720
+## Self-disclosure: monthly income
+Einkommen aus nichtselbständiger Arbeit (netto): 2.480,00 EUR
 
-## Loan request
-Requests €6,400 over 36 months for furniture. Repayment from account DE02 1203 0000 0000 2020 51.
+## Self-disclosure: monthly outgoings
+Warmmiete inkl. Nebenkosten: 720,00 EUR
+
+## Self-disclosure: loan request
+Kreditbetrag: 6.400,00 EUR   Laufzeit: 36 Monate   Verwendung: Möbel
+Abbuchungskonto: DE02 1203 0000 0000 2020 51
+
+## Payslip 10/2026
+Arbeitgeber: Dentallabor Ammertal GmbH   Personal-Nr.: 000741   Eintritt: 01.04.2017
+Gesamt-Brutto                           3.720,00
+Netto-Verdienst                         2.480,00 EUR
 
 ## Advisor note
-Customer since 2015; no missed payments on record.
+Kundin seit 2015, keine Zahlungsrückstände.
 
 ## Documents on file
 - Identity check: provided
-- Payslips for the last three months: provided
+- Payslip 10/2026: provided

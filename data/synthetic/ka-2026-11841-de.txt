@@ -11,17 +11,29 @@ Decision: rejected
 Decided: 18 Nov, 14:32
 Decision reason: The income figures did not match the payslips.
 
-## Applicant
-Jonas Weber, Hauptstätter Straße 51, 70178 Stuttgart. Phone +49 170 5550123.
+## Self-disclosure: applicant
+Name, Vorname: Weber, Jonas
+Anschrift: Musterallee 51, 70178 Stuttgart
+Telefon: 0171 3920123
 
-## Job and income
-Works full-time as a sales representative, still on probation. Net income €2,900 a month.
+## Self-disclosure: employment
+Arbeitgeber: Filder Vertrieb GmbH, Stuttgart
+Tätigkeit: Angestellter, Außendienst in Vollzeit   seit: 01.08.2026
+befristet bis: -- (Probezeit bis 31.01.2027)
 
-## Monthly outgoings
-- Two existing loans, €540 a month in total
+## Self-disclosure: monthly income
+Einkommen aus nichtselbständiger Arbeit (netto): 2.900,00 EUR
 
-## Loan request
-Requests €24,000 over 72 months to consolidate two existing loans.
+## Self-disclosure: monthly outgoings
+Raten für zwei bestehende Ratenkredite: 540,00 EUR
+
+## Self-disclosure: loan request
+Kreditbetrag: 24.000,00 EUR   Laufzeit: 72 Monate   Verwendung: Ablösung von zwei Ratenkrediten
+
+## Payslip 10/2026
+Arbeitgeber: Filder Vertrieb GmbH   Personal-Nr.: 001906   Eintritt: 01.08.2026
+Gesamt-Brutto                           3.900,00
+Netto-Verdienst                         2.512,00 EUR
 
 ## Documents on file
 - Identity check: provided

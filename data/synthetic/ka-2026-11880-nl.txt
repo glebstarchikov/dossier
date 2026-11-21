@@ -8,49 +8,61 @@ Loan: €9,000 over 48 months
 Purpose: Home renovation
 Received: Today, 10:47
 
-## Applicant
-Pieter de Vries, born 02-09-1991, Witmakersstraat 12, 6211 JB Maastricht. Email p.devries@example.org.
+## Application form: applicant
+Naam: P. (Pieter) de Vries
+Geboortedatum: 02-09-1991   Burgerlijke staat: samenwonend
+Adres: Voorbeeldstraat 12, 6211 JB Maastricht
+E-mail: p.devries@example.org
+BSN: 999996009
 
-## Citizen service number
-Citizen service number (BSN) 123456782 is on file for tax reporting.
+## Application form: employment
+Werkgever: Zorggroep Maasland, Maastricht
+Functie: verpleegkundige, 32 uur per week   In dienst sinds: 01-03-2021
+Dienstverband: vast
 
-## Job and income
-Works as a nurse, 32 hours a week, permanent contract since 2021. Net income €2,650 a month.
+## Application form: monthly income
+Netto salaris: € 2.650,00
 
-## Monthly outgoings
-- Rent €1,050
-- Health insurance €148
-- Public transport €92
+## Application form: monthly outgoings
+Huur: € 1.050,00
+Zorgverzekering: € 148,00
+Openbaar vervoer: € 92,00
 
-## Loan request
-Requests €9,000 over 48 months for a home renovation. Repayment from account NL91 ABNA 0417 1643 00.
+## Application form: loan request
+Leenbedrag: € 9.000,00   Looptijd: 48 maanden   Doel: verbouwing woning
+Tegenrekening: NL91 ABNA 0417 1643 00
+
+## Payslip 10/2026
+Werkgever: Zorggroep Maasland   Werknr.: 30771   In dienst: 01-03-2021
+Contract: Bepaalde tijd   Parttime: 88,89%   LB tab.: WIT   LH kort: J
+LOON/SALARIS                                   3.420,00
+ONREGELM.TOESLAG                                 140,00
+PREMIE PENSIOEN PFZW                            -164,00
+LB/PR.VOLKSVZ                                   -665,00
+NETTOLOON                                    € 2.731,00
+VAKBONDSCONTR. FNV                               -18,00
+UIT TE BETALEN                               € 2.713,00
+
+## Account statement 11/2026
+23-10 Bijschrijving salaris Zorggroep Maasland                 € 2.713,00 Bij
+01-11 Periodieke overboeking huur november                    € 1.050,00 Af
+04-11 Betaalautomaat Apotheek Wyck Maastricht, pas 021           € 23,50 Af
+07-11 Incasso Parochie Sint Servaas                              € 25,00 Af
+    Omschrijving: Actie Kerkbalans 2026
+12-11 Storno incasso energie, onvoldoende saldo                 € 142,00 Bij
+
+## BKR overview 13-11-2026
+Doorlopend krediet   Bedrag € 2.500   Ingangsdatum 04-2020   geen bijzonderheden
+Aflopend krediet   Bedrag € 6.000   Ingangsdatum 09-2019   Werkelijke einddatum 08-2022   A 03-2021   H 07-2021
 
 ## Advisor note
-Customer since 2019; one late payment in 2023. Member of the FNV union; dues are paid monthly. Mevrouw De Vries, zijn partner, betaalt de helft van de huur. Een loonbeslag uit 2021 is in 2022 volledig afgelost.
+Klant sinds 2019, één te late betaling in 2023. Zijn partner betaalt de helft van de huur. Een loonbeslag uit 2021 is in 2022 volledig afgelost.
 
 ## Customer message
 Ik wil de verbouwing graag voor de zomer laten uitvoeren. Vorig jaar was ik drie maanden met ziekteverlof, maar ik werk sinds maart weer volledig.
 
-## Payslips
-- Payslip August 2026 from Zorggroep Maasland: gross €3,420, net €2,650.
-- Payslip September 2026 from Zorggroep Maasland: gross €3,420, net €2,650.
-- Payslip October 2026 from Zorggroep Maasland: gross €3,560, net €2,731, including an allowance for irregular hours.
-- Deductions per month: wage tax and social premiums €588, pension premium €164.
-- FNV union dues deducted per month: €18.
-
-## Account history
-- 23 October 2026: salary from Zorggroep Maasland, credit of €2,731.
-- 1 November 2026: rent by standing order, debit of €1,050.
-- 4 November 2026: card payment at Apotheek Wyck Maastricht, debit of €23.50.
-- 7 November 2026: Kerkbalans contribution to Parochie Sint Servaas, debit of €25.
-- 12 November 2026: direct debit of €142 for the energy supplier returned unpaid, paid on 19 November 2026.
-
-## Credit bureau entry
-- BKR record of 13 November 2026: revolving credit with a bank, limit €2,500, opened in 2020, no arrears recorded.
-- BKR record: personal loan of €6,000 from 2019, repaid in 2022, one arrears notice from 2021 marked as recovered.
-
 ## Documents on file
 - Identity check: provided
-- Payslips for the last three months: provided
+- Payslip 10/2026: provided
 - Employer's statement: missing
 - Quote for the renovation: missing

@@ -13,11 +13,13 @@
 //
 // Server-side only. Fails closed: BraneError propagates.
 
-import { chat, policyTest, type BraneOptions } from "./brane";
+import { BraneError, chat, IN_HOUSE_MODEL, policyTest, type BraneOptions } from "./brane";
 import {
   alignPlaceholders,
   chatAbout,
   containsVerdict,
+  knownNames,
+  NAME_KEPT_WHY,
   readDecision,
   references,
   spellOutReferences,
@@ -149,7 +151,7 @@ export async function answerQuestion(run: RunResult, question: string, brane: Br
   const withheld = run.pieces.length - pieces.length;
   const prompt = questionPrompt(question, passages);
   // Passages BRANE kept in-house during the run stay in-house for every question about the file.
-  const result = await chatAbout(prompt, pieces.some((piece) => piece.ranOn === "local"), brane);
+  const result = await chatAbout(prompt, pieces.some((piece) => piece.ranOn === "local"), brane, knownNames(run.file.applicant));
   const reading = readDecision(result.evidence, null);
   const refs = references(passages);
   const byRef = new Map(refs.map(({ ref, piece }) => [ref, piece]));
@@ -357,8 +359,18 @@ export async function draftMessage(run: RunResult, reviewer: string, brane: Bran
   }
 
   const prompt = draftPrompt(applicant, bank, reviewer, documents);
-  const [result, dry] = await Promise.all([chat([{ role: "user", content: prompt }], brane), policyTest(prompt, brane)]);
-  const reading = readDecision(result.evidence, dry);
+  // The draft carries the customer's name on purpose. Ask first whether BRANE would replace it; if the
+  // dry run shows the name as typed on the way to the cloud, the bank's own AI writes the draft.
+  const dry = await policyTest(prompt, brane);
+  const preview = dry.outgoingCloudPayloadPreview;
+  const names = knownNames(run.file.applicant);
+  const nameTyped = names.length > 0 && dry.decision.route === "cloud" && (preview === null || names.some((name) => preview.includes(name)));
+  const result = await chat([{ role: "user", content: prompt }], nameTyped ? { ...brane, model: IN_HOUSE_MODEL } : brane);
+  if (nameTyped && result.evidence.routedTo === "cloud") {
+    throw new BraneError("unexpected_status", "A draft that had to stay in-house was answered by a cloud model. Stopping.", result.evidence.httpStatus);
+  }
+  const read = readDecision(result.evidence, dry);
+  const reading = nameTyped && result.evidence.routedTo === "local" ? { ...read, rule: "R2", rules: ["R2"], why: NAME_KEPT_WHY } : read;
   const row = (outcome: string, detail: string): LogRow => ({
     time: clock(),
     step: "draft",

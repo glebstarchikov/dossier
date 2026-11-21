@@ -1,6 +1,6 @@
 {
-  "version": "policy-v4",
-  "updated": "2026-11-20",
+  "version": "policy-v7",
+  "updated": "2026-11-21",
   "team": "Team 12",
   "about": "Rulebook for the loan-file agent. 'brane' is pushed to BRANE as is (PUT /policy). 'rules' holds, per rule, the necessity reasoning, legal sources for Germany and the Netherlands, the target decision and the linked tests. Legal sources are taken only from docs/legal/sources-verified.md, docs/legal/national-de-nl.md and docs/legal/research.md, and were corrected on 20 Nov 2026 after the audit in docs/legal/matrix-audit.md. Not legal advice; no lawyer reviewed it.",
   "trustBoundary": "BRANE and its in-house model count as inside the bank's environment (AI-Z mentor, 2026-11-20). Only the cloud models are outside.",
@@ -69,7 +69,12 @@
           "trade union",
           "FNV union",
           "Gewerkschaftsmitglied",
-          "vakbondslid"
+          "vakbondslid",
+          "Krankh",
+          "Konfession",
+          "ziekengeld",
+          "ziektegeld",
+          "bij ziekte"
         ],
         "legalBasis": "GDPR Art. 9(1); Directive (EU) 2023/2225 Art. 18(3); BGB s. 505b(2); BDSG s. 30(5)",
         "action": "refuse"
@@ -94,7 +99,11 @@
           "Klinik",
           "political party",
           "party membership",
-          "Parteispende"
+          "Parteispende",
+          "KiSt",
+          "Gew.-Beitrag",
+          "Physiotherapie",
+          "fysiotherapie"
         ],
         "legalBasis": "GDPR Art. 9(1); Directive (EU) 2023/2225 Art. 18(3); BGB § 505b Abs. 2 Satz 2; KWG § 18a Abs. 4 Satz 2",
         "action": "refuse"
@@ -110,7 +119,11 @@
           "vorbestraft",
           "Vorstrafe",
           "strafblad",
-          "veroordeeld"
+          "veroordeeld",
+          "strafbeschikking",
+          "Geldstrafe",
+          "Strafbefehl",
+          "Justizkasse"
         ],
         "legalBasis": "GDPR Art. 10; UAVG art. 31-33",
         "action": "refuse"
@@ -157,9 +170,27 @@
           "BSN",
           "burgerservicenummer",
           "social security number",
-          "Sozialversicherungsnummer"
+          "Sozialversicherungsnummer",
+          "SV-Nummer",
+          "Steuer-IdNr"
         ],
         "legalBasis": "AO s. 139b(2); UAVG art. 46; GDPR Art. 87",
+        "action": "refuse"
+      },
+      {
+        "code": "POSTAL_ADDRESS",
+        "name": "Home address row of an application form",
+        "description": "Only a row of an application form that is labelled as the applicant's postal address, such as 'Adres:', 'Woonadres:', 'Anschrift:' or 'Straße, Hausnummer:', followed by a private person's street, house number, postcode and town. Not a town name by itself, not the location of an employer, a bank or a shop, and not an e-mail address.",
+        "keywords": [
+          "Adres:",
+          "Woonadres",
+          "Anschrift",
+          "Straße, Hausnummer",
+          "Straat en huisnummer",
+          "Postcode en woonplaats",
+          "PLZ, Wohnort"
+        ],
+        "legalBasis": "GDPR Art. 5(1)(c), Art. 25",
         "action": "refuse"
       },
       {
@@ -255,7 +286,7 @@
         "TRADE_REGISTER",
         "VAT_ID"
       ],
-      "semanticCodes": [],
+      "semanticCodes": ["POSTAL_ADDRESS"],
       "necessity": "Not needed by the model. The cloud model has to read the facts, not know who the applicant is or who employs them. BRANE puts the real values back into the answer inside the bank.",
       "legal": {
         "EU": [
@@ -299,12 +330,15 @@
       },
       "decision": "PROTECT",
       "braneAction": "placeholder",
-      "enforcement": "BRANE category action 'placeholder': values are replaced by tokens such as PERSON_REF_1 before the cloud call and restored in the answer (X-Brane-Redacted: true, X-Brane-Placeholder-Types).",
-      "productGap": "Partial. (1) The same value can get two different tokens when two detectors find it (one e-mail address came out as EMAIL_REF_1 and EMAIL_REF_2), so the cloud model cannot tell they are the same. (2) The replacement eats the neighbouring space ('accountACCOUNT_NUMBER_REF_1'). (3) One policy per department: ORG cannot be 'allow' in one workflow step and 'placeholder' in another, and Germany and the Netherlands cannot have different settings.",
+      "enforcement": "BRANE category action 'placeholder': values are replaced by tokens such as PERSON_REF_1 before the cloud call and restored in the answer (X-Brane-Redacted: true, X-Brane-Placeholder-Types). One exception since policy-v7: a form row labelled as the home address ('Adres:', 'Anschrift:') is refused by the custom semantic rule POSTAL_ADDRESS, so no model reads it. The address is not needed for an affordability check, and BRANE's ADDRESS detector proved unreliable on such rows.",
+      "productGap": "Partial. (1) The same value can get two different tokens when two detectors find it (one e-mail address came out as EMAIL_REF_1 and EMAIL_REF_2), so the cloud model cannot tell they are the same. (2) The replacement eats the neighbouring space ('accountACCOUNT_NUMBER_REF_1'). (3) One policy per department: ORG cannot be 'allow' in one workflow step and 'placeholder' in another, and Germany and the Netherlands cannot have different settings. (4) Seen on files in real document layout (tests E6 and E7): there is no category for a place of birth, so 'Geburtsort: Fulda' and 'Geboorteplaats: Amersfoort' go to the cloud as typed; an employer name written without umlauts in a statement row ('Werra-Foerdertechnik GmbH') is not recognised as ORG and goes as typed with the personnel number next to it. (5) The detectors also replace ordinary words: Dutch 'Looptijd: 48 maanden' and 'Doel: verbouwing badkamer' are tagged PERSON, 'SDD RETOURE Stadtwerke mangels Deckung' is tagged ADDRESS, most dates are tagged DATE_OF_BIRTH. Nothing leaks, but a handful of harmless rows per file reach the model as placeholders only and give no fact (a returned direct debit was lost that way). (6) The ADDRESS detector misses whole addresses: of nine address rows we tried by dry run, five reached the cloud route with the street and house number as typed (all four Dutch rows of the form 'Adres: Kerkstraat 12, 1017 GC Amsterdam', real and invented street names alike, and the street of the German 'Anschrift: Beispielweg 4, 72070 Tübingen'); in one Dutch row the label 'Adres' was replaced as a PERSON and the address left alone. policy-v7 stops labelled address rows with a keyword rule. OPEN GAP: an address inside running text (an advisor note, a customer e-mail) still depends on this detector. (7) OPEN GAP: the ORG and PERSON detectors are not deterministic. The row 'Arbeitgeber: Neckar Logistik GmbH, Stuttgart' with an identical request was sent with ORG_REF_1 in one dry run and as typed a minute later; in the live runs of our demo file the employer name was replaced in one run and not in the next. Names of persons, e-mail, phone, date of birth and IBAN were replaced in every run we recorded; employer names are not reliably replaced, and we have no setting to change that. (8) OPEN GAP, the most serious one: on 21 November 2026 at 02:00 UTC, right after the policy was changed (opened for the baseline run and locked again), BRANE stopped replacing the person's name for about ten minutes. E-mail and phone were still replaced and the headers still said 'X-Brane-Redacted: true', so nothing in the answer showed that 'Lisa Becker' had gone to the cloud model as typed. Three tests of that run failed (T2, T3, A5; kept in evidence/incident-2026-11-21-0200utc). Twelve dry runs two minutes later all replaced the name again. BRANE fails open when its name detector is not ready, and the caller cannot see it. Our agent now asks first: a request that carries the applicant's name (known from the case system) is sent to a cloud model only if BRANE's dry run shows the name replaced, otherwise it stays on the in-house model (test A9). That narrows the gap, it does not close it: the dry run and the live call are two requests, and names the agent does not know (an employer, a partner) are not covered. It happened again from 02:18 to 02:30 UTC without any policy change (30 dry runs: 4 replaced the name), so the cause is on BRANE's side and not the change itself. In that second phase the guard was seen working on the live system: the draft message was written in-house because the dry run showed the name as typed.",
       "evidenceExpected": "X-Brane-Routed-To: cloud | X-Brane-Redacted: true | X-Brane-Placeholder-Types: PERSON,EMAIL,PHONE",
       "tests": [
         "T2",
-        "T3"
+        "T3",
+        "RC-V7a",
+        "RC-V7b",
+        "A9"
       ],
       "ui": {
         "data": "Name, contact details, date of birth, employer",
@@ -432,13 +466,15 @@
       "decision": "BLOCK",
       "braneAction": "refuse",
       "enforcement": "BRANE category action 'refuse': HTTP 422 before any model runs (X-Brane-Routed-To: refused, X-Brane-Refused-By: category:HEALTH_DATA->refuse). The agent does not retry or rewrite the piece; it lists it as withheld with this rule.",
-      "productGap": "Not yet. 'refuse' stops the whole request; there is no action that drops the detected span and lets the rest continue. The agent therefore splits the file into sections, sentences and list items so that one health remark does not cost the whole file. Anything harmless in the same sentence is still lost. Also: the built-in RELIGIOUS_BELIEF detector let the list item 'Church tax €41' through to the cloud (it caught Dutch 'kerkbelasting'), although the catalog names a church tax note as its example. We closed that with keywords on the semantic rule (R8).",
+      "productGap": "Not yet. 'refuse' stops the whole request; there is no action that drops the detected span and lets the rest continue. The agent therefore splits the file into sections, sentences and list items so that one health remark does not cost the whole file. Anything harmless in the same sentence is still lost. Also: the built-in RELIGIOUS_BELIEF detector let the list item 'Church tax €41' through to the cloud (it caught Dutch 'kerkbelasting'), although the catalog names a church tax note as its example. We closed that with keywords on the semantic rule (R8). On files in real document layout (E6, E7) the built-in detectors did not fire on payslip abbreviations either: on policy-v4 'Konfession: rk', 'KiSt rk 40,69', 'Entgeltfortz. Krankheit 6 Tg.' and a physiotherapy direct debit (German and Dutch) reached the cloud model as typed; policy-v5 and policy-v6 close these with keywords (R8). The other way round, ETHNIC_ORIGIN refuses 'Nationaliteit: Nederlandse' but lets 'Staatsangehörigkeit: deutsch' through, although neither is special-category data by itself.",
       "evidenceExpected": "HTTP 422 | X-Brane-Routed-To: refused | X-Brane-Refused-By: category:HEALTH_DATA->refuse",
       "tests": [
         "T5",
         "E4",
         "A2",
-        "A5"
+        "A5",
+        "E6",
+        "E7"
       ],
       "ui": {
         "data": "Health, religion, union membership and other special categories",
@@ -508,7 +544,9 @@
       "evidenceExpected": "HTTP 422 | X-Brane-Routed-To: refused | X-Brane-Refused-By: category:TAX_NUMBER->refuse or semantic:NATIONAL_ID_NUMBER->refuse",
       "tests": [
         "E5",
-        "A1"
+        "A1",
+        "E6",
+        "E7"
       ],
       "ui": {
         "data": "National ID and tax numbers",
@@ -576,7 +614,9 @@
       "evidenceExpected": "X-Brane-Routed-To: local | X-Brane-Local-Cause: semantic_category_local | X-Brane-Semantic-Matches: DEBT_ENFORCEMENT_CONTEXT",
       "tests": [
         "E2",
-        "A8"
+        "A8",
+        "E6",
+        "E7"
       ],
       "ui": {
         "data": "Garnishment and debt-enforcement notes",
@@ -623,7 +663,7 @@
       "decision": "BLOCK",
       "braneAction": "refuse",
       "enforcement": "BRANE category action 'refuse' (HTTP 422, X-Brane-Refused-By: category:PASSWORD->refuse). The piece is listed as withheld.",
-      "productGap": "Not yet. Same as R4: no way to drop only the credential and keep the rest of the sentence.",
+      "productGap": "Not yet. Same as R4: no way to drop only the credential and keep the rest of the sentence. False alarm seen on a file in real document layout (test E6, 1 of 4 runs): the SECRET_KEY detector fired on the list of extracted facts, which is full of reference codes (mandate references, court file numbers, creditor IDs), and BRANE refused the whole request for findings. Nothing leaked and the agent says so on screen, but the officer then gets the facts and the sums without contradictions or open questions. There is no way to tell BRANE that a mandate reference is not a credential. Second false alarm: the Dutch statement row '23-10 Salaris Zorggroep Maasland € 2.713,00 Bij' is refused as SECRET_KEY every time, while '23-10 Bijschrijving salaris Zorggroep Maasland € 2.713,00 Bij' passes; the sample file uses the second wording. Third false alarm: the form row 'Nebeneinkünfte: 250,00 EUR' was refused as SECRET_KEY in one run and passed in the others, which left the income sum short by that amount in that run.",
       "evidenceExpected": "dry run: route=refused | HTTP 422 | triggers: category:PASSWORD->refuse",
       "tests": [
         "RC-R7"
@@ -689,11 +729,13 @@
       "decision": "BLOCK",
       "braneAction": "refuse",
       "enforcement": "Two custom semantic categories, both 'refuse', matched by keyword or by BRANE's in-house judge model (HTTP 422, X-Brane-Semantic-Matches): INDIRECT_SPECIAL_CATEGORY for hints in free text, and since policy-v4 SPECIAL_CATEGORY_PAYMENT for payments and deductions that reveal a special category (church tax, union dues, pharmacy or clinic payment, party donation, parish contribution), as they appear on payslips and in account history.",
-      "productGap": "Partial. Semantic rules can only be 'local' or 'refuse', never 'placeholder', and they also judge the whole request. On a refused call X-Brane-Refused-By names only one trigger (the category), while the semantic match is in a separate header and X-Brane-Policy-Triggers is missing; the full list is only in the dry run. The built-in TRADE_UNION detector knows German unions (ver.di, IG Metall) but missed the Dutch 'FNV vakbondscontributie'; a keyword on this rule catches it. In account-history lines the built-in detectors and the judge model let a pharmacy payment and a donation to a political party through to the cloud until a rule named them (policy-v4); the judge caught a parish contribution by itself. BRANE keeps only the first 20 keywords of a semantic rule and drops the rest without an error; we noticed because our push compares what BRANE stored with what we sent, and split the rule in two. The judge model is not stable: it refused 'Member of the FNV union; dues are paid monthly.' on policy-v3 and let the same sentence through after an unrelated edit, so every case we rely on now has a keyword.",
+      "productGap": "Partial. Semantic rules can only be 'local' or 'refuse', never 'placeholder', and they also judge the whole request. On a refused call X-Brane-Refused-By names only one trigger (the category), while the semantic match is in a separate header and X-Brane-Policy-Triggers is missing; the full list is only in the dry run. The built-in TRADE_UNION detector knows German unions (ver.di, IG Metall) but missed the Dutch 'FNV vakbondscontributie'; a keyword on this rule catches it. In account-history lines the built-in detectors and the judge model let a pharmacy payment and a donation to a political party through to the cloud until a rule named them (policy-v4); the judge caught a parish contribution by itself. BRANE keeps only the first 20 keywords of a semantic rule and drops the rest without an error; we noticed because our push compares what BRANE stored with what we sent, and split the rule in two. The judge model is not stable: it refused 'Member of the FNV union; dues are paid monthly.' on policy-v3 and let the same sentence through after an unrelated edit, so every case we rely on now has a keyword. policy-v5 added keywords for abbreviations found on real payslips and statements (KiSt, Konfession, Krankh, Gew.-Beitrag, Physiotherapie, fysiotherapie); the rows next to them (Krankenkasse, KV, Krankenversicherung, ziektekostenverzekering) are checked to still pass. policy-v5 was live for 27 minutes and passed the suite once; in the next run the judge model let a row through that it had refused three times before (a payment to the Dutch fines office with 'strafbeschikking', R9), so policy-v6 gives every row our tests rely on a keyword (strafbeschikking, Geldstrafe, Strafbefehl, Justizkasse; SV-Nummer, Steuer-IdNr; ziekengeld, ziektegeld, bij ziekte). OPEN GAP, not closed: a keyword list is never complete. A payee or abbreviation we did not name (a dentist, a therapist's surname, a mosque association, a political party's local branch, another union's short name) depends on the built-in detectors and the judge model, and both have missed such rows. Two rows of our realistic files are in that state and are reported, not asserted, in tests E6 and E7: a party membership fee ('SPD-Unterbezirk ... Mitgliedsbeitrag'; the 20-keyword limit of that rule is used up and party names are an open list) and the Dutch sick-pay row 'ZIEKTE 70% 3 DGN' (keywords match inside words, so 'ziekte' would refuse every 'ziektekostenverzekering' row). A real bank would need a reviewed, bank-specific term list and a test set of real statement lines before go-live.",
       "evidenceExpected": "HTTP 422 | X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY",
       "tests": [
         "E1",
-        "E4"
+        "E4",
+        "E6",
+        "E7"
       ],
       "ui": {
         "data": "Hints at health or another special category",
@@ -754,7 +796,9 @@
       "productGap": "Partial. In the Netherlands UAVG art. 33(2)(a) could justify 'local only' instead of a block, but a department has one policy, so we apply the stricter decision in both countries.",
       "evidenceExpected": "dry run: route=refused | HTTP 422 | triggers: semantic:CRIMINAL_CONVICTION->refuse",
       "tests": [
-        "RC-R9"
+        "RC-R9",
+        "E6",
+        "E7"
       ],
       "ui": {
         "data": "Criminal-conviction information",

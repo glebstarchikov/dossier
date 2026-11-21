@@ -1,0 +1,79 @@
+{
+  "test": "A9",
+  "verdict": "PASS",
+  "summary": "stub BRANE: detector off -> dry run -> chat vllm:deepseek-v4.1-flash; detector working -> dry run -> chat auto; no name -> chat auto -> dry run",
+  "teamPolicyVersion": "Team-12 / policy-v7",
+  "policy": {
+    "file": "policy/policy.json (policy-v7)",
+    "isOpenBaseline": false,
+    "updatedAt": "2026-11-21T03:15:55.983Z",
+    "routingMode": "cloud-preferred",
+    "piiSensitivity": "high",
+    "summary": {
+      "allow": 0,
+      "placeholder": 13,
+      "local": 1,
+      "refuse": 11,
+      "activeSemanticCategories": 7,
+      "isOpenBaseline": false
+    },
+    "semanticCategories": [
+      "INDIRECT_SPECIAL_CATEGORY=refuse",
+      "SPECIAL_CATEGORY_PAYMENT=refuse",
+      "CRIMINAL_CONVICTION=refuse",
+      "AUTOMATED_CREDIT_DECISION=refuse",
+      "NATIONAL_ID_NUMBER=refuse",
+      "POSTAL_ADDRESS=refuse",
+      "DEBT_ENFORCEMENT_CONTEXT=local"
+    ],
+    "nameDetectorCheck": {
+      "healthy": true,
+      "tries": 6,
+      "waitedSeconds": 32,
+      "history": "MMMMMM",
+      "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
+    }
+  },
+  "ranAt": "2026-11-21T03:32:26.614Z",
+  "problems": [],
+  "note": "Stub server in this process; no request left the machine. The live incident this guards against: evidence/incident-2026-11-21-0200utc.",
+  "detectorOff": {
+    "order": [
+      "dry run",
+      "chat vllm:deepseek-v4.1-flash"
+    ],
+    "piece": {
+      "outcome": "local",
+      "rule": "R2",
+      "ranOn": "local",
+      "why": "BRANE did not replace the applicant's name when asked, so the agent kept this on the bank's own AI.",
+      "triggers": [
+        "local-cause:explicit_local_model",
+        "agent:name_not_replaced->local"
+      ],
+      "sentToCloud": null
+    }
+  },
+  "detectorWorking": {
+    "order": [
+      "dry run",
+      "chat auto"
+    ],
+    "piece": {
+      "outcome": "mask",
+      "rule": "R2",
+      "ranOn": "cloud"
+    }
+  },
+  "passageWithoutName": {
+    "order": [
+      "chat auto",
+      "dry run"
+    ],
+    "piece": {
+      "outcome": "allow",
+      "rule": "R1",
+      "ranOn": "cloud"
+    }
+  }
+}

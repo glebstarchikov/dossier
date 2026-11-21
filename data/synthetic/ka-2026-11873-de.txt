@@ -8,51 +8,61 @@ Loan: €18,500 over 60 months
 Purpose: Used car
 Received: Today, 09:12
 
-## Applicant
-Lisa Becker, born 14.03.1988, Musterstraße 12, 70173 Stuttgart. Email lisa.becker@example.org, phone +49 170 5550199.
+## Self-disclosure: applicant
+Name, Vorname: Becker, Lisa
+Geburtsdatum: 14.03.1988   Familienstand: ledig
+Anschrift: Musterstraße 12, 70173 Stuttgart
+E-Mail: lisa.becker@example.org   Telefon: 0171 3920019
+Steuer-IdNr.: 12 345 678 901
 
-## Job and income
-Works full-time as a logistics planner at Neckar Logistik GmbH since 2019, permanent contract. Net income €3,240 a month.
+## Self-disclosure: employment
+Arbeitgeber: Neckar Logistik GmbH, Stuttgart
+Tätigkeit: Angestellte, Disponentin in Vollzeit   seit: 01.09.2019
+befristet bis: -- (unbefristet, keine Probezeit)
 
-## Monthly outgoings
-- Rent €980
-- Car lease €210, ending March 2027
-- Phone and streaming €55
+## Self-disclosure: monthly income
+Einkommen aus nichtselbständiger Arbeit (netto): 3.240,00 EUR
 
-## Loan request
-Requests €18,500 over 60 months for a used car. Repayment from account DE89 3704 0044 0532 0130 00.
+## Self-disclosure: monthly outgoings
+Warmmiete inkl. Nebenkosten: 980,00 EUR
+Leasing Kfz (bis 03/2027): 210,00 EUR
+Beiträge für Versicherungen: 55,00 EUR
+
+## Self-disclosure: loan request
+Kreditbetrag: 18.500,00 EUR   Laufzeit: 60 Monate   Verwendung: Gebrauchtwagen
+Abbuchungskonto: DE89 3704 0044 0532 0130 00
+
+## Payslip 10/2026
+Arbeitgeber: Neckar Logistik GmbH   Personal-Nr.: 002318   Eintritt: 01.09.2026
+Gesamt-Brutto                           4.880,00
+LSt                                       812,00
+KiSt ev                                    41,00
+SV-Beiträge AN (KV, RV, AV, PV)           829,00
+Netto-Verdienst                         3.198,00 EUR
+Gew.-Beitrag ver.di                       -28,00
+Auszahlungsbetrag                       3.170,00 EUR
+
+## Account statement 11/2026
+30.10. 30.10. SEPA-GUTSCHRIFT Neckar Logistik GmbH           3.170,00 H
+    SVWZ+ Lohn/Gehalt 10/2026
+02.11. 02.11. DAUERAUFTRAG Miete 11/2026                       980,00 S
+05.11. 05.11. SEPA-LASTSCHRIFT Ratenkredit 4471-208            250,00 S
+    SVWZ+ Rate 27/36
+06.11. 06.11. KARTENZAHLUNG Rosen-Apotheke Stuttgart            64,90 S
+09.11. 09.11. SDD RETOURE Mobilfunk mangels Deckung             39,00 H
+
+## SCHUFA report 12.11.2026
+Ratenkredit: 9.000,00 EUR, 36 Raten, Beginn 09/2024, vertragsgemäß, laufend
+Girokonto mit Dispositionsrahmen 1.500,00 EUR: gemeldet 2014, vertragsgemäß
 
 ## Advisor note
-Customer since 2014; no missed payments on record. She was on sick leave for four months last year after chemotherapy. She has been back at work full-time since the treatment ended in spring. A wage garnishment from 2022 was paid off in full in January 2024. Her employer confirmed by phone on 12 November 2026 that she is still in her probation period.
-
-## Tax details
-Tax ID 12 345 678 901 is on file for interest reporting.
+Kundin seit 2014, keine Zahlungsrückstände. Frau Becker war im Vorjahr vier Monate krankgeschrieben, nach einer Chemotherapie. Die Lohnpfändung aus 2022 ist seit Januar 2024 vollständig erledigt. Der Arbeitgeber hat am 12.11.2026 telefonisch bestätigt, dass sie noch in der Probezeit ist.
 
 ## Customer message
-I would like to pick up the car before the end of the month. My existing instalment loan with €4,200 outstanding ends in August 2027.
-
-## Payslips
-- Payslip August 2026 from Neckar Logistik GmbH: gross €4,950, net €3,240.
-- Payslip September 2026 from Neckar Logistik GmbH: gross €4,950, net €3,240.
-- Payslip October 2026 from Neckar Logistik GmbH: gross €4,880, net €3,198, one day of unpaid leave.
-- Deductions per month: wage tax €812, pension insurance €460, unemployment insurance €64, health and care insurance €305.
-- Church tax deducted per month: €41.
-- ver.di union dues deducted per month: €28.
-
-## Account history
-- 30 October 2026: salary from Neckar Logistik GmbH, credit of €3,198.
-- 2 November 2026: rent by standing order, debit of €980.
-- 5 November 2026: direct debit of €39 for the phone contract returned unpaid, collected again on 9 November 2026.
-- 6 November 2026: card payment at Rosen-Apotheke Stuttgart, debit of €64.90.
-- 10 November 2026: monthly donation to a political party by standing order, debit of €15.
-
-## Credit bureau entry
-- SCHUFA record of 12 November 2026: loan with another bank, repaid in instalments, opened in August 2024, €9,000 at the start, €4,200 outstanding, paid as agreed.
-- SCHUFA record: current account with an overdraft facility of €1,500, held since 2014.
-- SCHUFA record: claim of €312 from a mail-order company from 2022, marked as settled in January 2024.
+Ich möchte das Auto noch in diesem Monat abholen. Mein laufender Ratenkredit endet im August 2027.
 
 ## Documents on file
 - Identity check: provided
-- Payslips for the last three months: provided
+- Payslip 10/2026: provided
 - Signed employment contract: missing
 - Proof of the lease end date: missing
