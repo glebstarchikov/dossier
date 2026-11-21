@@ -385,9 +385,7 @@ export function Copilot({
             <Card size="sm">
               <CardHeader>
                 <CardTitle>The agent stopped</CardTitle>
-                <CardDescription>
-                  {run.stopped} Nothing was sent to another model instead.
-                </CardDescription>
+                <CardDescription>{run.stopped}</CardDescription>
               </CardHeader>
               <CardFooter>
                 <Button variant="outline" onClick={() => review.read(id)}>

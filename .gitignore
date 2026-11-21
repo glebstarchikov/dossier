@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# a copy of the BRANE policy that `policy.ts push` replaced
+policy/replaced.local.json
+
 # python
 __pycache__/
 *.pyc

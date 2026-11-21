@@ -23,6 +23,7 @@ import {
   BraneError,
   chat,
   getPolicy,
+  policyDifferences,
   IN_HOUSE_MODEL,
   policyTest,
   teamBuild,
@@ -1458,6 +1459,9 @@ async function main(): Promise<void> {
   }
   if (!BASELINE && isOpen) {
     throw new Error("The live BRANE policy is the open baseline. Run `tsx scripts/policy.ts push` first, or use --baseline.");
+  }
+  if (!BASELINE && policyDifferences(loadRulebook().brane, live).length > 0) {
+    throw new Error("The live BRANE policy is not policy/policy.json (another team's key, or an older version). Run `tsx scripts/policy.ts push` first.");
   }
   const team = teamBuild().split("/")[0].trim() || "Team-12";
   label = BASELINE ? `${team} / open-baseline` : `${team} / ${loadRulebook().version}`;

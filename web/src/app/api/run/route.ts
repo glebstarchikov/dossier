@@ -11,7 +11,7 @@
 // handler always runs at request time on the Node.js runtime.
 
 import { loadRulebook, runAgent, splitIntoPieces, type Piece, type RunEvent as AgentEvent } from "@/lib/agent";
-import { RAN_ON, auditRow, bad, loadApplication, ndjson, readJson } from "@/lib/api-stream";
+import { RAN_ON, assertLivePolicy, auditRow, bad, loadApplication, ndjson, readJson } from "@/lib/api-stream";
 import { listRules, summarise } from "@/lib/applications";
 import { saveRun } from "@/lib/run-store";
 import type { Country, Outcome, Part, PieceEvent } from "@/lib/run-events";
@@ -67,6 +67,9 @@ export async function POST(request: Request) {
       rules: listRules(),
       pieces: splitIntoPieces(file).map((p) => ({ id: p.id, label: p.title, section: p.section, text: p.text })),
     });
+
+    // Nothing is sent to a model until BRANE confirms it runs this repo's rulebook.
+    await assertLivePolicy(signal);
 
     const onEvent = (event: AgentEvent) => {
       if (event.type === "request") {

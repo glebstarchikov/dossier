@@ -9,11 +9,13 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { getPolicy, putPolicy, type BranePolicy, type BranePolicyState } from "../src/lib/brane";
+import { getPolicy, policyDifferences, putPolicy, type BranePolicy, type BranePolicyState } from "../src/lib/brane";
 import { loadRulebook, repoRoot, type Rule } from "../src/lib/agent";
 
 const ROOT = repoRoot();
 const OPEN_BASELINE = path.join(ROOT, "policy", "open-baseline.json");
+// Git-ignored copy of the policy the first push or restore on this machine replaced. Never overwritten.
+const REPLACED = path.join(ROOT, "policy", "replaced.local.json");
 const MATRIX = path.join(ROOT, "evidence", "policy_matrix.csv");
 const RAW_DIR = path.join(ROOT, "evidence", "raw");
 
@@ -44,38 +46,19 @@ function summary(state: BranePolicyState): string {
   );
 }
 
-/** What differs between the policy we sent and the one BRANE reports. Empty means it took. */
-function differences(want: BranePolicy, live: BranePolicyState): string[] {
-  const diff: string[] = [];
-  if (live.routingMode !== want.routingMode) diff.push(`routingMode: live ${live.routingMode}, wanted ${want.routingMode}`);
-  if (live.piiSensitivity !== want.piiSensitivity) diff.push(`piiSensitivity: live ${live.piiSensitivity}, wanted ${want.piiSensitivity}`);
-  for (const label of new Set([...Object.keys(want.categories), ...Object.keys(live.categories)])) {
-    if (live.categories[label] !== want.categories[label]) {
-      diff.push(`${label}: live ${live.categories[label] ?? "missing"}, wanted ${want.categories[label] ?? "missing"}`);
-    }
-  }
-  const liveSemantic = new Map(live.semanticCategories.map((s) => [s.code, s]));
-  for (const rule of want.semanticCategories) {
-    const got = liveSemantic.get(rule.code);
-    if (!got) diff.push(`semantic ${rule.code}: missing on BRANE`);
-    else {
-      if (got.action !== rule.action) diff.push(`semantic ${rule.code}: live ${got.action}, wanted ${rule.action}`);
-      if (got.description !== rule.description) diff.push(`semantic ${rule.code}: description differs`);
-      if (JSON.stringify(got.keywords ?? []) !== JSON.stringify(rule.keywords)) diff.push(`semantic ${rule.code}: keywords differ`);
-    }
-    liveSemantic.delete(rule.code);
-  }
-  for (const code of liveSemantic.keys()) diff.push(`semantic ${code}: on BRANE but not in the file`);
-  return diff;
-}
-
 async function apply(want: BranePolicy, label: string): Promise<void> {
   const before = await getPolicy();
   console.log(`[before] ${summary(before)}`);
+  if (policyDifferences(want, before).length > 0 && !fs.existsSync(REPLACED)) {
+    // Whoever runs this may be on their own team key: keep what is about to be replaced.
+    const kept = { savedAt: new Date().toISOString(), routingMode: before.routingMode, piiSensitivity: before.piiSensitivity, categories: before.categories, semanticCategories: before.semanticCategories };
+    fs.writeFileSync(REPLACED, JSON.stringify(kept, null, 2) + "\n");
+    console.log(`[saved] the policy being replaced -> ${path.relative(ROOT, REPLACED)}`);
+  }
   await putPolicy(want);
   const live = await getPolicy();
   console.log(`[after]  ${summary(live)}`);
-  const diff = differences(want, live);
+  const diff = policyDifferences(want, live);
   if (diff.length > 0) {
     console.error(`[FAILED] BRANE does not match ${label}:`);
     for (const line of diff) console.error(`  - ${line}`);

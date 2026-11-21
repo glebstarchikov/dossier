@@ -28,6 +28,7 @@ export type BraneFailure =
   | "missing_routing_header"
   | "unexpected_status"
   | "bad_body"
+  | "policy_mismatch"
   | "aborted";
 
 export class BraneError extends Error {
@@ -131,14 +132,15 @@ function config(opts: BraneOptions): { baseUrl: string; key: string } {
   loadEnvOnce();
   const baseUrl = (opts.baseUrl ?? process.env.BRANE_BASE_URL ?? "").replace(/\/+$/, "");
   const key = process.env.BRANE_API_KEY ?? "";
-  if (!baseUrl) throw new BraneError("config", "BRANE_BASE_URL is not set");
-  if (!key) throw new BraneError("config", "BRANE_API_KEY is not set");
+  const hint = "Copy .env.example to .env in the repo root and fill it in.";
+  if (!baseUrl) throw new BraneError("config", `BRANE_BASE_URL is not set. ${hint}`);
+  if (!key) throw new BraneError("config", `BRANE_API_KEY is not set. ${hint}`);
   return { baseUrl, key };
 }
 
 export function teamBuild(): string {
   loadEnvOnce();
-  return process.env.TEAM_BUILD ?? "Team-12 / policy-v1";
+  return process.env.TEAM_BUILD ?? "Team-12";
 }
 
 const list = (value: string | undefined): string[] =>
@@ -331,6 +333,31 @@ export interface BranePolicyState extends BranePolicy {
   team?: string;
   summary?: Record<string, unknown>;
   updatedAt?: string | null;
+}
+
+/** What differs between the policy we sent and the one BRANE reports. Empty means it took. */
+export function policyDifferences(want: BranePolicy, live: BranePolicyState): string[] {
+  const diff: string[] = [];
+  if (live.routingMode !== want.routingMode) diff.push(`routingMode: live ${live.routingMode}, wanted ${want.routingMode}`);
+  if (live.piiSensitivity !== want.piiSensitivity) diff.push(`piiSensitivity: live ${live.piiSensitivity}, wanted ${want.piiSensitivity}`);
+  for (const label of new Set([...Object.keys(want.categories), ...Object.keys(live.categories)])) {
+    if (live.categories[label] !== want.categories[label]) {
+      diff.push(`${label}: live ${live.categories[label] ?? "missing"}, wanted ${want.categories[label] ?? "missing"}`);
+    }
+  }
+  const liveSemantic = new Map(live.semanticCategories.map((s) => [s.code, s]));
+  for (const rule of want.semanticCategories) {
+    const got = liveSemantic.get(rule.code);
+    if (!got) diff.push(`semantic ${rule.code}: missing on BRANE`);
+    else {
+      if (got.action !== rule.action) diff.push(`semantic ${rule.code}: live ${got.action}, wanted ${rule.action}`);
+      if (got.description !== rule.description) diff.push(`semantic ${rule.code}: description differs`);
+      if (JSON.stringify(got.keywords ?? []) !== JSON.stringify(rule.keywords)) diff.push(`semantic ${rule.code}: keywords differ`);
+    }
+    liveSemantic.delete(rule.code);
+  }
+  for (const code of liveSemantic.keys()) diff.push(`semantic ${code}: on BRANE but not in the file`);
+  return diff;
 }
 
 export async function getPolicy(opts: BraneOptions = {}): Promise<BranePolicyState> {

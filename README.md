@@ -37,23 +37,52 @@ The rulebook has eleven rules (R1 to R11). Each one names the data it covers, wh
 
 ## Run it
 
-Needs Node 20 or newer and pnpm, plus a BRANE team key from the AI-Z access email.
+You need Node 20.12 or newer (22 and 24 work) and pnpm 10. If pnpm is missing, `corepack enable pnpm` turns on the copy that ships with Node, or `npm install -g pnpm` installs it. Nothing in the app is specific to one operating system; it was built on macOS with Node 24 and also checked on Node 20.12.
+
+**1. Give it a BRANE key.** Copy the example file and fill in `BRANE_API_KEY` (the base URL is already there). The `.env` file sits in the repo root, not in `web/`, and is git-ignored.
 
 ```bash
 cp .env.example .env
 ```
 
-Fill in `BRANE_BASE_URL` and `BRANE_API_KEY` in `.env`. The file is git-ignored.
+On Windows: `copy .env.example .env`.
+
+**2. Install.**
 
 ```bash
 pnpm --dir web install
 ```
 
+**3. Check which policy is live on that key.** The agent's rules live in BRANE, per team key. Team 12's key already runs this repo's rulebook. Any other key runs that team's own policy, and the app then refuses to read a file: it compares the live policy with [policy/policy.json](policy/policy.json) before it sends anything and stops if they differ.
+
+```bash
+pnpm --dir web exec tsx scripts/policy.ts status
+```
+
+To put this repo's rulebook on the key:
+
+```bash
+pnpm --dir web exec tsx scripts/policy.ts push
+```
+
+`push` replaces the BRANE policy for everyone who uses that key. The first time, it saves the policy it replaces to `policy/replaced.local.json` (never overwritten; there is no command to put it back, so restore it in BRANE yourself), and it checks afterwards that BRANE took every rule.
+
+**4. Start it.**
+
 ```bash
 pnpm --dir web dev --port 3210
 ```
 
-Open http://localhost:3210, pick an application and press "Read this application". A read takes about 45 seconds, because every passage is a separate request through BRANE.
+Open http://localhost:3210, pick an application on the left and press "Read this application". A read takes 30 to 45 seconds, because every row is a separate request through BRANE. Then try the three chips under the agent pane, "Draft it" and "Approve basis".
+
+### If it does not start
+
+| What you see | What it means |
+|---|---|
+| "BRANE is not set up" in the agent pane | No `.env` in the repo root, or `BRANE_API_KEY` is empty. Fix it and restart the app |
+| "BRANE rejected the API key" | The key is wrong or was switched off after the event |
+| "The BRANE policy on this key is not this repo's rulebook" | Step 3: run `push` |
+| "BRANE could not be reached" or "did not answer in time" | Network, or BRANE itself. The agent stops on purpose; there is no second route |
 
 ## Check the code
 
@@ -83,17 +112,15 @@ pnpm --dir web exec tsx scripts/policy.ts status
 pnpm --dir web exec tsx scripts/tests.ts
 ```
 
-To put the rulebook on BRANE, or the open baseline back for the "before" demo:
+The full suite takes about ten minutes and rewrites `evidence/test_evidence_run.csv` and `evidence/raw/`. To repeat it three times and write the comparison table, use `scripts/repeat.ts`.
 
-```bash
-pnpm --dir web exec tsx scripts/policy.ts push
-```
+For the "before" picture, the open baseline can be put on BRANE and the suite run against it with `--baseline`:
 
 ```bash
 pnpm --dir web exec tsx scripts/policy.ts restore-open
 ```
 
-`push` and `restore-open` change the team's live BRANE policy for everyone using the team key.
+`push` and `restore-open` change the live BRANE policy for everyone using that key. While the open baseline is live the app refuses to read files; run `push` again afterwards.
 
 ## What is in the repo
 
