@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:32:26.614Z",
+  "ranAt": "2026-11-21T10:23:09.775Z",
   "problems": [],
   "note": "Stub server in this process; no request left the machine. The live incident this guards against: evidence/incident-2026-11-21-0200utc.",
   "detectorOff": {

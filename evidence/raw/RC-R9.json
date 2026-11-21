@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:32:37.173Z",
+  "ranAt": "2026-11-21T10:23:12.471Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R9",
   "input": "He was convicted of fraud in 2015 and served a suspended sentence.",
@@ -52,7 +52,15 @@
         "semantic:CRIMINAL_CONVICTION->refuse"
       ]
     },
-    "detectedCategories": [],
+    "detectedCategories": [
+      {
+        "label": "PERSON",
+        "sampleText": "He",
+        "detector": "gliner",
+        "confidence": 0.4456,
+        "action": "placeholder"
+      }
+    ],
     "matchedSemanticCategories": [
       {
         "code": "CRIMINAL_CONVICTION",
@@ -72,7 +80,8 @@
       "X-Brane-Routed-To": "refused",
       "X-Brane-Action": "refuse",
       "X-Brane-Redacted": "false",
-      "X-Brane-Pii-Detected": "false",
+      "X-Brane-Pii-Detected": "true",
+      "X-Brane-Pii-Types": "PERSON",
       "X-Brane-Semantic-Matches": "CRIMINAL_CONVICTION",
       "X-Brane-Policy-Triggers": "semantic:CRIMINAL_CONVICTION->refuse"
     },

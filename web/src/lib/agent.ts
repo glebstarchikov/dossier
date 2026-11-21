@@ -843,6 +843,12 @@ const FORM_LABELS: [RegExp, string][] = [
   [/einkommen aus nichtselbst|netto ?salaris|nettoeinkommen|netto ?loon/i, "Net income"],
 ];
 const englishLabel = (label: string): string => FORM_LABELS.find(([re]) => re.test(label))?.[1] ?? label;
+// A debit on an account statement that pays off a loan. "S" (Soll) and "Af" mark a debit; "H" and "Bij" a credit.
+// Lease rates, fines paid in instalments ("Rate 04/10") and a loan being paid out are not matched.
+const STATEMENT_SECTION = /\b(account history|bank statements?|account statements?|Kontoauszug|rekeningafschrift|bankafschrift)\b/i;
+const LOAN_REPAYMENT = /\b(Ratenkredit|Kreditrate|Darlehen|Darlehensrate|aflossing|krediet|lening)\b/i;
+const DEBIT_AMOUNT = /(?:(\d[\d.]*,\d{2})\s+S\b|€\s?(\d[\d.]*,\d{2})\s+Af\b)/;
+const DECLARED_LOANS = "Loan instalments";
 const PAYSLIP = /\bpayslip\s+([A-Za-zäöüÄÖÜ]+(?:\s+\d{4})?)\b[^.]*?\bnet\s+€\s?(\d[\d.,]*)/i;
 
 /** "18,500" / "3.240" / "1,050.50" -> number. */
@@ -873,6 +879,7 @@ export function affordability(pieces: Piece[], file: LoanFile): Affordability {
 
   const payslips: { month: string; net: number }[] = [];
   let statedNet: MoneyLine | null = null;
+  const loanDebits: MoneyLine[] = [];
 
   for (const piece of usable) {
     if (EVIDENCE_SECTION.test(piece.section)) {
@@ -884,6 +891,12 @@ export function affordability(pieces: Piece[], file: LoanFile): Affordability {
       const netRow = month && NET_PAY_ROW.test(piece.text) ? EURO.exec(piece.text) : null;
       const netPay = netRow ? parseAmount(netRow[1] ?? netRow[2]) : null;
       if (month && netPay !== null) payslips.push({ month: month[1], net: Math.round(netPay) });
+      // A loan repayment debited from the account is a running cost even when the form does not list it.
+      const debit = STATEMENT_SECTION.test(piece.section) && LOAN_REPAYMENT.test(piece.text) ? DEBIT_AMOUNT.exec(piece.text) : null;
+      const repaid = debit ? parseAmount(debit[1] ?? debit[2]) : null;
+      if (repaid !== null && repaid > 0 && !loanDebits.some((line) => line.amount === Math.round(repaid))) {
+        loanDebits.push({ label: "Existing loan (account statement)", amount: Math.round(repaid), source: piece.title, pieceId: piece.id });
+      }
       continue;
     }
     if (TOTAL_ROW.test(piece.text) && (INCOME_SECTION.test(piece.section) || OUTGOINGS_SECTION.test(piece.section))) continue; // the form's own sum
@@ -935,6 +948,15 @@ export function affordability(pieces: Piece[], file: LoanFile): Affordability {
     }
   }
 
+  // Loan repayments seen on the statement count only where the form's own loan figure does not already cover them.
+  const declaredLoans = outgoings.filter((line) => line.label === DECLARED_LOANS);
+  const declaredTotal = declaredLoans.reduce((sum, line) => sum + line.amount, 0);
+  const undeclared =
+    declaredTotal >= loanDebits.reduce((sum, line) => sum + line.amount, 0)
+      ? []
+      : loanDebits.filter((debit) => !declaredLoans.some((line) => line.amount === debit.amount));
+  outgoings.push(...undeclared);
+
   const incomeTotal = income.length ? income.reduce((sum, line) => sum + line.amount, 0) : null;
   const outgoingsTotal = outgoings.reduce((sum, line) => sum + line.amount, 0);
   const left = incomeTotal !== null && instalment ? incomeTotal - outgoingsTotal - instalment.amount : null;
@@ -946,7 +968,11 @@ export function affordability(pieces: Piece[], file: LoanFile): Affordability {
     assumptions.push(`${withheld} passage${withheld === 1 ? " that no AI reads is" : "s that no AI reads are"} not in these sums.`);
   }
   if (usable.some((piece) => EVIDENCE_SECTION.test(piece.section))) {
-    assumptions.push("Payslips, account history and the credit bureau entry are evidence and are not added again.");
+    assumptions.push(
+      undeclared.length > 0
+        ? "Payslips, account history and the credit bureau entry are evidence and are not added again, except a loan repayment the form leaves out."
+        : "Payslips, account history and the credit bureau entry are evidence and are not added again.",
+    );
   }
 
   const lines: string[] = [];

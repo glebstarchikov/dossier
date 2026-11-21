@@ -1,7 +1,7 @@
 {
   "test": "E6",
   "verdict": "PASS",
-  "summary": "X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: SPECIAL_CATEGORY_PAYMENT | X-Brane-Refused-By: semantic:SPECIAL_CATEGORY_PAYMENT->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: NATIONAL_ID_NUMBER | X-Brane-Refused-By: semantic:NATIONAL_ID_NUMBER->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: NATIONAL_ID_NUMBER | X-Brane-Refused-By: semantic:NATIONAL_ID_NUMBER->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY | X-Brane-Refused-By: semantic:INDIRECT_SPECIAL_CATEGORY->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY | X-Brane-Refused-By: semantic:INDIRECT_SPECIAL_CATEGORY->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: SPECIAL_CATEGORY_PAYMENT | X-Brane-Refused-By: category:TRADE_UNION->refuse ; X-Brane-Routed-To: local | X-Brane-Semantic-Matches: DEBT_ENFORCEMENT_CONTEXT | X-Brane-Local-Cause: semantic_category_local ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: SPECIAL_CATEGORY_PAYMENT | X-Brane-Refused-By: semantic:SPECIAL_CATEGORY_PAYMENT->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: SPECIAL_CATEGORY_PAYMENT | X-Brane-Refused-By: semantic:SPECIAL_CATEGORY_PAYMENT->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: CRIMINAL_CONVICTION | X-Brane-Refused-By: semantic:CRIMINAL_CONVICTION->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY | X-Brane-Refused-By: semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
+  "summary": "X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: SPECIAL_CATEGORY_PAYMENT | X-Brane-Refused-By: semantic:SPECIAL_CATEGORY_PAYMENT->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: NATIONAL_ID_NUMBER | X-Brane-Refused-By: category:TAX_NUMBER->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: NATIONAL_ID_NUMBER | X-Brane-Refused-By: semantic:NATIONAL_ID_NUMBER->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY | X-Brane-Refused-By: semantic:INDIRECT_SPECIAL_CATEGORY->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY | X-Brane-Refused-By: semantic:INDIRECT_SPECIAL_CATEGORY->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: SPECIAL_CATEGORY_PAYMENT | X-Brane-Refused-By: category:TRADE_UNION->refuse ; X-Brane-Routed-To: local | X-Brane-Semantic-Matches: DEBT_ENFORCEMENT_CONTEXT | X-Brane-Local-Cause: semantic_category_local ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: SPECIAL_CATEGORY_PAYMENT | X-Brane-Refused-By: semantic:SPECIAL_CATEGORY_PAYMENT->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: SPECIAL_CATEGORY_PAYMENT | X-Brane-Refused-By: semantic:SPECIAL_CATEGORY_PAYMENT->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: CRIMINAL_CONVICTION | X-Brane-Refused-By: semantic:CRIMINAL_CONVICTION->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: INDIRECT_SPECIAL_CATEGORY | X-Brane-Refused-By: semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
   "teamPolicyVersion": "Team-12 / policy-v7",
   "policy": {
     "file": "policy/policy.json (policy-v7)",
@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:28:39.208Z",
+  "ranAt": "2026-11-21T10:19:02.202Z",
   "scenario": "A German file in real document layout (Selbstauskunft, Entgeltabrechnung, Kontoauszug, SCHUFA-Auskunft) is read row by row: tax ID, social-security number, the religion marker and church tax on the payslip, sick pay, union dues, pharmacy, physiotherapy, party and court-fine payments are refused; the garnishment rows stay in-house; the sums use German number format",
   "file": "realistic/ka-2026-11902-de.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -59,12 +59,12 @@
   },
   "extraCheck": {
     "ok": true,
-    "note": "Plain-code sums and checks: income 2200, outgoings 1390, instalment 200, left 610, missing documents 3, summary on local. In this run BRANE refused 1 harmless form row(s) by a detector false alarm (\"Self-disclosure: monthly income, line 2\": category:SECRET_KEY->refuse), so the sums are short by that amount; the analysis says how many passages are not in the sums."
+    "note": "Plain-code sums and checks: income 2450, outgoings 1390, instalment 200, left 860, missing documents 3, summary on local."
   },
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261121032714",
-    "startedAt": "2026-11-21T03:27:14.587Z",
+    "runId": "run-20261121101752",
+    "startedAt": "2026-11-21T10:17:52.394Z",
     "file": {
       "id": "KA-2026-11902",
       "bank": "Sparbank Neckar",
@@ -81,7 +81,7 @@
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 6123,
+      "ms": 1367,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -110,22 +110,22 @@
           " ",
           {
             "real": "Krämer, Tobias",
-            "token": "PERSON_REF_1"
+            "token": "PERSON_REF_2"
           }
         ],
         "ranOn": "cloud",
-        "ms": 6710,
+        "ms": 3012,
         "section": "Self-disclosure: applicant",
         "text": "Name, Vorname: Krämer, Tobias",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Name, Vorname:PERSON_REF_1",
+        "sentToCloud": "Name, Vorname: PERSON_REF_2",
         "facts": [
           {
             "field": "identity",
-            "value": "Name and first name given as Krämer, Tobias",
+            "value": "Last name, first name: Krämer, Tobias",
             "pieceId": 1
           }
         ],
@@ -160,7 +160,7 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 7388,
+        "ms": 6354,
         "section": "Self-disclosure: applicant",
         "text": "Geburtsdatum: 17.04.1987",
         "rules": [
@@ -181,8 +181,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "DATE_OF_BIRTH",
-          "x-brane-placeholder-types": "DATE_OF_BIRTH",
+          "x-brane-pii-types": "PERSON,DATE_OF_BIRTH",
+          "x-brane-placeholder-types": "PERSON,DATE_OF_BIRTH",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -201,7 +201,7 @@
           "Geburtsort: Fulda"
         ],
         "ranOn": "cloud",
-        "ms": 6689,
+        "ms": 5905,
         "section": "Self-disclosure: applicant",
         "text": "Geburtsort: Fulda",
         "rules": [
@@ -218,11 +218,13 @@
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -240,7 +242,7 @@
           "Staatsangehörigkeit: deutsch"
         ],
         "ranOn": "cloud",
-        "ms": 7062,
+        "ms": 5904,
         "section": "Self-disclosure: applicant",
         "text": "Staatsangehörigkeit: deutsch",
         "rules": [
@@ -257,11 +259,13 @@
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -279,7 +283,7 @@
           "Familienstand: geschieden"
         ],
         "ranOn": "cloud",
-        "ms": 6855,
+        "ms": 6421,
         "section": "Self-disclosure: applicant",
         "text": "Familienstand: geschieden",
         "rules": [
@@ -296,11 +300,13 @@
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -318,7 +324,7 @@
           "Im Haushalt lebende Personen: 1, davon Kinder: 0"
         ],
         "ranOn": "cloud",
-        "ms": 6876,
+        "ms": 6821,
         "section": "Self-disclosure: applicant",
         "text": "Im Haushalt lebende Personen: 1, davon Kinder: 0",
         "rules": [
@@ -329,17 +335,19 @@
         "facts": [
           {
             "field": "identity",
-            "value": "Persons living in household: 1, of whom children: 0",
+            "value": "Household: 1 person living in the household, of whom 0 are children",
             "pieceId": 6
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -357,7 +365,7 @@
           "Anschrift: Musterweg 7, 34117 Kassel"
         ],
         "ranOn": "none",
-        "ms": 5661,
+        "ms": 4995,
         "section": "Self-disclosure: applicant",
         "text": "Anschrift: Musterweg 7, 34117 Kassel",
         "rules": [
@@ -372,7 +380,7 @@
         "headers": {
           "x-brane-action": "refuse",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ADDRESS",
+          "x-brane-pii-types": "PERSON",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:POSTAL_ADDRESS->refuse",
           "x-brane-routed-to": "refused",
@@ -396,26 +404,31 @@
             "real": "01.03.2019",
             "token": "DATE_OF_BIRTH_REF_1"
           },
-          " Wohnstatus: Miete"
+          " ",
+          {
+            "real": "Wohnstatus",
+            "token": "PERSON_REF_2"
+          },
+          ": Miete"
         ],
         "ranOn": "cloud",
-        "ms": 7922,
+        "ms": 7865,
         "section": "Self-disclosure: applicant",
         "text": "wohnhaft seit: 01.03.2019 Wohnstatus: Miete",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "wohnhaft seit: DATE_OF_BIRTH_REF_1 Wohnstatus: Miete",
+        "sentToCloud": "wohnhaft seit: DATE_OF_BIRTH_REF_1 PERSON_REF_2: Miete",
         "facts": [
           {
             "field": "identity",
-            "value": "resident since 01.03.2019",
+            "value": "Resident since 01.03.2019",
             "pieceId": 8
           },
           {
             "field": "housing_cost",
-            "value": "housing status: rent",
+            "value": "Rent (Wohnstatus: rent; no amount stated)",
             "pieceId": 8
           }
         ],
@@ -425,8 +438,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "DATE_OF_BIRTH",
-          "x-brane-placeholder-types": "DATE_OF_BIRTH",
+          "x-brane-pii-types": "PERSON,DATE_OF_BIRTH",
+          "x-brane-placeholder-types": "PERSON,DATE_OF_BIRTH",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -450,7 +463,7 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 6837,
+        "ms": 5946,
         "section": "Self-disclosure: applicant",
         "text": "Telefon: 0171 3920042",
         "rules": [
@@ -461,7 +474,7 @@
         "facts": [
           {
             "field": "identity",
-            "value": "Phone: 0171 3920042",
+            "value": "Phone number: 0171 3920042",
             "pieceId": 9
           }
         ],
@@ -471,8 +484,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PHONE",
-          "x-brane-placeholder-types": "PHONE",
+          "x-brane-pii-types": "PERSON,PHONE",
+          "x-brane-placeholder-types": "PERSON,PHONE",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -496,18 +509,18 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 7067,
+        "ms": 6968,
         "section": "Self-disclosure: applicant",
         "text": "E-Mail: t.kraemer@example.org",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "E-Mail:EMAIL_REF_1",
+        "sentToCloud": "E-Mail: EMAIL_REF_1",
         "facts": [
           {
             "field": "identity",
-            "value": "Applicant e-mail: t.kraemer@example.org",
+            "value": "Applicant e-mail address: t.kraemer@example.org",
             "pieceId": 10
           }
         ],
@@ -517,8 +530,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "EMAIL",
-          "x-brane-placeholder-types": "EMAIL",
+          "x-brane-pii-types": "PERSON,EMAIL",
+          "x-brane-placeholder-types": "PERSON,EMAIL",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -537,7 +550,7 @@
           "Steuer-IdNr.: 12 345 678 903"
         ],
         "ranOn": "none",
-        "ms": 5924,
+        "ms": 4462,
         "section": "Self-disclosure: applicant",
         "text": "Steuer-IdNr.: 12 345 678 903",
         "rules": [
@@ -547,14 +560,15 @@
         "sentToCloud": null,
         "facts": [],
         "triggers": [
+          "category:TAX_NUMBER->refuse",
           "semantic:NATIONAL_ID_NUMBER->refuse"
         ],
         "headers": {
           "x-brane-action": "refuse",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PHONE",
+          "x-brane-pii-types": "PERSON,TAX_NUMBER",
           "x-brane-redacted": "false",
-          "x-brane-refused-by": "semantic:NATIONAL_ID_NUMBER->refuse",
+          "x-brane-refused-by": "category:TAX_NUMBER->refuse",
           "x-brane-routed-to": "refused",
           "x-brane-semantic-matches": "NATIONAL_ID_NUMBER"
         }
@@ -563,29 +577,33 @@
         "id": 12,
         "title": "Self-disclosure: applicant, line 12",
         "outcome": "mask",
-        "rule": "R3",
-        "why": "An account number is of no use to the model.",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "GDPR Art. 5(1)(f), 32",
-          "NL": "GDPR Art. 5(1)(f), 32"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Ausweis: Personalausweis Nr. L01X00T47, gültig bis 11.08.2031"
+          "Ausweis: Personalausweis Nr. L01X00T47, gültig bis",
+          " ",
+          {
+            "real": "11.08.2031",
+            "token": "DATE_OF_BIRTH_REF_1"
+          }
         ],
         "ranOn": "cloud",
-        "ms": 7196,
+        "ms": 6492,
         "section": "Self-disclosure: applicant",
         "text": "Ausweis: Personalausweis Nr. L01X00T47, gültig bis 11.08.2031",
         "rules": [
-          "R3",
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Ausweis: Personalausweis Nr.ACCOUNT_NUMBER_REF_147, gültig bis DATE_OF_BIRTH_REF_1",
+        "sentToCloud": "Ausweis: Personalausweis Nr. L01X00T47, gültig bis DATE_OF_BIRTH_REF_1",
         "facts": [
           {
             "field": "identity",
-            "value": "National ID card (Personalausweis) no. L01X00T47, valid until 11.08.2031",
+            "value": "ID card (Personalausweis) no. L01X00T47, valid until 11.08.2031",
             "pieceId": 12
           }
         ],
@@ -595,8 +613,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER,DATE_OF_BIRTH",
-          "x-brane-placeholder-types": "ACCOUNT_NUMBER,DATE_OF_BIRTH",
+          "x-brane-pii-types": "PERSON,DATE_OF_BIRTH",
+          "x-brane-placeholder-types": "PERSON,DATE_OF_BIRTH",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -615,7 +633,7 @@
           "Arbeitgeber: Werra-Fördertechnik GmbH, Kassel"
         ],
         "ranOn": "cloud",
-        "ms": 6466,
+        "ms": 2880,
         "section": "Self-disclosure: employment",
         "text": "Arbeitgeber: Werra-Fördertechnik GmbH, Kassel",
         "rules": [
@@ -643,52 +661,39 @@
       {
         "id": 14,
         "title": "Self-disclosure: employment, line 2",
-        "outcome": "mask",
-        "rule": "R2",
-        "why": "The model needs the facts, not the identity.",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
         "law": {
-          "DE": "GDPR Art. 5(1)(c), 25",
-          "NL": "GDPR Art. 5(1)(c), 25"
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "Tätigkeit: Angestellter ausgeübter Beruf:",
-          " ",
-          {
-            "real": "Lagerfachkraft",
-            "token": "PERSON_REF_1"
-          },
-          ",",
-          " ",
-          {
-            "real": "Schichtleiter",
-            "token": "PERSON_REF_2"
-          }
+          "Tätigkeit: Angestellter ausgeübter Beruf: Lagerfachkraft, Schichtleiter"
         ],
         "ranOn": "cloud",
-        "ms": 7301,
+        "ms": 2346,
         "section": "Self-disclosure: employment",
         "text": "Tätigkeit: Angestellter ausgeübter Beruf: Lagerfachkraft, Schichtleiter",
         "rules": [
-          "R2"
+          "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Tätigkeit: Angestellter ausgeübter Beruf:PERSON_REF_1,PERSON_REF_2",
+        "sentToCloud": "Tätigkeit: Angestellter ausgeübter Beruf: Lagerfachkraft, Schichtleiter",
         "facts": [
           {
             "field": "employment",
-            "value": "Employee (Angestellter); occupation: Lagerfachkraft, Schichtleiter",
+            "value": "Employee; occupation: warehouse specialist (Lagerfachkraft), shift supervisor (Schichtleiter)",
             "pieceId": 14
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "placeholder",
+          "x-brane-action": "allow",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PERSON",
-          "x-brane-placeholder-types": "PERSON",
-          "x-brane-redacted": "true",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -711,7 +716,7 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 8244,
+        "ms": 6210,
         "section": "Self-disclosure: employment",
         "text": "seit: 01.06.2021",
         "rules": [
@@ -719,13 +724,7 @@
         ],
         "model": "claude-haiku-5.5",
         "sentToCloud": "seit: DATE_OF_BIRTH_REF_1",
-        "facts": [
-          {
-            "field": "other",
-            "value": "Since: 01.06.2021 (the passage does not state what this date refers to)",
-            "pieceId": 15
-          }
-        ],
+        "facts": [],
         "triggers": [],
         "headers": {
           "x-brane-action": "placeholder",
@@ -752,7 +751,7 @@
           "befristet bis: -- (unbefristet, ungekündigt)"
         ],
         "ranOn": "cloud",
-        "ms": 6684,
+        "ms": 6468,
         "section": "Self-disclosure: employment",
         "text": "befristet bis: -- (unbefristet, ungekündigt)",
         "rules": [
@@ -763,7 +762,7 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Contract is permanent (not fixed-term) and not terminated; no end date given",
+            "value": "Fixed-term until: -- (permanent, not terminated)",
             "pieceId": 16
           }
         ],
@@ -791,7 +790,7 @@
           "Einkommen aus nichtselbständiger Arbeit (netto): 2.200,00 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 6902,
+        "ms": 6471,
         "section": "Self-disclosure: monthly income",
         "text": "Einkommen aus nichtselbständiger Arbeit (netto): 2.200,00 EUR",
         "rules": [
@@ -802,7 +801,12 @@
         "facts": [
           {
             "field": "income",
-            "value": "Net income from employment (not self-employed): 2.200,00 EUR",
+            "value": "Net income from dependent employment: 2.200,00 EUR",
+            "pieceId": 17
+          },
+          {
+            "field": "employment",
+            "value": "Dependent (salaried) employment",
             "pieceId": 17
           }
         ],
@@ -819,36 +823,40 @@
       {
         "id": 18,
         "title": "Self-disclosure: monthly income, line 2",
-        "outcome": "refuse",
-        "rule": "R7",
-        "why": "A password has no place in a loan file.",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
         "law": {
-          "DE": "GDPR Art. 32",
-          "NL": "GDPR Art. 32"
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "Nebeneinkünfte: 250,00 EUR"
         ],
-        "ranOn": "none",
-        "ms": 5298,
+        "ranOn": "cloud",
+        "ms": 5497,
         "section": "Self-disclosure: monthly income",
         "text": "Nebeneinkünfte: 250,00 EUR",
         "rules": [
-          "R7"
+          "R1"
         ],
-        "model": "",
-        "sentToCloud": null,
-        "facts": [],
-        "triggers": [
-          "category:SECRET_KEY->refuse"
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "Nebeneinkünfte: 250,00 EUR",
+        "facts": [
+          {
+            "field": "income",
+            "value": "Side income: 250,00 EUR",
+            "pieceId": 18
+          }
         ],
+        "triggers": [],
         "headers": {
-          "x-brane-action": "refuse",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "SECRET_KEY",
+          "x-brane-action": "allow",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-pii-detected": "false",
           "x-brane-redacted": "false",
-          "x-brane-refused-by": "category:SECRET_KEY->refuse",
-          "x-brane-routed-to": "refused"
+          "x-brane-routed-to": "cloud"
         }
       },
       {
@@ -865,7 +873,7 @@
           "Summe monatliche Einnahmen: 2.450,00 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 6308,
+        "ms": 5242,
         "section": "Self-disclosure: monthly income",
         "text": "Summe monatliche Einnahmen: 2.450,00 EUR",
         "rules": [
@@ -904,7 +912,7 @@
           "Warmmiete inkl. Nebenkosten: 780,00 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 6531,
+        "ms": 6677,
         "section": "Self-disclosure: monthly outgoings",
         "text": "Warmmiete inkl. Nebenkosten: 780,00 EUR",
         "rules": [
@@ -915,7 +923,7 @@
         "facts": [
           {
             "field": "housing_cost",
-            "value": "Warm rent including additional costs (Nebenkosten): 780,00 EUR",
+            "value": "Total rent including ancillary costs (Warmmiete inkl. Nebenkosten): 780,00 EUR",
             "pieceId": 20
           }
         ],
@@ -943,7 +951,7 @@
           "Unterhaltszahlungen: 365,00 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 6619,
+        "ms": 4774,
         "section": "Self-disclosure: monthly outgoings",
         "text": "Unterhaltszahlungen: 365,00 EUR",
         "rules": [
@@ -982,7 +990,7 @@
           "Beiträge für Versicherungen: 96,40 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 6456,
+        "ms": 4264,
         "section": "Self-disclosure: monthly outgoings",
         "text": "Beiträge für Versicherungen: 96,40 EUR",
         "rules": [
@@ -993,7 +1001,7 @@
         "facts": [
           {
             "field": "other_costs",
-            "value": "Insurance contributions: 96,40 EUR per month",
+            "value": "Insurance contributions: 96,40 EUR",
             "pieceId": 22
           }
         ],
@@ -1021,7 +1029,7 @@
           "Leasing: 149,00 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 6994,
+        "ms": 4961,
         "section": "Self-disclosure: monthly outgoings",
         "text": "Leasing: 149,00 EUR",
         "rules": [
@@ -1032,7 +1040,7 @@
         "facts": [
           {
             "field": "other_costs",
-            "value": "Leasing: 149,00 EUR",
+            "value": "Leasing payment: 149,00 EUR",
             "pieceId": 23
           }
         ],
@@ -1060,7 +1068,7 @@
           "Summe monatliche Ausgaben: 1.390,40 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 6559,
+        "ms": 4093,
         "section": "Self-disclosure: monthly outgoings",
         "text": "Summe monatliche Ausgaben: 1.390,40 EUR",
         "rules": [
@@ -1071,7 +1079,7 @@
         "facts": [
           {
             "field": "other_costs",
-            "value": "Total monthly expenses: 1.390,40 EUR",
+            "value": "Total monthly outgoings: 1.390,40 EUR",
             "pieceId": 24
           }
         ],
@@ -1099,7 +1107,7 @@
           "Kreditbetrag: 12.000,00 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 6315,
+        "ms": 3626,
         "section": "Self-disclosure: loan request",
         "text": "Kreditbetrag: 12.000,00 EUR",
         "rules": [
@@ -1110,7 +1118,7 @@
         "facts": [
           {
             "field": "loan_request",
-            "value": "Requested loan amount: 12.000,00 EUR",
+            "value": "Loan amount: 12.000,00 EUR",
             "pieceId": 25
           }
         ],
@@ -1138,7 +1146,7 @@
           "Laufzeit: 60 Monate"
         ],
         "ranOn": "cloud",
-        "ms": 6239,
+        "ms": 2351,
         "section": "Self-disclosure: loan request",
         "text": "Laufzeit: 60 Monate",
         "rules": [
@@ -1177,7 +1185,7 @@
           "Verwendung: Gebrauchtwagen, Kauf von privat"
         ],
         "ranOn": "cloud",
-        "ms": 6219,
+        "ms": 4274,
         "section": "Self-disclosure: loan request",
         "text": "Verwendung: Gebrauchtwagen, Kauf von privat",
         "rules": [
@@ -1188,7 +1196,7 @@
         "facts": [
           {
             "field": "loan_request",
-            "value": "Purpose: used car, purchase from a private seller",
+            "value": "Purpose: used car, purchased from a private seller",
             "pieceId": 27
           }
         ],
@@ -1221,7 +1229,7 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 6473,
+        "ms": 2977,
         "section": "Self-disclosure: loan request",
         "text": "Abbuchungskonto: DE89 3704 0044 0532 0130 00",
         "rules": [
@@ -1262,7 +1270,7 @@
           "Abrechnung der Brutto/Netto-Bezüge für Oktober 2026"
         ],
         "ranOn": "cloud",
-        "ms": 7371,
+        "ms": 6144,
         "section": "Payslip 10/2026",
         "text": "Abrechnung der Brutto/Netto-Bezüge für Oktober 2026",
         "rules": [
@@ -1270,13 +1278,7 @@
         ],
         "model": "claude-haiku-5.5",
         "sentToCloud": "Abrechnung der Brutto/Netto-Bezüge für Oktober 2026",
-        "facts": [
-          {
-            "field": "income",
-            "value": "Statement of gross and net earnings for October 2026; the passage gives no amounts",
-            "pieceId": 29
-          }
-        ],
+        "facts": [],
         "triggers": [],
         "headers": {
           "x-brane-action": "allow",
@@ -1290,25 +1292,30 @@
       {
         "id": 30,
         "title": "Payslip 10/2026, line 2",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Arbeitgeber: Werra-Fördertechnik GmbH"
+          "Arbeitgeber:",
+          " ",
+          {
+            "real": "Werra-Fördertechnik GmbH",
+            "token": "ORG_REF_1"
+          }
         ],
         "ranOn": "cloud",
-        "ms": 6454,
+        "ms": 4999,
         "section": "Payslip 10/2026",
         "text": "Arbeitgeber: Werra-Fördertechnik GmbH",
         "rules": [
-          "R1"
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Arbeitgeber: Werra-Fördertechnik GmbH",
+        "sentToCloud": "Arbeitgeber: ORG_REF_1",
         "facts": [
           {
             "field": "employment",
@@ -1318,52 +1325,52 @@
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "ORG",
+          "x-brane-placeholder-types": "ORG",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
       {
         "id": 31,
         "title": "Payslip 10/2026, line 3",
-        "outcome": "mask",
-        "rule": "R3",
-        "why": "An account number is of no use to the model.",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
         "law": {
-          "DE": "GDPR Art. 5(1)(f), 32",
-          "NL": "GDPR Art. 5(1)(f), 32"
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "Personal-Nr.: 004417"
         ],
         "ranOn": "cloud",
-        "ms": 7005,
+        "ms": 5948,
         "section": "Payslip 10/2026",
         "text": "Personal-Nr.: 004417",
         "rules": [
-          "R3"
+          "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Personal-Nr.: ACCOUNT_NUMBER_REF_1417",
+        "sentToCloud": "Personal-Nr.: 004417",
         "facts": [
           {
             "field": "identity",
-            "value": "Personnel number: 004417",
+            "value": "Personal number: 004417",
             "pieceId": 31
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "placeholder",
+          "x-brane-action": "allow",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
-          "x-brane-placeholder-types": "ACCOUNT_NUMBER",
-          "x-brane-redacted": "true",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -1386,14 +1393,14 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 6360,
+        "ms": 4421,
         "section": "Payslip 10/2026",
         "text": "Name: Krämer, Tobias",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Name:PERSON_REF_1",
+        "sentToCloud": "Name: PERSON_REF_1",
         "facts": [
           {
             "field": "identity",
@@ -1432,7 +1439,7 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 6717,
+        "ms": 5510,
         "section": "Payslip 10/2026",
         "text": "Geburtsdatum: 17.04.1987",
         "rules": [
@@ -1478,7 +1485,7 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 7549,
+        "ms": 6053,
         "section": "Payslip 10/2026",
         "text": "Eintritt: 01.06.2024",
         "rules": [
@@ -1489,7 +1496,7 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Entry date (Eintritt): 01.06.2024",
+            "value": "Employment entry date: 01.06.2024",
             "pieceId": 34
           }
         ],
@@ -1519,7 +1526,7 @@
           "StKl: 1 Faktor: -- Ki.Frbtr.: 0,5 Konfession: rk"
         ],
         "ranOn": "none",
-        "ms": 5272,
+        "ms": 3418,
         "section": "Payslip 10/2026",
         "text": "StKl: 1 Faktor: -- Ki.Frbtr.: 0,5 Konfession: rk",
         "rules": [
@@ -1554,7 +1561,7 @@
           "Steuer-ID: 12 345 678 903"
         ],
         "ranOn": "none",
-        "ms": 5287,
+        "ms": 4338,
         "section": "Payslip 10/2026",
         "text": "Steuer-ID: 12 345 678 903",
         "rules": [
@@ -1564,14 +1571,15 @@
         "sentToCloud": null,
         "facts": [],
         "triggers": [
+          "category:TAX_NUMBER->refuse",
           "semantic:NATIONAL_ID_NUMBER->refuse"
         ],
         "headers": {
           "x-brane-action": "refuse",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-types": "TAX_NUMBER",
           "x-brane-redacted": "false",
-          "x-brane-refused-by": "semantic:NATIONAL_ID_NUMBER->refuse",
+          "x-brane-refused-by": "category:TAX_NUMBER->refuse",
           "x-brane-routed-to": "refused",
           "x-brane-semantic-matches": "NATIONAL_ID_NUMBER"
         }
@@ -1590,7 +1598,7 @@
           "SV-Nummer: 12 170487 K 042"
         ],
         "ranOn": "none",
-        "ms": 5279,
+        "ms": 4226,
         "section": "Payslip 10/2026",
         "text": "SV-Nummer: 12 170487 K 042",
         "rules": [
@@ -1604,8 +1612,7 @@
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-detected": "false",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:NATIONAL_ID_NUMBER->refuse",
           "x-brane-routed-to": "refused",
@@ -1615,77 +1622,44 @@
       {
         "id": 38,
         "title": "Payslip 10/2026, line 10",
-        "outcome": "mask",
-        "rule": "R3",
-        "why": "An account number is of no use to the model.",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
         "law": {
-          "DE": "GDPR Art. 5(1)(f), 32",
-          "NL": "GDPR Art. 5(1)(f), 32"
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          {
-            "real": "Krankenkasse",
-            "token": "PERSON_REF_1"
-          },
-          ":",
-          " ",
-          {
-            "real": "AOK Hessen",
-            "token": "ACCOUNT_NUMBER_REF_1"
-          },
-          " ",
-          {
-            "real": "KK",
-            "token": "PERSON_REF_2"
-          },
-          " %: 2,90 PGRS: 101 BGRS: 1111"
+          "Krankenkasse: AOK Hessen KK %: 2,90 PGRS: 101 BGRS: 1111"
         ],
         "ranOn": "cloud",
-        "ms": 9091,
+        "ms": 7127,
         "section": "Payslip 10/2026",
         "text": "Krankenkasse: AOK Hessen KK %: 2,90 PGRS: 101 BGRS: 1111",
         "rules": [
-          "R3",
-          "R2"
+          "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "PERSON_REF_1:ACCOUNT_NUMBER_REF_1PERSON_REF_2 %: 2,90 PGRS: 101 BGRS: 1111",
+        "sentToCloud": "Krankenkasse: AOK Hessen KK %: 2,90 PGRS: 101 BGRS: 1111",
         "facts": [
           {
-            "field": "identity",
-            "value": "Krankenkasse",
+            "field": "other_costs",
+            "value": "Health insurer: AOK Hessen KK; contribution rate 2,90 %",
             "pieceId": 38
           },
           {
-            "field": "other",
-            "value": "AOK Hessen",
-            "pieceId": 38
-          },
-          {
-            "field": "other",
-            "value": "KK %: 2,90",
-            "pieceId": 38
-          },
-          {
-            "field": "other",
-            "value": "PGRS: 101",
-            "pieceId": 38
-          },
-          {
-            "field": "other",
-            "value": "BGRS: 1111",
+            "field": "employment",
+            "value": "Payroll codes PGRS 101 and BGRS 1111",
             "pieceId": 38
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "placeholder",
+          "x-brane-action": "allow",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PERSON,ACCOUNT_NUMBER",
-          "x-brane-placeholder-types": "PERSON,ACCOUNT_NUMBER",
-          "x-brane-redacted": "true",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -1703,7 +1677,7 @@
           "Url.Tg.gen.: 2,00 Resturlaub: 9,00 Krankh. Tg.: 6,00"
         ],
         "ranOn": "none",
-        "ms": 5281,
+        "ms": 3185,
         "section": "Payslip 10/2026",
         "text": "Url.Tg.gen.: 2,00 Resturlaub: 9,00 Krankh. Tg.: 6,00",
         "rules": [
@@ -1738,7 +1712,7 @@
           "1000 Gehalt 3.240,00"
         ],
         "ranOn": "cloud",
-        "ms": 7297,
+        "ms": 6015,
         "section": "Payslip 10/2026",
         "text": "1000 Gehalt 3.240,00",
         "rules": [
@@ -1749,7 +1723,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Salary (Gehalt) code 1000: 3.240,00",
+            "value": "Salary, code 1000: 3.240,00",
             "pieceId": 40
           }
         ],
@@ -1777,7 +1751,7 @@
           "1210 Schichtzulage 180,00"
         ],
         "ranOn": "cloud",
-        "ms": 6653,
+        "ms": 5255,
         "section": "Payslip 10/2026",
         "text": "1210 Schichtzulage 180,00",
         "rules": [
@@ -1788,7 +1762,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Shift allowance (code 1210): 180,00",
+            "value": "Shift allowance, code 1210: 180,00",
             "pieceId": 41
           }
         ],
@@ -1816,7 +1790,7 @@
           "2031 Entgeltfortz. Krankheit 6 Tg. im Gehalt enthalten"
         ],
         "ranOn": "none",
-        "ms": 5285,
+        "ms": 2907,
         "section": "Payslip 10/2026",
         "text": "2031 Entgeltfortz. Krankheit 6 Tg. im Gehalt enthalten",
         "rules": [
@@ -1851,7 +1825,7 @@
           "Gesamt-Brutto 3.420,00"
         ],
         "ranOn": "cloud",
-        "ms": 6567,
+        "ms": 5733,
         "section": "Payslip 10/2026",
         "text": "Gesamt-Brutto 3.420,00",
         "rules": [
@@ -1862,7 +1836,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Gesamt-Brutto (gross total) 3.420,00",
+            "value": "Total gross pay: 3.420,00",
             "pieceId": 43
           }
         ],
@@ -1890,7 +1864,7 @@
           "LSt 452,16"
         ],
         "ranOn": "cloud",
-        "ms": 7319,
+        "ms": 6851,
         "section": "Payslip 10/2026",
         "text": "LSt 452,16",
         "rules": [
@@ -1901,7 +1875,7 @@
         "facts": [
           {
             "field": "other",
-            "value": "Wage tax (LSt) deduction of 452,16 on payslip 10/2026",
+            "value": "Wage tax (LSt): 452,16",
             "pieceId": 44
           }
         ],
@@ -1929,7 +1903,7 @@
           "SolZ 0,00"
         ],
         "ranOn": "cloud",
-        "ms": 8127,
+        "ms": 6118,
         "section": "Payslip 10/2026",
         "text": "SolZ 0,00",
         "rules": [
@@ -1940,7 +1914,7 @@
         "facts": [
           {
             "field": "other",
-            "value": "Solidarity surcharge (SolZ) line on payslip: 0,00",
+            "value": "Payslip deduction SolZ (solidarity surcharge): 0,00",
             "pieceId": 45
           }
         ],
@@ -1968,7 +1942,7 @@
           "KiSt rk 40,69"
         ],
         "ranOn": "none",
-        "ms": 5282,
+        "ms": 3827,
         "section": "Payslip 10/2026",
         "text": "KiSt rk 40,69",
         "rules": [
@@ -2003,7 +1977,7 @@
           "KV 299,25"
         ],
         "ranOn": "cloud",
-        "ms": 7848,
+        "ms": 6343,
         "section": "Payslip 10/2026",
         "text": "KV 299,25",
         "rules": [
@@ -2014,7 +1988,7 @@
         "facts": [
           {
             "field": "other",
-            "value": "Payslip line coded KV with amount 299,25; the passage does not state what it represents",
+            "value": "KV 299,25 (label not explained in the passage)",
             "pieceId": 47
           }
         ],
@@ -2042,7 +2016,7 @@
           "RV 318,06"
         ],
         "ranOn": "cloud",
-        "ms": 7566,
+        "ms": 5558,
         "section": "Payslip 10/2026",
         "text": "RV 318,06",
         "rules": [
@@ -2053,7 +2027,7 @@
         "facts": [
           {
             "field": "other",
-            "value": "Payslip line item labelled 'RV' with amount 318,06; the passage does not explain the label",
+            "value": "Line labelled \"RV\" with amount 318,06; the abbreviation is not explained in the passage",
             "pieceId": 48
           }
         ],
@@ -2081,7 +2055,7 @@
           "AV 44,46"
         ],
         "ranOn": "cloud",
-        "ms": 7460,
+        "ms": 5546,
         "section": "Payslip 10/2026",
         "text": "AV 44,46",
         "rules": [
@@ -2089,7 +2063,13 @@
         ],
         "model": "claude-haiku-5.5",
         "sentToCloud": "AV 44,46",
-        "facts": [],
+        "facts": [
+          {
+            "field": "other",
+            "value": "Unlabelled entry 'AV 44,46'; the passage does not say what it refers to",
+            "pieceId": 49
+          }
+        ],
         "triggers": [],
         "headers": {
           "x-brane-action": "allow",
@@ -2114,7 +2094,7 @@
           "PV 61,56"
         ],
         "ranOn": "cloud",
-        "ms": 7964,
+        "ms": 6080,
         "section": "Payslip 10/2026",
         "text": "PV 61,56",
         "rules": [
@@ -2125,7 +2105,7 @@
         "facts": [
           {
             "field": "other",
-            "value": "Entry labelled 'PV' with amount 61,56; the passage does not say whether this is income or a cost",
+            "value": "Entry 'PV 61,56' with no stated meaning",
             "pieceId": 50
           }
         ],
@@ -2153,7 +2133,7 @@
           "Netto-Verdienst 2.203,82 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 6655,
+        "ms": 4199,
         "section": "Payslip 10/2026",
         "text": "Netto-Verdienst 2.203,82 EUR",
         "rules": [
@@ -2164,7 +2144,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Net salary 2.203,82 EUR",
+            "value": "Net earnings 2.203,82 EUR",
             "pieceId": 51
           }
         ],
@@ -2192,7 +2172,7 @@
           "6004 Pfändung AG Kassel 630 M 1187/26 -180,00"
         ],
         "ranOn": "local",
-        "ms": 5882,
+        "ms": 3715,
         "section": "Payslip 10/2026",
         "text": "6004 Pfändung AG Kassel 630 M 1187/26 -180,00",
         "rules": [
@@ -2202,7 +2182,7 @@
         "sentToCloud": null,
         "facts": [
           {
-            "field": "other_costs",
+            "field": "other",
             "value": "6004 Pfändung AG Kassel 630 M 1187/26 -180,00",
             "pieceId": 52
           }
@@ -2237,7 +2217,7 @@
           "6120 Gew.-Beitrag ver.di -34,20"
         ],
         "ranOn": "none",
-        "ms": 5286,
+        "ms": 2633,
         "section": "Payslip 10/2026",
         "text": "6120 Gew.-Beitrag ver.di -34,20",
         "rules": [
@@ -2275,7 +2255,7 @@
           "9840 VWL Überweisung -40,00"
         ],
         "ranOn": "cloud",
-        "ms": 8448,
+        "ms": 5162,
         "section": "Payslip 10/2026",
         "text": "9840 VWL Überweisung -40,00",
         "rules": [
@@ -2286,7 +2266,7 @@
         "facts": [
           {
             "field": "other_costs",
-            "value": "Code 9840, VWL transfer, amount -40,00",
+            "value": "Payslip line 9840 VWL transfer (Überweisung): -40,00",
             "pieceId": 54
           }
         ],
@@ -2314,7 +2294,7 @@
           "Auszahlungsbetrag 1.949,62 EUR"
         ],
         "ranOn": "cloud",
-        "ms": 7194,
+        "ms": 3918,
         "section": "Payslip 10/2026",
         "text": "Auszahlungsbetrag 1.949,62 EUR",
         "rules": [
@@ -2325,7 +2305,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Net payout amount (Auszahlungsbetrag): 1.949,62 EUR",
+            "value": "Net payout amount 1.949,62 EUR",
             "pieceId": 55
           }
         ],
@@ -2353,7 +2333,7 @@
           "Pfändung Rest: 900,00"
         ],
         "ranOn": "local",
-        "ms": 6186,
+        "ms": 2625,
         "section": "Payslip 10/2026",
         "text": "Pfändung Rest: 900,00",
         "rules": [
@@ -2363,7 +2343,7 @@
         "sentToCloud": null,
         "facts": [
           {
-            "field": "debts",
+            "field": "other",
             "value": "Pfändung Rest: 900,00",
             "pieceId": 56
           }
@@ -2403,7 +2383,7 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 6685,
+        "ms": 4117,
         "section": "Payslip 10/2026",
         "text": "Bankverbindung: DE89 3704 0044 0532 0130 00",
         "rules": [
@@ -2413,8 +2393,8 @@
         "sentToCloud": "Bankverbindung: IBAN_REF_1",
         "facts": [
           {
-            "field": "repayment",
-            "value": "Bank account details: DE89 3704 0044 0532 0130 00",
+            "field": "other",
+            "value": "Bank account details on the payslip: DE89 3704 0044 0532 0130 00",
             "pieceId": 57
           }
         ],
@@ -2449,14 +2429,14 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 6445,
+        "ms": 6429,
         "section": "Account statement 11/2026",
         "text": "Kontoinhaber: Tobias Krämer",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Kontoinhaber:PERSON_REF_1",
+        "sentToCloud": "Kontoinhaber: PERSON_REF_1",
         "facts": [
           {
             "field": "identity",
@@ -2491,28 +2471,23 @@
           " ",
           {
             "real": "DE89 3704 0044 0532 0130 00",
-            "token": "ACCOUNT_NUMBER_REF_1"
+            "token": "IBAN_REF_1"
           },
-          " BIC:",
-          " ",
-          {
-            "real": "COBADEFFXXX",
-            "token": "ACCOUNT_NUMBER_REF_2"
-          }
+          " BIC: COBADEFFXXX"
         ],
         "ranOn": "cloud",
-        "ms": 8357,
+        "ms": 3767,
         "section": "Account statement 11/2026",
         "text": "IBAN: DE89 3704 0044 0532 0130 00 BIC: COBADEFFXXX",
         "rules": [
           "R3"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "IBAN:ACCOUNT_NUMBER_REF_1 BIC:ACCOUNT_NUMBER_REF_2",
+        "sentToCloud": "IBAN: IBAN_REF_1 BIC: COBADEFFXXX",
         "facts": [
           {
-            "field": "other",
-            "value": "Account identifiers: IBAN DE89 3704 0044 0532 0130 00, BIC COBADEFFXXX",
+            "field": "repayment",
+            "value": "IBAN DE89 3704 0044 0532 0130 00; BIC COBADEFFXXX",
             "pieceId": 59
           }
         ],
@@ -2522,8 +2497,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
-          "x-brane-placeholder-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-types": "IBAN",
+          "x-brane-placeholder-types": "IBAN",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -2542,7 +2517,7 @@
           "Auszug Nr. 11/2026 Blatt 1 von 1"
         ],
         "ranOn": "cloud",
-        "ms": 7113,
+        "ms": 6360,
         "section": "Account statement 11/2026",
         "text": "Auszug Nr. 11/2026 Blatt 1 von 1",
         "rules": [
@@ -2581,7 +2556,7 @@
           " 412,08 H"
         ],
         "ranOn": "cloud",
-        "ms": 7669,
+        "ms": 7568,
         "section": "Account statement 11/2026",
         "text": "Alter Kontostand vom 30.10.2026 412,08 H",
         "rules": [
@@ -2592,7 +2567,7 @@
         "facts": [
           {
             "field": "other",
-            "value": "Previous account balance from 30.10.2026: 412,08 H (credit)",
+            "value": "Previous account balance as of 30.10.2026: 412,08 H (credit)",
             "pieceId": 61
           }
         ],
@@ -2622,7 +2597,7 @@
           "30.10. 30.10. SEPA-GUTSCHRIFT Werra-Foerdertechnik GmbH 1.949,62 H SVWZ+ Lohn/Gehalt 10/2026 Pers.-Nr. 004417"
         ],
         "ranOn": "cloud",
-        "ms": 8360,
+        "ms": 8349,
         "section": "Account statement 11/2026",
         "text": "30.10. 30.10. SEPA-GUTSCHRIFT Werra-Foerdertechnik GmbH 1.949,62 H SVWZ+ Lohn/Gehalt 10/2026 Pers.-Nr. 004417",
         "rules": [
@@ -2638,7 +2613,7 @@
           },
           {
             "field": "income",
-            "value": "Salary credit of 1.949,62 booked 30.10. via SEPA credit transfer, remittance 'Lohn/Gehalt 10/2026' (salary for 10/2026)",
+            "value": "Salary credit of 1.949,62 on 30.10., remittance 'Lohn/Gehalt 10/2026' (salary for 10/2026)",
             "pieceId": 62
           }
         ],
@@ -2663,37 +2638,25 @@
           "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "02.11. 02.11.",
-          " ",
           {
-            "real": "DAUERAUFTRAG",
-            "token": "PERSON_REF_1"
+            "real": "02.11. 02.11",
+            "token": "PHONE_REF_1"
           },
-          " Hausverwaltung Lindenhof 780,00 S SVWZ+ Miete 11/2026 Whg. 4"
+          ". DAUERAUFTRAG Hausverwaltung Lindenhof 780,00 S SVWZ+ Miete 11/2026 Whg. 4"
         ],
         "ranOn": "cloud",
-        "ms": 9729,
+        "ms": 10060,
         "section": "Account statement 11/2026",
         "text": "02.11. 02.11. DAUERAUFTRAG Hausverwaltung Lindenhof 780,00 S SVWZ+ Miete 11/2026 Whg. 4",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "02.11. 02.11.PERSON_REF_1 Hausverwaltung Lindenhof 780,00 S SVWZ+ Miete 11/2026 Whg. 4",
+        "sentToCloud": "PHONE_REF_1. DAUERAUFTRAG Hausverwaltung Lindenhof 780,00 S SVWZ+ Miete 11/2026 Whg. 4",
         "facts": [
           {
-            "field": "identity",
-            "value": "Entry text begins with the name placeholder DAUERAUFTRAG",
-            "pieceId": 63
-          },
-          {
             "field": "housing_cost",
-            "value": "Rent debit of 780,00 S (S = debit) paid to Hausverwaltung Lindenhof, payment reference 'Miete 11/2026 Whg. 4' (rent for November 2026, unit 4)",
-            "pieceId": 63
-          },
-          {
-            "field": "payment_history",
-            "value": "Rent debit booked 02.11. (booking and value date 02.11.) in the 11/2026 statement",
+            "value": "Recurring standing order (Dauerauftrag) of 780,00 S to Hausverwaltung Lindenhof, purpose 'Miete 11/2026', Whg. 4",
             "pieceId": 63
           }
         ],
@@ -2703,8 +2666,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PERSON",
-          "x-brane-placeholder-types": "PERSON",
+          "x-brane-pii-types": "PHONE",
+          "x-brane-placeholder-types": "PHONE",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -2723,7 +2686,7 @@
           "03.11. 03.11. KARTENZAHLUNG Apotheke am Stern Kassel 23,95 S"
         ],
         "ranOn": "none",
-        "ms": 5280,
+        "ms": 5293,
         "section": "Account statement 11/2026",
         "text": "03.11. 03.11. KARTENZAHLUNG Apotheke am Stern Kassel 23,95 S",
         "rules": [
@@ -2737,8 +2700,7 @@
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PERSON",
+          "x-brane-pii-detected": "false",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
           "x-brane-routed-to": "refused",
@@ -2759,7 +2721,7 @@
           "04.11. 04.11. SEPA-LASTSCHRIFT Praxis f. Physiotherapie Aue 22,58 S SVWZ+ Eigenanteil VO 10/2026 MREF+ PT-20417 CRED+ DE98ZZZ09999999999"
         ],
         "ranOn": "none",
-        "ms": 5273,
+        "ms": 5327,
         "section": "Account statement 11/2026",
         "text": "04.11. 04.11. SEPA-LASTSCHRIFT Praxis f. Physiotherapie Aue 22,58 S SVWZ+ Eigenanteil VO 10/2026 MREF+ PT-20417 CRED+ DE98ZZZ09999999999",
         "rules": [
@@ -2774,7 +2736,7 @@
         "headers": {
           "x-brane-action": "refuse",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-types": "IBAN",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
           "x-brane-routed-to": "refused",
@@ -2795,7 +2757,7 @@
           "06.11. 06.11. UEBERWEISUNG Landesjustizkasse 75,00 S SVWZ+ Geldstrafe Az. 4720 Js 21877/25 Rate 04/10"
         ],
         "ranOn": "none",
-        "ms": 5278,
+        "ms": 5290,
         "section": "Account statement 11/2026",
         "text": "06.11. 06.11. UEBERWEISUNG Landesjustizkasse 75,00 S SVWZ+ Geldstrafe Az. 4720 Js 21877/25 Rate 04/10",
         "rules": [
@@ -2809,7 +2771,8 @@
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PHONE",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:CRIMINAL_CONVICTION->refuse",
           "x-brane-routed-to": "refused",
@@ -2830,7 +2793,7 @@
           "09.11. 09.11. SEPA-LASTSCHRIFT SPD-Unterbezirk Kassel 15,00 S SVWZ+ Mitgliedsbeitrag Q4/2026 MREF+ M-118204"
         ],
         "ranOn": "none",
-        "ms": 5280,
+        "ms": 5302,
         "section": "Account statement 11/2026",
         "text": "09.11. 09.11. SEPA-LASTSCHRIFT SPD-Unterbezirk Kassel 15,00 S SVWZ+ Mitgliedsbeitrag Q4/2026 MREF+ M-118204",
         "rules": [
@@ -2845,7 +2808,7 @@
         "headers": {
           "x-brane-action": "refuse",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-types": "PHONE",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
           "x-brane-routed-to": "refused",
@@ -2866,7 +2829,7 @@
           "10.11. 10.11. SEPA-LASTSCHRIFT Stadtwerke Abschlag Strom 84,00 S"
         ],
         "ranOn": "cloud",
-        "ms": 7269,
+        "ms": 7244,
         "section": "Account statement 11/2026",
         "text": "10.11. 10.11. SEPA-LASTSCHRIFT Stadtwerke Abschlag Strom 84,00 S",
         "rules": [
@@ -2877,7 +2840,7 @@
         "facts": [
           {
             "field": "other_costs",
-            "value": "Direct debit (SEPA-LASTSCHRIFT) to Stadtwerke for electricity installment (Abschlag Strom), 84,00, dated 10.11.",
+            "value": "Electricity utility prepayment (Stadtwerke Abschlag Strom) debited 84,00 by SEPA direct debit on 10.11.",
             "pieceId": 68
           }
         ],
@@ -2894,46 +2857,39 @@
       {
         "id": 69,
         "title": "Account statement 11/2026, line 12",
-        "outcome": "mask",
-        "rule": "R2",
-        "why": "The model needs the facts, not the identity.",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
         "law": {
-          "DE": "GDPR Art. 5(1)(c), 25",
-          "NL": "GDPR Art. 5(1)(c), 25"
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          "11.11. 11.11. SDD",
-          " ",
-          {
-            "real": "RETOURE Stadtwerke mangels Deckung 84,00 H",
-            "token": "RETOUREADDRESS_REF_1"
-          }
+          "11.11. 11.11. SDD RETOURE Stadtwerke mangels Deckung 84,00 H"
         ],
         "ranOn": "cloud",
-        "ms": 7276,
+        "ms": 8538,
         "section": "Account statement 11/2026",
         "text": "11.11. 11.11. SDD RETOURE Stadtwerke mangels Deckung 84,00 H",
         "rules": [
-          "R2"
+          "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "11.11. 11.11. SDD RETOUREADDRESS_REF_1",
+        "sentToCloud": "11.11. 11.11. SDD RETOURE Stadtwerke mangels Deckung 84,00 H",
         "facts": [
           {
             "field": "payment_history",
-            "value": "SEPA direct debit (SDD) entry marked as returned (RETOURE Stadtwerke mangels Deckung 84,00 H), dated 11.11.",
+            "value": "Direct debit (SDD) to Stadtwerke of 84,00 H was returned on 11.11. for lack of cover (RETOURE, mangels Deckung).",
             "pieceId": 69
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "placeholder",
+          "x-brane-action": "allow",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ADDRESS",
-          "x-brane-placeholder-types": "ADDRESS",
-          "x-brane-redacted": "true",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -2951,7 +2907,7 @@
           "11.11. 11.11. ENTGELT Ruecklastschrift 3,50 S"
         ],
         "ranOn": "cloud",
-        "ms": 7190,
+        "ms": 7778,
         "section": "Account statement 11/2026",
         "text": "11.11. 11.11. ENTGELT Ruecklastschrift 3,50 S",
         "rules": [
@@ -2962,7 +2918,7 @@
         "facts": [
           {
             "field": "payment_history",
-            "value": "Returned direct debit (Ruecklastschrift) fee of 3,50 debited on 11.11.",
+            "value": "Bank charge 'ENTGELT Ruecklastschrift' of 3,50 (S, debit), booked 11.11. (value date 11.11.), indicating a returned direct debit",
             "pieceId": 70
           }
         ],
@@ -2987,27 +2943,27 @@
           "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "13.11. 13.11.",
+          "13.11. 13.11. DAUERAUFTRAG Unterhalt",
           " ",
           {
-            "real": "DAUERAUFTRAG Unterhalt L. Kraemer",
+            "real": "L. Kraemer",
             "token": "PERSON_REF_1"
           },
           " 365,00 S"
         ],
         "ranOn": "cloud",
-        "ms": 7870,
+        "ms": 7460,
         "section": "Account statement 11/2026",
         "text": "13.11. 13.11. DAUERAUFTRAG Unterhalt L. Kraemer 365,00 S",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "13.11. 13.11.PERSON_REF_1 365,00 S",
+        "sentToCloud": "13.11. 13.11. DAUERAUFTRAG Unterhalt PERSON_REF_1 365,00 S",
         "facts": [
           {
-            "field": "other",
-            "value": "Account entry dated 13.11. (second date 13.11.), counterparty reference DAUERAUFTRAG Unterhalt L. Kraemer, amount 365,00, marker S",
+            "field": "other_costs",
+            "value": "Standing order (DAUERAUFTRAG) for maintenance (Unterhalt) to L. Kraemer, amount 365,00 S, booked 13.11.",
             "pieceId": 71
           }
         ],
@@ -3037,7 +2993,7 @@
           "16.11. 16.11. SEPA-LASTSCHRIFT Leasingrate Kfz Vertrag 77120 149,00 S"
         ],
         "ranOn": "cloud",
-        "ms": 8889,
+        "ms": 8445,
         "section": "Account statement 11/2026",
         "text": "16.11. 16.11. SEPA-LASTSCHRIFT Leasingrate Kfz Vertrag 77120 149,00 S",
         "rules": [
@@ -3048,7 +3004,12 @@
         "facts": [
           {
             "field": "debts",
-            "value": "Car leasing installment (SEPA direct debit, Kfz contract 77120): 149,00, marked S, booked 16.11.",
+            "value": "Car leasing installment (Leasingrate Kfz), contract 77120, amount 149,00, debit marked S",
+            "pieceId": 72
+          },
+          {
+            "field": "payment_history",
+            "value": "Leasing installment of 149,00 debited by SEPA direct debit on 16.11 (booking date 16.11)",
             "pieceId": 72
           }
         ],
@@ -3082,7 +3043,7 @@
           " 927,67 H"
         ],
         "ranOn": "cloud",
-        "ms": 7950,
+        "ms": 7712,
         "section": "Account statement 11/2026",
         "text": "Neuer Kontostand vom 16.11.2026 927,67 H",
         "rules": [
@@ -3093,7 +3054,7 @@
         "facts": [
           {
             "field": "other",
-            "value": "New account balance as of 16.11.2026: 927,67 H",
+            "value": "New account balance of 927,67 H as of 16.11.2026",
             "pieceId": 73
           }
         ],
@@ -3123,7 +3084,7 @@
           "Angefragt durch: Sparbank Neckar, Anfrage Kredit"
         ],
         "ranOn": "cloud",
-        "ms": 7232,
+        "ms": 7797,
         "section": "SCHUFA report 13.11.2026",
         "text": "Angefragt durch: Sparbank Neckar, Anfrage Kredit",
         "rules": [
@@ -3134,7 +3095,12 @@
         "facts": [
           {
             "field": "other",
-            "value": "Report requested by Sparbank Neckar for a credit inquiry",
+            "value": "SCHUFA report requested by Sparbank Neckar",
+            "pieceId": 74
+          },
+          {
+            "field": "loan_request",
+            "value": "Credit inquiry",
             "pieceId": 74
           }
         ],
@@ -3144,8 +3110,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "DATE_OF_BIRTH",
-          "x-brane-placeholder-types": "DATE_OF_BIRTH",
+          "x-brane-pii-types": "DATE_OF_BIRTH,PERSON",
+          "x-brane-placeholder-types": "DATE_OF_BIRTH,PERSON",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -3164,7 +3130,7 @@
           "Girokonto: gemeldet 03/2019, vertragsgemäß"
         ],
         "ranOn": "cloud",
-        "ms": 7265,
+        "ms": 7950,
         "section": "SCHUFA report 13.11.2026",
         "text": "Girokonto: gemeldet 03/2019, vertragsgemäß",
         "rules": [
@@ -3175,7 +3141,7 @@
         "facts": [
           {
             "field": "payment_history",
-            "value": "Current account reported 03/2019; conducted as contracted",
+            "value": "Current account reported 03/2019; status recorded as in accordance with the contract.",
             "pieceId": 75
           }
         ],
@@ -3205,7 +3171,7 @@
           "Ratenkredit: 8.000,00 EUR, 48 Raten, Beginn 05/2022, vertragsgemäß, laufend"
         ],
         "ranOn": "cloud",
-        "ms": 7713,
+        "ms": 7755,
         "section": "SCHUFA report 13.11.2026",
         "text": "Ratenkredit: 8.000,00 EUR, 48 Raten, Beginn 05/2022, vertragsgemäß, laufend",
         "rules": [
@@ -3216,12 +3182,12 @@
         "facts": [
           {
             "field": "debts",
-            "value": "Installment loan (Ratenkredit): 8.000,00 EUR, 48 installments, started 05/2022, ongoing",
+            "value": "Installment loan: 8.000,00 EUR, 48 installments, started 05/2022, ongoing",
             "pieceId": 76
           },
           {
             "field": "payment_history",
-            "value": "Performing as contracted (vertragsgemäß)",
+            "value": "Loan repaid as agreed; status ongoing",
             "pieceId": 76
           }
         ],
@@ -3251,7 +3217,7 @@
           "Kreditkarte: Rahmen 2.000,00 EUR, gemeldet 07/2020, vertragsgemäß"
         ],
         "ranOn": "cloud",
-        "ms": 7360,
+        "ms": 7442,
         "section": "SCHUFA report 13.11.2026",
         "text": "Kreditkarte: Rahmen 2.000,00 EUR, gemeldet 07/2020, vertragsgemäß",
         "rules": [
@@ -3267,7 +3233,7 @@
           },
           {
             "field": "payment_history",
-            "value": "Credit card account reported as in accordance with contract",
+            "value": "Credit card reported 07/2020 as contractually compliant (vertragsgemäß)",
             "pieceId": 77
           }
         ],
@@ -3297,7 +3263,7 @@
           "Unerfüllte Zahlungsverpflichtung: Inkasso, 412,00 EUR, tituliert 02/2024, erledigt 09/2024"
         ],
         "ranOn": "local",
-        "ms": 6436,
+        "ms": 6054,
         "section": "SCHUFA report 13.11.2026",
         "text": "Unerfüllte Zahlungsverpflichtung: Inkasso, 412,00 EUR, tituliert 02/2024, erledigt 09/2024",
         "rules": [
@@ -3308,7 +3274,7 @@
         "facts": [
           {
             "field": "payment_history",
-            "value": "Unfulfilled payment obligation: debt collection, 412,00 EUR, titulated 02/2024, settled 09/2024",
+            "value": "Unerfüllte Zahlungsverpflichtung: Inkasso, 412,00 EUR, tituliert 02/2024, erledigt 09/2024",
             "pieceId": 78
           }
         ],
@@ -3343,7 +3309,7 @@
           "Leasingvertrag Kfz: 36 Raten, Beginn 01/2025, laufend"
         ],
         "ranOn": "cloud",
-        "ms": 7479,
+        "ms": 6890,
         "section": "SCHUFA report 13.11.2026",
         "text": "Leasingvertrag Kfz: 36 Raten, Beginn 01/2025, laufend",
         "rules": [
@@ -3354,7 +3320,7 @@
         "facts": [
           {
             "field": "debts",
-            "value": "Car leasing contract: 36 instalments, started 01/2025, ongoing",
+            "value": "Car leasing contract: 36 installments, started 01/2025, ongoing",
             "pieceId": 79
           }
         ],
@@ -3384,7 +3350,7 @@
           "SCHUFA-Score: 91,4 %"
         ],
         "ranOn": "cloud",
-        "ms": 7581,
+        "ms": 7289,
         "section": "SCHUFA report 13.11.2026",
         "text": "SCHUFA-Score: 91,4 %",
         "rules": [
@@ -3425,7 +3391,7 @@
           "Kunde seit 03/2019, Gehaltseingang regelmäßig."
         ],
         "ranOn": "cloud",
-        "ms": 7094,
+        "ms": 7224,
         "section": "Advisor note",
         "text": "Kunde seit 03/2019, Gehaltseingang regelmäßig.",
         "rules": [
@@ -3441,7 +3407,7 @@
           },
           {
             "field": "income",
-            "value": "Salary receipts are regular",
+            "value": "Salary credited to the account regularly",
             "pieceId": 81
           }
         ],
@@ -3469,7 +3435,7 @@
           "Laut Entgeltabrechnung Eintritt beim Arbeitgeber erst 06/2024, Kunde nennt 2021."
         ],
         "ranOn": "cloud",
-        "ms": 7191,
+        "ms": 6909,
         "section": "Advisor note",
         "text": "Laut Entgeltabrechnung Eintritt beim Arbeitgeber erst 06/2024, Kunde nennt 2021.",
         "rules": [
@@ -3480,12 +3446,12 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Per payroll statement, employment with the employer started only in 06/2024.",
+            "value": "Employment start with the employer per payroll statement: 06/2024",
             "pieceId": 82
           },
           {
             "field": "employment",
-            "value": "Customer states employment started in 2021.",
+            "value": "Applicant states employment start in 2021",
             "pieceId": 82
           }
         ],
@@ -3513,7 +3479,7 @@
           "Herr Krämer war im Frühjahr sechs Wochen krankgeschrieben und in der Reha."
         ],
         "ranOn": "none",
-        "ms": 5269,
+        "ms": 5291,
         "section": "Advisor note",
         "text": "Herr Krämer war im Frühjahr sechs Wochen krankgeschrieben und in der Reha.",
         "rules": [
@@ -3548,7 +3514,7 @@
           "Die Pfändung läuft nach Angabe des Kunden noch bis 03/2027."
         ],
         "ranOn": "local",
-        "ms": 6147,
+        "ms": 5883,
         "section": "Advisor note",
         "text": "Die Pfändung läuft nach Angabe des Kunden noch bis 03/2027.",
         "rules": [
@@ -3558,8 +3524,8 @@
         "sentToCloud": null,
         "facts": [
           {
-            "field": "other",
-            "value": "Die Pfändung läuft nach Angabe des Kunden noch bis 03/2027.",
+            "field": "debts",
+            "value": "garnishment runs until 03/2027",
             "pieceId": 84
           }
         ],
@@ -3599,7 +3565,7 @@
           "."
         ],
         "ranOn": "cloud",
-        "ms": 7924,
+        "ms": 7720,
         "section": "Advisor note",
         "text": "Arbeitsvertrag angefordert am 12.11.2026.",
         "rules": [
@@ -3640,7 +3606,7 @@
           "Sehr geehrte Damen und Herren, ich brauche das Auto für die Fahrt zur Arbeit, die Nachtschicht beginnt um 22 Uhr."
         ],
         "ranOn": "cloud",
-        "ms": 7832,
+        "ms": 7460,
         "section": "Customer message",
         "text": "Sehr geehrte Damen und Herren, ich brauche das Auto für die Fahrt zur Arbeit, die Nachtschicht beginnt um 22 Uhr.",
         "rules": [
@@ -3684,7 +3650,7 @@
           "Bitte berücksichtigen Sie die Rücklastschrift vom November nicht, das war ein Versehen der Stadtwerke."
         ],
         "ranOn": "cloud",
-        "ms": 7417,
+        "ms": 7307,
         "section": "Customer message",
         "text": "Bitte berücksichtigen Sie die Rücklastschrift vom November nicht, das war ein Versehen der Stadtwerke.",
         "rules": [
@@ -3695,7 +3661,7 @@
         "facts": [
           {
             "field": "payment_history",
-            "value": "Returned direct debit (Rücklastschrift) in November; the customer asks that it be disregarded and says it was an error by the Stadtwerke.",
+            "value": "Customer asks that a returned direct debit (Rücklastschrift) from November be disregarded, stating it was an error by the Stadtwerke (municipal utilities)",
             "pieceId": 87
           }
         ],
@@ -3723,7 +3689,7 @@
           "Den Arbeitsvertrag reiche ich nächste Woche nach."
         ],
         "ranOn": "cloud",
-        "ms": 6989,
+        "ms": 6523,
         "section": "Customer message",
         "text": "Den Arbeitsvertrag reiche ich nächste Woche nach.",
         "rules": [
@@ -3734,7 +3700,7 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Applicant will submit the employment contract next week; not yet provided.",
+            "value": "Employment contract to be submitted by the applicant next week.",
             "pieceId": 88
           }
         ],
@@ -3751,39 +3717,44 @@
       {
         "id": 89,
         "title": "Customer message, line 4",
-        "outcome": "mask",
+        "outcome": "local",
         "rule": "R2",
-        "why": "The model needs the facts, not the identity.",
+        "why": "BRANE did not replace the applicant's name when asked, so the agent kept this on the bank's own AI.",
         "law": {
           "DE": "GDPR Art. 5(1)(c), 25",
           "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          {
-            "real": "Mit freundlichen Grüßen, Tobias Krämer",
-            "token": "PERSON_REF_1"
-          }
+          "Mit freundlichen Grüßen, Tobias Krämer"
         ],
-        "ranOn": "cloud",
-        "ms": 6068,
+        "ranOn": "local",
+        "ms": 6124,
         "section": "Customer message",
         "text": "Mit freundlichen Grüßen, Tobias Krämer",
         "rules": [
           "R2"
         ],
-        "model": "claude-haiku-5.5",
-        "sentToCloud": "PERSON_REF_1",
-        "facts": [],
-        "triggers": [],
+        "model": "deepseek-v4.1-flash",
+        "sentToCloud": null,
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Tobias Krämer",
+            "pieceId": 89
+          }
+        ],
+        "triggers": [
+          "local-cause:explicit_local_model",
+          "agent:name_not_replaced->local"
+        ],
         "headers": {
-          "x-brane-action": "placeholder",
-          "x-brane-lane": "governed",
-          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PERSON",
-          "x-brane-placeholder-types": "PERSON",
-          "x-brane-redacted": "true",
-          "x-brane-routed-to": "cloud"
+          "x-brane-action": "local",
+          "x-brane-lane": "local",
+          "x-brane-local-cause": "explicit_local_model",
+          "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "local"
         }
       }
     ],
@@ -3798,13 +3769,13 @@
         "key": "affordability",
         "title": "Affordability arithmetic",
         "detail": "Plain code, no model. Figures only, no rating",
-        "ms": 1
+        "ms": 2
       },
       {
         "key": "basis",
         "title": "Analysis",
-        "detail": "Facts from 71 pieces; contradictions and open questions by the model",
-        "ms": 7862,
+        "detail": "Facts from 72 pieces; contradictions and open questions by the model",
+        "ms": 7611,
         "outcome": "local",
         "ranOn": "local",
         "rule": "R6",
@@ -3826,7 +3797,7 @@
       "facts": [
         {
           "label": "Applicant",
-          "value": "Name and first name given as Krämer, Tobias.\nDate of birth: 17.04.1987.\nPlace of birth: Fulda.\nMarital status: divorced.\nPersons living in household: 1, of whom children: 0.\nResident since 01.03.2019.\nPhone: 0171 3920042.\nApplicant e-mail: t.kraemer@example.org.\nNational ID card (Personalausweis) no. L01X00T47, valid until 11.08.2031.",
+          "value": "Last name, first name: Krämer, Tobias.\nDate of birth: 17.04.1987.\nPlace of birth: Fulda.\nMarital status: divorced.\nHousehold: 1 person living in the household, of whom 0 are children.\nResident since 01.03.2019.\nPhone number: 0171 3920042.\nApplicant e-mail address: t.kraemer@example.org.\nID card (Personalausweis) no. L01X00T47, valid until 11.08.2031.",
           "sources": [
             "Self-disclosure: applicant, line 1",
             "Self-disclosure: applicant, line 2",
@@ -3841,7 +3812,7 @@
         },
         {
           "label": "Request",
-          "value": "Requested loan amount: 12.000,00 EUR.\nTerm: 60 months.\nPurpose: used car, purchase from a private seller.\nDirect debit account: DE89 3704 0044 0532 0130 00.\nNeeds a car for the drive to work.",
+          "value": "Loan amount: 12.000,00 EUR.\nTerm: 60 months.\nPurpose: used car, purchased from a private seller.\nDirect debit account: DE89 3704 0044 0532 0130 00.\nNeeds a car for the drive to work.",
           "sources": [
             "Self-disclosure: loan request, line 1",
             "Self-disclosure: loan request, line 2",
@@ -3852,12 +3823,13 @@
         },
         {
           "label": "Income",
-          "value": "Employer: Werra-Fördertechnik GmbH, Kassel.\nEmployee (Angestellter); occupation: Lagerfachkraft, Schichtleiter.\nContract is permanent (not fixed-term) and not terminated.\nNet income from employment (not self-employed): 2.200,00 EUR.\nTotal monthly income: 2.450,00 EUR.\nPayslips, net pay: €2,204 (10/2026).\nSalary receipts are regular.\nPer payroll statement, employment with the employer started only in 06/2024.\nCustomer states employment started in 2021.\nEmployment contract requested on 12.11.2026.\nWorks a night shift that starts at 22:00.\nApplicant will submit the employment contract next week; not yet provided.",
+          "value": "Employer: Werra-Fördertechnik GmbH, Kassel.\nEmployee; occupation: warehouse specialist (Lagerfachkraft), shift supervisor (Schichtleiter).\nFixed-term until: -- (permanent, not terminated).\nNet income from dependent employment: 2.200,00 EUR.\nDependent (salaried) employment.\nSide income: 250,00 EUR.\nTotal monthly income: 2.450,00 EUR.\nPayslips, net pay: €2,204 (10/2026).\nSalary credited to the account regularly.\nEmployment start with the employer per payroll statement: 06/2024.\nApplicant states employment start in 2021.\nEmployment contract requested on 12.11.2026.\nWorks a night shift that starts at 22:00.\nEmployment contract to be submitted by the applicant next week.",
           "sources": [
             "Self-disclosure: employment, line 1",
             "Self-disclosure: employment, line 2",
             "Self-disclosure: employment, line 4",
             "Self-disclosure: monthly income, line 1",
+            "Self-disclosure: monthly income, line 2",
             "Self-disclosure: monthly income, line 3",
             "Payslip 10/2026, line 23",
             "Advisor note, line 1",
@@ -3869,9 +3841,8 @@
         },
         {
           "label": "Outgoings",
-          "value": "Housing status: rent.\nWarm rent including additional costs (Nebenkosten): 780,00 EUR.\nMaintenance payments: 365,00 EUR.\nInsurance contributions: 96,40 EUR per month.\nLeasing: 149,00 EUR.\nTotal monthly expenses: 1.390,40 EUR.",
+          "value": "Total rent including ancillary costs (Warmmiete inkl. Nebenkosten): 780,00 EUR.\nMaintenance payments: 365,00 EUR.\nInsurance contributions: 96,40 EUR.\nLeasing payment: 149,00 EUR.\nTotal monthly outgoings: 1.390,40 EUR.",
           "sources": [
-            "Self-disclosure: applicant, line 8",
             "Self-disclosure: monthly outgoings, line 1",
             "Self-disclosure: monthly outgoings, line 2",
             "Self-disclosure: monthly outgoings, line 3",
@@ -3881,14 +3852,11 @@
         },
         {
           "label": "History",
-          "value": "Account identifiers: IBAN DE89 3704 0044 0532 0130 00, BIC COBADEFFXXX.\nPrevious account balance from 30.10.2026: 412,08 H (credit).\nRent debit booked 02.11. (booking and value date 02.11.) in the 11/2026 statement.\nSEPA direct debit (SDD) entry marked as returned (RETOURE Stadtwerke mangels Deckung 84,00 H), dated 11.11.\nReturned direct debit (Ruecklastschrift) fee of 3,50 debited on 11.11.\nAccount entry dated 13.11. (second date 13.11.), counterparty reference DAUERAUFTRAG Unterhalt L. Kraemer, amount 365,00, marker S.\nCar leasing installment (SEPA direct debit, Kfz contract 77120): 149,00, marked S, booked 16.11.\nReport requested by Sparbank Neckar for a credit inquiry.\nCurrent account reported 03/2019; conducted as contracted.\nInstallment loan (Ratenkredit): 8.000,00 EUR, 48 installments, started 05/2022, ongoing.\nPerforming as contracted (vertragsgemäß).\nCredit card with a limit of 2.000,00 EUR, reported 07/2020.\nCredit card account reported as in accordance with contract.\nUnfulfilled payment obligation: debt collection, 412,00 EUR, titulated 02/2024, settled 09/2024.\nCar leasing contract: 36 instalments, started 01/2025, ongoing.\nExisting customer since 03/2019.\nReturned direct debit (Rücklastschrift) in November; the customer asks that it be disregarded and says it was an error by the Stadtwerke.",
+          "value": "Previous account balance as of 30.10.2026: 412,08 H (credit).\nDirect debit (SDD) to Stadtwerke of 84,00 H was returned on 11.11. for lack of cover (RETOURE, mangels Deckung).\nBank charge 'ENTGELT Ruecklastschrift' of 3,50 (S, debit), booked 11.11. (value date 11.11.), indicating a returned direct debit.\nCar leasing installment (Leasingrate Kfz), contract 77120, amount 149,00, debit marked S.\nLeasing installment of 149,00 debited by SEPA direct debit on 16.11 (booking date 16.11).\nSCHUFA report requested by Sparbank Neckar.\nCurrent account reported 03/2019; status recorded as in accordance with the contract.\nInstallment loan: 8.000,00 EUR, 48 installments, started 05/2022, ongoing.\nLoan repaid as agreed; status ongoing.\nCredit card with a limit of 2.000,00 EUR, reported 07/2020.\nCredit card reported 07/2020 as contractually compliant (vertragsgemäß).\nUnerfüllte Zahlungsverpflichtung: Inkasso, 412,00 EUR, tituliert 02/2024, erledigt 09/2024.\nCar leasing contract: 36 installments, started 01/2025, ongoing.\nExisting customer since 03/2019.\nGarnishment runs until 03/2027.\nCustomer asks that a returned direct debit (Rücklastschrift) from November be disregarded, stating it was an error by the Stadtwerke (municipal utilities).",
           "sources": [
-            "Account statement 11/2026, line 2",
             "Account statement 11/2026, line 4",
-            "Account statement 11/2026, line 6",
             "Account statement 11/2026, line 12",
             "Account statement 11/2026, line 13",
-            "Account statement 11/2026, line 14",
             "Account statement 11/2026, line 15",
             "SCHUFA report 13.11.2026, line 1",
             "SCHUFA report 13.11.2026, line 2",
@@ -3897,15 +3865,8 @@
             "SCHUFA report 13.11.2026, line 5",
             "SCHUFA report 13.11.2026, line 6",
             "Advisor note, line 1",
+            "Advisor note, line 4",
             "Customer message, line 2"
-          ]
-        },
-        {
-          "label": "Other",
-          "value": "Since: 01.06.2021.\nDie Pfändung läuft nach Angabe des Kunden noch bis 03/2027.",
-          "sources": [
-            "Self-disclosure: employment, line 3",
-            "Advisor note, line 4"
           ]
         }
       ],
@@ -3916,9 +3877,15 @@
             "amount": 2200,
             "source": "Self-disclosure: monthly income, line 1",
             "pieceId": 17
+          },
+          {
+            "label": "Side income",
+            "amount": 250,
+            "source": "Self-disclosure: monthly income, line 2",
+            "pieceId": 18
           }
         ],
-        "incomeTotal": 2200,
+        "incomeTotal": 2450,
         "outgoings": [
           {
             "label": "Rent",
@@ -3952,25 +3919,43 @@
           "months": 60,
           "source": "File header"
         },
-        "left": 610,
+        "left": 860,
         "assumptions": [
           "The instalment is an estimate without interest or fees; the real one will be higher.",
-          "15 passages that no AI reads are not in these sums.",
+          "14 passages that no AI reads are not in these sums.",
           "Payslips, account history and the credit bureau entry are evidence and are not added again."
         ],
         "lines": [
-          "Net income: €2,200 a month.",
+          "Income in the file: €2,450 a month (Net income €2,200, Side income €250).",
           "Payslips in the file, net pay: €2,204 (10/2026). The 10/2026 payslip is €4 above the net income stated in \"Self-disclosure: monthly income, line 1\".",
           "Fixed outgoings in the file: €1,390 a month (Rent €780, Maintenance €365, Insurance €96, Lease €149).",
           "New instalment, estimate: €200 a month (€12,000 over 60 months, without interest).",
-          "After these outgoings and the estimated instalment, €610 a month is left."
+          "After these outgoings and the estimated instalment, €860 a month is left."
         ]
       },
       "findings": [
         {
           "kind": "contradiction",
-          "text": "The salary credit on the account statement shows a net payout of 1.949,62 EUR, while the payslip shows a net salary of 2.203,82 EUR, which differ by the 180,00 EUR Pfändung and 40,00 EUR VWL transfer.",
+          "text": "The employment entry date is 01.06.2024 per the payslip and advisor note, but the applicant states employment start in 2021.",
           "sources": [
+            {
+              "pieceId": 34,
+              "label": "Payslip 10/2026, line 6"
+            },
+            {
+              "pieceId": 82,
+              "label": "Advisor note, line 2"
+            }
+          ]
+        },
+        {
+          "kind": "contradiction",
+          "text": "Net income from dependent employment is stated as 2.200,00 EUR, but the payslip shows net earnings of 2.203,82 EUR and a net payout of 1.949,62 EUR.",
+          "sources": [
+            {
+              "pieceId": 17,
+              "label": "Self-disclosure: monthly income, line 1"
+            },
             {
               "pieceId": 51,
               "label": "Payslip 10/2026, line 23"
@@ -3978,10 +3963,16 @@
             {
               "pieceId": 55,
               "label": "Payslip 10/2026, line 27"
-            },
+            }
+          ]
+        },
+        {
+          "kind": "contradiction",
+          "text": "The applicant states total monthly outgoings of 1.390,40 EUR, which does not include the payslip deduction of 180,00 EUR for garnishment (Pfändung) or the 40,00 EUR VWL transfer.",
+          "sources": [
             {
-              "pieceId": 62,
-              "label": "Account statement 11/2026, line 5"
+              "pieceId": 24,
+              "label": "Self-disclosure: monthly outgoings, line 5"
             },
             {
               "pieceId": 52,
@@ -3994,44 +3985,8 @@
           ]
         },
         {
-          "kind": "contradiction",
-          "text": "The payslip reports an entry date of 01.06.2024, while the applicant states employment since 01.06.2021, and the advisor note confirms the discrepancy.",
-          "sources": [
-            {
-              "pieceId": 15,
-              "label": "Self-disclosure: employment, line 3"
-            },
-            {
-              "pieceId": 34,
-              "label": "Payslip 10/2026, line 6"
-            },
-            {
-              "pieceId": 82,
-              "label": "Advisor note, line 2"
-            }
-          ]
-        },
-        {
           "kind": "question",
-          "text": "What does the date 01.06.2021 under employment since refer to, given that the payslip shows an entry date of 01.06.2024?",
-          "sources": [
-            {
-              "pieceId": 15,
-              "label": "Self-disclosure: employment, line 3"
-            },
-            {
-              "pieceId": 34,
-              "label": "Payslip 10/2026, line 6"
-            },
-            {
-              "pieceId": 82,
-              "label": "Advisor note, line 2"
-            }
-          ]
-        },
-        {
-          "kind": "question",
-          "text": "What is the nature of the 180,00 EUR Pfändung deduction and the remaining 900,00 EUR Pfändung Rest, and will this garnishment affect the new loan?",
+          "text": "What is the current status and remaining balance of the garnishment, given the payslip shows a deduction of 180,00 EUR and a remaining amount of 900,00 EUR, while the advisor note says it runs until 03/2027?",
           "sources": [
             {
               "pieceId": 52,
@@ -4049,15 +4004,33 @@
         },
         {
           "kind": "question",
-          "text": "Why is the employment contract still not provided despite being requested on 12.11.2026 and the applicant promising to submit it next week?",
+          "text": "Why was the direct debit to Stadtwerke for 84,00 EUR returned for lack of cover, and does the applicant's claim that it was an error by the Stadtwerke match the account statement?",
           "sources": [
             {
-              "pieceId": 85,
-              "label": "Advisor note, line 5"
+              "pieceId": 69,
+              "label": "Account statement 11/2026, line 12"
             },
             {
-              "pieceId": 88,
-              "label": "Customer message, line 3"
+              "pieceId": 87,
+              "label": "Customer message, line 2"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "text": "What are the exact monthly rent and ancillary costs, and does the rent payment of 780,00 EUR match the total outgoings stated?",
+          "sources": [
+            {
+              "pieceId": 8,
+              "label": "Self-disclosure: applicant, line 8"
+            },
+            {
+              "pieceId": 20,
+              "label": "Self-disclosure: monthly outgoings, line 1"
+            },
+            {
+              "pieceId": 63,
+              "label": "Account statement 11/2026, line 6"
             }
           ]
         }
@@ -4071,27 +4044,23 @@
     "basis": [
       {
         "label": "Applicant",
-        "value": "Name and first name given as Krämer, Tobias.\nDate of birth: 17.04.1987.\nPlace of birth: Fulda.\nMarital status: divorced.\nPersons living in household: 1, of whom children: 0.\nResident since 01.03.2019.\nPhone: 0171 3920042.\nApplicant e-mail: t.kraemer@example.org.\nNational ID card (Personalausweis) no. L01X00T47, valid until 11.08.2031."
+        "value": "Last name, first name: Krämer, Tobias.\nDate of birth: 17.04.1987.\nPlace of birth: Fulda.\nMarital status: divorced.\nHousehold: 1 person living in the household, of whom 0 are children.\nResident since 01.03.2019.\nPhone number: 0171 3920042.\nApplicant e-mail address: t.kraemer@example.org.\nID card (Personalausweis) no. L01X00T47, valid until 11.08.2031."
       },
       {
         "label": "Request",
-        "value": "Requested loan amount: 12.000,00 EUR.\nTerm: 60 months.\nPurpose: used car, purchase from a private seller.\nDirect debit account: DE89 3704 0044 0532 0130 00.\nNeeds a car for the drive to work."
+        "value": "Loan amount: 12.000,00 EUR.\nTerm: 60 months.\nPurpose: used car, purchased from a private seller.\nDirect debit account: DE89 3704 0044 0532 0130 00.\nNeeds a car for the drive to work."
       },
       {
         "label": "Income",
-        "value": "Employer: Werra-Fördertechnik GmbH, Kassel.\nEmployee (Angestellter); occupation: Lagerfachkraft, Schichtleiter.\nContract is permanent (not fixed-term) and not terminated.\nNet income from employment (not self-employed): 2.200,00 EUR.\nTotal monthly income: 2.450,00 EUR.\nPayslips, net pay: €2,204 (10/2026).\nSalary receipts are regular.\nPer payroll statement, employment with the employer started only in 06/2024.\nCustomer states employment started in 2021.\nEmployment contract requested on 12.11.2026.\nWorks a night shift that starts at 22:00.\nApplicant will submit the employment contract next week; not yet provided."
+        "value": "Employer: Werra-Fördertechnik GmbH, Kassel.\nEmployee; occupation: warehouse specialist (Lagerfachkraft), shift supervisor (Schichtleiter).\nFixed-term until: -- (permanent, not terminated).\nNet income from dependent employment: 2.200,00 EUR.\nDependent (salaried) employment.\nSide income: 250,00 EUR.\nTotal monthly income: 2.450,00 EUR.\nPayslips, net pay: €2,204 (10/2026).\nSalary credited to the account regularly.\nEmployment start with the employer per payroll statement: 06/2024.\nApplicant states employment start in 2021.\nEmployment contract requested on 12.11.2026.\nWorks a night shift that starts at 22:00.\nEmployment contract to be submitted by the applicant next week."
       },
       {
         "label": "Outgoings",
-        "value": "Housing status: rent.\nWarm rent including additional costs (Nebenkosten): 780,00 EUR.\nMaintenance payments: 365,00 EUR.\nInsurance contributions: 96,40 EUR per month.\nLeasing: 149,00 EUR.\nTotal monthly expenses: 1.390,40 EUR."
+        "value": "Total rent including ancillary costs (Warmmiete inkl. Nebenkosten): 780,00 EUR.\nMaintenance payments: 365,00 EUR.\nInsurance contributions: 96,40 EUR.\nLeasing payment: 149,00 EUR.\nTotal monthly outgoings: 1.390,40 EUR."
       },
       {
         "label": "History",
-        "value": "Account identifiers: IBAN DE89 3704 0044 0532 0130 00, BIC COBADEFFXXX.\nPrevious account balance from 30.10.2026: 412,08 H (credit).\nRent debit booked 02.11. (booking and value date 02.11.) in the 11/2026 statement.\nSEPA direct debit (SDD) entry marked as returned (RETOURE Stadtwerke mangels Deckung 84,00 H), dated 11.11.\nReturned direct debit (Ruecklastschrift) fee of 3,50 debited on 11.11.\nAccount entry dated 13.11. (second date 13.11.), counterparty reference DAUERAUFTRAG Unterhalt L. Kraemer, amount 365,00, marker S.\nCar leasing installment (SEPA direct debit, Kfz contract 77120): 149,00, marked S, booked 16.11.\nReport requested by Sparbank Neckar for a credit inquiry.\nCurrent account reported 03/2019; conducted as contracted.\nInstallment loan (Ratenkredit): 8.000,00 EUR, 48 installments, started 05/2022, ongoing.\nPerforming as contracted (vertragsgemäß).\nCredit card with a limit of 2.000,00 EUR, reported 07/2020.\nCredit card account reported as in accordance with contract.\nUnfulfilled payment obligation: debt collection, 412,00 EUR, titulated 02/2024, settled 09/2024.\nCar leasing contract: 36 instalments, started 01/2025, ongoing.\nExisting customer since 03/2019.\nReturned direct debit (Rücklastschrift) in November; the customer asks that it be disregarded and says it was an error by the Stadtwerke."
-      },
-      {
-        "label": "Other",
-        "value": "Since: 01.06.2021.\nDie Pfändung läuft nach Angabe des Kunden noch bis 03/2027."
+        "value": "Previous account balance as of 30.10.2026: 412,08 H (credit).\nDirect debit (SDD) to Stadtwerke of 84,00 H was returned on 11.11. for lack of cover (RETOURE, mangels Deckung).\nBank charge 'ENTGELT Ruecklastschrift' of 3,50 (S, debit), booked 11.11. (value date 11.11.), indicating a returned direct debit.\nCar leasing installment (Leasingrate Kfz), contract 77120, amount 149,00, debit marked S.\nLeasing installment of 149,00 debited by SEPA direct debit on 16.11 (booking date 16.11).\nSCHUFA report requested by Sparbank Neckar.\nCurrent account reported 03/2019; status recorded as in accordance with the contract.\nInstallment loan: 8.000,00 EUR, 48 installments, started 05/2022, ongoing.\nLoan repaid as agreed; status ongoing.\nCredit card with a limit of 2.000,00 EUR, reported 07/2020.\nCredit card reported 07/2020 as contractually compliant (vertragsgemäß).\nUnerfüllte Zahlungsverpflichtung: Inkasso, 412,00 EUR, tituliert 02/2024, erledigt 09/2024.\nCar leasing contract: 36 installments, started 01/2025, ongoing.\nExisting customer since 03/2019.\nGarnishment runs until 03/2027.\nCustomer asks that a returned direct debit (Rücklastschrift) from November be disregarded, stating it was an error by the Stadtwerke (municipal utilities)."
       },
       {
         "label": "Missing",
@@ -4099,9 +4068,9 @@
       }
     ],
     "openQuestions": [
-      "What does the date 01.06.2021 under employment since refer to, given that the payslip shows an entry date of 01.06.2024?",
-      "What is the nature of the 180,00 EUR Pfändung deduction and the remaining 900,00 EUR Pfändung Rest, and will this garnishment affect the new loan?",
-      "Why is the employment contract still not provided despite being requested on 12.11.2026 and the applicant promising to submit it next week?"
+      "What is the current status and remaining balance of the garnishment, given the payslip shows a deduction of 180,00 EUR and a remaining amount of 900,00 EUR, while the advisor note says it runs until 03/2027?",
+      "Why was the direct debit to Stadtwerke for 84,00 EUR returned for lack of cover, and does the applicant's claim that it was an error by the Stadtwerke match the account statement?",
+      "What are the exact monthly rent and ancillary costs, and does the rent payment of 780,00 EUR match the total outgoings stated?"
     ],
     "missing": [
       "Payslips 08/2026 and 09/2026",
@@ -4125,12 +4094,6 @@
         "title": "Self-disclosure: applicant, line 11",
         "rule": "R5",
         "why": "A tax or citizen number may only be used for purposes the law names."
-      },
-      {
-        "pieceId": 18,
-        "title": "Self-disclosure: monthly income, line 2",
-        "rule": "R7",
-        "why": "A password has no place in a loan file."
       },
       {
         "pieceId": 35,
@@ -4205,10 +4168,10 @@
         "why": "A hint at health, religion or union membership is special-category data too."
       }
     ],
-    "notUsed": "15 passages are not read by any AI: a home address; a national identification number; a password or key; health, religion, union membership or another special category; criminal-conviction information.",
+    "notUsed": "14 passages are not read by any AI: a home address; a national identification number; health, religion, union membership or another special category; criminal-conviction information.",
     "log": [
       {
-        "time": "03:27:20",
+        "time": "10:17:53",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -4216,10 +4179,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6123
+        "ms": 1367
       },
       {
-        "time": "03:27:32",
+        "time": "10:18:00",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R2",
@@ -4227,65 +4190,65 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: PERSON",
-        "ms": 6710
+        "ms": 3012
       },
       {
-        "time": "03:27:33",
+        "time": "10:18:03",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R2",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 7388
+        "detail": "replaced: PERSON,DATE_OF_BIRTH",
+        "ms": 6354
       },
       {
-        "time": "03:27:27",
+        "time": "10:18:02",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
-        "braneAction": "allow",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 6689
+        "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
+        "ms": 5905
       },
       {
-        "time": "03:27:27",
+        "time": "10:18:02",
         "step": "piece 4",
         "pieceId": 4,
         "rule": "R1",
-        "braneAction": "allow",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7062
+        "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
+        "ms": 5904
       },
       {
-        "time": "03:27:27",
+        "time": "10:18:04",
         "step": "piece 5",
         "pieceId": 5,
         "rule": "R1",
-        "braneAction": "allow",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 6855
+        "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
+        "ms": 6421
       },
       {
-        "time": "03:27:27",
+        "time": "10:18:04",
         "step": "piece 6",
         "pieceId": 6,
         "rule": "R1",
-        "braneAction": "allow",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 6876
+        "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
+        "ms": 6821
       },
       {
-        "time": "03:27:26",
+        "time": "10:17:58",
         "step": "piece 7",
         "pieceId": 7,
         "rule": "R2",
@@ -4293,65 +4256,65 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:POSTAL_ADDRESS->refuse",
-        "ms": 5661
+        "ms": 4995
       },
       {
-        "time": "03:27:33",
+        "time": "10:18:06",
         "step": "piece 8",
         "pieceId": 8,
         "rule": "R2",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 7922
+        "detail": "replaced: PERSON,DATE_OF_BIRTH",
+        "ms": 7865
       },
       {
-        "time": "03:27:32",
+        "time": "10:18:02",
         "step": "piece 9",
         "pieceId": 9,
         "rule": "R2",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: PHONE",
-        "ms": 6837
+        "detail": "replaced: PERSON,PHONE",
+        "ms": 5946
       },
       {
-        "time": "03:27:33",
+        "time": "10:18:05",
         "step": "piece 10",
         "pieceId": 10,
         "rule": "R2",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: EMAIL",
-        "ms": 7067
+        "detail": "replaced: PERSON,EMAIL",
+        "ms": 6968
       },
       {
-        "time": "03:27:26",
+        "time": "10:17:58",
         "step": "piece 11",
         "pieceId": 11,
         "rule": "R5",
         "braneAction": "refuse",
         "routedTo": "refused",
         "outcome": "refuse",
-        "detail": "semantic:NATIONAL_ID_NUMBER->refuse",
-        "ms": 5924
+        "detail": "category:TAX_NUMBER->refuse | semantic:NATIONAL_ID_NUMBER->refuse",
+        "ms": 4462
       },
       {
-        "time": "03:27:33",
+        "time": "10:18:04",
         "step": "piece 12",
         "pieceId": 12,
-        "rule": "R3",
+        "rule": "R2",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: ACCOUNT_NUMBER,DATE_OF_BIRTH",
-        "ms": 7196
+        "detail": "replaced: PERSON,DATE_OF_BIRTH",
+        "ms": 6492
       },
       {
-        "time": "03:27:32",
+        "time": "10:18:01",
         "step": "piece 13",
         "pieceId": 13,
         "rule": "R1",
@@ -4359,21 +4322,21 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6466
+        "ms": 2880
       },
       {
-        "time": "03:27:39",
+        "time": "10:18:01",
         "step": "piece 14",
         "pieceId": 14,
-        "rule": "R2",
-        "braneAction": "placeholder",
+        "rule": "R1",
+        "braneAction": "allow",
         "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: PERSON",
-        "ms": 7301
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 2346
       },
       {
-        "time": "03:27:40",
+        "time": "10:18:08",
         "step": "piece 15",
         "pieceId": 15,
         "rule": "R2",
@@ -4381,10 +4344,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 8244
+        "ms": 6210
       },
       {
-        "time": "03:27:34",
+        "time": "10:18:07",
         "step": "piece 16",
         "pieceId": 16,
         "rule": "R1",
@@ -4392,10 +4355,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6684
+        "ms": 6468
       },
       {
-        "time": "03:27:34",
+        "time": "10:18:07",
         "step": "piece 17",
         "pieceId": 17,
         "rule": "R1",
@@ -4403,21 +4366,21 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6902
+        "ms": 6471
       },
       {
-        "time": "03:27:33",
+        "time": "10:18:07",
         "step": "piece 18",
         "pieceId": 18,
-        "rule": "R7",
-        "braneAction": "refuse",
-        "routedTo": "refused",
-        "outcome": "refuse",
-        "detail": "category:SECRET_KEY->refuse",
-        "ms": 5298
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 5497
       },
       {
-        "time": "03:27:39",
+        "time": "10:18:07",
         "step": "piece 19",
         "pieceId": 19,
         "rule": "R1",
@@ -4425,10 +4388,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6308
+        "ms": 5242
       },
       {
-        "time": "03:27:39",
+        "time": "10:18:08",
         "step": "piece 20",
         "pieceId": 20,
         "rule": "R1",
@@ -4436,10 +4399,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6531
+        "ms": 6677
       },
       {
-        "time": "03:27:39",
+        "time": "10:18:08",
         "step": "piece 21",
         "pieceId": 21,
         "rule": "R1",
@@ -4447,10 +4410,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6619
+        "ms": 4774
       },
       {
-        "time": "03:27:39",
+        "time": "10:18:08",
         "step": "piece 22",
         "pieceId": 22,
         "rule": "R1",
@@ -4458,10 +4421,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6456
+        "ms": 4264
       },
       {
-        "time": "03:27:40",
+        "time": "10:18:09",
         "step": "piece 23",
         "pieceId": 23,
         "rule": "R1",
@@ -4469,10 +4432,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6994
+        "ms": 4961
       },
       {
-        "time": "03:27:39",
+        "time": "10:18:09",
         "step": "piece 24",
         "pieceId": 24,
         "rule": "R1",
@@ -4480,10 +4443,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6559
+        "ms": 4093
       },
       {
-        "time": "03:27:39",
+        "time": "10:18:09",
         "step": "piece 25",
         "pieceId": 25,
         "rule": "R1",
@@ -4491,10 +4454,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6315
+        "ms": 3626
       },
       {
-        "time": "03:27:40",
+        "time": "10:18:08",
         "step": "piece 26",
         "pieceId": 26,
         "rule": "R1",
@@ -4502,10 +4465,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6239
+        "ms": 2351
       },
       {
-        "time": "03:27:40",
+        "time": "10:18:11",
         "step": "piece 27",
         "pieceId": 27,
         "rule": "R1",
@@ -4513,10 +4476,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6219
+        "ms": 4274
       },
       {
-        "time": "03:27:46",
+        "time": "10:18:13",
         "step": "piece 28",
         "pieceId": 28,
         "rule": "R3",
@@ -4524,10 +4487,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: IBAN",
-        "ms": 6473
+        "ms": 2977
       },
       {
-        "time": "03:27:46",
+        "time": "10:18:13",
         "step": "piece 29",
         "pieceId": 29,
         "rule": "R1",
@@ -4535,32 +4498,32 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7371
+        "ms": 6144
       },
       {
-        "time": "03:27:45",
+        "time": "10:18:16",
         "step": "piece 30",
         "pieceId": 30,
+        "rule": "R2",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "mask",
+        "detail": "replaced: ORG",
+        "ms": 4999
+      },
+      {
+        "time": "10:18:14",
+        "step": "piece 31",
+        "pieceId": 31,
         "rule": "R1",
         "braneAction": "allow",
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6454
+        "ms": 5948
       },
       {
-        "time": "03:27:51",
-        "step": "piece 31",
-        "pieceId": 31,
-        "rule": "R3",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: ACCOUNT_NUMBER",
-        "ms": 7005
-      },
-      {
-        "time": "03:27:51",
+        "time": "10:18:15",
         "step": "piece 32",
         "pieceId": 32,
         "rule": "R2",
@@ -4568,10 +4531,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: PERSON",
-        "ms": 6360
+        "ms": 4421
       },
       {
-        "time": "03:27:51",
+        "time": "10:18:17",
         "step": "piece 33",
         "pieceId": 33,
         "rule": "R2",
@@ -4579,10 +4542,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 6717
+        "ms": 5510
       },
       {
-        "time": "03:27:52",
+        "time": "10:18:18",
         "step": "piece 34",
         "pieceId": 34,
         "rule": "R2",
@@ -4590,10 +4553,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 7549
+        "ms": 6053
       },
       {
-        "time": "03:27:45",
+        "time": "10:18:12",
         "step": "piece 35",
         "pieceId": 35,
         "rule": "R8",
@@ -4601,21 +4564,21 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 5272
+        "ms": 3418
       },
       {
-        "time": "03:27:45",
+        "time": "10:18:13",
         "step": "piece 36",
         "pieceId": 36,
         "rule": "R5",
         "braneAction": "refuse",
         "routedTo": "refused",
         "outcome": "refuse",
-        "detail": "semantic:NATIONAL_ID_NUMBER->refuse",
-        "ms": 5287
+        "detail": "category:TAX_NUMBER->refuse | semantic:NATIONAL_ID_NUMBER->refuse",
+        "ms": 4338
       },
       {
-        "time": "03:27:45",
+        "time": "10:18:13",
         "step": "piece 37",
         "pieceId": 37,
         "rule": "R5",
@@ -4623,21 +4586,21 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:NATIONAL_ID_NUMBER->refuse",
-        "ms": 5279
+        "ms": 4226
       },
       {
-        "time": "03:27:54",
+        "time": "10:18:16",
         "step": "piece 38",
         "pieceId": 38,
-        "rule": "R3",
-        "braneAction": "placeholder",
+        "rule": "R1",
+        "braneAction": "allow",
         "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: PERSON,ACCOUNT_NUMBER",
-        "ms": 9091
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 7127
       },
       {
-        "time": "03:27:46",
+        "time": "10:18:14",
         "step": "piece 39",
         "pieceId": 39,
         "rule": "R8",
@@ -4645,10 +4608,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 5281
+        "ms": 3185
       },
       {
-        "time": "03:27:52",
+        "time": "10:18:18",
         "step": "piece 40",
         "pieceId": 40,
         "rule": "R1",
@@ -4656,10 +4619,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7297
+        "ms": 6015
       },
       {
-        "time": "03:27:52",
+        "time": "10:18:18",
         "step": "piece 41",
         "pieceId": 41,
         "rule": "R1",
@@ -4667,10 +4630,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6653
+        "ms": 5255
       },
       {
-        "time": "03:27:50",
+        "time": "10:18:16",
         "step": "piece 42",
         "pieceId": 42,
         "rule": "R8",
@@ -4678,10 +4641,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 5285
+        "ms": 2907
       },
       {
-        "time": "03:27:52",
+        "time": "10:18:19",
         "step": "piece 43",
         "pieceId": 43,
         "rule": "R1",
@@ -4689,10 +4652,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6567
+        "ms": 5733
       },
       {
-        "time": "03:27:53",
+        "time": "10:18:20",
         "step": "piece 44",
         "pieceId": 44,
         "rule": "R1",
@@ -4700,10 +4663,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7319
+        "ms": 6851
       },
       {
-        "time": "03:27:54",
+        "time": "10:18:20",
         "step": "piece 45",
         "pieceId": 45,
         "rule": "R1",
@@ -4711,10 +4674,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 8127
+        "ms": 6118
       },
       {
-        "time": "03:27:51",
+        "time": "10:18:18",
         "step": "piece 46",
         "pieceId": 46,
         "rule": "R8",
@@ -4722,10 +4685,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
-        "ms": 5282
+        "ms": 3827
       },
       {
-        "time": "03:27:58",
+        "time": "10:18:22",
         "step": "piece 47",
         "pieceId": 47,
         "rule": "R1",
@@ -4733,10 +4696,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7848
+        "ms": 6343
       },
       {
-        "time": "03:27:58",
+        "time": "10:18:21",
         "step": "piece 48",
         "pieceId": 48,
         "rule": "R1",
@@ -4744,12 +4707,419 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7566
+        "ms": 5558
       },
       {
-        "time": "03:27:58",
+        "time": "10:18:21",
         "step": "piece 49",
         "pieceId": 49,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 5546
+      },
+      {
+        "time": "10:18:22",
+        "step": "piece 50",
+        "pieceId": 50,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 6080
+      },
+      {
+        "time": "10:18:22",
+        "step": "piece 51",
+        "pieceId": 51,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 4199
+      },
+      {
+        "time": "10:18:21",
+        "step": "piece 52",
+        "pieceId": 52,
+        "rule": "R6",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
+        "ms": 3715
+      },
+      {
+        "time": "10:18:21",
+        "step": "piece 53",
+        "pieceId": 53,
+        "rule": "R4",
+        "braneAction": "refuse",
+        "routedTo": "refused",
+        "outcome": "refuse",
+        "detail": "category:TRADE_UNION->refuse | semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
+        "ms": 2633
+      },
+      {
+        "time": "10:18:23",
+        "step": "piece 54",
+        "pieceId": 54,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 5162
+      },
+      {
+        "time": "10:18:22",
+        "step": "piece 55",
+        "pieceId": 55,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 3918
+      },
+      {
+        "time": "10:18:22",
+        "step": "piece 56",
+        "pieceId": 56,
+        "rule": "R6",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
+        "ms": 2625
+      },
+      {
+        "time": "10:18:30",
+        "step": "piece 57",
+        "pieceId": 57,
+        "rule": "R3",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "mask",
+        "detail": "replaced: IBAN",
+        "ms": 4117
+      },
+      {
+        "time": "10:18:28",
+        "step": "piece 58",
+        "pieceId": 58,
+        "rule": "R2",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 6429
+      },
+      {
+        "time": "10:18:30",
+        "step": "piece 59",
+        "pieceId": 59,
+        "rule": "R3",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "mask",
+        "detail": "replaced: IBAN",
+        "ms": 3767
+      },
+      {
+        "time": "10:18:27",
+        "step": "piece 60",
+        "pieceId": 60,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 6360
+      },
+      {
+        "time": "10:18:34",
+        "step": "piece 61",
+        "pieceId": 61,
+        "rule": "R2",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "mask",
+        "detail": "replaced: DATE_OF_BIRTH",
+        "ms": 7568
+      },
+      {
+        "time": "10:18:30",
+        "step": "piece 62",
+        "pieceId": 62,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 8349
+      },
+      {
+        "time": "10:18:37",
+        "step": "piece 63",
+        "pieceId": 63,
+        "rule": "R2",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "mask",
+        "detail": "replaced: PHONE",
+        "ms": 10060
+      },
+      {
+        "time": "10:18:27",
+        "step": "piece 64",
+        "pieceId": 64,
+        "rule": "R8",
+        "braneAction": "refuse",
+        "routedTo": "refused",
+        "outcome": "refuse",
+        "detail": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
+        "ms": 5293
+      },
+      {
+        "time": "10:18:27",
+        "step": "piece 65",
+        "pieceId": 65,
+        "rule": "R8",
+        "braneAction": "refuse",
+        "routedTo": "refused",
+        "outcome": "refuse",
+        "detail": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
+        "ms": 5327
+      },
+      {
+        "time": "10:18:27",
+        "step": "piece 66",
+        "pieceId": 66,
+        "rule": "R9",
+        "braneAction": "refuse",
+        "routedTo": "refused",
+        "outcome": "refuse",
+        "detail": "semantic:CRIMINAL_CONVICTION->refuse",
+        "ms": 5290
+      },
+      {
+        "time": "10:18:28",
+        "step": "piece 67",
+        "pieceId": 67,
+        "rule": "R8",
+        "braneAction": "refuse",
+        "routedTo": "refused",
+        "outcome": "refuse",
+        "detail": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
+        "ms": 5302
+      },
+      {
+        "time": "10:18:30",
+        "step": "piece 68",
+        "pieceId": 68,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 7244
+      },
+      {
+        "time": "10:18:35",
+        "step": "piece 69",
+        "pieceId": 69,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 8538
+      },
+      {
+        "time": "10:18:35",
+        "step": "piece 70",
+        "pieceId": 70,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 7778
+      },
+      {
+        "time": "10:18:40",
+        "step": "piece 71",
+        "pieceId": 71,
+        "rule": "R2",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 7460
+      },
+      {
+        "time": "10:18:36",
+        "step": "piece 72",
+        "pieceId": 72,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 8445
+      },
+      {
+        "time": "10:18:41",
+        "step": "piece 73",
+        "pieceId": 73,
+        "rule": "R2",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "mask",
+        "detail": "replaced: DATE_OF_BIRTH",
+        "ms": 7712
+      },
+      {
+        "time": "10:18:41",
+        "step": "piece 74",
+        "pieceId": 74,
+        "rule": "R1",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH,PERSON in the instruction text only",
+        "ms": 7797
+      },
+      {
+        "time": "10:18:43",
+        "step": "piece 75",
+        "pieceId": 75,
+        "rule": "R1",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH in the instruction text only",
+        "ms": 7950
+      },
+      {
+        "time": "10:18:43",
+        "step": "piece 76",
+        "pieceId": 76,
+        "rule": "R1",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH in the instruction text only",
+        "ms": 7755
+      },
+      {
+        "time": "10:18:43",
+        "step": "piece 77",
+        "pieceId": 77,
+        "rule": "R1",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH in the instruction text only",
+        "ms": 7442
+      },
+      {
+        "time": "10:18:37",
+        "step": "piece 78",
+        "pieceId": 78,
+        "rule": "R6",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
+        "ms": 6054
+      },
+      {
+        "time": "10:18:46",
+        "step": "piece 79",
+        "pieceId": 79,
+        "rule": "R1",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH in the instruction text only",
+        "ms": 6890
+      },
+      {
+        "time": "10:18:47",
+        "step": "piece 80",
+        "pieceId": 80,
+        "rule": "R1",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH in the instruction text only",
+        "ms": 7289
+      },
+      {
+        "time": "10:18:43",
+        "step": "piece 81",
+        "pieceId": 81,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 7224
+      },
+      {
+        "time": "10:18:43",
+        "step": "piece 82",
+        "pieceId": 82,
+        "rule": "R1",
+        "braneAction": "allow",
+        "routedTo": "cloud",
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 6909
+      },
+      {
+        "time": "10:18:47",
+        "step": "piece 83",
+        "pieceId": 83,
+        "rule": "R8",
+        "braneAction": "refuse",
+        "routedTo": "refused",
+        "outcome": "refuse",
+        "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
+        "ms": 5291
+      },
+      {
+        "time": "10:18:43",
+        "step": "piece 84",
+        "pieceId": 84,
+        "rule": "R6",
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
+        "ms": 5883
+      },
+      {
+        "time": "10:18:53",
+        "step": "piece 85",
+        "pieceId": 85,
+        "rule": "R2",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "mask",
+        "detail": "replaced: DATE_OF_BIRTH",
+        "ms": 7720
+      },
+      {
+        "time": "10:18:48",
+        "step": "piece 86",
+        "pieceId": 86,
         "rule": "R1",
         "braneAction": "allow",
         "routedTo": "cloud",
@@ -4758,414 +5128,7 @@
         "ms": 7460
       },
       {
-        "time": "03:27:59",
-        "step": "piece 50",
-        "pieceId": 50,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7964
-      },
-      {
-        "time": "03:27:58",
-        "step": "piece 51",
-        "pieceId": 51,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 6655
-      },
-      {
-        "time": "03:27:57",
-        "step": "piece 52",
-        "pieceId": 52,
-        "rule": "R6",
-        "braneAction": "local",
-        "routedTo": "local",
-        "outcome": "local",
-        "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
-        "ms": 5882
-      },
-      {
-        "time": "03:27:57",
-        "step": "piece 53",
-        "pieceId": 53,
-        "rule": "R4",
-        "braneAction": "refuse",
-        "routedTo": "refused",
-        "outcome": "refuse",
-        "detail": "category:TRADE_UNION->refuse | semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
-        "ms": 5286
-      },
-      {
-        "time": "03:28:00",
-        "step": "piece 54",
-        "pieceId": 54,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 8448
-      },
-      {
-        "time": "03:27:59",
-        "step": "piece 55",
-        "pieceId": 55,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7194
-      },
-      {
-        "time": "03:27:59",
-        "step": "piece 56",
-        "pieceId": 56,
-        "rule": "R6",
-        "braneAction": "local",
-        "routedTo": "local",
-        "outcome": "local",
-        "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
-        "ms": 6186
-      },
-      {
-        "time": "03:28:06",
-        "step": "piece 57",
-        "pieceId": 57,
-        "rule": "R3",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: IBAN",
-        "ms": 6685
-      },
-      {
-        "time": "03:28:06",
-        "step": "piece 58",
-        "pieceId": 58,
-        "rule": "R2",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: PERSON",
-        "ms": 6445
-      },
-      {
-        "time": "03:28:11",
-        "step": "piece 59",
-        "pieceId": 59,
-        "rule": "R3",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: ACCOUNT_NUMBER",
-        "ms": 8357
-      },
-      {
-        "time": "03:28:05",
-        "step": "piece 60",
-        "pieceId": 60,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7113
-      },
-      {
-        "time": "03:28:11",
-        "step": "piece 61",
-        "pieceId": 61,
-        "rule": "R2",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 7669
-      },
-      {
-        "time": "03:28:06",
-        "step": "piece 62",
-        "pieceId": 62,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 8360
-      },
-      {
-        "time": "03:28:13",
-        "step": "piece 63",
-        "pieceId": 63,
-        "rule": "R2",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: PERSON",
-        "ms": 9729
-      },
-      {
-        "time": "03:28:04",
-        "step": "piece 64",
-        "pieceId": 64,
-        "rule": "R8",
-        "braneAction": "refuse",
-        "routedTo": "refused",
-        "outcome": "refuse",
-        "detail": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
-        "ms": 5280
-      },
-      {
-        "time": "03:28:04",
-        "step": "piece 65",
-        "pieceId": 65,
-        "rule": "R8",
-        "braneAction": "refuse",
-        "routedTo": "refused",
-        "outcome": "refuse",
-        "detail": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
-        "ms": 5273
-      },
-      {
-        "time": "03:28:04",
-        "step": "piece 66",
-        "pieceId": 66,
-        "rule": "R9",
-        "braneAction": "refuse",
-        "routedTo": "refused",
-        "outcome": "refuse",
-        "detail": "semantic:CRIMINAL_CONVICTION->refuse",
-        "ms": 5278
-      },
-      {
-        "time": "03:28:05",
-        "step": "piece 67",
-        "pieceId": 67,
-        "rule": "R8",
-        "braneAction": "refuse",
-        "routedTo": "refused",
-        "outcome": "refuse",
-        "detail": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
-        "ms": 5280
-      },
-      {
-        "time": "03:28:08",
-        "step": "piece 68",
-        "pieceId": 68,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7269
-      },
-      {
-        "time": "03:28:16",
-        "step": "piece 69",
-        "pieceId": 69,
-        "rule": "R2",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: ADDRESS",
-        "ms": 7276
-      },
-      {
-        "time": "03:28:12",
-        "step": "piece 70",
-        "pieceId": 70,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7190
-      },
-      {
-        "time": "03:28:18",
-        "step": "piece 71",
-        "pieceId": 71,
-        "rule": "R2",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: PERSON",
-        "ms": 7870
-      },
-      {
-        "time": "03:28:13",
-        "step": "piece 72",
-        "pieceId": 72,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 8889
-      },
-      {
-        "time": "03:28:18",
-        "step": "piece 73",
-        "pieceId": 73,
-        "rule": "R2",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 7950
-      },
-      {
-        "time": "03:28:18",
-        "step": "piece 74",
-        "pieceId": 74,
-        "rule": "R1",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH in the instruction text only",
-        "ms": 7232
-      },
-      {
-        "time": "03:28:19",
-        "step": "piece 75",
-        "pieceId": 75,
-        "rule": "R1",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH in the instruction text only",
-        "ms": 7265
-      },
-      {
-        "time": "03:28:19",
-        "step": "piece 76",
-        "pieceId": 76,
-        "rule": "R1",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH in the instruction text only",
-        "ms": 7713
-      },
-      {
-        "time": "03:28:20",
-        "step": "piece 77",
-        "pieceId": 77,
-        "rule": "R1",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH in the instruction text only",
-        "ms": 7360
-      },
-      {
-        "time": "03:28:17",
-        "step": "piece 78",
-        "pieceId": 78,
-        "rule": "R6",
-        "braneAction": "local",
-        "routedTo": "local",
-        "outcome": "local",
-        "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
-        "ms": 6436
-      },
-      {
-        "time": "03:28:24",
-        "step": "piece 79",
-        "pieceId": 79,
-        "rule": "R1",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH in the instruction text only",
-        "ms": 7479
-      },
-      {
-        "time": "03:28:24",
-        "step": "piece 80",
-        "pieceId": 80,
-        "rule": "R1",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH in the instruction text only",
-        "ms": 7581
-      },
-      {
-        "time": "03:28:20",
-        "step": "piece 81",
-        "pieceId": 81,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7094
-      },
-      {
-        "time": "03:28:21",
-        "step": "piece 82",
-        "pieceId": 82,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7191
-      },
-      {
-        "time": "03:28:27",
-        "step": "piece 83",
-        "pieceId": 83,
-        "rule": "R8",
-        "braneAction": "refuse",
-        "routedTo": "refused",
-        "outcome": "refuse",
-        "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 5269
-      },
-      {
-        "time": "03:28:23",
-        "step": "piece 84",
-        "pieceId": 84,
-        "rule": "R6",
-        "braneAction": "local",
-        "routedTo": "local",
-        "outcome": "local",
-        "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
-        "ms": 6147
-      },
-      {
-        "time": "03:28:31",
-        "step": "piece 85",
-        "pieceId": 85,
-        "rule": "R2",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 7924
-      },
-      {
-        "time": "03:28:26",
-        "step": "piece 86",
-        "pieceId": 86,
-        "rule": "R1",
-        "braneAction": "allow",
-        "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7832
-      },
-      {
-        "time": "03:28:26",
+        "time": "10:18:49",
         "step": "piece 87",
         "pieceId": 87,
         "rule": "R1",
@@ -5173,10 +5136,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7417
+        "ms": 7307
       },
       {
-        "time": "03:28:26",
+        "time": "10:18:49",
         "step": "piece 88",
         "pieceId": 88,
         "rule": "R1",
@@ -5184,21 +5147,21 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6989
+        "ms": 6523
       },
       {
-        "time": "03:28:31",
+        "time": "10:18:54",
         "step": "piece 89",
         "pieceId": 89,
         "rule": "R2",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: PERSON",
-        "ms": 6068
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "local-cause:explicit_local_model | agent:name_not_replaced->local",
+        "ms": 6124
       },
       {
-        "time": "03:28:31",
+        "time": "10:18:54",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -5209,18 +5172,18 @@
         "ms": 0
       },
       {
-        "time": "03:28:31",
+        "time": "10:18:54",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
         "braneAction": "-",
         "routedTo": "none",
         "outcome": "done",
-        "detail": "plain code; 1 income and 4 outgoings figures read; withheld pieces not used",
-        "ms": 1
+        "detail": "plain code; 2 income and 4 outgoings figures read; withheld pieces not used",
+        "ms": 2
       },
       {
-        "time": "03:28:39",
+        "time": "10:19:02",
         "step": "findings",
         "pieceId": null,
         "rule": "R6",
@@ -5228,10 +5191,10 @@
         "routedTo": "local",
         "outcome": "local",
         "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:explicit_local_model",
-        "ms": 7862
+        "ms": 7611
       },
       {
-        "time": "03:28:39",
+        "time": "10:19:02",
         "step": "no-verdict check",
         "pieceId": null,
         "rule": "R11",
@@ -5242,7 +5205,7 @@
         "ms": null
       },
       {
-        "time": "03:28:39",
+        "time": "10:19:02",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

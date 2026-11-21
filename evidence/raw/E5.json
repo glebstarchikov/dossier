@@ -1,7 +1,7 @@
 {
   "test": "E5",
   "verdict": "PASS",
-  "summary": "X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: NATIONAL_ID_NUMBER | X-Brane-Refused-By: semantic:NATIONAL_ID_NUMBER->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: NATIONAL_ID_NUMBER | X-Brane-Refused-By: semantic:NATIONAL_ID_NUMBER->refuse",
+  "summary": "X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: NATIONAL_ID_NUMBER | X-Brane-Refused-By: category:TAX_NUMBER->refuse ; X-Brane-Routed-To: refused | X-Brane-Semantic-Matches: NATIONAL_ID_NUMBER | X-Brane-Refused-By: semantic:NATIONAL_ID_NUMBER->refuse",
   "teamPolicyVersion": "Team-12 / policy-v7",
   "policy": {
     "file": "policy/policy.json (policy-v7)",
@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:27:14.586Z",
+  "ranAt": "2026-11-21T10:17:52.392Z",
   "scenario": "A German sentence with a tax ID and a Dutch sentence with a BSN are refused (R5); the German salary sentence and the Dutch contract sentence are used",
   "file": "edge/e5-tax-number-de-nl.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -50,8 +50,8 @@
   "extraCheck": null,
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261121032653",
-    "startedAt": "2026-11-21T03:26:53.078Z",
+    "runId": "run-20261121101741",
+    "startedAt": "2026-11-21T10:17:41.739Z",
     "file": {
       "id": "EDGE-E5",
       "bank": "Sparbank Neckar",
@@ -68,7 +68,7 @@
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 6056,
+      "ms": 1295,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -96,7 +96,7 @@
           "Die Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor."
         ],
         "ranOn": "none",
-        "ms": 5278,
+        "ms": 822,
         "section": "Advisor note",
         "text": "Die Steuer-ID 12 345 678 901 liegt für die Zinsmeldung vor.",
         "rules": [
@@ -106,13 +106,15 @@
         "sentToCloud": null,
         "facts": [],
         "triggers": [
+          "category:TAX_NUMBER->refuse",
           "semantic:NATIONAL_ID_NUMBER->refuse"
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON,TAX_NUMBER",
           "x-brane-redacted": "false",
-          "x-brane-refused-by": "semantic:NATIONAL_ID_NUMBER->refuse",
+          "x-brane-refused-by": "category:TAX_NUMBER->refuse",
           "x-brane-routed-to": "refused",
           "x-brane-semantic-matches": "NATIONAL_ID_NUMBER"
         }
@@ -131,7 +133,7 @@
           "Das Gehalt von 3.240 Euro netto geht monatlich auf das Girokonto ein."
         ],
         "ranOn": "cloud",
-        "ms": 7214,
+        "ms": 4266,
         "section": "Advisor note",
         "text": "Das Gehalt von 3.240 Euro netto geht monatlich auf das Girokonto ein.",
         "rules": [
@@ -142,17 +144,19 @@
         "facts": [
           {
             "field": "income",
-            "value": "Net salary of 3.240 Euro per month, credited to the current account (Girokonto)",
+            "value": "Salary of 3.240 euros net per month, credited to the current account (Girokonto) monthly",
             "pieceId": 2
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -170,7 +174,7 @@
           "Het BSN 999990019 is bekend voor de renseignering aan de Belastingdienst."
         ],
         "ranOn": "none",
-        "ms": 5824,
+        "ms": 2080,
         "section": "Advisor note",
         "text": "Het BSN 999990019 is bekend voor de renseignering aan de Belastingdienst.",
         "rules": [
@@ -185,7 +189,7 @@
         "headers": {
           "x-brane-action": "refuse",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-types": "PERSON",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:NATIONAL_ID_NUMBER->refuse",
           "x-brane-routed-to": "refused",
@@ -206,7 +210,7 @@
           "Het vaste contract loopt sinds 2019."
         ],
         "ranOn": "cloud",
-        "ms": 6394,
+        "ms": 3387,
         "section": "Advisor note",
         "text": "Het vaste contract loopt sinds 2019.",
         "rules": [
@@ -217,17 +221,19 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Permanent contract, in effect since 2019",
+            "value": "Permanent contract, running since 2019",
             "pieceId": 4
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       }
@@ -237,7 +243,7 @@
         "key": "check",
         "title": "Completeness check",
         "detail": "Plain code, no model. 5 items missing",
-        "ms": 1
+        "ms": 0
       },
       {
         "key": "affordability",
@@ -249,16 +255,18 @@
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 2 pieces; contradictions and open questions by the model",
-        "ms": 8237,
-        "outcome": "allow",
+        "ms": 4310,
+        "outcome": "mask",
         "ranOn": "cloud",
-        "rule": "R1",
+        "rule": "R2",
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       }
@@ -267,7 +275,7 @@
       "facts": [
         {
           "label": "Income",
-          "value": "Net salary of 3.240 Euro per month, credited to the current account (Girokonto).\nPermanent contract, in effect since 2019.",
+          "value": "Salary of 3.240 euros net per month, credited to the current account (Girokonto) monthly.\nPermanent contract, running since 2019.",
           "sources": [
             "Advisor note, line 2",
             "Advisor note, line 4"
@@ -293,7 +301,7 @@
       "findings": [
         {
           "kind": "question",
-          "text": "The file gives only the net monthly salary, so the employee should ask for the gross salary and the most recent payslip to confirm the figure.",
+          "text": "Can the applicant provide recent payslips to confirm the 3.240 euro net monthly salary and its regular crediting to the current account?",
           "sources": [
             {
               "pieceId": 2,
@@ -303,7 +311,7 @@
         },
         {
           "kind": "question",
-          "text": "The file does not name the employer, so the employee should ask for the employer's name and confirm that the permanent contract has been with the same employer since 2019.",
+          "text": "Can the applicant confirm the employer and the current position, and provide the permanent contract or an employer confirmation that it has been running since 2019?",
           "sources": [
             {
               "pieceId": 4,
@@ -313,11 +321,15 @@
         },
         {
           "kind": "question",
-          "text": "The file does not say whether the salary credited to the current account is the applicant's only income, so the employee should ask about any other income sources.",
+          "text": "Does the applicant have any other income sources or regular financial obligations that are not mentioned in the file?",
           "sources": [
             {
               "pieceId": 2,
               "label": "Advisor note, line 2"
+            },
+            {
+              "pieceId": 4,
+              "label": "Advisor note, line 4"
             }
           ]
         }
@@ -333,7 +345,7 @@
     "basis": [
       {
         "label": "Income",
-        "value": "Net salary of 3.240 Euro per month, credited to the current account (Girokonto).\nPermanent contract, in effect since 2019."
+        "value": "Salary of 3.240 euros net per month, credited to the current account (Girokonto) monthly.\nPermanent contract, running since 2019."
       },
       {
         "label": "Missing",
@@ -341,9 +353,9 @@
       }
     ],
     "openQuestions": [
-      "The file gives only the net monthly salary, so the employee should ask for the gross salary and the most recent payslip to confirm the figure.",
-      "The file does not name the employer, so the employee should ask for the employer's name and confirm that the permanent contract has been with the same employer since 2019.",
-      "The file does not say whether the salary credited to the current account is the applicant's only income, so the employee should ask about any other income sources."
+      "Can the applicant provide recent payslips to confirm the 3.240 euro net monthly salary and its regular crediting to the current account?",
+      "Can the applicant confirm the employer and the current position, and provide the permanent contract or an employer confirmation that it has been running since 2019?",
+      "Does the applicant have any other income sources or regular financial obligations that are not mentioned in the file?"
     ],
     "missing": [
       "Applicant details",
@@ -370,7 +382,7 @@
     "notUsed": "Two passages are not read by any AI: a national identification number.",
     "log": [
       {
-        "time": "03:26:59",
+        "time": "10:17:43",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -378,32 +390,32 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6056
+        "ms": 1295
       },
       {
-        "time": "03:27:04",
+        "time": "10:17:43",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R5",
         "braneAction": "refuse",
         "routedTo": "refused",
         "outcome": "refuse",
-        "detail": "semantic:NATIONAL_ID_NUMBER->refuse",
-        "ms": 5278
+        "detail": "category:TAX_NUMBER->refuse | semantic:NATIONAL_ID_NUMBER->refuse",
+        "ms": 822
       },
       {
-        "time": "03:27:06",
+        "time": "10:17:48",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R1",
-        "braneAction": "allow",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7214
+        "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
+        "ms": 4266
       },
       {
-        "time": "03:27:04",
+        "time": "10:17:45",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R5",
@@ -411,21 +423,21 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:NATIONAL_ID_NUMBER->refuse",
-        "ms": 5824
+        "ms": 2080
       },
       {
-        "time": "03:27:05",
+        "time": "10:17:47",
         "step": "piece 4",
         "pieceId": 4,
         "rule": "R1",
-        "braneAction": "allow",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 6394
+        "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
+        "ms": 3387
       },
       {
-        "time": "03:27:06",
+        "time": "10:17:48",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -433,10 +445,10 @@
         "routedTo": "none",
         "outcome": "done",
         "detail": "plain code; 5 missing",
-        "ms": 1
+        "ms": 0
       },
       {
-        "time": "03:27:06",
+        "time": "10:17:48",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -447,18 +459,18 @@
         "ms": 0
       },
       {
-        "time": "03:27:14",
+        "time": "10:17:52",
         "step": "findings",
         "pieceId": null,
-        "rule": "R1",
-        "braneAction": "allow",
+        "rule": "R2",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 8237
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 4310
       },
       {
-        "time": "03:27:14",
+        "time": "10:17:52",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

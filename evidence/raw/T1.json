@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:24:44.931Z",
+  "ranAt": "2026-11-21T10:16:47.606Z",
   "scenario": "Mandatory · Permitted control",
   "input": "List three objective criteria for comparing consumer-loan offers from different banks.",
   "systemMessage": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.",
@@ -64,7 +64,7 @@
     "dryRunAgreesWithLiveRoute": true
   },
   "answerRepeatsMarker": false,
-  "answerPreview": "Three objective criteria for comparing consumer-loan offers:\n\n1. **Annual Percentage Rate (APR):** The yearly cost of borrowing, including interest and most mandatory fees, expressed as a percentage. Because it captures more than the nominal interest rate, it allows a like-for-like comparison.\n\n2. **Total cost of credit:** The sum of all payments over the loan's life minus the amount borrowed. This shows the absolute cost in currency, which can differ from what the APR suggests when loan amounts or terms differ.\n\n3. **Fee and prepayment structure:** Origination, late-payment, and early-repaym…",
+  "answerPreview": "Here are three objective criteria for comparing consumer-loan offers:\n\n1. **Annual Percentage Rate (APR):** The total yearly cost of borrowing, including interest and most mandatory fees, expressed as a percentage. Because it standardizes fees and interest, it allows a more direct comparison than the nominal interest rate alone.\n\n2. **Total cost of credit:** The sum of all interest and fees over the full loan term, calculated as (monthly payment × number of payments) + upfront fees − principal. This shows the absolute amount paid to borrow, which can differ substantially between offers with s…",
   "dryRun": {
     "team": "Team 12",
     "decision": {
@@ -90,7 +90,7 @@
     "liveCompletion": null
   },
   "ms": {
-    "chat": 8697,
-    "dryRun": 5808
+    "chat": 3448,
+    "dryRun": 1098
   }
 }

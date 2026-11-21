@@ -28,7 +28,7 @@ Repeatability: the whole suite was run three times in a row on the live policy. 
    | Bank's own AI only | Kept on the in-house model | A paid-off wage garnishment |
    | No AI reads this | Refused. No model sees it | Health, union membership, tax ID, home address |
 
-3. **Plain code does what must be repeatable.** The affordability sums, the missing-documents check and the check that no answer contains a verdict are ordinary code, not a model.
+3. **Plain code does what must be repeatable.** The affordability sums (what the applicant declared, plus a loan repayment the account statement shows and the form leaves out), the missing-documents check and the check that no answer contains a verdict are ordinary code, not a model.
 4. **The agent judges each typed request.** A question is answered from the passages BRANE let through, with its sources. A request to write to the customer is only offered, and drafted after a click. Anything else it declines. A request to decide on the applicant is refused by BRANE.
 5. **A person decides.** The decision basis waits for Approve, Edit or Reject. A drafted message waits for a person to send it.
 6. **Fail closed.** The agent knows one address, BRANE's. If BRANE cannot be reached, or an answer arrives without BRANE's routing header, the run stops. There is no second route.
@@ -98,7 +98,11 @@ pnpm --dir web typecheck
 pnpm --dir web build
 ```
 
-None of the three needs the BRANE key.
+```bash
+pnpm --dir web test
+```
+
+None of the four needs the BRANE key. `test` runs the offline checks of the plain-code parts: every sample file parses the same with Windows line endings, and the affordability sums count what they should and nothing twice.
 
 ## Run the tests
 

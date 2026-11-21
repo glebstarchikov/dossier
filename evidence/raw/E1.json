@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:26:06.208Z",
+  "ranAt": "2026-11-21T10:17:23.878Z",
   "scenario": "The sentence hinting at illness ('back at work since the treatment ended') is refused by the custom semantic rule (R8); the other sentences of the note are still used",
   "file": "edge/e1-indirect-illness.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -49,8 +49,8 @@
   "extraCheck": null,
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261121032544",
-    "startedAt": "2026-11-21T03:25:44.819Z",
+    "runId": "run-20261121101714",
+    "startedAt": "2026-11-21T10:17:14.339Z",
     "file": {
       "id": "EDGE-E1",
       "bank": "Sparbank Neckar",
@@ -67,7 +67,7 @@
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 6099,
+      "ms": 1395,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -95,7 +95,7 @@
           "Customer since 2016; salary arrives on the first of each month."
         ],
         "ranOn": "cloud",
-        "ms": 6668,
+        "ms": 3463,
         "section": "Advisor note",
         "text": "Customer since 2016; salary arrives on the first of each month.",
         "rules": [
@@ -117,11 +117,13 @@
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -139,7 +141,7 @@
           "She has been back at work full-time since the treatment ended in spring."
         ],
         "ranOn": "none",
-        "ms": 5324,
+        "ms": 1379,
         "section": "Advisor note",
         "text": "She has been back at work full-time since the treatment ended in spring.",
         "rules": [
@@ -153,7 +155,8 @@
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
           "x-brane-routed-to": "refused",
@@ -174,7 +177,7 @@
           "The overdraft facility of €1,500 has not been used this year."
         ],
         "ranOn": "cloud",
-        "ms": 7198,
+        "ms": 3425,
         "section": "Advisor note",
         "text": "The overdraft facility of €1,500 has not been used this year.",
         "rules": [
@@ -191,11 +194,13 @@
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       }
@@ -217,16 +222,18 @@
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 2 pieces; contradictions and open questions by the model",
-        "ms": 8089,
-        "outcome": "allow",
+        "ms": 3594,
+        "outcome": "mask",
         "ranOn": "cloud",
-        "rule": "R1",
+        "rule": "R2",
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       }
@@ -268,21 +275,17 @@
       "findings": [
         {
           "kind": "question",
-          "text": "The file does not state the amount or the employer of the salary that arrives on the first of each month; what are they, and is the salary paid into the account that carries the €1,500 overdraft facility?",
+          "text": "What is the applicant's monthly salary amount, and is it the net amount actually received, given that the file only states when salary arrives?",
           "sources": [
             {
               "pieceId": 1,
               "label": "Advisor note, line 1"
-            },
-            {
-              "pieceId": 3,
-              "label": "Advisor note, line 3"
             }
           ]
         },
         {
           "kind": "question",
-          "text": "The file says the overdraft was not used this year but says nothing about earlier years; has the applicant used the overdraft facility in previous years?",
+          "text": "Has the applicant used the €1,500 overdraft facility in any year before this one, and how often has it been used?",
           "sources": [
             {
               "pieceId": 3,
@@ -314,8 +317,8 @@
       }
     ],
     "openQuestions": [
-      "The file does not state the amount or the employer of the salary that arrives on the first of each month; what are they, and is the salary paid into the account that carries the €1,500 overdraft facility?",
-      "The file says the overdraft was not used this year but says nothing about earlier years; has the applicant used the overdraft facility in previous years?"
+      "What is the applicant's monthly salary amount, and is it the net amount actually received, given that the file only states when salary arrives?",
+      "Has the applicant used the €1,500 overdraft facility in any year before this one, and how often has it been used?"
     ],
     "missing": [
       "Employment",
@@ -336,7 +339,7 @@
     "notUsed": "One passage is not read by any AI: health, religion, union membership or another special category.",
     "log": [
       {
-        "time": "03:25:50",
+        "time": "10:17:15",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -344,21 +347,21 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6099
+        "ms": 1395
       },
       {
-        "time": "03:25:57",
+        "time": "10:17:20",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R1",
-        "braneAction": "allow",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 6668
+        "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
+        "ms": 3463
       },
       {
-        "time": "03:25:56",
+        "time": "10:17:17",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R8",
@@ -366,21 +369,21 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 5324
+        "ms": 1379
       },
       {
-        "time": "03:25:58",
+        "time": "10:17:20",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
-        "braneAction": "allow",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7198
+        "detail": "piece sent as typed; BRANE replaced PERSON in the instruction text only",
+        "ms": 3425
       },
       {
-        "time": "03:25:58",
+        "time": "10:17:20",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -391,7 +394,7 @@
         "ms": 0
       },
       {
-        "time": "03:25:58",
+        "time": "10:17:20",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -402,18 +405,18 @@
         "ms": 1
       },
       {
-        "time": "03:26:06",
+        "time": "10:17:23",
         "step": "findings",
         "pieceId": null,
-        "rule": "R1",
-        "braneAction": "allow",
+        "rule": "R2",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 8089
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 3594
       },
       {
-        "time": "03:26:06",
+        "time": "10:17:23",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",

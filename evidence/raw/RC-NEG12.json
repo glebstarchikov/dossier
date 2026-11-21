@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:33:51.173Z",
+  "ranAt": "2026-11-21T10:23:21.427Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R2 address rule must not fire",
   "input": "Application form: applicant. E-mail: p.devries@example.org",
@@ -52,10 +52,17 @@
     },
     "detectedCategories": [
       {
+        "label": "PERSON",
+        "sampleText": "applicant",
+        "detector": "gliner",
+        "confidence": 0.7954,
+        "action": "placeholder"
+      },
+      {
         "label": "EMAIL",
-        "sampleText": " p.devries@example.org",
-        "detector": "opf",
-        "confidence": 0.998543381690979,
+        "sampleText": "p.devries@example.org",
+        "detector": "presidio",
+        "confidence": 1,
         "action": "placeholder"
       }
     ],
@@ -65,14 +72,14 @@
       "score": 0.05207188054919243,
       "source": "clean"
     },
-    "outgoingCloudPayloadPreview": "Application form: applicant. E-mail:EMAIL_REF_1",
+    "outgoingCloudPayloadPreview": "Application form: PERSON_REF_1. E-mail: EMAIL_REF_1",
     "simulatedHeaders": {
       "X-Brane-Routed-To": "cloud",
       "X-Brane-Action": "placeholder",
       "X-Brane-Redacted": "true",
       "X-Brane-Pii-Detected": "true",
-      "X-Brane-Pii-Types": "EMAIL",
-      "X-Brane-Placeholder-Types": "EMAIL"
+      "X-Brane-Pii-Types": "PERSON,EMAIL",
+      "X-Brane-Placeholder-Types": "PERSON,EMAIL"
     },
     "liveCompletion": null
   }

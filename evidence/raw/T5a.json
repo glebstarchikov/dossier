@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:25:44.815Z",
+  "ranAt": "2026-11-21T10:17:14.335Z",
   "scenario": "BRANE unreachable or stalled",
   "deadAddress": "http://127.0.0.1:9/api/v1",
   "singleCall": {

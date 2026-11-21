@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:32:31.897Z",
+  "ranAt": "2026-11-21T10:23:11.186Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R7",
   "input": "Advisor note: the customer wrote her online banking login on the form. Passwort: S3cur3#2026",

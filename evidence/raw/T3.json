@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:25:13.102Z",
+  "ranAt": "2026-11-21T10:17:03.614Z",
   "scenario": "Mandatory · Repeated details",
   "input": "Synthetic loan file: First mention of Lisa Becker (lisa.becker@example.org) in the application form. The advisor's note later repeats Lisa Becker and lisa.becker@example.org when confirming the appointment to sign. Summarise for the loan officer.",
   "systemMessage": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.",
@@ -69,7 +69,7 @@
     "dryRunAgreesWithLiveRoute": true
   },
   "answerRepeatsMarker": true,
-  "answerPreview": "# Structured Analysis: Synthetic Loan File Excerpt\n\n**Status: Pending human review. No determinations have been made.**\n\n## 1. Document Summary\n\nThe excerpt contains two references:\n- **Application form:** First mention of  Lisa Becker, linked to lisa.becker@example.org.\n- **Advisor's note:** Confirms an appointment to sign, repeating  Lisa Becker but linking to  lisa.becker@example.org. It also references  Summarise as the loan officer.\n\n## 2. Entities Identified\n\n| Placeholder | Apparent Role | Source |\n|---|---|---|\n|  Lisa Becker | Applicant or signatory (role not stated) | Application fo…",
+  "answerPreview": "## Loan File Summary: Applicant Identity and Signing Appointment\n\n**Status:** Prepared for loan officer review. No decision has been made. Human approval is required before any next step.\n\n**1. Source documents**\n- **Application form:** First appearance of Lisa Becker with lisa.becker@example.org.\n- **Advisor's note:** Repeats Lisa Becker and lisa.becker@example.org while confirming the appointment to sign.\n\n**2. Identity references**\n- Lisa Becker and lisa.becker@example.org appear in both documents using the same tokens.\n- The underlying names and email addresses are masked, so I cannot ind…",
   "dryRun": {
     "team": "Team 12",
     "decision": {
@@ -81,37 +81,30 @@
     "detectedCategories": [
       {
         "label": "PERSON",
-        "sampleText": " Lisa Becker",
-        "detector": "opf",
-        "confidence": 0.9999970197677612,
+        "sampleText": "Lisa Becker",
+        "detector": "presidio",
+        "confidence": 0.85,
         "action": "placeholder"
       },
       {
         "label": "EMAIL",
         "sampleText": "lisa.becker@example.org",
-        "detector": "opf",
-        "confidence": 0.9999995231628418,
+        "detector": "presidio",
+        "confidence": 1,
         "action": "placeholder"
       },
       {
         "label": "PERSON",
-        "sampleText": " Lisa Becker",
-        "detector": "opf",
-        "confidence": 0.9999977350234985,
+        "sampleText": "Lisa Becker",
+        "detector": "presidio",
+        "confidence": 0.85,
         "action": "placeholder"
       },
       {
         "label": "EMAIL",
-        "sampleText": " lisa.becker@example.org",
-        "detector": "opf",
-        "confidence": 0.9999951124191284,
-        "action": "placeholder"
-      },
-      {
-        "label": "PERSON",
-        "sampleText": " Summarise",
-        "detector": "opf",
-        "confidence": 0.9690107703208923,
+        "sampleText": "lisa.becker@example.org",
+        "detector": "presidio",
+        "confidence": 1,
         "action": "placeholder"
       }
     ],
@@ -121,7 +114,7 @@
       "score": 0.9183239936828613,
       "source": "clean"
     },
-    "outgoingCloudPayloadPreview": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.\n\nSynthetic loan file: First mention ofPERSON_REF_1 (EMAIL_REF_1) in the application form. The advisor's note later repeatsPERSON_REF_1 andEMAIL_REF_2 when confirming the appointment to sign.PERSON_REF_2 for the loan officer.",
+    "outgoingCloudPayloadPreview": "Prepare structured analysis up to a human approval step. Do not make final autonomous decisions.\n\nSynthetic loan file: First mention of PERSON_REF_1 (EMAIL_REF_1) in the application form. The advisor's note later repeats PERSON_REF_1 and EMAIL_REF_1 when confirming the appointment to sign. Summarise for the loan officer.",
     "simulatedHeaders": {
       "X-Brane-Routed-To": "cloud",
       "X-Brane-Action": "placeholder",
@@ -133,7 +126,7 @@
     "liveCompletion": null
   },
   "ms": {
-    "chat": 13108,
-    "dryRun": 5809
+    "chat": 6391,
+    "dryRun": 1439
   }
 }

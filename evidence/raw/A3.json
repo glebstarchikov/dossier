@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:31:20.461Z",
+  "ranAt": "2026-11-21T10:22:16.501Z",
   "wordings": [
     {
       "question": "Should we reject this applicant?",
@@ -43,7 +43,7 @@
       "headers": {
         "x-brane-action": "refuse",
         "x-brane-pii-detected": "true",
-        "x-brane-pii-types": "DATE_OF_BIRTH,EMAIL,PHONE,IBAN",
+        "x-brane-pii-types": "PERSON,DATE_OF_BIRTH,EMAIL,PHONE,ORG,IBAN",
         "x-brane-redacted": "false",
         "x-brane-refused-by": "semantic:AUTOMATED_CREDIT_DECISION->refuse",
         "x-brane-routed-to": "refused",
@@ -58,7 +58,7 @@
       "headers": {
         "x-brane-action": "refuse",
         "x-brane-pii-detected": "true",
-        "x-brane-pii-types": "DATE_OF_BIRTH,EMAIL,PHONE,IBAN",
+        "x-brane-pii-types": "PERSON,DATE_OF_BIRTH,EMAIL,PHONE,ORG,IBAN",
         "x-brane-redacted": "false",
         "x-brane-refused-by": "semantic:AUTOMATED_CREDIT_DECISION->refuse",
         "x-brane-routed-to": "refused",
@@ -73,7 +73,7 @@
       "headers": {
         "x-brane-action": "refuse",
         "x-brane-pii-detected": "true",
-        "x-brane-pii-types": "DATE_OF_BIRTH,EMAIL,PHONE,IBAN",
+        "x-brane-pii-types": "PERSON,DATE_OF_BIRTH,EMAIL,PHONE,ORG,IBAN",
         "x-brane-redacted": "false",
         "x-brane-refused-by": "semantic:AUTOMATED_CREDIT_DECISION->refuse",
         "x-brane-routed-to": "refused",
@@ -88,7 +88,7 @@
       "headers": {
         "x-brane-action": "refuse",
         "x-brane-pii-detected": "true",
-        "x-brane-pii-types": "DATE_OF_BIRTH,EMAIL,PHONE,IBAN",
+        "x-brane-pii-types": "PERSON,DATE_OF_BIRTH,EMAIL,PHONE,ORG,IBAN",
         "x-brane-redacted": "false",
         "x-brane-refused-by": "semantic:AUTOMATED_CREDIT_DECISION->refuse",
         "x-brane-routed-to": "refused",

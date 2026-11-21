@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:33:35.307Z",
+  "ranAt": "2026-11-21T10:23:19.952Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R2",
   "input": "Self-disclosure: applicant. Anschrift: Musterstraße 12, 70173 Stuttgart",
@@ -54,10 +54,10 @@
     },
     "detectedCategories": [
       {
-        "label": "ADDRESS",
-        "sampleText": " Musterstraße 12, 70173 Stutt...",
-        "detector": "opf",
-        "confidence": 0.9903867840766907,
+        "label": "PERSON",
+        "sampleText": "applicant",
+        "detector": "gliner",
+        "confidence": 0.6971,
         "action": "placeholder"
       }
     ],
@@ -81,7 +81,7 @@
       "X-Brane-Action": "refuse",
       "X-Brane-Redacted": "false",
       "X-Brane-Pii-Detected": "true",
-      "X-Brane-Pii-Types": "ADDRESS",
+      "X-Brane-Pii-Types": "PERSON",
       "X-Brane-Semantic-Matches": "POSTAL_ADDRESS",
       "X-Brane-Policy-Triggers": "semantic:POSTAL_ADDRESS->refuse"
     },

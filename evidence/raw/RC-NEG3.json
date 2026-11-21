@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:32:53.018Z",
+  "ranAt": "2026-11-21T10:23:15.469Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R6 and R9 must not fire",
   "input": "Existing debts: instalment loan at another bank, €4,200 outstanding, €150 a month.",

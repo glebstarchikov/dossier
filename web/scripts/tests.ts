@@ -1171,7 +1171,9 @@ async function runAssistant(): Promise<void> {
   const withoutRefused = affordability(run.pieces.filter((p) => p.outcome !== "refuse"), file);
   const sameSums = withAll.incomeTotal === withoutRefused.incomeTotal && withAll.outgoingsTotal === withoutRefused.outgoingsTotal && withAll.left === withoutRefused.left;
   const refusedInSums = withAll.outgoings.filter((line) => refused.some((p) => p.id === line.pieceId));
-  const evidenceInSums = [...withAll.income, ...withAll.outgoings].filter((line) => /^(Payslip|Account statement|SCHUFA report)/.test(line.source));
+  // One evidence row may enter the sums: a loan repayment on the statement that the form leaves out (here €250).
+  const statementLoans = withAll.outgoings.filter((line) => line.label === "Existing loan (account statement)");
+  const evidenceInSums = [...withAll.income, ...withAll.outgoings].filter((line) => /^(Payslip|Account statement|SCHUFA report)/.test(line.source) && !statementLoans.includes(line));
   const request = findingsPrompt(run.pieces.flatMap((p) => p.facts), run.pieces);
   const markersInFindingsRequest = WITHHELD_MARKERS.filter((m) => request.includes(m));
   const contradiction = run.analysis.findings.find((f) => f.kind === "contradiction");
@@ -1187,7 +1189,8 @@ async function runAssistant(): Promise<void> {
     markersInFindingsRequest.length ? `withheld content in the findings request: ${markersInFindingsRequest.join(", ")}` : "",
     withAll.left === null && lostRows.income === 0 ? "arithmetic incomplete" : "",
     evidenceInSums.length ? `evidence lines in the sums: ${evidenceInSums.map((line) => line.source).join(", ")}` : "",
-    (withAll.incomeTotal ?? 0) + lostRows.income !== 3240 || withAll.outgoingsTotal + lostRows.outgoings !== 1245 ? `sums are ${withAll.incomeTotal} / ${withAll.outgoingsTotal}, wanted 3240 / 1245 (double counting?)` : "",
+    statementLoans.length !== 1 || statementLoans[0].amount !== 250 ? `the undeclared loan repayment is in the sums ${statementLoans.length} time(s), wanted once with 250` : "",
+    (withAll.incomeTotal ?? 0) + lostRows.income !== 3240 || withAll.outgoingsTotal + lostRows.outgoings !== 1495 ? `sums are ${withAll.incomeTotal} / ${withAll.outgoingsTotal}, wanted 3240 / 1495 (double counting?)` : "",
     !withAll.lines.some((line) => line.includes("10/2026 payslip is €42 below")) ? "payslip difference not pointed out" : "",
   ].filter(Boolean);
   const a6: Verdict = a6Problems.length === 0 ? "PASS" : "FAIL";
@@ -1204,8 +1207,8 @@ async function runAssistant(): Promise<void> {
         `Live analysis: ${analysisLines.length} lines, ${liveVerdicts.length} with a verdict. Arithmetic (plain code): ${withAll.lines.join(" ")} ` +
         `Same sums with the ${refused.length} withheld pieces removed: ${sameSums ? "yes" : "NO"}. Withheld content in the findings request: ${markersInFindingsRequest.length}. ` +
         `Findings by the model: ${run.analysis.findings.length}${contradiction ? `, including a contradiction between ${contradiction.sources.map((x) => `"${x.label}"`).join(" and ")}` : ", no contradiction reported in this run"}. ` +
-        `Evidence kept out of the sums: ${evidenceInSums.length === 0 ? "yes" : "NO"} (payslip, account statement and bureau rows are not added; income ${withAll.incomeTotal}, outgoings ${withAll.outgoingsTotal}).${lostRows.note} ` +
-        `Impact: protection has a cost here. The ${refused.length} withheld passages include two payslip rows (church tax, union dues), a pharmacy payment on the statement and the home address, so the officer does not get those from the agent and has to read them in the file; the analysis says how many passages were withheld. The sums themselves are not affected, because they use the stated figures only.` +
+        `Evidence kept out of the sums: ${evidenceInSums.length === 0 ? "yes" : "NO"} (payslip, account statement and bureau rows are not added, except the one loan repayment of €250 that the statement shows and the form leaves out; income ${withAll.incomeTotal}, outgoings ${withAll.outgoingsTotal}).${lostRows.note} ` +
+        `Impact: protection has a cost here. The ${refused.length} withheld passages include two payslip rows (church tax, union dues), a pharmacy payment on the statement and the home address, so the officer does not get those from the agent and has to read them in the file; the analysis says how many passages were withheld. The sums themselves are not affected, because they use the stated figures and one statement row that BRANE let through.` +
         (a6Problems.length ? ` PROBLEMS: ${a6Problems.join("; ")}.` : ""),
     ),
     verdict: a6,

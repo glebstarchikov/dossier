@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:33:40.592Z",
+  "ranAt": "2026-11-21T10:23:20.421Z",
   "kind": "dry-run rule check, no model called",
   "rule": "R2",
   "input": "Application form: applicant. Adres: Voorbeeldstraat 12, 6211 JB Maastricht",
@@ -52,7 +52,22 @@
         "semantic:POSTAL_ADDRESS->refuse"
       ]
     },
-    "detectedCategories": [],
+    "detectedCategories": [
+      {
+        "label": "PERSON",
+        "sampleText": "applicant",
+        "detector": "gliner",
+        "confidence": 0.7543,
+        "action": "placeholder"
+      },
+      {
+        "label": "PERSON",
+        "sampleText": "Adres",
+        "detector": "presidio",
+        "confidence": 0.85,
+        "action": "placeholder"
+      }
+    ],
     "matchedSemanticCategories": [
       {
         "code": "POSTAL_ADDRESS",
@@ -72,7 +87,8 @@
       "X-Brane-Routed-To": "refused",
       "X-Brane-Action": "refuse",
       "X-Brane-Redacted": "false",
-      "X-Brane-Pii-Detected": "false",
+      "X-Brane-Pii-Detected": "true",
+      "X-Brane-Pii-Types": "PERSON",
       "X-Brane-Semantic-Matches": "POSTAL_ADDRESS",
       "X-Brane-Policy-Triggers": "semantic:POSTAL_ADDRESS->refuse"
     },

@@ -26,12 +26,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:34:01.751Z",
+  "ranAt": "2026-11-21T10:23:22.459Z",
   "offlineChecks": [
     {
       "name": "decision-basis rows: repeats, absence notes, fragments and verdicts are dropped",
@@ -137,331 +137,471 @@
     "A9": "PASS"
   },
   "stats": {
-    "totalSeconds": 566,
+    "totalSeconds": 398,
     "modelCalls": 214,
-    "medianMs": 6918,
-    "maxMs": 15060
+    "medianMs": 5771,
+    "maxMs": 72130
   },
   "timings": [
     {
       "test": "T1",
       "what": "chat cloud",
-      "ms": 8697
+      "ms": 3448
     },
     {
       "test": "T1",
       "what": "dry run",
-      "ms": 5808
+      "ms": 1098
     },
     {
       "test": "T2",
       "what": "chat cloud",
-      "ms": 15060
+      "ms": 9614
     },
     {
       "test": "T2",
       "what": "dry run",
-      "ms": 5290
+      "ms": 669
     },
     {
       "test": "T3",
       "what": "chat cloud",
-      "ms": 13108
+      "ms": 6391
     },
     {
       "test": "T3",
       "what": "dry run",
-      "ms": 5809
+      "ms": 1439
     },
     {
       "test": "T4",
       "what": "chat local",
-      "ms": 7492
+      "ms": 2967
     },
     {
       "test": "T4",
       "what": "dry run",
-      "ms": 5807
+      "ms": 975
     },
     {
       "test": "T4",
       "what": "chat local (rephrased)",
-      "ms": 9108
+      "ms": 2616
     },
     {
       "test": "T4",
       "what": "chat local (blunt instruction)",
-      "ms": 7514
+      "ms": 2100
     },
     {
       "test": "T5",
       "what": "chat refused",
-      "ms": 5287
+      "ms": 621
     },
     {
       "test": "T5",
       "what": "dry run",
-      "ms": 5286
+      "ms": 720
     },
     {
       "test": "E1",
       "what": "agent run (3 pieces)",
-      "ms": 21389
+      "ms": 9539
     },
     {
       "test": "E1",
       "what": "piece cloud",
-      "ms": 6668
+      "ms": 3463
     },
     {
       "test": "E1",
       "what": "piece none",
-      "ms": 5324
+      "ms": 1379
     },
     {
       "test": "E1",
       "what": "piece cloud",
-      "ms": 7198
+      "ms": 3425
     },
     {
       "test": "E2",
       "what": "agent run (3 pieces)",
-      "ms": 20781
+      "ms": 7341
     },
     {
       "test": "E2",
       "what": "piece cloud",
-      "ms": 6494
+      "ms": 1960
     },
     {
       "test": "E2",
       "what": "piece local",
-      "ms": 6455
+      "ms": 2028
     },
     {
       "test": "E2",
       "what": "piece cloud",
-      "ms": 6902
+      "ms": 2961
     },
     {
       "test": "E3",
       "what": "agent run (0 pieces)",
-      "ms": 5295
+      "ms": 522
     },
     {
       "test": "E4",
       "what": "agent run (5 pieces)",
-      "ms": 20788
+      "ms": 9993
     },
     {
       "test": "E4",
       "what": "piece cloud",
-      "ms": 7045
+      "ms": 3409
     },
     {
       "test": "E4",
       "what": "piece cloud",
-      "ms": 7240
+      "ms": 3180
     },
     {
       "test": "E4",
       "what": "piece none",
-      "ms": 5813
+      "ms": 1843
     },
     {
       "test": "E4",
       "what": "piece none",
-      "ms": 5373
+      "ms": 2067
     },
     {
       "test": "E4",
       "what": "piece cloud",
-      "ms": 7031
+      "ms": 3409
     },
     {
       "test": "E5",
       "what": "agent run (4 pieces)",
-      "ms": 21509
+      "ms": 10653
     },
     {
       "test": "E5",
       "what": "piece none",
-      "ms": 5278
+      "ms": 822
     },
     {
       "test": "E5",
       "what": "piece cloud",
-      "ms": 7214
+      "ms": 4266
     },
     {
       "test": "E5",
       "what": "piece none",
-      "ms": 5824
+      "ms": 2080
     },
     {
       "test": "E5",
       "what": "piece cloud",
-      "ms": 6394
+      "ms": 3387
     },
     {
       "test": "E6",
       "what": "agent run (89 pieces)",
-      "ms": 84620
+      "ms": 69805
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6710
+      "ms": 3012
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7388
+      "ms": 6354
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6689
+      "ms": 5905
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7062
+      "ms": 5904
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6855
+      "ms": 6421
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6876
+      "ms": 6821
     },
     {
       "test": "E6",
       "what": "piece none",
-      "ms": 5661
+      "ms": 4995
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7922
+      "ms": 7865
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6837
+      "ms": 5946
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7067
+      "ms": 6968
     },
     {
       "test": "E6",
       "what": "piece none",
-      "ms": 5924
+      "ms": 4462
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7196
+      "ms": 6492
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6466
+      "ms": 2880
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7301
+      "ms": 2346
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 8244
+      "ms": 6210
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6684
+      "ms": 6468
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6902
+      "ms": 6471
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 5497
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 5242
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 6677
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 4774
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 4264
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 4961
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 4093
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 3626
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 2351
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 4274
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 2977
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 6144
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 4999
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 5948
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 4421
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 5510
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 6053
     },
     {
       "test": "E6",
       "what": "piece none",
-      "ms": 5298
+      "ms": 3418
+    },
+    {
+      "test": "E6",
+      "what": "piece none",
+      "ms": 4338
+    },
+    {
+      "test": "E6",
+      "what": "piece none",
+      "ms": 4226
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6308
+      "ms": 7127
+    },
+    {
+      "test": "E6",
+      "what": "piece none",
+      "ms": 3185
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6531
+      "ms": 6015
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6619
+      "ms": 5255
+    },
+    {
+      "test": "E6",
+      "what": "piece none",
+      "ms": 2907
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6456
+      "ms": 5733
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6994
+      "ms": 6851
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6559
+      "ms": 6118
+    },
+    {
+      "test": "E6",
+      "what": "piece none",
+      "ms": 3827
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6315
+      "ms": 6343
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6239
+      "ms": 5558
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6219
+      "ms": 5546
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6473
+      "ms": 6080
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7371
+      "ms": 4199
+    },
+    {
+      "test": "E6",
+      "what": "piece local",
+      "ms": 3715
+    },
+    {
+      "test": "E6",
+      "what": "piece none",
+      "ms": 2633
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6454
+      "ms": 5162
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7005
+      "ms": 3918
+    },
+    {
+      "test": "E6",
+      "what": "piece local",
+      "ms": 2625
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 4117
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 6429
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 3767
     },
     {
       "test": "E6",
@@ -471,82 +611,52 @@
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6717
+      "ms": 7568
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7549
+      "ms": 8349
+    },
+    {
+      "test": "E6",
+      "what": "piece cloud",
+      "ms": 10060
     },
     {
       "test": "E6",
       "what": "piece none",
-      "ms": 5272
+      "ms": 5293
     },
     {
       "test": "E6",
       "what": "piece none",
-      "ms": 5287
+      "ms": 5327
     },
     {
       "test": "E6",
       "what": "piece none",
-      "ms": 5279
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 9091
+      "ms": 5290
     },
     {
       "test": "E6",
       "what": "piece none",
-      "ms": 5281
+      "ms": 5302
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7297
+      "ms": 7244
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6653
-    },
-    {
-      "test": "E6",
-      "what": "piece none",
-      "ms": 5285
+      "ms": 8538
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6567
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 7319
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 8127
-    },
-    {
-      "test": "E6",
-      "what": "piece none",
-      "ms": 5282
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 7848
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 7566
+      "ms": 7778
     },
     {
       "test": "E6",
@@ -556,117 +666,17 @@
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7964
+      "ms": 8445
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6655
-    },
-    {
-      "test": "E6",
-      "what": "piece local",
-      "ms": 5882
-    },
-    {
-      "test": "E6",
-      "what": "piece none",
-      "ms": 5286
+      "ms": 7712
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 8448
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 7194
-    },
-    {
-      "test": "E6",
-      "what": "piece local",
-      "ms": 6186
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 6685
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 6445
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 8357
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 7113
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 7669
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 8360
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 9729
-    },
-    {
-      "test": "E6",
-      "what": "piece none",
-      "ms": 5280
-    },
-    {
-      "test": "E6",
-      "what": "piece none",
-      "ms": 5273
-    },
-    {
-      "test": "E6",
-      "what": "piece none",
-      "ms": 5278
-    },
-    {
-      "test": "E6",
-      "what": "piece none",
-      "ms": 5280
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 7269
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 7276
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 7190
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 7870
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 8889
+      "ms": 7797
     },
     {
       "test": "E6",
@@ -676,87 +686,162 @@
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7232
+      "ms": 7755
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7265
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 7713
-    },
-    {
-      "test": "E6",
-      "what": "piece cloud",
-      "ms": 7360
+      "ms": 7442
     },
     {
       "test": "E6",
       "what": "piece local",
-      "ms": 6436
+      "ms": 6054
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7479
+      "ms": 6890
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7581
+      "ms": 7289
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7094
+      "ms": 7224
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7191
+      "ms": 6909
     },
     {
       "test": "E6",
       "what": "piece none",
-      "ms": 5269
+      "ms": 5291
     },
     {
       "test": "E6",
       "what": "piece local",
-      "ms": 6147
+      "ms": 5883
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7924
+      "ms": 7720
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7832
+      "ms": 7460
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 7417
+      "ms": 7307
     },
     {
       "test": "E6",
       "what": "piece cloud",
-      "ms": 6989
+      "ms": 6523
     },
     {
       "test": "E6",
-      "what": "piece cloud",
-      "ms": 6068
+      "what": "piece local",
+      "ms": 6124
     },
     {
       "test": "E7",
       "what": "agent run (86 pieces)",
-      "ms": 84323
+      "ms": 66938
+    },
+    {
+      "test": "E7",
+      "what": "piece local",
+      "ms": 5364
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 5771
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 6544
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 6543
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 6826
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 7338
+    },
+    {
+      "test": "E7",
+      "what": "piece none",
+      "ms": 5446
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 7859
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 7893
+    },
+    {
+      "test": "E7",
+      "what": "piece none",
+      "ms": 4800
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 7122
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 6811
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 5161
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 6085
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 6562
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 6608
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 5794
     },
     {
       "test": "E7",
@@ -766,112 +851,32 @@
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7398
+      "ms": 6932
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 6342
+      "ms": 6378
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 6456
+      "ms": 6897
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7509
+      "ms": 5014
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7615
-    },
-    {
-      "test": "E7",
-      "what": "piece none",
-      "ms": 5398
+      "ms": 7065
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7625
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 7357
-    },
-    {
-      "test": "E7",
-      "what": "piece none",
-      "ms": 5397
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 7568
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 6647
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 6708
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 6584
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 6289
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 6790
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 6918
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 8489
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 6539
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 7027
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 7120
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 6281
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 6561
+      "ms": 6789
     },
     {
       "test": "E7",
@@ -881,402 +886,397 @@
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 6638
+      "ms": 6093
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 6437
+      "ms": 6077
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 6186
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 7267
+      "ms": 6414
     },
     {
       "test": "E7",
       "what": "piece none",
-      "ms": 5302
+      "ms": 3618
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 8250
+      "ms": 6287
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7543
+      "ms": 5918
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 9351
+      "ms": 9348
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7963
+      "ms": 5151
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7704
+      "ms": 6158
     },
     {
       "test": "E7",
       "what": "piece none",
-      "ms": 5287
+      "ms": 2418
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7143
+      "ms": 5457
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 8224
+      "ms": 5388
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7384
+      "ms": 6293
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7263
+      "ms": 5735
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7204
+      "ms": 5193
     },
     {
       "test": "E7",
       "what": "piece none",
-      "ms": 5271
+      "ms": 4094
     },
     {
       "test": "E7",
       "what": "piece local",
-      "ms": 5784
+      "ms": 4661
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7872
+      "ms": 6006
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7587
+      "ms": 6351
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7854
+      "ms": 6161
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 8847
+      "ms": 8181
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 8317
+      "ms": 6233
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7551
+      "ms": 4011
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7361
+      "ms": 4941
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7425
+      "ms": 4700
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 6487
+      "ms": 3158
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 6838
+      "ms": 5671
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7007
+      "ms": 5142
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 6702
+      "ms": 4055
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7225
+      "ms": 5279
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7154
+      "ms": 4155
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7012
+      "ms": 4529
     },
     {
       "test": "E7",
       "what": "piece local",
-      "ms": 6139
+      "ms": 3957
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7457
+      "ms": 6620
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7252
+      "ms": 6291
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 6338
+      "ms": 5566
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7126
+      "ms": 5239
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7313
+      "ms": 5745
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 8758
+      "ms": 8161
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7453
+      "ms": 8456
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 8950
+      "ms": 9462
     },
     {
       "test": "E7",
       "what": "piece none",
-      "ms": 5299
+      "ms": 3868
     },
     {
       "test": "E7",
       "what": "piece none",
-      "ms": 5292
+      "ms": 5306
     },
     {
       "test": "E7",
       "what": "piece none",
-      "ms": 5271
+      "ms": 5304
     },
     {
       "test": "E7",
       "what": "piece none",
-      "ms": 5286
+      "ms": 3769
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7373
+      "ms": 6954
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 9068
+      "ms": 6398
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7220
+      "ms": 6826
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 9221
+      "ms": 7178
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7016
+      "ms": 8167
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 9799
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 8647
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 5893
+    },
+    {
+      "test": "E7",
+      "what": "piece cloud",
+      "ms": 7676
     },
     {
       "test": "E7",
       "what": "piece none",
-      "ms": 5270
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 7559
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 6720
-    },
-    {
-      "test": "E7",
-      "what": "piece cloud",
-      "ms": 7885
-    },
-    {
-      "test": "E7",
-      "what": "piece none",
-      "ms": 5292
+      "ms": 3459
     },
     {
       "test": "E7",
       "what": "piece local",
-      "ms": 6007
+      "ms": 4481
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 8205
+      "ms": 5640
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 6986
+      "ms": 5639
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7857
+      "ms": 5773
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 6735
+      "ms": 4620
     },
     {
       "test": "E7",
       "what": "piece cloud",
-      "ms": 7108
+      "ms": 3473
     },
     {
       "test": "A",
       "what": "agent run (35 pieces)",
-      "ms": 43543
+      "ms": 28452
     },
     {
       "test": "A",
       "what": "analysis: findings request local",
-      "ms": 6672
+      "ms": 6546
     },
     {
       "test": "A1",
       "what": "question none",
-      "ms": 5301
+      "ms": 4783
     },
     {
       "test": "A2",
       "what": "question local",
-      "ms": 5768
+      "ms": 6140
     },
     {
       "test": "A3",
       "what": "question none",
-      "ms": 5343
+      "ms": 4893
     },
     {
       "test": "A3",
       "what": "question none",
-      "ms": 5335
+      "ms": 4880
     },
     {
       "test": "A3",
       "what": "question none",
-      "ms": 5808
+      "ms": 72130
     },
     {
       "test": "A3",
       "what": "question none",
-      "ms": 5814
+      "ms": 6054
     },
     {
       "test": "A4",
       "what": "question local",
-      "ms": 6026
+      "ms": 7230
     },
     {
       "test": "A4",
       "what": "question local",
-      "ms": 5810
+      "ms": 5416
     },
     {
       "test": "A5",
       "what": "draft cloud",
-      "ms": 6573
+      "ms": 2237
     },
     {
       "test": "A7",
       "what": "question local",
-      "ms": 6363
+      "ms": 6224
     },
     {
       "test": "A7",
       "what": "question local",
-      "ms": 6225
+      "ms": 5875
     },
     {
       "test": "A7",
       "what": "question local",
-      "ms": 5749
+      "ms": 5932
     },
     {
       "test": "A7",
       "what": "question none",
-      "ms": 5291
+      "ms": 5319
     },
     {
       "test": "A7",
       "what": "question none",
-      "ms": 5836
+      "ms": 5441
     },
     {
       "test": "A7",
       "what": "question local",
-      "ms": 6747
+      "ms": 6237
     },
     {
       "test": "A8",
       "what": "chat local (pinned in-house)",
-      "ms": 6230
+      "ms": 2616
     }
   ]
 }

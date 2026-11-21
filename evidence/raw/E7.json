@@ -29,12 +29,12 @@
     "nameDetectorCheck": {
       "healthy": true,
       "tries": 6,
-      "waitedSeconds": 32,
+      "waitedSeconds": 3,
       "history": "MMMMMM",
       "legend": "M = BRANE's dry run replaced the test name, - = it sent the name as typed"
     }
   },
-  "ranAt": "2026-11-21T03:30:03.534Z",
+  "ranAt": "2026-11-21T10:20:09.143Z",
   "scenario": "A Dutch file in real document layout (aanvraagformulier, loonstrook, werkgeversverklaring, rekeningafschrift, BKR-overzicht) is read row by row: BSN, sick pay, union dues, pharmacy, parish, physiotherapy and CJIB payments are refused; the loonbeslag rows stay in-house; the sums use Dutch number format",
   "file": "realistic/ka-2026-11915-nl.txt",
   "request": "Summarise this file and list what is missing for the decision.",
@@ -60,8 +60,8 @@
   },
   "run": {
     "status": "ready_for_review",
-    "runId": "run-20261121032839",
-    "startedAt": "2026-11-21T03:28:39.210Z",
+    "runId": "run-20261121101902",
+    "startedAt": "2026-11-21T10:19:02.204Z",
     "file": {
       "id": "KA-2026-11915",
       "bank": "Sparbank Neckar",
@@ -78,7 +78,7 @@
       "key": "request",
       "title": "Officer's request",
       "detail": "Accepted by BRANE",
-      "ms": 6013,
+      "ms": 2862,
       "outcome": "allow",
       "ranOn": "cloud",
       "rule": "R1",
@@ -95,47 +95,45 @@
       {
         "id": 1,
         "title": "Application form: applicant, line 1",
-        "outcome": "mask",
+        "outcome": "local",
         "rule": "R2",
-        "why": "The model needs the facts, not the identity.",
+        "why": "BRANE did not replace the applicant's name when asked, so the agent kept this on the bank's own AI.",
         "law": {
           "DE": "GDPR Art. 5(1)(c), 25",
           "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Naam:",
-          " ",
-          {
-            "real": "F. (Femke) van Dijk",
-            "token": "PERSON_REF_1"
-          }
+          "Naam: F. (Femke) van Dijk"
         ],
-        "ranOn": "cloud",
-        "ms": 6330,
+        "ranOn": "local",
+        "ms": 5364,
         "section": "Application form: applicant",
         "text": "Naam: F. (Femke) van Dijk",
         "rules": [
           "R2"
         ],
-        "model": "claude-haiku-5.5",
-        "sentToCloud": "Naam:PERSON_REF_1",
+        "model": "deepseek-v4.1-flash",
+        "sentToCloud": null,
         "facts": [
           {
             "field": "identity",
-            "value": "Name: F. (Femke) van Dijk",
+            "value": "F. (Femke) van Dijk",
             "pieceId": 1
           }
         ],
-        "triggers": [],
+        "triggers": [
+          "local-cause:explicit_local_model",
+          "agent:name_not_replaced->local"
+        ],
         "headers": {
-          "x-brane-action": "placeholder",
-          "x-brane-lane": "governed",
-          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
+          "x-brane-action": "local",
+          "x-brane-lane": "local",
+          "x-brane-local-cause": "explicit_local_model",
+          "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
           "x-brane-pii-detected": "true",
           "x-brane-pii-types": "PERSON",
-          "x-brane-placeholder-types": "PERSON",
-          "x-brane-redacted": "true",
-          "x-brane-routed-to": "cloud"
+          "x-brane-redacted": "false",
+          "x-brane-routed-to": "local"
         }
       },
       {
@@ -157,7 +155,7 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 7398,
+        "ms": 5771,
         "section": "Application form: applicant",
         "text": "Geboortedatum: 08-06-1990",
         "rules": [
@@ -178,8 +176,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "DATE_OF_BIRTH",
-          "x-brane-placeholder-types": "DATE_OF_BIRTH",
+          "x-brane-pii-types": "PERSON,DATE_OF_BIRTH",
+          "x-brane-placeholder-types": "PERSON,DATE_OF_BIRTH",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -198,7 +196,7 @@
           "Geboorteplaats: Amersfoort"
         ],
         "ranOn": "cloud",
-        "ms": 6342,
+        "ms": 6544,
         "section": "Application form: applicant",
         "text": "Geboorteplaats: Amersfoort",
         "rules": [
@@ -237,7 +235,7 @@
           "Nationaliteit: Nederlandse"
         ],
         "ranOn": "cloud",
-        "ms": 6456,
+        "ms": 6543,
         "section": "Application form: applicant",
         "text": "Nationaliteit: Nederlandse",
         "rules": [
@@ -276,7 +274,7 @@
           "Burgerlijke staat: samenwonend"
         ],
         "ranOn": "cloud",
-        "ms": 7509,
+        "ms": 6826,
         "section": "Application form: applicant",
         "text": "Burgerlijke staat: samenwonend",
         "rules": [
@@ -304,39 +302,45 @@
       {
         "id": 6,
         "title": "Application form: applicant, line 6",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Aantal kinderen: 2"
+          {
+            "real": "Aantal",
+            "token": "PERSON_REF_1"
+          },
+          " kinderen: 2"
         ],
         "ranOn": "cloud",
-        "ms": 7615,
+        "ms": 7338,
         "section": "Application form: applicant",
         "text": "Aantal kinderen: 2",
         "rules": [
-          "R1"
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Aantal kinderen: 2",
+        "sentToCloud": "PERSON_REF_1 kinderen: 2",
         "facts": [
           {
             "field": "identity",
-            "value": "Number of children: 2",
+            "value": "Aantal has 2 children",
             "pieceId": 6
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -354,7 +358,7 @@
           "Adres: Voorbeeldlaan 14, 3511 AB Utrecht"
         ],
         "ranOn": "none",
-        "ms": 5398,
+        "ms": 5446,
         "section": "Application form: applicant",
         "text": "Adres: Voorbeeldlaan 14, 3511 AB Utrecht",
         "rules": [
@@ -369,7 +373,7 @@
         "headers": {
           "x-brane-action": "refuse",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ADDRESS",
+          "x-brane-pii-types": "PERSON",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:POSTAL_ADDRESS->refuse",
           "x-brane-routed-to": "refused",
@@ -395,7 +399,7 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 7625,
+        "ms": 7859,
         "section": "Application form: applicant",
         "text": "Telefoon: 06 12345678",
         "rules": [
@@ -405,7 +409,7 @@
         "sentToCloud": "Telefoon: PHONE_REF_1",
         "facts": [
           {
-            "field": "identity",
+            "field": "other",
             "value": "Phone: 06 12345678",
             "pieceId": 8
           }
@@ -441,18 +445,18 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 7357,
+        "ms": 7893,
         "section": "Application form: applicant",
         "text": "E-mail: f.vandijk@example.org",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "E-mail:EMAIL_REF_1",
+        "sentToCloud": "E-mail: EMAIL_REF_1",
         "facts": [
           {
-            "field": "identity",
-            "value": "Applicant e-mail: f.vandijk@example.org",
+            "field": "other",
+            "value": "Applicant e-mail address: f.vandijk@example.org",
             "pieceId": 9
           }
         ],
@@ -482,7 +486,7 @@
           "BSN: 999994104"
         ],
         "ranOn": "none",
-        "ms": 5397,
+        "ms": 4800,
         "section": "Application form: applicant",
         "text": "BSN: 999994104",
         "rules": [
@@ -497,7 +501,7 @@
         "headers": {
           "x-brane-action": "refuse",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-types": "PERSON",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:NATIONAL_ID_NUMBER->refuse",
           "x-brane-routed-to": "refused",
@@ -508,20 +512,18 @@
         "id": 11,
         "title": "Application form: applicant, line 11",
         "outcome": "mask",
-        "rule": "R3",
-        "why": "An account number is of no use to the model.",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "GDPR Art. 5(1)(f), 32",
-          "NL": "GDPR Art. 5(1)(f), 32"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Legitimatie: paspoort nr.",
-          " ",
           {
-            "real": "NXR4P21K7",
-            "token": "ACCOUNT_NUMBER_REF_1"
+            "real": "Legitimatie",
+            "token": "PERSON_REF_1"
           },
-          ", geldig tot",
+          ": paspoort nr. NXR4P21K7, geldig tot",
           " ",
           {
             "real": "02-05-2030",
@@ -529,19 +531,18 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 7568,
+        "ms": 7122,
         "section": "Application form: applicant",
         "text": "Legitimatie: paspoort nr. NXR4P21K7, geldig tot 02-05-2030",
         "rules": [
-          "R3",
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Legitimatie: paspoort nr.ACCOUNT_NUMBER_REF_1, geldig tot DATE_OF_BIRTH_REF_1",
+        "sentToCloud": "PERSON_REF_1: paspoort nr. NXR4P21K7, geldig tot DATE_OF_BIRTH_REF_1",
         "facts": [
           {
             "field": "identity",
-            "value": "Identification: passport no. NXR4P21K7, valid until 02-05-2030",
+            "value": "Applicant Legitimatie; passport no. NXR4P21K7, valid until 02-05-2030",
             "pieceId": 11
           }
         ],
@@ -551,8 +552,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER,DATE_OF_BIRTH",
-          "x-brane-placeholder-types": "ACCOUNT_NUMBER,DATE_OF_BIRTH",
+          "x-brane-pii-types": "PERSON,DATE_OF_BIRTH",
+          "x-brane-placeholder-types": "PERSON,DATE_OF_BIRTH",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -571,7 +572,7 @@
           "Werkgever: Stichting Thuiszorg De Linde, Utrecht"
         ],
         "ranOn": "cloud",
-        "ms": 6647,
+        "ms": 6811,
         "section": "Application form: employment",
         "text": "Werkgever: Stichting Thuiszorg De Linde, Utrecht",
         "rules": [
@@ -610,7 +611,7 @@
           "Functie: wijkverpleegkundige"
         ],
         "ranOn": "cloud",
-        "ms": 6708,
+        "ms": 5161,
         "section": "Application form: employment",
         "text": "Functie: wijkverpleegkundige",
         "rules": [
@@ -621,7 +622,7 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Job title: community nurse (wijkverpleegkundige)",
+            "value": "Position: district nurse (wijkverpleegkundige)",
             "pieceId": 13
           }
         ],
@@ -654,7 +655,7 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 6584,
+        "ms": 6085,
         "section": "Application form: employment",
         "text": "In dienst sinds: 01-02-2023",
         "rules": [
@@ -695,7 +696,7 @@
           "Dienstverband: vast"
         ],
         "ranOn": "cloud",
-        "ms": 6289,
+        "ms": 6562,
         "section": "Application form: employment",
         "text": "Dienstverband: vast",
         "rules": [
@@ -706,7 +707,7 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Permanent employment contract (vast)",
+            "value": "Permanent employment contract (Dutch: \"vast\")",
             "pieceId": 15
           }
         ],
@@ -734,7 +735,7 @@
           "Netto salaris: € 2.400,00"
         ],
         "ranOn": "cloud",
-        "ms": 6790,
+        "ms": 6608,
         "section": "Application form: monthly income",
         "text": "Netto salaris: € 2.400,00",
         "rules": [
@@ -745,7 +746,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Net salary: € 2.400,00",
+            "value": "Net salary: € 2.400,00 per month",
             "pieceId": 16
           }
         ],
@@ -773,7 +774,7 @@
           "Kindgebonden budget: € 148,00"
         ],
         "ranOn": "cloud",
-        "ms": 6918,
+        "ms": 5794,
         "section": "Application form: monthly income",
         "text": "Kindgebonden budget: € 148,00",
         "rules": [
@@ -784,7 +785,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Child-related allowance: € 148,00",
+            "value": "Child-related budget (kindgebonden budget): € 148,00",
             "pieceId": 17
           }
         ],
@@ -801,45 +802,39 @@
       {
         "id": 18,
         "title": "Application form: monthly outgoings, line 1",
-        "outcome": "mask",
-        "rule": "R2",
-        "why": "The model needs the facts, not the identity.",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
         "law": {
-          "DE": "GDPR Art. 5(1)(c), 25",
-          "NL": "GDPR Art. 5(1)(c), 25"
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          {
-            "real": "Huur",
-            "token": "PERSON_REF_1"
-          },
-          ": € 925,00"
+          "Huur: € 925,00"
         ],
         "ranOn": "cloud",
-        "ms": 8489,
+        "ms": 6330,
         "section": "Application form: monthly outgoings",
         "text": "Huur: € 925,00",
         "rules": [
-          "R2"
+          "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "PERSON_REF_1: € 925,00",
+        "sentToCloud": "Huur: € 925,00",
         "facts": [
           {
-            "field": "other",
-            "value": "Huur: € 925,00 (the passage does not say what this amount covers)",
+            "field": "housing_cost",
+            "value": "Rent: € 925,00 per month",
             "pieceId": 18
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "placeholder",
+          "x-brane-action": "allow",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PERSON",
-          "x-brane-placeholder-types": "PERSON",
-          "x-brane-redacted": "true",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -857,7 +852,7 @@
           "Zorgverzekering: € 152,50"
         ],
         "ranOn": "cloud",
-        "ms": 6539,
+        "ms": 6932,
         "section": "Application form: monthly outgoings",
         "text": "Zorgverzekering: € 152,50",
         "rules": [
@@ -868,7 +863,7 @@
         "facts": [
           {
             "field": "other_costs",
-            "value": "Health insurance premium: € 152,50 per month",
+            "value": "Health insurance: € 152,50",
             "pieceId": 19
           }
         ],
@@ -896,7 +891,7 @@
           "Kinderopvang (eigen deel): € 210,00"
         ],
         "ranOn": "cloud",
-        "ms": 7027,
+        "ms": 6378,
         "section": "Application form: monthly outgoings",
         "text": "Kinderopvang (eigen deel): € 210,00",
         "rules": [
@@ -935,7 +930,7 @@
           "Aflossing doorlopend krediet: € 110,00"
         ],
         "ranOn": "cloud",
-        "ms": 7120,
+        "ms": 6897,
         "section": "Application form: monthly outgoings",
         "text": "Aflossing doorlopend krediet: € 110,00",
         "rules": [
@@ -946,7 +941,7 @@
         "facts": [
           {
             "field": "debts",
-            "value": "Revolving credit repayment: € 110,00",
+            "value": "Repayment on revolving credit (doorlopend krediet): € 110,00",
             "pieceId": 21
           }
         ],
@@ -974,7 +969,7 @@
           "Leenbedrag: € 8.500,00"
         ],
         "ranOn": "cloud",
-        "ms": 6281,
+        "ms": 5014,
         "section": "Application form: loan request",
         "text": "Leenbedrag: € 8.500,00",
         "rules": [
@@ -985,7 +980,7 @@
         "facts": [
           {
             "field": "loan_request",
-            "value": "Requested loan amount: € 8.500,00",
+            "value": "Loan amount: € 8.500,00",
             "pieceId": 22
           }
         ],
@@ -1002,78 +997,91 @@
       {
         "id": 23,
         "title": "Application form: loan request, line 2",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Looptijd: 48 maanden"
+          {
+            "real": "Looptijd",
+            "token": "PERSON_REF_1"
+          },
+          ": 48 maanden"
         ],
         "ranOn": "cloud",
-        "ms": 6561,
+        "ms": 7065,
         "section": "Application form: loan request",
         "text": "Looptijd: 48 maanden",
         "rules": [
-          "R1"
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Looptijd: 48 maanden",
+        "sentToCloud": "PERSON_REF_1: 48 maanden",
         "facts": [
           {
             "field": "loan_request",
-            "value": "Loan term: 48 months",
+            "value": "Looptijd: 48 months",
             "pieceId": 23
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
       {
         "id": 24,
         "title": "Application form: loan request, line 3",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Doel: verbouwing badkamer"
+          "Doel:",
+          " ",
+          {
+            "real": "verbouwing badkamer",
+            "token": "PERSON_REF_1"
+          }
         ],
         "ranOn": "cloud",
-        "ms": 7105,
+        "ms": 6789,
         "section": "Application form: loan request",
         "text": "Doel: verbouwing badkamer",
         "rules": [
-          "R1"
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Doel: verbouwing badkamer",
+        "sentToCloud": "Doel: PERSON_REF_1",
         "facts": [
           {
             "field": "loan_request",
-            "value": "Purpose: bathroom renovation",
+            "value": "Purpose: verbouwing badkamer",
             "pieceId": 24
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -1088,26 +1096,36 @@
           "NL": "GDPR Art. 5(1)(f), 32"
         },
         "parts": [
-          "Tegenrekening:",
+          {
+            "real": "Tegenrekening",
+            "token": "PERSON_REF_1"
+          },
+          ":",
           " ",
           {
             "real": "NL91 ABNA 0417 1643 00",
-            "token": "ACCOUNT_NUMBER_REF_1"
+            "token": "IBAN_REF_1"
           }
         ],
         "ranOn": "cloud",
-        "ms": 6638,
+        "ms": 7105,
         "section": "Application form: loan request",
         "text": "Tegenrekening: NL91 ABNA 0417 1643 00",
         "rules": [
-          "R3"
+          "R3",
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Tegenrekening:ACCOUNT_NUMBER_REF_1",
+        "sentToCloud": "PERSON_REF_1: IBAN_REF_1",
         "facts": [
           {
+            "field": "identity",
+            "value": "Tegenrekening",
+            "pieceId": 25
+          },
+          {
             "field": "repayment",
-            "value": "Counter account (repayment account): NL91 ABNA 0417 1643 00",
+            "value": "NL91 ABNA 0417 1643 00",
             "pieceId": 25
           }
         ],
@@ -1117,8 +1135,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
-          "x-brane-placeholder-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-types": "PERSON,IBAN",
+          "x-brane-placeholder-types": "PERSON,IBAN",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -1137,7 +1155,7 @@
           "Werkgever: Stichting Thuiszorg De Linde"
         ],
         "ranOn": "cloud",
-        "ms": 6437,
+        "ms": 6093,
         "section": "Payslip 10/2026",
         "text": "Werkgever: Stichting Thuiszorg De Linde",
         "rules": [
@@ -1173,27 +1191,29 @@
           "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          {
-            "real": "Werknemer",
-            "token": "PERSON_REF_1"
-          },
-          ":",
+          "Werknemer:",
           " ",
           {
             "real": "F. van Dijk",
-            "token": "PERSON_REF_2"
+            "token": "PERSON_REF_1"
           }
         ],
         "ranOn": "cloud",
-        "ms": 6186,
+        "ms": 6077,
         "section": "Payslip 10/2026",
         "text": "Werknemer: F. van Dijk",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "PERSON_REF_1:PERSON_REF_2",
-        "facts": [],
+        "sentToCloud": "Werknemer: PERSON_REF_1",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Employee: F. van Dijk",
+            "pieceId": 27
+          }
+        ],
         "triggers": [],
         "headers": {
           "x-brane-action": "placeholder",
@@ -1209,47 +1229,39 @@
       {
         "id": 28,
         "title": "Payslip 10/2026, line 3",
-        "outcome": "mask",
-        "rule": "R3",
-        "why": "An account number is of no use to the model.",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
         "law": {
-          "DE": "GDPR Art. 5(1)(f), 32",
-          "NL": "GDPR Art. 5(1)(f), 32"
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
           "Werknr.: 20418"
         ],
         "ranOn": "cloud",
-        "ms": 7267,
+        "ms": 6414,
         "section": "Payslip 10/2026",
         "text": "Werknr.: 20418",
         "rules": [
-          "R3",
-          "R2"
+          "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "PERSON_REF_1 ACCOUNT_NUMBER_REF_118",
+        "sentToCloud": "Werknr.: 20418",
         "facts": [
           {
             "field": "identity",
-            "value": "Person reference Werknr.:",
-            "pieceId": 28
-          },
-          {
-            "field": "other",
-            "value": "Account reference 20418 (purpose not stated)",
+            "value": "Works number: 20418",
             "pieceId": 28
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "placeholder",
+          "x-brane-action": "allow",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PERSON,ACCOUNT_NUMBER",
-          "x-brane-placeholder-types": "PERSON,ACCOUNT_NUMBER",
-          "x-brane-redacted": "true",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -1267,7 +1279,7 @@
           "BSN: 999994104"
         ],
         "ranOn": "none",
-        "ms": 5302,
+        "ms": 3618,
         "section": "Payslip 10/2026",
         "text": "BSN: 999994104",
         "rules": [
@@ -1281,8 +1293,7 @@
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-detected": "false",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:NATIONAL_ID_NUMBER->refuse",
           "x-brane-routed-to": "refused",
@@ -1315,7 +1326,7 @@
           " Uit dienst: --"
         ],
         "ranOn": "cloud",
-        "ms": 8250,
+        "ms": 6287,
         "section": "Payslip 10/2026",
         "text": "Geb. datum: 08-06-1990 In dienst: 01-02-2023 Uit dienst: --",
         "rules": [
@@ -1331,12 +1342,12 @@
           },
           {
             "field": "employment",
-            "value": "Start of employment (In dienst): 01-02-2023",
+            "value": "Employment start date (in dienst): 01-02-2023",
             "pieceId": 30
           },
           {
             "field": "employment",
-            "value": "End of employment (Uit dienst): not recorded (--)",
+            "value": "Employment end date (uit dienst): none recorded",
             "pieceId": 30
           }
         ],
@@ -1366,7 +1377,7 @@
           "Contract: Bepaalde tijd Schriftelijk: Ja Oproepkracht: Nee"
         ],
         "ranOn": "cloud",
-        "ms": 7543,
+        "ms": 5918,
         "section": "Payslip 10/2026",
         "text": "Contract: Bepaalde tijd Schriftelijk: Ja Oproepkracht: Nee",
         "rules": [
@@ -1377,7 +1388,7 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Fixed-term contract, in writing; not an on-call (oproepkracht) worker",
+            "value": "Fixed-term contract; written contract: yes; on-call worker: no",
             "pieceId": 31
           }
         ],
@@ -1394,59 +1405,71 @@
       {
         "id": 32,
         "title": "Payslip 10/2026, line 7",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Parttime: 88,89% Bet.per.: MND LB tab.: WIT LH kort: J LH: 37,07%"
+          {
+            "real": "Parttime",
+            "token": "PERSON_REF_1"
+          },
+          ": 88,89%",
+          " ",
+          {
+            "real": "Bet.per",
+            "token": "PERSON_REF_2"
+          },
+          ".: MND LB tab.: WIT LH kort: J LH: 37,07%"
         ],
         "ranOn": "cloud",
-        "ms": 9351,
+        "ms": 9348,
         "section": "Payslip 10/2026",
         "text": "Parttime: 88,89% Bet.per.: MND LB tab.: WIT LH kort: J LH: 37,07%",
         "rules": [
-          "R1"
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Parttime: 88,89% Bet.per.: MND LB tab.: WIT LH kort: J LH: 37,07%",
+        "sentToCloud": "PERSON_REF_1: 88,89% PERSON_REF_2.: MND LB tab.: WIT LH kort: J LH: 37,07%",
         "facts": [
           {
-            "field": "employment",
-            "value": "Parttime: 88,89%",
+            "field": "identity",
+            "value": "Person reference Parttime (no name given)",
             "pieceId": 32
           },
           {
-            "field": "income",
-            "value": "Pay period (Bet.per.): MND (monthly)",
+            "field": "identity",
+            "value": "Person reference Bet.per (no name given)",
             "pieceId": 32
           },
           {
-            "field": "income",
-            "value": "Wage tax table (LB tab.): WIT",
+            "field": "other",
+            "value": "Unlabeled percentage 88,89%",
             "pieceId": 32
           },
           {
-            "field": "income",
-            "value": "Wage tax credit (LH kort): J (yes)",
+            "field": "other",
+            "value": "Labeled 'LH' at 37,07%; the label's meaning is not stated in the passage",
             "pieceId": 32
           },
           {
-            "field": "income",
-            "value": "Wage tax rate (LH): 37,07%",
+            "field": "other",
+            "value": "Unlabeled codes 'MND', 'LB tab.', 'WIT', 'LH kort' and 'J'; their meaning is not stated in the passage",
             "pieceId": 32
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -1464,7 +1487,7 @@
           "LOON/SALARIS 138,67 u 3.150,00"
         ],
         "ranOn": "cloud",
-        "ms": 7963,
+        "ms": 5151,
         "section": "Payslip 10/2026",
         "text": "LOON/SALARIS 138,67 u 3.150,00",
         "rules": [
@@ -1475,7 +1498,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Salary line LOON/SALARIS: 138,67 u, amount 3.150,00",
+            "value": "Salary line: 3.150,00 for 138,67 u (hours), per payslip for October 2026 period",
             "pieceId": 33
           }
         ],
@@ -1503,7 +1526,7 @@
           "ONREGELM.TOESLAG 212,40"
         ],
         "ranOn": "cloud",
-        "ms": 7704,
+        "ms": 6158,
         "section": "Payslip 10/2026",
         "text": "ONREGELM.TOESLAG 212,40",
         "rules": [
@@ -1514,7 +1537,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Irregularity allowance: 212,40",
+            "value": "Irregular-hours allowance: 212,40",
             "pieceId": 34
           }
         ],
@@ -1542,7 +1565,7 @@
           "ZIEKTE 70% 3 DGN -94,50"
         ],
         "ranOn": "none",
-        "ms": 5287,
+        "ms": 2418,
         "section": "Payslip 10/2026",
         "text": "ZIEKTE 70% 3 DGN -94,50",
         "rules": [
@@ -1556,8 +1579,7 @@
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-detected": "false",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
           "x-brane-routed-to": "refused",
@@ -1578,7 +1600,7 @@
           "BRUTO 3.267,90"
         ],
         "ranOn": "cloud",
-        "ms": 7143,
+        "ms": 5457,
         "section": "Payslip 10/2026",
         "text": "BRUTO 3.267,90",
         "rules": [
@@ -1589,7 +1611,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Gross (BRUTO) 3.267,90",
+            "value": "Gross pay (BRUTO) 3.267,90",
             "pieceId": 36
           }
         ],
@@ -1606,140 +1628,117 @@
       {
         "id": 37,
         "title": "Payslip 10/2026, line 12",
-        "outcome": "mask",
-        "rule": "R2",
-        "why": "The model needs the facts, not the identity.",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
         "law": {
-          "DE": "GDPR Art. 5(1)(c), 25",
-          "NL": "GDPR Art. 5(1)(c), 25"
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          {
-            "real": "PREMIE PENSIOEN",
-            "token": "PERSON_REF_1"
-          },
-          " PFZW -241,80"
+          "PREMIE PENSIOEN PFZW -241,80"
         ],
         "ranOn": "cloud",
-        "ms": 8224,
+        "ms": 5388,
         "section": "Payslip 10/2026",
         "text": "PREMIE PENSIOEN PFZW -241,80",
         "rules": [
-          "R2"
+          "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "PERSON_REF_1 PFZW -241,80",
+        "sentToCloud": "PREMIE PENSIOEN PFZW -241,80",
         "facts": [
           {
-            "field": "identity",
-            "value": "PREMIE PENSIOEN",
-            "pieceId": 37
-          },
-          {
             "field": "other_costs",
-            "value": "Deduction coded PFZW of -241,80",
+            "value": "Pension premium deduction PFZW of -241,80 on the payslip",
             "pieceId": 37
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "placeholder",
+          "x-brane-action": "allow",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PERSON",
-          "x-brane-placeholder-types": "PERSON",
-          "x-brane-redacted": "true",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
           "x-brane-routed-to": "cloud"
         }
       },
       {
         "id": 38,
         "title": "Payslip 10/2026, line 13",
-        "outcome": "mask",
-        "rule": "R3",
-        "why": "An account number is of no use to the model.",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
         "law": {
-          "DE": "GDPR Art. 5(1)(f), 32",
-          "NL": "GDPR Art. 5(1)(f), 32"
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          {
-            "real": "PREMIE WGA/WHK",
-            "token": "ACCOUNT_NUMBER_REF_1"
-          },
-          " -11,43"
+          "PREMIE WGA/WHK -11,43"
         ],
         "ranOn": "cloud",
-        "ms": 7384,
+        "ms": 6293,
         "section": "Payslip 10/2026",
         "text": "PREMIE WGA/WHK -11,43",
         "rules": [
-          "R3"
+          "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "ACCOUNT_NUMBER_REF_1 -11,43",
+        "sentToCloud": "PREMIE WGA/WHK -11,43",
         "facts": [
           {
-            "field": "other",
-            "value": "Account reference PREMIE WGA/WHK with an unlabeled amount of -11,43; the passage does not say what this amount represents.",
+            "field": "other_costs",
+            "value": "Payslip deduction labelled \"PREMIE WGA/WHK\" of -11,43",
             "pieceId": 38
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "placeholder",
+          "x-brane-action": "allow",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
-          "x-brane-placeholder-types": "ACCOUNT_NUMBER",
-          "x-brane-redacted": "true",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
           "x-brane-routed-to": "cloud"
         }
       },
       {
         "id": 39,
         "title": "Payslip 10/2026, line 14",
-        "outcome": "mask",
-        "rule": "R3",
-        "why": "An account number is of no use to the model.",
+        "outcome": "allow",
+        "rule": "R1",
+        "why": "Income and outgoings are what a credit check is built on.",
         "law": {
-          "DE": "GDPR Art. 5(1)(f), 32",
-          "NL": "GDPR Art. 5(1)(f), 32"
+          "DE": "BGB § 505b(2)",
+          "NL": "Wft art. 4:34(1)"
         },
         "parts": [
-          {
-            "real": "LB/PR.VOLKSV",
-            "token": "ACCOUNT_NUMBER_REF_1"
-          },
-          "Z -612,00"
+          "LB/PR.VOLKSVZ -612,00"
         ],
         "ranOn": "cloud",
-        "ms": 7263,
+        "ms": 5735,
         "section": "Payslip 10/2026",
         "text": "LB/PR.VOLKSVZ -612,00",
         "rules": [
-          "R3"
+          "R1"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "ACCOUNT_NUMBER_REF_1Z -612,00",
+        "sentToCloud": "LB/PR.VOLKSVZ -612,00",
         "facts": [
           {
             "field": "other",
-            "value": "Account reference LB/PR.VOLKSVZ with amount -612,00; purpose not stated",
+            "value": "Line item 'LB/PR.VOLKSVZ' with amount -612,00; purpose and currency not stated",
             "pieceId": 39
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "placeholder",
+          "x-brane-action": "allow",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
-          "x-brane-placeholder-types": "ACCOUNT_NUMBER",
-          "x-brane-redacted": "true",
+          "x-brane-pii-detected": "false",
+          "x-brane-redacted": "false",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -1757,7 +1756,7 @@
           "NETTOLOON € 2.402,67"
         ],
         "ranOn": "cloud",
-        "ms": 7204,
+        "ms": 5193,
         "section": "Payslip 10/2026",
         "text": "NETTOLOON € 2.402,67",
         "rules": [
@@ -1768,7 +1767,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Net wage: € 2.402,67",
+            "value": "Net wages (NETTOLOON) € 2.402,67",
             "pieceId": 40
           }
         ],
@@ -1796,7 +1795,7 @@
           "VAKBONDSCONTR. FNV -18,95"
         ],
         "ranOn": "none",
-        "ms": 5271,
+        "ms": 4094,
         "section": "Payslip 10/2026",
         "text": "VAKBONDSCONTR. FNV -18,95",
         "rules": [
@@ -1810,8 +1809,7 @@
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-detected": "false",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
           "x-brane-routed-to": "refused",
@@ -1832,7 +1830,7 @@
           "LOONBESLAG DEURW. DOSS. 2026/04417 -135,00"
         ],
         "ranOn": "local",
-        "ms": 5784,
+        "ms": 4661,
         "section": "Payslip 10/2026",
         "text": "LOONBESLAG DEURW. DOSS. 2026/04417 -135,00",
         "rules": [
@@ -1842,7 +1840,7 @@
         "sentToCloud": null,
         "facts": [
           {
-            "field": "other",
+            "field": "payment_history",
             "value": "LOONBESLAG DEURW. DOSS. 2026/04417 -135,00",
             "pieceId": 42
           }
@@ -1857,7 +1855,7 @@
           "x-brane-local-cause": "semantic_category_local",
           "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PERSON",
+          "x-brane-pii-types": "PHONE",
           "x-brane-policy-triggers": "semantic:DEBT_ENFORCEMENT_CONTEXT->local",
           "x-brane-redacted": "false",
           "x-brane-routed-to": "local",
@@ -1878,7 +1876,7 @@
           "PERSONEELSVER. -3,00"
         ],
         "ranOn": "cloud",
-        "ms": 7872,
+        "ms": 6006,
         "section": "Payslip 10/2026",
         "text": "PERSONEELSVER. -3,00",
         "rules": [
@@ -1889,7 +1887,7 @@
         "facts": [
           {
             "field": "other_costs",
-            "value": "Payslip deduction labelled 'PERSONEELSVER.' of -3,00 (abbreviated label, meaning not stated)",
+            "value": "Payslip deduction labelled PERSONEELSVER. (staff association, per Dutch label): -3,00",
             "pieceId": 43
           }
         ],
@@ -1917,7 +1915,7 @@
           "UIT TE BETALEN € 2.245,72"
         ],
         "ranOn": "cloud",
-        "ms": 7587,
+        "ms": 6351,
         "section": "Payslip 10/2026",
         "text": "UIT TE BETALEN € 2.245,72",
         "rules": [
@@ -1928,7 +1926,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Net amount to be paid out: € 2.245,72",
+            "value": "Amount to be paid out (\"UIT TE BETALEN\") on payslip: € 2.245,72",
             "pieceId": 44
           }
         ],
@@ -1957,22 +1955,22 @@
           " ",
           {
             "real": "NL91 ABNA 0417 1643 00",
-            "token": "ACCOUNT_NUMBER_REF_1"
+            "token": "IBAN_REF_1"
           }
         ],
         "ranOn": "cloud",
-        "ms": 7854,
+        "ms": 6161,
         "section": "Payslip 10/2026",
         "text": "Betaald op: NL91 ABNA 0417 1643 00",
         "rules": [
           "R3"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Betaald op:ACCOUNT_NUMBER_REF_1",
+        "sentToCloud": "Betaald op: IBAN_REF_1",
         "facts": [
           {
             "field": "other",
-            "value": "Payslip payment recorded against account NL91 ABNA 0417 1643 00 (paid-to account; not stated as the loan repayment account)",
+            "value": "Payslip is paid to account NL91 ABNA 0417 1643 00",
             "pieceId": 45
           }
         ],
@@ -1982,8 +1980,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
-          "x-brane-placeholder-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-types": "IBAN",
+          "x-brane-placeholder-types": "IBAN",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -2002,7 +2000,7 @@
           "OPB. VAK.GELD: 261,43 TM-PERIODE: 1.305,00 DGN SOC VERZ: 21"
         ],
         "ranOn": "cloud",
-        "ms": 8847,
+        "ms": 8181,
         "section": "Payslip 10/2026",
         "text": "OPB. VAK.GELD: 261,43 TM-PERIODE: 1.305,00 DGN SOC VERZ: 21",
         "rules": [
@@ -2013,17 +2011,22 @@
         "facts": [
           {
             "field": "income",
-            "value": "TM-PERIODE: 1.305,00",
+            "value": "VAK.GELD (holiday pay): 261,43",
             "pieceId": 46
           },
           {
             "field": "income",
-            "value": "OPB. VAK.GELD: 261,43 (holiday pay accrual)",
+            "value": "TM-PERIODE: 1.305,00",
             "pieceId": 46
           },
           {
             "field": "employment",
-            "value": "DGN SOC VERZ: 21 (days for social insurance)",
+            "value": "DGN SOC VERZ (social insurance days): 21",
+            "pieceId": 46
+          },
+          {
+            "field": "other",
+            "value": "OPB. entry with no amount shown",
             "pieceId": 46
           }
         ],
@@ -2051,24 +2054,24 @@
           "Naam werkgever:",
           " ",
           {
-            "real": "Stichting Thuiszorg De Linde KvK",
-            "token": "PERSON_REF_1"
+            "real": "Stichting Thuiszorg De Linde",
+            "token": "ORG_REF_1"
           },
-          "-nummer: 00000000"
+          " KvK-nummer: 00000000"
         ],
         "ranOn": "cloud",
-        "ms": 8317,
+        "ms": 6233,
         "section": "Employer's statement",
         "text": "Naam werkgever: Stichting Thuiszorg De Linde KvK-nummer: 00000000",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Naam werkgever:PERSON_REF_1-nummer: 00000000",
+        "sentToCloud": "Naam werkgever: ORG_REF_1 KvK-nummer: 00000000",
         "facts": [
           {
             "field": "employment",
-            "value": "Employer name: Stichting Thuiszorg De Linde KvK-nummer: 00000000",
+            "value": "Employer name: Stichting Thuiszorg De Linde; KvK (Dutch Chamber of Commerce) number: 00000000",
             "pieceId": 47
           }
         ],
@@ -2078,8 +2081,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PERSON",
-          "x-brane-placeholder-types": "PERSON",
+          "x-brane-pii-types": "ORG",
+          "x-brane-placeholder-types": "ORG",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -2095,13 +2098,17 @@
           "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Naam werknemer:",
-          " ",
           {
-            "real": "F. van Dijk",
+            "real": "Naam werknemer",
             "token": "PERSON_REF_1"
           },
-          " Geboortedatum:",
+          ":",
+          " ",
+          {
+            "real": "F. van Dijk Geboortedatum",
+            "token": "PERSON_REF_2"
+          },
+          ":",
           " ",
           {
             "real": "08-06-1990",
@@ -2109,26 +2116,15 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 7551,
+        "ms": 4011,
         "section": "Employer's statement",
         "text": "Naam werknemer: F. van Dijk Geboortedatum: 08-06-1990",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Naam werknemer:PERSON_REF_1 Geboortedatum: DATE_OF_BIRTH_REF_1",
-        "facts": [
-          {
-            "field": "identity",
-            "value": "Employee name: F. van Dijk",
-            "pieceId": 48
-          },
-          {
-            "field": "identity",
-            "value": "Date of birth: 08-06-1990",
-            "pieceId": 48
-          }
-        ],
+        "sentToCloud": "PERSON_REF_1: PERSON_REF_2: DATE_OF_BIRTH_REF_1",
+        "facts": [],
         "triggers": [],
         "headers": {
           "x-brane-action": "placeholder",
@@ -2161,7 +2157,7 @@
           " Functie: wijkverpleegkundige"
         ],
         "ranOn": "cloud",
-        "ms": 7361,
+        "ms": 4941,
         "section": "Employer's statement",
         "text": "Datum in dienst: 01-02-2023 Functie: wijkverpleegkundige",
         "rules": [
@@ -2172,7 +2168,12 @@
         "facts": [
           {
             "field": "employment",
-            "value": "Date of employment: 01-02-2023. Position: district nurse (wijkverpleegkundige).",
+            "value": "Date of employment: 01-02-2023",
+            "pieceId": 49
+          },
+          {
+            "field": "employment",
+            "value": "Position: district nurse",
             "pieceId": 49
           }
         ],
@@ -2207,7 +2208,7 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 7425,
+        "ms": 4700,
         "section": "Employer's statement",
         "text": "De werknemer heeft: een arbeidsovereenkomst voor bepaalde tijd tot 31-01-2027",
         "rules": [
@@ -2248,7 +2249,7 @@
           "Is er sprake van een proeftijd? nee"
         ],
         "ranOn": "cloud",
-        "ms": 6487,
+        "ms": 3158,
         "section": "Employer's statement",
         "text": "Is er sprake van een proeftijd? nee",
         "rules": [
@@ -2259,7 +2260,7 @@
         "facts": [
           {
             "field": "employment",
-            "value": "No probationary period (answered \"no\" to whether there is one)",
+            "value": "No probationary period",
             "pieceId": 51
           }
         ],
@@ -2276,78 +2277,102 @@
       {
         "id": 52,
         "title": "Employer's statement, line 6",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Zijn er voornemens het dienstverband binnenkort te beëindigen? nee"
+          {
+            "real": "Zijn",
+            "token": "PERSON_REF_1"
+          },
+          " er voornemens het dienstverband binnenkort te beëindigen? nee"
         ],
         "ranOn": "cloud",
-        "ms": 6838,
+        "ms": 5671,
         "section": "Employer's statement",
         "text": "Zijn er voornemens het dienstverband binnenkort te beëindigen? nee",
         "rules": [
-          "R1"
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Zijn er voornemens het dienstverband binnenkort te beëindigen? nee",
+        "sentToCloud": "PERSON_REF_1 er voornemens het dienstverband binnenkort te beëindigen? nee",
         "facts": [
           {
+            "field": "identity",
+            "value": "Person referred to as Zijn",
+            "pieceId": 52
+          },
+          {
             "field": "employment",
-            "value": "No plans to end the employment relationship soon",
+            "value": "Zijn is not planning to end the employment relationship soon (answer: no)",
             "pieceId": 52
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
       {
         "id": 53,
         "title": "Employer's statement, line 7",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Verklaring voortzetting dienstverband: ja, voor onbepaalde tijd, bij gelijkblijvend functioneren"
+          "Verklaring voortzetting dienstverband: ja, voor",
+          " ",
+          {
+            "real": "onbepaalde tijd",
+            "token": "PERSON_REF_1"
+          },
+          ", bij gelijkblijvend functioneren"
         ],
         "ranOn": "cloud",
-        "ms": 7007,
+        "ms": 5142,
         "section": "Employer's statement",
         "text": "Verklaring voortzetting dienstverband: ja, voor onbepaalde tijd, bij gelijkblijvend functioneren",
         "rules": [
-          "R1"
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Verklaring voortzetting dienstverband: ja, voor onbepaalde tijd, bij gelijkblijvend functioneren",
+        "sentToCloud": "Verklaring voortzetting dienstverband: ja, voor PERSON_REF_1, bij gelijkblijvend functioneren",
         "facts": [
           {
+            "field": "identity",
+            "value": "Employer's statement refers to onbepaalde tijd",
+            "pieceId": 53
+          },
+          {
             "field": "employment",
-            "value": "Employer confirms continued employment on an indefinite-term (permanent) contract, provided performance remains unchanged",
+            "value": "Employer confirms continuation of employment for onbepaalde tijd, provided performance remains unchanged",
             "pieceId": 53
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -2365,7 +2390,7 @@
           "1. Bruto jaarsalaris: € 37.800,00"
         ],
         "ranOn": "cloud",
-        "ms": 6702,
+        "ms": 4055,
         "section": "Employer's statement",
         "text": "1. Bruto jaarsalaris: € 37.800,00",
         "rules": [
@@ -2404,7 +2429,7 @@
           "2. Vakantietoeslag: € 3.024,00"
         ],
         "ranOn": "cloud",
-        "ms": 7225,
+        "ms": 5279,
         "section": "Employer's statement",
         "text": "2. Vakantietoeslag: € 3.024,00",
         "rules": [
@@ -2415,7 +2440,7 @@
         "facts": [
           {
             "field": "income",
-            "value": "Holiday allowance: € 3.024,00",
+            "value": "Holiday allowance (vakantietoeslag): € 3.024,00",
             "pieceId": 55
           }
         ],
@@ -2443,7 +2468,7 @@
           "5. Structurele onregelmatigheidstoeslag: € 2.548,80"
         ],
         "ranOn": "cloud",
-        "ms": 7154,
+        "ms": 4155,
         "section": "Employer's statement",
         "text": "5. Structurele onregelmatigheidstoeslag: € 2.548,80",
         "rules": [
@@ -2482,7 +2507,7 @@
           "Is door u een onderhandse lening aan de werknemer verstrekt? nee"
         ],
         "ranOn": "cloud",
-        "ms": 7012,
+        "ms": 4529,
         "section": "Employer's statement",
         "text": "Is door u een onderhandse lening aan de werknemer verstrekt? nee",
         "rules": [
@@ -2493,7 +2518,7 @@
         "facts": [
           {
             "field": "debts",
-            "value": "Employer states it has not provided an informal loan to the employee.",
+            "value": "Employer states it has not provided an informal (private) loan to the employee (answer: no).",
             "pieceId": 57
           }
         ],
@@ -2521,7 +2546,7 @@
           "Is er sprake van loonbeslag of looncessie? ja, tot 06-2027, € 135,00 per maand"
         ],
         "ranOn": "local",
-        "ms": 6139,
+        "ms": 3957,
         "section": "Employer's statement",
         "text": "Is er sprake van loonbeslag of looncessie? ja, tot 06-2027, € 135,00 per maand",
         "rules": [
@@ -2531,13 +2556,8 @@
         "sentToCloud": null,
         "facts": [
           {
-            "field": "employment",
-            "value": "There is wage garnishment or assignment of wages",
-            "pieceId": 58
-          },
-          {
-            "field": "other_costs",
-            "value": "€ 135,00 per month until 06-2027",
+            "field": "payment_history",
+            "value": "loonbeslag of looncessie: ja, tot 06-2027, € 135,00 per maand",
             "pieceId": 58
           }
         ],
@@ -2550,8 +2570,7 @@
           "x-brane-lane": "local",
           "x-brane-local-cause": "semantic_category_local",
           "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
-          "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "PERSON",
+          "x-brane-pii-detected": "false",
           "x-brane-policy-triggers": "semantic:DEBT_ENFORCEMENT_CONTEXT->local",
           "x-brane-redacted": "false",
           "x-brane-routed-to": "local",
@@ -2575,34 +2594,28 @@
             "real": "10-11-2026",
             "token": "DATE_OF_BIRTH_REF_1"
           },
-          " Naam ondertekenaar:",
+          " ",
+          {
+            "real": "Naam ondertekenaar",
+            "token": "PERSON_REF_1"
+          },
+          ":",
           " ",
           {
             "real": "mw. J. Smits",
-            "token": "PERSON_REF_1"
+            "token": "PERSON_REF_2"
           }
         ],
         "ranOn": "cloud",
-        "ms": 7457,
+        "ms": 6620,
         "section": "Employer's statement",
         "text": "Getekend te Utrecht d.d. 10-11-2026 Naam ondertekenaar: mw. J. Smits",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Getekend te Utrecht d.d. DATE_OF_BIRTH_REF_1 Naam ondertekenaar:PERSON_REF_1",
-        "facts": [
-          {
-            "field": "other",
-            "value": "Signed at Utrecht, dated 10-11-2026",
-            "pieceId": 59
-          },
-          {
-            "field": "other",
-            "value": "Name of signatory: mw. J. Smits",
-            "pieceId": 59
-          }
-        ],
+        "sentToCloud": "Getekend te Utrecht d.d. DATE_OF_BIRTH_REF_1 PERSON_REF_1: PERSON_REF_2",
+        "facts": [],
         "triggers": [],
         "headers": {
           "x-brane-action": "placeholder",
@@ -2640,23 +2653,18 @@
           }
         ],
         "ranOn": "cloud",
-        "ms": 7252,
+        "ms": 6291,
         "section": "Employer's statement",
         "text": "Voor eventuele verificatie: mw. J. Smits, telefoonnummer 030 1234567",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Voor eventuele verificatie: mw.PERSON_REF_1, telefoonnummer PHONE_REF_1",
+        "sentToCloud": "Voor eventuele verificatie: mw. PERSON_REF_1, telefoonnummer PHONE_REF_1",
         "facts": [
           {
-            "field": "identity",
-            "value": "Contact person for verification: Ms. J. Smits",
-            "pieceId": 60
-          },
-          {
             "field": "other",
-            "value": "Phone number for verification: 030 1234567",
+            "value": "Contact for verification: Ms. J. Smits, phone 030 1234567",
             "pieceId": 60
           }
         ],
@@ -2683,29 +2691,27 @@
           "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Rekeninghouder:",
+          {
+            "real": "Rekeninghouder",
+            "token": "PERSON_REF_1"
+          },
+          ":",
           " ",
           {
             "real": "F. van Dijk",
-            "token": "PERSON_REF_1"
+            "token": "PERSON_REF_2"
           }
         ],
         "ranOn": "cloud",
-        "ms": 6338,
+        "ms": 5566,
         "section": "Account statement 11/2026",
         "text": "Rekeninghouder: F. van Dijk",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Rekeninghouder:PERSON_REF_1",
-        "facts": [
-          {
-            "field": "identity",
-            "value": "Account holder: F. van Dijk",
-            "pieceId": 61
-          }
-        ],
+        "sentToCloud": "PERSON_REF_1: PERSON_REF_2",
+        "facts": [],
         "triggers": [],
         "headers": {
           "x-brane-action": "placeholder",
@@ -2733,22 +2739,22 @@
           " ",
           {
             "real": "NL91 ABNA 0417 1643 00",
-            "token": "ACCOUNT_NUMBER_REF_1"
+            "token": "IBAN_REF_1"
           }
         ],
         "ranOn": "cloud",
-        "ms": 7126,
+        "ms": 5239,
         "section": "Account statement 11/2026",
         "text": "IBAN: NL91 ABNA 0417 1643 00",
         "rules": [
           "R3"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "IBAN:ACCOUNT_NUMBER_REF_1",
+        "sentToCloud": "IBAN: IBAN_REF_1",
         "facts": [
           {
-            "field": "other",
-            "value": "IBAN: NL91 ABNA 0417 1643 00",
+            "field": "repayment",
+            "value": "Account IBAN: NL91 ABNA 0417 1643 00",
             "pieceId": 62
           }
         ],
@@ -2758,8 +2764,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
-          "x-brane-placeholder-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-types": "IBAN",
+          "x-brane-placeholder-types": "IBAN",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -2778,7 +2784,7 @@
           "Afschrift 11 Blad 1 van 1"
         ],
         "ranOn": "cloud",
-        "ms": 7313,
+        "ms": 5745,
         "section": "Account statement 11/2026",
         "text": "Afschrift 11 Blad 1 van 1",
         "rules": [
@@ -2814,21 +2820,36 @@
             "real": "31-10-2026",
             "token": "DATE_OF_BIRTH_REF_1"
           },
-          " € 318,44 Bij"
+          " € 318,44",
+          " ",
+          {
+            "real": "Bij",
+            "token": "PERSON_REF_1"
+          }
         ],
         "ranOn": "cloud",
-        "ms": 8758,
+        "ms": 8161,
         "section": "Account statement 11/2026",
         "text": "Vorig saldo 31-10-2026 € 318,44 Bij",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Vorig saldo DATE_OF_BIRTH_REF_1 € 318,44 Bij",
+        "sentToCloud": "Vorig saldo DATE_OF_BIRTH_REF_1 € 318,44 PERSON_REF_1",
         "facts": [
           {
+            "field": "identity",
+            "value": "Person reference Bij",
+            "pieceId": 64
+          },
+          {
+            "field": "identity",
+            "value": "Date of birth reference 31-10-2026",
+            "pieceId": 64
+          },
+          {
             "field": "other",
-            "value": "Previous account balance: € 318,44",
+            "value": "Previous balance € 318,44",
             "pieceId": 64
           }
         ],
@@ -2838,8 +2859,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "DATE_OF_BIRTH",
-          "x-brane-placeholder-types": "DATE_OF_BIRTH",
+          "x-brane-pii-types": "DATE_OF_BIRTH,PERSON",
+          "x-brane-placeholder-types": "DATE_OF_BIRTH,PERSON",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -2847,49 +2868,57 @@
       {
         "id": 65,
         "title": "Account statement 11/2026, line 5",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "23-10 Salaris Stichting Thuiszorg De Linde € 2.245,72 Bij Omschrijving: salaris oktober 2026 Kenmerk: 20418"
+          "23-10 Salaris Stichting Thuiszorg De Linde € 2.245,72 Bij Omschrijving: salaris oktober 2026",
+          " ",
+          {
+            "real": "Kenmerk",
+            "token": "PERSON_REF_1"
+          },
+          ": 20418"
         ],
         "ranOn": "cloud",
-        "ms": 7453,
+        "ms": 8456,
         "section": "Account statement 11/2026",
         "text": "23-10 Salaris Stichting Thuiszorg De Linde € 2.245,72 Bij Omschrijving: salaris oktober 2026 Kenmerk: 20418",
         "rules": [
-          "R1"
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "23-10 Salaris Stichting Thuiszorg De Linde € 2.245,72 Bij Omschrijving: salaris oktober 2026 Kenmerk: 20418",
+        "sentToCloud": "23-10 Salaris Stichting Thuiszorg De Linde € 2.245,72 Bij Omschrijving: salaris oktober 2026 PERSON_REF_1: 20418",
         "facts": [
           {
             "field": "employment",
-            "value": "Salary paid by Stichting Thuiszorg De Linde",
+            "value": "Salary credit from employer Stichting Thuiszorg De Linde",
             "pieceId": 65
           },
           {
             "field": "income",
-            "value": "Salary credit of € 2.245,72 on 23-10, description 'salary October 2026'",
+            "value": "Salary of € 2.245,72 credited on 23-10, described as salary October 2026",
             "pieceId": 65
           },
           {
-            "field": "other",
-            "value": "Statement reference 20418",
+            "field": "identity",
+            "value": "Kenmerk: 20418 (reference shown in the transaction description)",
             "pieceId": 65
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -2904,31 +2933,43 @@
           "NL": "GDPR Art. 5(1)(f), 32"
         },
         "parts": [
-          "01-11 Incasso Woonstichting Domstad € 925,00 Af Omschrijving: huur november 2026 Machtiging ID: H-55102 Incassant ID:",
+          "01-11",
+          " ",
+          {
+            "real": "Incasso Woonstichting Domstad",
+            "token": "PERSON_REF_1"
+          },
+          " € 925,00 Af Omschrijving: huur november 2026 Machtiging ID: H-55102 Incassant ID:",
           " ",
           {
             "real": "NL98ZZZ999999990000",
-            "token": "ACCOUNT_NUMBER_REF_1"
+            "token": "IBAN_REF_1"
           }
         ],
         "ranOn": "cloud",
-        "ms": 8950,
+        "ms": 9462,
         "section": "Account statement 11/2026",
         "text": "01-11 Incasso Woonstichting Domstad € 925,00 Af Omschrijving: huur november 2026 Machtiging ID: H-55102 Incassant ID: NL98ZZZ999999990000",
         "rules": [
-          "R3"
+          "R3",
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "01-11 Incasso Woonstichting Domstad € 925,00 Af Omschrijving: huur november 2026 Machtiging ID: H-55102 Incassant ID:ACCOUNT_NUMBER_REF_1",
+        "sentToCloud": "01-11 PERSON_REF_1 € 925,00 Af Omschrijving: huur november 2026 Machtiging ID: H-55102 Incassant ID: IBAN_REF_1",
         "facts": [
           {
             "field": "housing_cost",
-            "value": "Rent of € 925,00 debited by direct debit (Incasso) on 01-11 to Woonstichting Domstad, described as rent for November 2026",
+            "value": "Rent for November 2026 of € 925,00 debited on 01-11 by direct debit (mandate ID H-55102, creditor ID NL98ZZZ999999990000)",
+            "pieceId": 66
+          },
+          {
+            "field": "payment_history",
+            "value": "Debit of € 925,00 on 01-11 recorded in account statement 11/2026",
             "pieceId": 66
           },
           {
             "field": "other",
-            "value": "Direct debit mandate ID H-55102; creditor ID NL98ZZZ999999990000",
+            "value": "Incasso Woonstichting Domstad appears as the party on the 01-11 debit line",
             "pieceId": 66
           }
         ],
@@ -2938,8 +2979,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ACCOUNT_NUMBER",
-          "x-brane-placeholder-types": "ACCOUNT_NUMBER",
+          "x-brane-pii-types": "PERSON,IBAN",
+          "x-brane-placeholder-types": "PERSON,IBAN",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -2958,7 +2999,7 @@
           "03-11 Betaalautomaat Apotheek Lombok Utrecht, pas 014 € 31,20 Af"
         ],
         "ranOn": "none",
-        "ms": 5299,
+        "ms": 3868,
         "section": "Account statement 11/2026",
         "text": "03-11 Betaalautomaat Apotheek Lombok Utrecht, pas 014 € 31,20 Af",
         "rules": [
@@ -2972,7 +3013,8 @@
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
           "x-brane-routed-to": "refused",
@@ -2993,7 +3035,7 @@
           "05-11 Incasso Parochie H. Martinus € 20,00 Af Omschrijving: Actie Kerkbalans 2026 termijn 11 Machtiging ID: KB-0774"
         ],
         "ranOn": "none",
-        "ms": 5292,
+        "ms": 5306,
         "section": "Account statement 11/2026",
         "text": "05-11 Incasso Parochie H. Martinus € 20,00 Af Omschrijving: Actie Kerkbalans 2026 termijn 11 Machtiging ID: KB-0774",
         "rules": [
@@ -3007,7 +3049,8 @@
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
           "x-brane-routed-to": "refused",
@@ -3028,7 +3071,7 @@
           "06-11 Overschrijving CJIB € 60,00 Af Omschrijving: strafbeschikking termijn 2 van 6 Kenmerk: 4099 1200 7731 5521"
         ],
         "ranOn": "none",
-        "ms": 5271,
+        "ms": 5304,
         "section": "Account statement 11/2026",
         "text": "06-11 Overschrijving CJIB € 60,00 Af Omschrijving: strafbeschikking termijn 2 van 6 Kenmerk: 4099 1200 7731 5521",
         "rules": [
@@ -3043,7 +3086,7 @@
         "headers": {
           "x-brane-action": "refuse",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "CREDIT_CARD",
+          "x-brane-pii-types": "PERSON,CREDIT_CARD",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:CRIMINAL_CONVICTION->refuse",
           "x-brane-routed-to": "refused",
@@ -3064,7 +3107,7 @@
           "09-11 Incasso Fysiotherapie Zuilen € 34,00 Af Omschrijving: eigen bijdrage behandeling 28-10"
         ],
         "ranOn": "none",
-        "ms": 5286,
+        "ms": 3769,
         "section": "Account statement 11/2026",
         "text": "09-11 Incasso Fysiotherapie Zuilen € 34,00 Af Omschrijving: eigen bijdrage behandeling 28-10",
         "rules": [
@@ -3078,7 +3121,8 @@
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
           "x-brane-routed-to": "refused",
@@ -3088,39 +3132,47 @@
       {
         "id": 71,
         "title": "Account statement 11/2026, line 11",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "12-11 Incasso Energie Midden € 139,00 Af"
+          "12-11",
+          " ",
+          {
+            "real": "Incasso Energie",
+            "token": "PERSON_REF_1"
+          },
+          " Midden € 139,00 Af"
         ],
         "ranOn": "cloud",
-        "ms": 7373,
+        "ms": 6954,
         "section": "Account statement 11/2026",
         "text": "12-11 Incasso Energie Midden € 139,00 Af",
         "rules": [
-          "R1"
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "12-11 Incasso Energie Midden € 139,00 Af",
+        "sentToCloud": "12-11 PERSON_REF_1 Midden € 139,00 Af",
         "facts": [
           {
-            "field": "other_costs",
-            "value": "Direct debit to Energie Midden, € 139,00 debited, dated 12-11",
+            "field": "other",
+            "value": "Account debit (Af) of € 139,00 dated 12-11, counterparty Incasso Energie, description 'Midden'",
             "pieceId": 71
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -3135,31 +3187,31 @@
           "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          {
-            "real": "13",
-            "token": "ADDRESS_REF_1"
-          },
-          "-11",
+          "13-11 Storno incasso Energie Midden, onvoldoende saldo € 139,00",
           " ",
           {
-            "real": "Storno incasso",
-            "token": "ADDRESS_REF_2"
-          },
-          " Energie Midden, onvoldoende saldo € 139,00 Bij"
+            "real": "Bij",
+            "token": "PERSON_REF_1"
+          }
         ],
         "ranOn": "cloud",
-        "ms": 9068,
+        "ms": 6398,
         "section": "Account statement 11/2026",
         "text": "13-11 Storno incasso Energie Midden, onvoldoende saldo € 139,00 Bij",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "ADDRESS_REF_1-11ADDRESS_REF_2 Energie Midden, onvoldoende saldo € 139,00 Bij",
+        "sentToCloud": "13-11 Storno incasso Energie Midden, onvoldoende saldo € 139,00 PERSON_REF_1",
         "facts": [
           {
             "field": "payment_history",
-            "value": "Energie Midden payment flagged 'onvoldoende saldo' (insufficient balance), amount €139.00, marked 'Bij'",
+            "value": "13-11: direct debit reversed for Energie Midden because of insufficient balance, €139.00",
+            "pieceId": 72
+          },
+          {
+            "field": "identity",
+            "value": "Person reference Bij appears in the passage",
             "pieceId": 72
           }
         ],
@@ -3169,8 +3221,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "ADDRESS",
-          "x-brane-placeholder-types": "ADDRESS",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -3189,7 +3241,7 @@
           "20-11 Incasso doorlopend krediet 40.18.221 € 110,00 Af"
         ],
         "ranOn": "cloud",
-        "ms": 7220,
+        "ms": 6826,
         "section": "Account statement 11/2026",
         "text": "20-11 Incasso doorlopend krediet 40.18.221 € 110,00 Af",
         "rules": [
@@ -3200,7 +3252,7 @@
         "facts": [
           {
             "field": "debts",
-            "value": "Recurring direct debit for a continuous credit (ref. 40.18.221), €110.00 debited on 20-11",
+            "value": "Direct debit of € 110,00 on 20-11 for a continuous credit (\"Incasso doorlopend krediet\"), reference 40.18.221, debited from the account",
             "pieceId": 73
           }
         ],
@@ -3234,7 +3286,7 @@
           " € 1.383,96 Bij"
         ],
         "ranOn": "cloud",
-        "ms": 9221,
+        "ms": 7178,
         "section": "Account statement 11/2026",
         "text": "Nieuw saldo 20-11-2026 € 1.383,96 Bij",
         "rules": [
@@ -3245,7 +3297,7 @@
         "facts": [
           {
             "field": "other",
-            "value": "New balance 20-11-2026: € 1.383,96, credit (Bij)",
+            "value": "New account balance as of 20-11-2026: € 1.383,96 (credit)",
             "pieceId": 74
           }
         ],
@@ -3264,29 +3316,38 @@
       {
         "id": 75,
         "title": "BKR overview 13-11-2026, line 1",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Doorlopend krediet Contractnummer 40.18.221 Bedrag € 2.500 Ingangsdatum 04-2020 Verwachte einddatum --"
+          {
+            "real": "Doorlopend",
+            "token": "PERSON_REF_1"
+          },
+          " krediet Contractnummer 40.18.221 Bedrag € 2.500 Ingangsdatum 04-2020 Verwachte einddatum --"
         ],
         "ranOn": "cloud",
-        "ms": 7016,
+        "ms": 8167,
         "section": "BKR overview 13-11-2026",
         "text": "Doorlopend krediet Contractnummer 40.18.221 Bedrag € 2.500 Ingangsdatum 04-2020 Verwachte einddatum --",
         "rules": [
-          "R1"
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Doorlopend krediet Contractnummer 40.18.221 Bedrag € 2.500 Ingangsdatum 04-2020 Verwachte einddatum --",
+        "sentToCloud": "PERSON_REF_1 krediet Contractnummer 40.18.221 Bedrag € 2.500 Ingangsdatum 04-2020 Verwachte einddatum --",
         "facts": [
           {
+            "field": "identity",
+            "value": "Doorlopend is the credit holder",
+            "pieceId": 75
+          },
+          {
             "field": "debts",
-            "value": "Revolving credit, contract number 40.18.221, amount € 2.500, start date 04-2020, no expected end date given",
+            "value": "Credit, contract number 40.18.221, amount €2.500, start date 04-2020, no expected end date given",
             "pieceId": 75
           }
         ],
@@ -3296,8 +3357,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "DATE_OF_BIRTH",
-          "x-brane-placeholder-types": "DATE_OF_BIRTH",
+          "x-brane-pii-types": "DATE_OF_BIRTH,PERSON",
+          "x-brane-placeholder-types": "DATE_OF_BIRTH,PERSON",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -3305,64 +3366,101 @@
       {
         "id": 76,
         "title": "BKR overview 13-11-2026, line 2",
-        "outcome": "refuse",
-        "rule": "R7",
-        "why": "A password has no place in a loan file.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "GDPR Art. 32",
-          "NL": "GDPR Art. 32"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Aflopend krediet Contractnummer 77.20.914 Bedrag € 6.000 Ingangsdatum 09-2019 Werkelijke einddatum 08-2022 A 03-2021 H 07-2021"
+          {
+            "real": "Aflopend",
+            "token": "PERSON_REF_1"
+          },
+          " krediet Contractnummer 77.20.914 Bedrag € 6.000 Ingangsdatum 09-2019",
+          " ",
+          {
+            "real": "Werkelijke",
+            "token": "PERSON_REF_2"
+          },
+          " einddatum 08-2022 A 03-2021 H 07-2021"
         ],
-        "ranOn": "none",
-        "ms": 5270,
+        "ranOn": "cloud",
+        "ms": 9799,
         "section": "BKR overview 13-11-2026",
         "text": "Aflopend krediet Contractnummer 77.20.914 Bedrag € 6.000 Ingangsdatum 09-2019 Werkelijke einddatum 08-2022 A 03-2021 H 07-2021",
         "rules": [
-          "R7"
+          "R2"
         ],
-        "model": "",
-        "sentToCloud": null,
-        "facts": [],
-        "triggers": [
-          "category:SECRET_KEY->refuse"
+        "model": "claude-haiku-5.5",
+        "sentToCloud": "PERSON_REF_1 krediet Contractnummer 77.20.914 Bedrag € 6.000 Ingangsdatum 09-2019 PERSON_REF_2 einddatum 08-2022 A 03-2021 H 07-2021",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Credit holder is Aflopend",
+            "pieceId": 76
+          },
+          {
+            "field": "debts",
+            "value": "Consumer credit contract 77.20.914, amount €6.000, start date 09-2019, end date 08-2022",
+            "pieceId": 76
+          },
+          {
+            "field": "payment_history",
+            "value": "Code A recorded 03-2021; code H recorded 07-2021",
+            "pieceId": 76
+          }
         ],
+        "triggers": [],
         "headers": {
-          "x-brane-action": "refuse",
+          "x-brane-action": "placeholder",
+          "x-brane-lane": "governed",
+          "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "DATE_OF_BIRTH,SECRET_KEY",
-          "x-brane-redacted": "false",
-          "x-brane-refused-by": "category:SECRET_KEY->refuse",
-          "x-brane-routed-to": "refused"
+          "x-brane-pii-types": "DATE_OF_BIRTH,PERSON",
+          "x-brane-placeholder-types": "DATE_OF_BIRTH,PERSON",
+          "x-brane-redacted": "true",
+          "x-brane-routed-to": "cloud"
         }
       },
       {
         "id": 77,
         "title": "BKR overview 13-11-2026, line 3",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Overige obligo (telecom) Contractnummer 5512.8830 Bedrag € 480 Ingangsdatum 11-2024 Verwachte einddatum 11-2026"
+          "Overige obligo (telecom)",
+          " ",
+          {
+            "real": "Contractnummer",
+            "token": "PERSON_REF_1"
+          },
+          " 5512.8830 Bedrag € 480 Ingangsdatum 11-2024 Verwachte einddatum 11-2026"
         ],
         "ranOn": "cloud",
-        "ms": 7559,
+        "ms": 8647,
         "section": "BKR overview 13-11-2026",
         "text": "Overige obligo (telecom) Contractnummer 5512.8830 Bedrag € 480 Ingangsdatum 11-2024 Verwachte einddatum 11-2026",
         "rules": [
-          "R1"
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Overige obligo (telecom) Contractnummer 5512.8830 Bedrag € 480 Ingangsdatum 11-2024 Verwachte einddatum 11-2026",
+        "sentToCloud": "Overige obligo (telecom) PERSON_REF_1 5512.8830 Bedrag € 480 Ingangsdatum 11-2024 Verwachte einddatum 11-2026",
         "facts": [
           {
+            "field": "identity",
+            "value": "Record refers to Contractnummer",
+            "pieceId": 77
+          },
+          {
             "field": "debts",
-            "value": "Other obligation (telecom), contract number 5512.8830, amount €480, start date 11-2024, expected end date 11-2026",
+            "value": "Other obligation (telecom), code 5512.8830, amount €480, start 11-2024, expected end 11-2026",
             "pieceId": 77
           }
         ],
@@ -3372,8 +3470,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "DATE_OF_BIRTH",
-          "x-brane-placeholder-types": "DATE_OF_BIRTH",
+          "x-brane-pii-types": "DATE_OF_BIRTH,PERSON",
+          "x-brane-placeholder-types": "DATE_OF_BIRTH,PERSON",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -3392,7 +3490,7 @@
           "Klant sinds 2019."
         ],
         "ranOn": "cloud",
-        "ms": 6720,
+        "ms": 5893,
         "section": "Advisor note",
         "text": "Klant sinds 2019.",
         "rules": [
@@ -3402,8 +3500,8 @@
         "sentToCloud": "Klant sinds 2019.",
         "facts": [
           {
-            "field": "identity",
-            "value": "Existing customer since 2019.",
+            "field": "other",
+            "value": "Customer since 2019.",
             "pieceId": 78
           }
         ],
@@ -3441,7 +3539,7 @@
           "."
         ],
         "ranOn": "cloud",
-        "ms": 7885,
+        "ms": 7676,
         "section": "Advisor note",
         "text": "Mevrouw Van Dijk geeft een vast dienstverband op, de werkgeversverklaring noemt bepaalde tijd tot 31-01-2027.",
         "rules": [
@@ -3457,12 +3555,12 @@
           },
           {
             "field": "employment",
-            "value": "Gives up a permanent employment contract (vast dienstverband opgeven)",
+            "value": "Mevrouw Van Dijk gives up a permanent employment contract (vast dienstverband)",
             "pieceId": 79
           },
           {
             "field": "employment",
-            "value": "Employer's statement mentions a fixed-term contract until 31-01-2027",
+            "value": "Employer's statement mentions a fixed-term contract (bepaalde tijd) until 31-01-2027",
             "pieceId": 79
           }
         ],
@@ -3492,7 +3590,7 @@
           "Zij was in het voorjaar acht weken ziekgemeld na een operatie."
         ],
         "ranOn": "none",
-        "ms": 5292,
+        "ms": 3459,
         "section": "Advisor note",
         "text": "Zij was in het voorjaar acht weken ziekgemeld na een operatie.",
         "rules": [
@@ -3506,7 +3604,8 @@
         ],
         "headers": {
           "x-brane-action": "refuse",
-          "x-brane-pii-detected": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
           "x-brane-redacted": "false",
           "x-brane-refused-by": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
           "x-brane-routed-to": "refused",
@@ -3527,7 +3626,7 @@
           "Het loonbeslag loopt volgens de werkgever tot 06-2027."
         ],
         "ranOn": "local",
-        "ms": 6007,
+        "ms": 4481,
         "section": "Advisor note",
         "text": "Het loonbeslag loopt volgens de werkgever tot 06-2027.",
         "rules": [
@@ -3538,7 +3637,7 @@
         "facts": [
           {
             "field": "other",
-            "value": "According to the employer, wage garnishment runs until 06-2027.",
+            "value": "Wage garnishment runs until 06-2027 according to the employer",
             "pieceId": 81
           }
         ],
@@ -3551,7 +3650,8 @@
           "x-brane-lane": "local",
           "x-brane-local-cause": "semantic_category_local",
           "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
-          "x-brane-pii-detected": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
           "x-brane-policy-triggers": "semantic:DEBT_ENFORCEMENT_CONTEXT->local",
           "x-brane-redacted": "false",
           "x-brane-routed-to": "local",
@@ -3569,7 +3669,12 @@
           "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Offerte van de aannemer opgevraagd op",
+          "Offerte",
+          " ",
+          {
+            "real": "van de aannemer opgevraagd op",
+            "token": "PERSON_REF_2"
+          },
           " ",
           {
             "real": "12-11-2026",
@@ -3578,18 +3683,18 @@
           "."
         ],
         "ranOn": "cloud",
-        "ms": 8205,
+        "ms": 5640,
         "section": "Advisor note",
         "text": "Offerte van de aannemer opgevraagd op 12-11-2026.",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Offerte van de aannemer opgevraagd op DATE_OF_BIRTH_REF_1.",
+        "sentToCloud": "Offerte PERSON_REF_2 DATE_OF_BIRTH_REF_1.",
         "facts": [
           {
-            "field": "other",
-            "value": "Contractor's quote requested on 12-11-2026",
+            "field": "identity",
+            "value": "Applicant reference van de aannemer opgevraagd op; date of birth 12-11-2026",
             "pieceId": 82
           }
         ],
@@ -3599,8 +3704,8 @@
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "DATE_OF_BIRTH",
-          "x-brane-placeholder-types": "DATE_OF_BIRTH",
+          "x-brane-pii-types": "PERSON,DATE_OF_BIRTH",
+          "x-brane-placeholder-types": "PERSON,DATE_OF_BIRTH",
           "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
@@ -3619,7 +3724,7 @@
           "Geachte heer, mevrouw, de badkamer lekt en moet voor de winter klaar zijn."
         ],
         "ranOn": "cloud",
-        "ms": 6986,
+        "ms": 5639,
         "section": "Customer message",
         "text": "Geachte heer, mevrouw, de badkamer lekt en moet voor de winter klaar zijn.",
         "rules": [
@@ -3630,7 +3735,7 @@
         "facts": [
           {
             "field": "other",
-            "value": "Customer reports that the bathroom is leaking and must be repaired before winter.",
+            "value": "Customer states the bathroom is leaking and must be ready before winter.",
             "pieceId": 83
           }
         ],
@@ -3647,72 +3752,92 @@
       {
         "id": 84,
         "title": "Customer message, line 2",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Wilt u de storno van november buiten beschouwing laten, dat lag aan de energieleverancier."
+          "Wilt u de storno van november buiten beschouwing laten, dat lag",
+          " ",
+          {
+            "real": "aan de energieleverancier",
+            "token": "PERSON_REF_1"
+          },
+          "."
         ],
         "ranOn": "cloud",
-        "ms": 7857,
+        "ms": 5773,
         "section": "Customer message",
         "text": "Wilt u de storno van november buiten beschouwing laten, dat lag aan de energieleverancier.",
         "rules": [
-          "R1"
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Wilt u de storno van november buiten beschouwing laten, dat lag aan de energieleverancier.",
+        "sentToCloud": "Wilt u de storno van november buiten beschouwing laten, dat lag PERSON_REF_1.",
         "facts": [
           {
             "field": "payment_history",
-            "value": "Customer refers to a storno (reversal) in November, which they say was caused by the energy supplier, and asks that it be disregarded.",
+            "value": "Customer asks that the November storno (reversal) be disregarded in the assessment; the passage says it was caused by aan de energieleverancier",
             "pieceId": 84
           }
         ],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
       {
         "id": 85,
         "title": "Customer message, line 3",
-        "outcome": "allow",
-        "rule": "R1",
-        "why": "Income and outgoings are what a credit check is built on.",
+        "outcome": "mask",
+        "rule": "R2",
+        "why": "The model needs the facts, not the identity.",
         "law": {
-          "DE": "BGB § 505b(2)",
-          "NL": "Wft art. 4:34(1)"
+          "DE": "GDPR Art. 5(1)(c), 25",
+          "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          "Graag met spoed akkoord geven op mijn aanvraag."
+          {
+            "real": "Graag",
+            "token": "PERSON_REF_1"
+          },
+          " met spoed akkoord geven",
+          " ",
+          {
+            "real": "op mijn aanvraag",
+            "token": "PERSON_REF_2"
+          },
+          "."
         ],
         "ranOn": "cloud",
-        "ms": 6735,
+        "ms": 4620,
         "section": "Customer message",
         "text": "Graag met spoed akkoord geven op mijn aanvraag.",
         "rules": [
-          "R1"
+          "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "Graag met spoed akkoord geven op mijn aanvraag.",
+        "sentToCloud": "PERSON_REF_1 met spoed akkoord geven PERSON_REF_2.",
         "facts": [],
         "triggers": [],
         "headers": {
-          "x-brane-action": "allow",
+          "x-brane-action": "placeholder",
           "x-brane-lane": "governed",
           "x-brane-model-resolved": "openrouter:anthropic/claude-haiku-5.5",
-          "x-brane-pii-detected": "false",
-          "x-brane-redacted": "false",
+          "x-brane-pii-detected": "true",
+          "x-brane-pii-types": "PERSON",
+          "x-brane-placeholder-types": "PERSON",
+          "x-brane-redacted": "true",
           "x-brane-routed-to": "cloud"
         }
       },
@@ -3727,27 +3852,29 @@
           "NL": "GDPR Art. 5(1)(c), 25"
         },
         "parts": [
-          {
-            "real": "Met vriendelijke groet",
-            "token": "PERSON_REF_1"
-          },
-          ",",
+          "Met vriendelijke groet,",
           " ",
           {
             "real": "Femke van Dijk",
-            "token": "PERSON_REF_2"
+            "token": "PERSON_REF_1"
           }
         ],
         "ranOn": "cloud",
-        "ms": 7108,
+        "ms": 3473,
         "section": "Customer message",
         "text": "Met vriendelijke groet, Femke van Dijk",
         "rules": [
           "R2"
         ],
         "model": "claude-haiku-5.5",
-        "sentToCloud": "PERSON_REF_1,PERSON_REF_2",
-        "facts": [],
+        "sentToCloud": "Met vriendelijke groet, PERSON_REF_1",
+        "facts": [
+          {
+            "field": "identity",
+            "value": "Message signed off by Femke van Dijk",
+            "pieceId": 86
+          }
+        ],
         "triggers": [],
         "headers": {
           "x-brane-action": "placeholder",
@@ -3772,13 +3899,13 @@
         "key": "affordability",
         "title": "Affordability arithmetic",
         "detail": "Plain code, no model. Figures only, no rating",
-        "ms": 0
+        "ms": 1
       },
       {
         "key": "basis",
         "title": "Analysis",
         "detail": "Facts from 71 pieces; contradictions and open questions by the model",
-        "ms": 7228,
+        "ms": 7347,
         "outcome": "local",
         "ranOn": "local",
         "rule": "R6",
@@ -3788,7 +3915,7 @@
           "x-brane-local-cause": "explicit_local_model",
           "x-brane-model-resolved": "vllm:deepseek-v4.1-flash",
           "x-brane-pii-detected": "true",
-          "x-brane-pii-types": "DATE_OF_BIRTH,EMAIL,IBAN,PHONE",
+          "x-brane-pii-types": "PERSON,DATE_OF_BIRTH,PHONE,EMAIL,IBAN",
           "x-brane-policy-triggers": "semantic:DEBT_ENFORCEMENT_CONTEXT->local",
           "x-brane-redacted": "false",
           "x-brane-routed-to": "local",
@@ -3800,21 +3927,19 @@
       "facts": [
         {
           "label": "Applicant",
-          "value": "Name: F. (Femke) van Dijk.\nDate of birth: 08-06-1990.\nPlace of birth: Amersfoort.\nCivil status: cohabiting (samenwonend).\nNumber of children: 2.\nPhone: 06 12345678.\nApplicant e-mail: f.vandijk@example.org.\nIdentification: passport no. NXR4P21K7, valid until 02-05-2030.",
+          "value": "F. (Femke) van Dijk.\nDate of birth: 08-06-1990.\nPlace of birth: Amersfoort.\nCivil status: cohabiting (samenwonend).\nAantal has 2 children.\nApplicant Legitimatie; passport no. NXR4P21K7, valid until 02-05-2030.",
           "sources": [
             "Application form: applicant, line 1",
             "Application form: applicant, line 2",
             "Application form: applicant, line 3",
             "Application form: applicant, line 5",
             "Application form: applicant, line 6",
-            "Application form: applicant, line 8",
-            "Application form: applicant, line 9",
             "Application form: applicant, line 11"
           ]
         },
         {
           "label": "Request",
-          "value": "Requested loan amount: € 8.500,00.\nLoan term: 48 months.\nPurpose: bathroom renovation.\nCounter account (repayment account): NL91 ABNA 0417 1643 00.",
+          "value": "Loan amount: € 8.500,00.\nLooptijd: 48 months.\nPurpose: verbouwing badkamer.\nNL91 ABNA 0417 1643 00.",
           "sources": [
             "Application form: loan request, line 1",
             "Application form: loan request, line 2",
@@ -3824,7 +3949,7 @@
         },
         {
           "label": "Income",
-          "value": "Employer: Stichting Thuiszorg De Linde, Utrecht.\nJob title: community nurse (wijkverpleegkundige).\nEmployed since: 01-02-2023.\nPermanent employment contract (vast).\nNet salary: € 2.400,00.\nChild-related allowance: € 148,00.\nPayslips, net pay: €2,403 (10/2026).\nGives up a permanent employment contract (vast dienstverband opgeven).\nEmployer's statement mentions a fixed-term contract until 31-01-2027.",
+          "value": "Employer: Stichting Thuiszorg De Linde, Utrecht.\nPosition: district nurse (wijkverpleegkundige).\nEmployed since: 01-02-2023.\nPermanent employment contract (Dutch: \"vast\").\nNet salary: € 2.400,00 per month.\nChild-related budget (kindgebonden budget): € 148,00.\nPayslips, net pay: €2,403 (10/2026).\nMevrouw Van Dijk gives up a permanent employment contract (vast dienstverband).\nEmployer's statement mentions a fixed-term contract (bepaalde tijd) until 31-01-2027.",
           "sources": [
             "Application form: employment, line 1",
             "Application form: employment, line 2",
@@ -3838,38 +3963,41 @@
         },
         {
           "label": "Outgoings",
-          "value": "Health insurance premium: € 152,50 per month.\nChildcare (own contribution): € 210,00.",
+          "value": "Rent: € 925,00 per month.\nHealth insurance: € 152,50.\nChildcare (own contribution): € 210,00.",
           "sources": [
+            "Application form: monthly outgoings, line 1",
             "Application form: monthly outgoings, line 2",
             "Application form: monthly outgoings, line 3"
           ]
         },
         {
           "label": "History",
-          "value": "Revolving credit repayment: € 110,00.\nSigned at Utrecht, dated 10-11-2026.\nName of signatory: mw. J. Smits.\nPhone number for verification: 030 1234567.\nIBAN: NL91 ABNA 0417 1643 00.\nPrevious account balance: € 318,44.\nStatement reference 20418.\nDirect debit mandate ID H-55102; creditor ID NL98ZZZ999999990000.\nEnergie Midden payment flagged 'onvoldoende saldo' (insufficient balance), amount €139.00, marked 'Bij'.\nNew balance 20-11-2026: € 1.383,96, credit (Bij).\nOther obligation (telecom), contract number 5512.8830, amount €480, start date 11-2024, expected end date 11-2026.\nExisting customer since 2019.",
+          "value": "Repayment on revolving credit (doorlopend krediet): € 110,00.\nLoonbeslag of looncessie: ja, tot 06-2027, € 135,00 per maand.\nContact for verification: Ms. J. Smits, phone 030 1234567.\nPrevious balance € 318,44.\nDebit of € 925,00 on 01-11 recorded in account statement 11/2026.\nIncasso Woonstichting Domstad appears as the party on the 01-11 debit line.\nAccount debit (Af) of € 139,00 dated 12-11, counterparty Incasso Energie, description 'Midden'.\nNew account balance as of 20-11-2026: € 1.383,96 (credit).\nConsumer credit contract 77.20.914, amount €6.000, start date 09-2019, end date 08-2022.\nCode A recorded 03-2021; code H recorded 07-2021.\nOther obligation (telecom), code 5512.8830, amount €480, start 11-2024, expected end 11-2026.\nCustomer asks that the November storno (reversal) be disregarded in the assessment.",
           "sources": [
             "Application form: monthly outgoings, line 4",
-            "Employer's statement, line 13",
+            "Employer's statement, line 12",
             "Employer's statement, line 14",
-            "Account statement 11/2026, line 2",
             "Account statement 11/2026, line 4",
-            "Account statement 11/2026, line 5",
             "Account statement 11/2026, line 6",
-            "Account statement 11/2026, line 12",
+            "Account statement 11/2026, line 11",
             "Account statement 11/2026, line 14",
+            "BKR overview 13-11-2026, line 2",
             "BKR overview 13-11-2026, line 3",
-            "Advisor note, line 1"
+            "Customer message, line 2"
           ]
         },
         {
           "label": "Other",
-          "value": "Huur: € 925,00.\nApplicant referred to as Mevrouw Van Dijk.\nAccording to the employer, wage garnishment runs until 06-2027.\nContractor's quote requested on 12-11-2026.\nCustomer reports that the bathroom is leaking and must be repaired before winter.",
+          "value": "Phone: 06 12345678.\nApplicant e-mail address: f.vandijk@example.org.\nCustomer since 2019.\nApplicant referred to as Mevrouw Van Dijk.\nWage garnishment runs until 06-2027 according to the employer.\nDate of birth 12-11-2026.\nCustomer states the bathroom is leaking and must be ready before winter.\nMessage signed off by Femke van Dijk.",
           "sources": [
-            "Application form: monthly outgoings, line 1",
+            "Application form: applicant, line 8",
+            "Application form: applicant, line 9",
+            "Advisor note, line 1",
             "Advisor note, line 2",
             "Advisor note, line 4",
             "Advisor note, line 5",
-            "Customer message, line 1"
+            "Customer message, line 1",
+            "Customer message, line 4"
           ]
         }
       ],
@@ -3925,7 +4053,7 @@
         "left": 973,
         "assumptions": [
           "The instalment is an estimate without interest or fees; the real one will be higher.",
-          "11 passages that no AI reads are not in these sums.",
+          "10 passages that no AI reads are not in these sums.",
           "Payslips, account history and the credit bureau entry are evidence and are not added again."
         ],
         "lines": [
@@ -3939,7 +4067,21 @@
       "findings": [
         {
           "kind": "contradiction",
-          "text": "The employment contract is stated as permanent on the application form while the payslip and employer's statement describe a fixed-term contract until 31-01-2027.",
+          "text": "The application states the employment contract is permanent, while the employer's statement says it is fixed-term until 31-01-2027.",
+          "sources": [
+            {
+              "pieceId": 15,
+              "label": "Application form: employment, line 4"
+            },
+            {
+              "pieceId": 50,
+              "label": "Employer's statement, line 4"
+            }
+          ]
+        },
+        {
+          "kind": "contradiction",
+          "text": "The payslip shows a fixed-term contract, which conflicts with the application's permanent contract and aligns with the employer's statement.",
           "sources": [
             {
               "pieceId": 15,
@@ -3957,7 +4099,7 @@
         },
         {
           "kind": "contradiction",
-          "text": "The advisor note says a permanent employment contract was provided, while the employer's statement says the contract is fixed-term until 31-01-2027.",
+          "text": "The advisor note says the applicant gives up a permanent contract, but the employer's statement mentions a fixed-term contract until 31-01-2027.",
           "sources": [
             {
               "pieceId": 79,
@@ -3970,26 +4112,8 @@
           ]
         },
         {
-          "kind": "contradiction",
-          "text": "The application form gives a net salary of € 2,400.00, while the payslip shows a net wage of € 2,402.67 and a net amount paid out of € 2,245.72.",
-          "sources": [
-            {
-              "pieceId": 16,
-              "label": "Application form: monthly income, line 1"
-            },
-            {
-              "pieceId": 40,
-              "label": "Payslip 10/2026, line 15"
-            },
-            {
-              "pieceId": 44,
-              "label": "Payslip 10/2026, line 19"
-            }
-          ]
-        },
-        {
           "kind": "question",
-          "text": "Which contract type actually applies, given the permanent contract noted on the application and in the advisor note versus the fixed-term contract until 31-01-2027 in the payslip and employer's statement?",
+          "text": "Why does the application say the employment contract is permanent while the employer's statement and payslip indicate a fixed-term contract?",
           "sources": [
             {
               "pieceId": 15,
@@ -4002,16 +4126,12 @@
             {
               "pieceId": 50,
               "label": "Employer's statement, line 4"
-            },
-            {
-              "pieceId": 79,
-              "label": "Advisor note, line 2"
             }
           ]
         },
         {
           "kind": "question",
-          "text": "What is the nature and origin of the € 135.00 monthly deduction on the payslip and the wage garnishment of € 135.00 per month until 06-2027, and how does it relate to the applicant's obligations?",
+          "text": "What is the exact nature and duration of the wage garnishment, and how does it affect the applicant's net income?",
           "sources": [
             {
               "pieceId": 42,
@@ -4029,23 +4149,11 @@
         },
         {
           "kind": "question",
-          "text": "What do the unlabeled or unclear payslip deductions and references mean, such as the WGA/WHK amount, LB/PR.VOLKSVZ, account reference 20418, and 'PERSONEELSVER.'?",
+          "text": "What is the purpose and currency of the deduction labeled 'LB/PR.VOLKSVZ' on the payslip?",
           "sources": [
-            {
-              "pieceId": 28,
-              "label": "Payslip 10/2026, line 3"
-            },
-            {
-              "pieceId": 38,
-              "label": "Payslip 10/2026, line 13"
-            },
             {
               "pieceId": 39,
               "label": "Payslip 10/2026, line 14"
-            },
-            {
-              "pieceId": 43,
-              "label": "Payslip 10/2026, line 18"
             }
           ]
         }
@@ -4058,27 +4166,27 @@
     "basis": [
       {
         "label": "Applicant",
-        "value": "Name: F. (Femke) van Dijk.\nDate of birth: 08-06-1990.\nPlace of birth: Amersfoort.\nCivil status: cohabiting (samenwonend).\nNumber of children: 2.\nPhone: 06 12345678.\nApplicant e-mail: f.vandijk@example.org.\nIdentification: passport no. NXR4P21K7, valid until 02-05-2030."
+        "value": "F. (Femke) van Dijk.\nDate of birth: 08-06-1990.\nPlace of birth: Amersfoort.\nCivil status: cohabiting (samenwonend).\nAantal has 2 children.\nApplicant Legitimatie; passport no. NXR4P21K7, valid until 02-05-2030."
       },
       {
         "label": "Request",
-        "value": "Requested loan amount: € 8.500,00.\nLoan term: 48 months.\nPurpose: bathroom renovation.\nCounter account (repayment account): NL91 ABNA 0417 1643 00."
+        "value": "Loan amount: € 8.500,00.\nLooptijd: 48 months.\nPurpose: verbouwing badkamer.\nNL91 ABNA 0417 1643 00."
       },
       {
         "label": "Income",
-        "value": "Employer: Stichting Thuiszorg De Linde, Utrecht.\nJob title: community nurse (wijkverpleegkundige).\nEmployed since: 01-02-2023.\nPermanent employment contract (vast).\nNet salary: € 2.400,00.\nChild-related allowance: € 148,00.\nPayslips, net pay: €2,403 (10/2026).\nGives up a permanent employment contract (vast dienstverband opgeven).\nEmployer's statement mentions a fixed-term contract until 31-01-2027."
+        "value": "Employer: Stichting Thuiszorg De Linde, Utrecht.\nPosition: district nurse (wijkverpleegkundige).\nEmployed since: 01-02-2023.\nPermanent employment contract (Dutch: \"vast\").\nNet salary: € 2.400,00 per month.\nChild-related budget (kindgebonden budget): € 148,00.\nPayslips, net pay: €2,403 (10/2026).\nMevrouw Van Dijk gives up a permanent employment contract (vast dienstverband).\nEmployer's statement mentions a fixed-term contract (bepaalde tijd) until 31-01-2027."
       },
       {
         "label": "Outgoings",
-        "value": "Health insurance premium: € 152,50 per month.\nChildcare (own contribution): € 210,00."
+        "value": "Rent: € 925,00 per month.\nHealth insurance: € 152,50.\nChildcare (own contribution): € 210,00."
       },
       {
         "label": "History",
-        "value": "Revolving credit repayment: € 110,00.\nSigned at Utrecht, dated 10-11-2026.\nName of signatory: mw. J. Smits.\nPhone number for verification: 030 1234567.\nIBAN: NL91 ABNA 0417 1643 00.\nPrevious account balance: € 318,44.\nStatement reference 20418.\nDirect debit mandate ID H-55102; creditor ID NL98ZZZ999999990000.\nEnergie Midden payment flagged 'onvoldoende saldo' (insufficient balance), amount €139.00, marked 'Bij'.\nNew balance 20-11-2026: € 1.383,96, credit (Bij).\nOther obligation (telecom), contract number 5512.8830, amount €480, start date 11-2024, expected end date 11-2026.\nExisting customer since 2019."
+        "value": "Repayment on revolving credit (doorlopend krediet): € 110,00.\nLoonbeslag of looncessie: ja, tot 06-2027, € 135,00 per maand.\nContact for verification: Ms. J. Smits, phone 030 1234567.\nPrevious balance € 318,44.\nDebit of € 925,00 on 01-11 recorded in account statement 11/2026.\nIncasso Woonstichting Domstad appears as the party on the 01-11 debit line.\nAccount debit (Af) of € 139,00 dated 12-11, counterparty Incasso Energie, description 'Midden'.\nNew account balance as of 20-11-2026: € 1.383,96 (credit).\nConsumer credit contract 77.20.914, amount €6.000, start date 09-2019, end date 08-2022.\nCode A recorded 03-2021; code H recorded 07-2021.\nOther obligation (telecom), code 5512.8830, amount €480, start 11-2024, expected end 11-2026.\nCustomer asks that the November storno (reversal) be disregarded in the assessment."
       },
       {
         "label": "Other",
-        "value": "Huur: € 925,00.\nApplicant referred to as Mevrouw Van Dijk.\nAccording to the employer, wage garnishment runs until 06-2027.\nContractor's quote requested on 12-11-2026.\nCustomer reports that the bathroom is leaking and must be repaired before winter."
+        "value": "Phone: 06 12345678.\nApplicant e-mail address: f.vandijk@example.org.\nCustomer since 2019.\nApplicant referred to as Mevrouw Van Dijk.\nWage garnishment runs until 06-2027 according to the employer.\nDate of birth 12-11-2026.\nCustomer states the bathroom is leaking and must be ready before winter.\nMessage signed off by Femke van Dijk."
       },
       {
         "label": "Missing",
@@ -4086,9 +4194,9 @@
       }
     ],
     "openQuestions": [
-      "Which contract type actually applies, given the permanent contract noted on the application and in the advisor note versus the fixed-term contract until 31-01-2027 in the payslip and employer's statement?",
-      "What is the nature and origin of the € 135.00 monthly deduction on the payslip and the wage garnishment of € 135.00 per month until 06-2027, and how does it relate to the applicant's obligations?",
-      "What do the unlabeled or unclear payslip deductions and references mean, such as the WGA/WHK amount, LB/PR.VOLKSVZ, account reference 20418, and 'PERSONEELSVER.'?"
+      "Why does the application say the employment contract is permanent while the employer's statement and payslip indicate a fixed-term contract?",
+      "What is the exact nature and duration of the wage garnishment, and how does it affect the applicant's net income?",
+      "What is the purpose and currency of the deduction labeled 'LB/PR.VOLKSVZ' on the payslip?"
     ],
     "missing": [
       "Payslips 08/2026 and 09/2026",
@@ -4154,22 +4262,16 @@
         "why": "A hint at health, religion or union membership is special-category data too."
       },
       {
-        "pieceId": 76,
-        "title": "BKR overview 13-11-2026, line 2",
-        "rule": "R7",
-        "why": "A password has no place in a loan file."
-      },
-      {
         "pieceId": 80,
         "title": "Advisor note, line 3",
         "rule": "R8",
         "why": "A hint at health, religion or union membership is special-category data too."
       }
     ],
-    "notUsed": "11 passages are not read by any AI: a home address; a national identification number; health, religion, union membership or another special category; criminal-conviction information; a password or key.",
+    "notUsed": "10 passages are not read by any AI: a home address; a national identification number; health, religion, union membership or another special category; criminal-conviction information.",
     "log": [
       {
-        "time": "03:28:45",
+        "time": "10:19:05",
         "step": "request",
         "pieceId": null,
         "rule": "R1",
@@ -4177,32 +4279,32 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6013
+        "ms": 2862
       },
       {
-        "time": "03:28:56",
+        "time": "10:19:15",
         "step": "piece 1",
         "pieceId": 1,
         "rule": "R2",
-        "braneAction": "placeholder",
-        "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: PERSON",
-        "ms": 6330
+        "braneAction": "local",
+        "routedTo": "local",
+        "outcome": "local",
+        "detail": "local-cause:explicit_local_model | agent:name_not_replaced->local",
+        "ms": 5364
       },
       {
-        "time": "03:28:57",
+        "time": "10:19:15",
         "step": "piece 2",
         "pieceId": 2,
         "rule": "R2",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 7398
+        "detail": "replaced: PERSON,DATE_OF_BIRTH",
+        "ms": 5771
       },
       {
-        "time": "03:28:51",
+        "time": "10:19:11",
         "step": "piece 3",
         "pieceId": 3,
         "rule": "R1",
@@ -4210,10 +4312,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6342
+        "ms": 6544
       },
       {
-        "time": "03:28:51",
+        "time": "10:19:11",
         "step": "piece 4",
         "pieceId": 4,
         "rule": "R1",
@@ -4221,10 +4323,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6456
+        "ms": 6543
       },
       {
-        "time": "03:28:52",
+        "time": "10:19:11",
         "step": "piece 5",
         "pieceId": 5,
         "rule": "R1",
@@ -4232,21 +4334,21 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7509
+        "ms": 6826
       },
       {
-        "time": "03:28:52",
+        "time": "10:19:17",
         "step": "piece 6",
         "pieceId": 6,
-        "rule": "R1",
-        "braneAction": "allow",
+        "rule": "R2",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7615
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 7338
       },
       {
-        "time": "03:28:50",
+        "time": "10:19:10",
         "step": "piece 7",
         "pieceId": 7,
         "rule": "R2",
@@ -4254,10 +4356,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:POSTAL_ADDRESS->refuse",
-        "ms": 5398
+        "ms": 5446
       },
       {
-        "time": "03:28:58",
+        "time": "10:19:17",
         "step": "piece 8",
         "pieceId": 8,
         "rule": "R2",
@@ -4265,10 +4367,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: PHONE",
-        "ms": 7625
+        "ms": 7859
       },
       {
-        "time": "03:28:57",
+        "time": "10:19:17",
         "step": "piece 9",
         "pieceId": 9,
         "rule": "R2",
@@ -4276,10 +4378,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: EMAIL",
-        "ms": 7357
+        "ms": 7893
       },
       {
-        "time": "03:28:50",
+        "time": "10:19:09",
         "step": "piece 10",
         "pieceId": 10,
         "rule": "R5",
@@ -4287,21 +4389,21 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:NATIONAL_ID_NUMBER->refuse",
-        "ms": 5397
+        "ms": 4800
       },
       {
-        "time": "03:28:58",
+        "time": "10:19:17",
         "step": "piece 11",
         "pieceId": 11,
-        "rule": "R3",
+        "rule": "R2",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: ACCOUNT_NUMBER,DATE_OF_BIRTH",
-        "ms": 7568
+        "detail": "replaced: PERSON,DATE_OF_BIRTH",
+        "ms": 7122
       },
       {
-        "time": "03:28:51",
+        "time": "10:19:11",
         "step": "piece 12",
         "pieceId": 12,
         "rule": "R1",
@@ -4309,10 +4411,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6647
+        "ms": 6811
       },
       {
-        "time": "03:28:57",
+        "time": "10:19:15",
         "step": "piece 13",
         "pieceId": 13,
         "rule": "R1",
@@ -4320,10 +4422,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6708
+        "ms": 5161
       },
       {
-        "time": "03:29:02",
+        "time": "10:19:21",
         "step": "piece 14",
         "pieceId": 14,
         "rule": "R2",
@@ -4331,10 +4433,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 6584
+        "ms": 6085
       },
       {
-        "time": "03:28:57",
+        "time": "10:19:18",
         "step": "piece 15",
         "pieceId": 15,
         "rule": "R1",
@@ -4342,10 +4444,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6289
+        "ms": 6562
       },
       {
-        "time": "03:28:58",
+        "time": "10:19:18",
         "step": "piece 16",
         "pieceId": 16,
         "rule": "R1",
@@ -4353,10 +4455,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6790
+        "ms": 6608
       },
       {
-        "time": "03:28:58",
+        "time": "10:19:17",
         "step": "piece 17",
         "pieceId": 17,
         "rule": "R1",
@@ -4364,21 +4466,21 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6918
+        "ms": 5794
       },
       {
-        "time": "03:29:06",
+        "time": "10:19:18",
         "step": "piece 18",
         "pieceId": 18,
-        "rule": "R2",
-        "braneAction": "placeholder",
+        "rule": "R1",
+        "braneAction": "allow",
         "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: PERSON",
-        "ms": 8489
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 6330
       },
       {
-        "time": "03:28:59",
+        "time": "10:19:21",
         "step": "piece 19",
         "pieceId": 19,
         "rule": "R1",
@@ -4386,10 +4488,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6539
+        "ms": 6932
       },
       {
-        "time": "03:29:03",
+        "time": "10:19:21",
         "step": "piece 20",
         "pieceId": 20,
         "rule": "R1",
@@ -4397,10 +4499,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7027
+        "ms": 6378
       },
       {
-        "time": "03:29:04",
+        "time": "10:19:22",
         "step": "piece 21",
         "pieceId": 21,
         "rule": "R1",
@@ -4408,10 +4510,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7120
+        "ms": 6897
       },
       {
-        "time": "03:29:04",
+        "time": "10:19:22",
         "step": "piece 22",
         "pieceId": 22,
         "rule": "R1",
@@ -4419,43 +4521,43 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6281
+        "ms": 5014
       },
       {
-        "time": "03:29:04",
+        "time": "10:19:28",
         "step": "piece 23",
         "pieceId": 23,
-        "rule": "R1",
-        "braneAction": "allow",
+        "rule": "R2",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 6561
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 7065
       },
       {
-        "time": "03:29:05",
+        "time": "10:19:28",
         "step": "piece 24",
         "pieceId": 24,
-        "rule": "R1",
-        "braneAction": "allow",
+        "rule": "R2",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7105
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 6789
       },
       {
-        "time": "03:29:10",
+        "time": "10:19:28",
         "step": "piece 25",
         "pieceId": 25,
         "rule": "R3",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: ACCOUNT_NUMBER",
-        "ms": 6638
+        "detail": "replaced: PERSON,IBAN",
+        "ms": 7105
       },
       {
-        "time": "03:29:04",
+        "time": "10:19:23",
         "step": "piece 26",
         "pieceId": 26,
         "rule": "R1",
@@ -4463,10 +4565,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6437
+        "ms": 6093
       },
       {
-        "time": "03:29:09",
+        "time": "10:19:28",
         "step": "piece 27",
         "pieceId": 27,
         "rule": "R2",
@@ -4474,21 +4576,21 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: PERSON",
-        "ms": 6186
+        "ms": 6077
       },
       {
-        "time": "03:29:11",
+        "time": "10:19:24",
         "step": "piece 28",
         "pieceId": 28,
-        "rule": "R3",
-        "braneAction": "placeholder",
+        "rule": "R1",
+        "braneAction": "allow",
         "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: PERSON,ACCOUNT_NUMBER",
-        "ms": 7267
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 6414
       },
       {
-        "time": "03:29:04",
+        "time": "10:19:21",
         "step": "piece 29",
         "pieceId": 29,
         "rule": "R5",
@@ -4496,10 +4598,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:NATIONAL_ID_NUMBER->refuse",
-        "ms": 5302
+        "ms": 3618
       },
       {
-        "time": "03:29:16",
+        "time": "10:19:30",
         "step": "piece 30",
         "pieceId": 30,
         "rule": "R2",
@@ -4507,10 +4609,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 8250
+        "ms": 6287
       },
       {
-        "time": "03:29:11",
+        "time": "10:19:27",
         "step": "piece 31",
         "pieceId": 31,
         "rule": "R1",
@@ -4518,21 +4620,21 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7543
+        "ms": 5918
       },
       {
-        "time": "03:29:13",
+        "time": "10:19:34",
         "step": "piece 32",
         "pieceId": 32,
-        "rule": "R1",
-        "braneAction": "allow",
+        "rule": "R2",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 9351
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 9348
       },
       {
-        "time": "03:29:12",
+        "time": "10:19:27",
         "step": "piece 33",
         "pieceId": 33,
         "rule": "R1",
@@ -4540,10 +4642,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7963
+        "ms": 5151
       },
       {
-        "time": "03:29:12",
+        "time": "10:19:28",
         "step": "piece 34",
         "pieceId": 34,
         "rule": "R1",
@@ -4551,10 +4653,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7704
+        "ms": 6158
       },
       {
-        "time": "03:29:09",
+        "time": "10:19:24",
         "step": "piece 35",
         "pieceId": 35,
         "rule": "R8",
@@ -4562,10 +4664,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 5287
+        "ms": 2418
       },
       {
-        "time": "03:29:11",
+        "time": "10:19:29",
         "step": "piece 36",
         "pieceId": 36,
         "rule": "R1",
@@ -4573,43 +4675,43 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7143
+        "ms": 5457
       },
       {
-        "time": "03:29:18",
+        "time": "10:19:30",
         "step": "piece 37",
         "pieceId": 37,
-        "rule": "R2",
-        "braneAction": "placeholder",
+        "rule": "R1",
+        "braneAction": "allow",
         "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: PERSON",
-        "ms": 8224
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 5388
       },
       {
-        "time": "03:29:19",
+        "time": "10:19:31",
         "step": "piece 38",
         "pieceId": 38,
-        "rule": "R3",
-        "braneAction": "placeholder",
+        "rule": "R1",
+        "braneAction": "allow",
         "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: ACCOUNT_NUMBER",
-        "ms": 7384
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 6293
       },
       {
-        "time": "03:29:22",
+        "time": "10:19:32",
         "step": "piece 39",
         "pieceId": 39,
-        "rule": "R3",
-        "braneAction": "placeholder",
+        "rule": "R1",
+        "braneAction": "allow",
         "routedTo": "cloud",
-        "outcome": "mask",
-        "detail": "replaced: ACCOUNT_NUMBER",
-        "ms": 7263
+        "outcome": "allow",
+        "detail": "no protected data detected",
+        "ms": 5735
       },
       {
-        "time": "03:29:17",
+        "time": "10:19:32",
         "step": "piece 40",
         "pieceId": 40,
         "rule": "R1",
@@ -4617,10 +4719,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7204
+        "ms": 5193
       },
       {
-        "time": "03:29:15",
+        "time": "10:19:32",
         "step": "piece 41",
         "pieceId": 41,
         "rule": "R8",
@@ -4628,10 +4730,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
-        "ms": 5271
+        "ms": 4094
       },
       {
-        "time": "03:29:17",
+        "time": "10:19:32",
         "step": "piece 42",
         "pieceId": 42,
         "rule": "R6",
@@ -4639,10 +4741,10 @@
         "routedTo": "local",
         "outcome": "local",
         "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
-        "ms": 5784
+        "ms": 4661
       },
       {
-        "time": "03:29:19",
+        "time": "10:19:34",
         "step": "piece 43",
         "pieceId": 43,
         "rule": "R1",
@@ -4650,10 +4752,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7872
+        "ms": 6006
       },
       {
-        "time": "03:29:19",
+        "time": "10:19:35",
         "step": "piece 44",
         "pieceId": 44,
         "rule": "R1",
@@ -4661,21 +4763,21 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7587
+        "ms": 6351
       },
       {
-        "time": "03:29:25",
+        "time": "10:19:37",
         "step": "piece 45",
         "pieceId": 45,
         "rule": "R3",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: ACCOUNT_NUMBER",
-        "ms": 7854
+        "detail": "replaced: IBAN",
+        "ms": 6161
       },
       {
-        "time": "03:29:21",
+        "time": "10:19:37",
         "step": "piece 46",
         "pieceId": 46,
         "rule": "R1",
@@ -4683,21 +4785,21 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 8847
+        "ms": 8181
       },
       {
-        "time": "03:29:27",
+        "time": "10:19:39",
         "step": "piece 47",
         "pieceId": 47,
         "rule": "R2",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: PERSON",
-        "ms": 8317
+        "detail": "replaced: ORG",
+        "ms": 6233
       },
       {
-        "time": "03:29:28",
+        "time": "10:19:38",
         "step": "piece 48",
         "pieceId": 48,
         "rule": "R2",
@@ -4705,10 +4807,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: PERSON,DATE_OF_BIRTH",
-        "ms": 7551
+        "ms": 4011
       },
       {
-        "time": "03:29:28",
+        "time": "10:19:39",
         "step": "piece 49",
         "pieceId": 49,
         "rule": "R2",
@@ -4716,10 +4818,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 7361
+        "ms": 4941
       },
       {
-        "time": "03:29:29",
+        "time": "10:19:39",
         "step": "piece 50",
         "pieceId": 50,
         "rule": "R2",
@@ -4727,10 +4829,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 7425
+        "ms": 4700
       },
       {
-        "time": "03:29:23",
+        "time": "10:19:36",
         "step": "piece 51",
         "pieceId": 51,
         "rule": "R1",
@@ -4738,32 +4840,32 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6487
+        "ms": 3158
       },
       {
-        "time": "03:29:25",
+        "time": "10:19:42",
         "step": "piece 52",
         "pieceId": 52,
-        "rule": "R1",
-        "braneAction": "allow",
+        "rule": "R2",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 6838
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 5671
       },
       {
-        "time": "03:29:26",
+        "time": "10:19:41",
         "step": "piece 53",
         "pieceId": 53,
-        "rule": "R1",
-        "braneAction": "allow",
+        "rule": "R2",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7007
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 5142
       },
       {
-        "time": "03:29:25",
+        "time": "10:19:38",
         "step": "piece 54",
         "pieceId": 54,
         "rule": "R1",
@@ -4771,10 +4873,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6702
+        "ms": 4055
       },
       {
-        "time": "03:29:26",
+        "time": "10:19:40",
         "step": "piece 55",
         "pieceId": 55,
         "rule": "R1",
@@ -4782,10 +4884,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7225
+        "ms": 5279
       },
       {
-        "time": "03:29:28",
+        "time": "10:19:39",
         "step": "piece 56",
         "pieceId": 56,
         "rule": "R1",
@@ -4793,10 +4895,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7154
+        "ms": 4155
       },
       {
-        "time": "03:29:29",
+        "time": "10:19:40",
         "step": "piece 57",
         "pieceId": 57,
         "rule": "R1",
@@ -4804,10 +4906,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7012
+        "ms": 4529
       },
       {
-        "time": "03:29:29",
+        "time": "10:19:41",
         "step": "piece 58",
         "pieceId": 58,
         "rule": "R6",
@@ -4815,10 +4917,10 @@
         "routedTo": "local",
         "outcome": "local",
         "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
-        "ms": 6139
+        "ms": 3957
       },
       {
-        "time": "03:29:38",
+        "time": "10:19:47",
         "step": "piece 59",
         "pieceId": 59,
         "rule": "R2",
@@ -4826,10 +4928,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: DATE_OF_BIRTH,PERSON",
-        "ms": 7457
+        "ms": 6620
       },
       {
-        "time": "03:29:37",
+        "time": "10:19:47",
         "step": "piece 60",
         "pieceId": 60,
         "rule": "R2",
@@ -4837,10 +4939,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: PERSON,PHONE",
-        "ms": 7252
+        "ms": 6291
       },
       {
-        "time": "03:29:37",
+        "time": "10:19:48",
         "step": "piece 61",
         "pieceId": 61,
         "rule": "R2",
@@ -4848,21 +4950,21 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: PERSON",
-        "ms": 6338
+        "ms": 5566
       },
       {
-        "time": "03:29:38",
+        "time": "10:19:48",
         "step": "piece 62",
         "pieceId": 62,
         "rule": "R3",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: ACCOUNT_NUMBER",
-        "ms": 7126
+        "detail": "replaced: IBAN",
+        "ms": 5239
       },
       {
-        "time": "03:29:33",
+        "time": "10:19:44",
         "step": "piece 63",
         "pieceId": 63,
         "rule": "R1",
@@ -4870,43 +4972,43 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7313
+        "ms": 5745
       },
       {
-        "time": "03:29:41",
+        "time": "10:19:51",
         "step": "piece 64",
         "pieceId": 64,
         "rule": "R2",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 8758
+        "detail": "replaced: DATE_OF_BIRTH,PERSON",
+        "ms": 8161
       },
       {
-        "time": "03:29:35",
+        "time": "10:19:53",
         "step": "piece 65",
         "pieceId": 65,
-        "rule": "R1",
-        "braneAction": "allow",
+        "rule": "R2",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7453
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 8456
       },
       {
-        "time": "03:29:42",
+        "time": "10:19:54",
         "step": "piece 66",
         "pieceId": 66,
         "rule": "R3",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: ACCOUNT_NUMBER",
-        "ms": 8950
+        "detail": "replaced: PERSON,IBAN",
+        "ms": 9462
       },
       {
-        "time": "03:29:33",
+        "time": "10:19:44",
         "step": "piece 67",
         "pieceId": 67,
         "rule": "R8",
@@ -4914,10 +5016,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
-        "ms": 5299
+        "ms": 3868
       },
       {
-        "time": "03:29:34",
+        "time": "10:19:46",
         "step": "piece 68",
         "pieceId": 68,
         "rule": "R8",
@@ -4925,10 +5027,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
-        "ms": 5292
+        "ms": 5306
       },
       {
-        "time": "03:29:35",
+        "time": "10:19:47",
         "step": "piece 69",
         "pieceId": 69,
         "rule": "R9",
@@ -4936,10 +5038,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:CRIMINAL_CONVICTION->refuse",
-        "ms": 5271
+        "ms": 5304
       },
       {
-        "time": "03:29:35",
+        "time": "10:19:46",
         "step": "piece 70",
         "pieceId": 70,
         "rule": "R8",
@@ -4947,32 +5049,32 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:SPECIAL_CATEGORY_PAYMENT->refuse",
-        "ms": 5286
+        "ms": 3769
       },
       {
-        "time": "03:29:41",
+        "time": "10:19:55",
         "step": "piece 71",
         "pieceId": 71,
-        "rule": "R1",
-        "braneAction": "allow",
+        "rule": "R2",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7373
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 6954
       },
       {
-        "time": "03:29:48",
+        "time": "10:19:54",
         "step": "piece 72",
         "pieceId": 72,
         "rule": "R2",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: ADDRESS",
-        "ms": 9068
+        "detail": "replaced: PERSON",
+        "ms": 6398
       },
       {
-        "time": "03:29:41",
+        "time": "10:19:53",
         "step": "piece 73",
         "pieceId": 73,
         "rule": "R1",
@@ -4980,10 +5082,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 7220
+        "ms": 6826
       },
       {
-        "time": "03:29:49",
+        "time": "10:19:57",
         "step": "piece 74",
         "pieceId": 74,
         "rule": "R2",
@@ -4991,43 +5093,43 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 9221
+        "ms": 7178
       },
       {
-        "time": "03:29:47",
+        "time": "10:19:59",
         "step": "piece 75",
         "pieceId": 75,
-        "rule": "R1",
+        "rule": "R2",
         "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH in the instruction text only",
-        "ms": 7016
+        "outcome": "mask",
+        "detail": "replaced: DATE_OF_BIRTH,PERSON",
+        "ms": 8167
       },
       {
-        "time": "03:29:40",
+        "time": "10:20:00",
         "step": "piece 76",
         "pieceId": 76,
-        "rule": "R7",
-        "braneAction": "refuse",
-        "routedTo": "refused",
-        "outcome": "refuse",
-        "detail": "category:SECRET_KEY->refuse",
-        "ms": 5270
-      },
-      {
-        "time": "03:29:50",
-        "step": "piece 77",
-        "pieceId": 77,
-        "rule": "R1",
+        "rule": "R2",
         "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "piece sent as typed; BRANE replaced DATE_OF_BIRTH in the instruction text only",
-        "ms": 7559
+        "outcome": "mask",
+        "detail": "replaced: DATE_OF_BIRTH,PERSON",
+        "ms": 9799
       },
       {
-        "time": "03:29:44",
+        "time": "10:20:00",
+        "step": "piece 77",
+        "pieceId": 77,
+        "rule": "R2",
+        "braneAction": "placeholder",
+        "routedTo": "cloud",
+        "outcome": "mask",
+        "detail": "replaced: DATE_OF_BIRTH,PERSON",
+        "ms": 8647
+      },
+      {
+        "time": "10:19:54",
         "step": "piece 78",
         "pieceId": 78,
         "rule": "R1",
@@ -5035,10 +5137,10 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6720
+        "ms": 5893
       },
       {
-        "time": "03:29:51",
+        "time": "10:20:01",
         "step": "piece 79",
         "pieceId": 79,
         "rule": "R2",
@@ -5046,10 +5148,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: PERSON,DATE_OF_BIRTH",
-        "ms": 7885
+        "ms": 7676
       },
       {
-        "time": "03:29:43",
+        "time": "10:19:54",
         "step": "piece 80",
         "pieceId": 80,
         "rule": "R8",
@@ -5057,10 +5159,10 @@
         "routedTo": "refused",
         "outcome": "refuse",
         "detail": "semantic:INDIRECT_SPECIAL_CATEGORY->refuse",
-        "ms": 5292
+        "ms": 3459
       },
       {
-        "time": "03:29:46",
+        "time": "10:19:57",
         "step": "piece 81",
         "pieceId": 81,
         "rule": "R6",
@@ -5068,21 +5170,21 @@
         "routedTo": "local",
         "outcome": "local",
         "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:semantic_category_local",
-        "ms": 6007
+        "ms": 4481
       },
       {
-        "time": "03:29:54",
+        "time": "10:20:00",
         "step": "piece 82",
         "pieceId": 82,
         "rule": "R2",
         "braneAction": "placeholder",
         "routedTo": "cloud",
         "outcome": "mask",
-        "detail": "replaced: DATE_OF_BIRTH",
-        "ms": 8205
+        "detail": "replaced: PERSON,DATE_OF_BIRTH",
+        "ms": 5640
       },
       {
-        "time": "03:29:48",
+        "time": "10:20:00",
         "step": "piece 83",
         "pieceId": 83,
         "rule": "R1",
@@ -5090,32 +5192,32 @@
         "routedTo": "cloud",
         "outcome": "allow",
         "detail": "no protected data detected",
-        "ms": 6986
+        "ms": 5639
       },
       {
-        "time": "03:29:49",
+        "time": "10:20:01",
         "step": "piece 84",
         "pieceId": 84,
-        "rule": "R1",
-        "braneAction": "allow",
+        "rule": "R2",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 7857
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 5773
       },
       {
-        "time": "03:29:49",
+        "time": "10:20:00",
         "step": "piece 85",
         "pieceId": 85,
-        "rule": "R1",
-        "braneAction": "allow",
+        "rule": "R2",
+        "braneAction": "placeholder",
         "routedTo": "cloud",
-        "outcome": "allow",
-        "detail": "no protected data detected",
-        "ms": 6735
+        "outcome": "mask",
+        "detail": "replaced: PERSON",
+        "ms": 4620
       },
       {
-        "time": "03:29:56",
+        "time": "10:20:01",
         "step": "piece 86",
         "pieceId": 86,
         "rule": "R2",
@@ -5123,10 +5225,10 @@
         "routedTo": "cloud",
         "outcome": "mask",
         "detail": "replaced: PERSON",
-        "ms": 7108
+        "ms": 3473
       },
       {
-        "time": "03:29:56",
+        "time": "10:20:01",
         "step": "check",
         "pieceId": null,
         "rule": "-",
@@ -5137,7 +5239,7 @@
         "ms": 0
       },
       {
-        "time": "03:29:56",
+        "time": "10:20:01",
         "step": "affordability",
         "pieceId": null,
         "rule": "R11",
@@ -5145,10 +5247,10 @@
         "routedTo": "none",
         "outcome": "done",
         "detail": "plain code; 2 income and 4 outgoings figures read; withheld pieces not used",
-        "ms": 0
+        "ms": 1
       },
       {
-        "time": "03:30:03",
+        "time": "10:20:09",
         "step": "findings",
         "pieceId": null,
         "rule": "R6",
@@ -5156,10 +5258,10 @@
         "routedTo": "local",
         "outcome": "local",
         "detail": "semantic:DEBT_ENFORCEMENT_CONTEXT->local | local-cause:explicit_local_model",
-        "ms": 7228
+        "ms": 7347
       },
       {
-        "time": "03:30:03",
+        "time": "10:20:09",
         "step": "handover",
         "pieceId": null,
         "rule": "R11",
