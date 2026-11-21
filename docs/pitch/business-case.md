@@ -4,14 +4,18 @@ The brief asks for "one measurable benefit" and "clear improvement over the manu
 
 ## The one number
 
-> Dossier reads a consumer loan file in **25 seconds**. A person took **X minutes** on the same file. No health, religion, union or tax-ID data reached a model.
+> On an open firewall policy, **16 of our 20 security tests fail**: the tax ID, the sick leave, the union dues and the church tax reach a model. With Dossier's rules **none fail**, three runs in a row. Dossier reads the whole file in **25 seconds**.
 
-**X is ours to measure, tonight.** We found no published figure for staff minutes per consumer loan file, so we do not borrow one. One of us reads Lisa Becker's file by hand with a stopwatch and writes down: the monthly sums, what contradicts what, and which documents are missing. That is what the agent produces. Write the result here before the pitch:
+All three figures are our own measurements on the live firewall, and each has a file behind it:
 
-| Measured on the same synthetic file (28 passages) | Time |
-|---|---|
-| A person, by hand | **X min** (fill in) |
-| Dossier, measured on the live firewall on 20 Nov 2026 | 25 s (26.8 s and 24.1 s on the two open files) |
+| Measured on the same synthetic inputs | Result | Where |
+|---|---|---|
+| The 20 tests on an open policy (the baseline) | 16 fail | `evidence/open-baseline/` |
+| The same 20 tests on Dossier's policy | 20 pass | `evidence/test_evidence_run.csv` |
+| The suite three times in a row | Same verdict and same BRANE route every time | `evidence/repeat_runs.csv` |
+| One full read of Lisa Becker's file (28 passages), 20 Nov 2026 | 25 s (26.8 s and 24.1 s on the two open files) | Shown live in the app |
+
+**What we did not measure:** how long a person needs for the same file. We found no published figure for staff minutes per consumer loan file, and we did not time ourselves, so we state no "X minutes by hand". The worked example below shows what each saved minute is worth instead, so a bank can put in its own figure.
 
 The person still checks the agent's work and signs. The saving is the reading and the arithmetic, not the decision.
 
@@ -41,16 +45,13 @@ For a German bank with 1% of new instalment loans:
 |---|---|---|
 | New loans a year | about 50,300 | 1% of 5.03 million (SCHUFA figure above; the 1% is our assumption) |
 | Files a person has to look at | about 10,060 | Our assumption: 20%. Banks aim to automate up to 95% of retail decisions (McKinsey, 2018), so at least 5% always reach a person |
-| Reading and sums by hand, per file | X min | Our stopwatch measurement |
-| With Dossier, per file | 0.5 min of agent time plus 5 min of checking | Our measurement plus our assumption |
-| Saved per file | X minus 5.5 min | |
-| Saved per year | 10,060 times (X minus 5.5) minutes | |
+| Worth of one minute saved per file | about 170 hours a year | 10,060 minutes divided by 60 |
 
-If X turns out to be 15 minutes, that is about 1,600 hours a year, roughly one full-time person, for a bank of that size. Say it as an estimate.
+So every minute of reading and arithmetic that Dossier takes off a file is worth about 170 hours a year at a bank of that size. How many minutes that is depends on the bank's own files and on how long the officer spends checking the agent's work. We have not measured either. Say it as an estimate.
 
 ## What we do not claim
 
-- **No published minutes-per-file figure exists that we could find.** The only baseline we use is our own measurement on our own synthetic file.
+- **No time saved per file.** No published minutes-per-file figure exists that we could find, and we did not time a person on our file. The baseline we measured is the open firewall policy, not a person.
 - **Banks are not avoiding AI.** 55% of surveyed EU banks already use general-purpose or agentic AI in consumer-facing processes (EBA, September 2025). Our point is narrower: they cannot put a raw loan file into one.
 - **The fines above were not for using AI on loan files.** They show what unlawful processing around credit decisions costs.
 - **Not legal advice.** See `docs/legal/` for the sources behind each rule.

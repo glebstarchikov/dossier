@@ -25,12 +25,12 @@ The brief asks for: "a live run from synthetic input to BRANE decision, protecte
 | 1:50 | Scroll up to the suggested next step under the decision basis, click **Draft it**. | "It does suggest the next step: two documents are missing. One click, and it drafts the message. The cloud model wrote it without knowing her name. Nothing is sent until Miriam sends it." |
 | 2:10 | Click **Approve basis** (always in view above the ask field). | "And the decision basis is only a draft until she signs. That is the human handoff, on record." |
 | 2:20 | Open **Rules**. | "Eleven rules. Each one names the data, the law in Germany and in the Netherlands, and the BRANE setting that enforces it. Where BRANE cannot yet do what the law asks, we wrote that down too." |
-| 2:35 | Back to the file. | "We timed it. By hand this file took one of us X minutes. Dossier took 25 seconds, and no health, religion or tax-ID data reached a model. For a bank with one percent of German instalment loans, that is roughly one full-time person a year. That is our estimate, and the page behind it shows every assumption." |
+| 2:35 | Back to the file. | "The whole file took 25 seconds, and no health, religion or tax-ID data reached a model. For a bank with one percent of German instalment loans, every minute this saves per file is about 170 hours a year. That is our estimate, and the page behind it shows every assumption." |
 | 2:50 | | "Twenty security tests pass on our policy, and we ran them three times: same verdict and same BRANE route every time. On an open policy sixteen of them fail. Dossier: the agent prepares, BRANE protects, a person decides." |
 
 ## The number
 
-X is our own stopwatch measurement, to be filled in before the pitch. We found no published minutes-per-file figure, so we do not borrow one. The measurement, the sources and the worked example are in [business-case.md](business-case.md).
+Two things are measured, both on the live firewall: a full read takes 25 seconds, and the same 20 tests that pass on our policy fail 16 times on an open one. We did not time a person reading the file by hand and we found no published minutes-per-file figure, so the script names no such number. If the jury asks, say exactly that. The sources and the worked example are in [business-case.md](business-case.md).
 
 ## The "before" picture
 
