@@ -28,8 +28,6 @@ Open `dossier-deck.html` in Chrome (double-click). It is one self-contained file
 
 Stage slides show only the mark and the page number in the footer; the sources for every stage slide are in the table below and on the backup slides.
 
-`dossier-deck.pdf` is a backup: a picture of each slide and each press in its finished state (15 pages). It does not update by itself.
-
 ## Online
 
 Live at https://dossier-deck.vercel.app (Vercel project `dossier-deck`, production, deployed 21 Nov 2026 14:08). It is public: anyone with the link can open it. The page asks search engines not to index it.
