@@ -1,0 +1,1816 @@
+/* Dossier pitch deck. One system on every slide: white, Geist, one blue, one red.
+   Canvas is 1920 x 1080; reveal.js scales it to any screen. */
+
+:root {
+  --fg: oklch(0.145 0 0);
+  --muted: oklch(0.5 0 0);
+  --line: oklch(0.922 0 0);
+  --soft: oklch(0.97 0 0);
+  --blue: #007ab5;
+  --red: oklch(0.505 0.213 27.518);
+  --sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html,
+body,
+.reveal-viewport {
+  background: #fff;
+}
+
+.reveal {
+  font-family: var(--sans);
+  font-size: 40px;
+  font-weight: 450;
+  color: var(--fg);
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal .progress {
+  height: 5px;
+  color: var(--blue);
+  background: transparent;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides > section {
+  box-sizing: border-box;
+  width: 1920px;
+  height: 1080px;
+  padding: 84px 96px 120px;
+  top: 0 !important;
+}
+
+:where(.reveal) :where(h1, h2, h3, p, ol, ul, dl, blockquote, table) {
+  margin: 0;
+  padding: 0;
+}
+
+.reveal .slides > section > h2,
+.reveal .demo-fallback > h2 {
+  font-size: 76px;
+  line-height: 1.05;
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  max-width: 1560px;
+  text-wrap: balance;
+}
+
+.reveal .lede {
+  margin-top: 22px;
+  font-size: 36px;
+  line-height: 1.3;
+  color: var(--muted);
+  max-width: 1400px;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
+}
+
+.blue {
+  color: var(--blue);
+}
+.red {
+  color: var(--red);
+}
+.dim {
+  color: var(--muted);
+}
+
+/* Split layout: text left, one visual right. */
+.cols {
+  display: grid;
+  grid-template-columns: 820px 1fr;
+  gap: 88px;
+  margin-top: 60px;
+  align-items: start;
+}
+.cols.even {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Numbered steps */
+.steps {
+  list-style: none;
+  display: grid;
+  gap: 34px;
+  counter-reset: step;
+}
+.steps > li {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  column-gap: 28px;
+  counter-increment: step;
+}
+.steps > li::before {
+  content: counter(step);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid var(--fg);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 650;
+  box-sizing: border-box;
+}
+.steps.plain > li {
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.steps.plain > li:first-child {
+  border-top: 2px solid var(--fg);
+}
+.steps.plain > li::before {
+  content: none;
+}
+.steps h3 {
+  font-size: 38px;
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  padding-top: 5px;
+}
+.steps p {
+  margin-top: 8px;
+  font-size: 29px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.steps p.mono,
+.steps p .mono {
+  color: var(--fg);
+  font-size: 27px;
+}
+
+/* The four marks, in the app's own words */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 25px;
+  font-weight: 560;
+  white-space: nowrap;
+  box-sizing: border-box;
+  color: var(--fg);
+}
+.chip.plain {
+  border: 2px dashed oklch(0.82 0 0);
+  color: var(--muted);
+}
+.chip.replaced {
+  background: oklch(0.94 0 0);
+}
+.chip.local {
+  border: 2px solid oklch(0.8 0 0);
+}
+.chip.refused {
+  background: color-mix(in oklch, var(--red) 11%, white);
+  color: var(--red);
+}
+.chip.human {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* Real screenshots */
+.shot {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 18px 50px rgb(0 0 0 / 0.09);
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+}
+.shot.pan {
+  height: 660px;
+}
+.caption {
+  margin-top: 18px;
+  font-size: 24px;
+  color: var(--muted);
+}
+
+/* Evidence as text */
+.record {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 36px 40px;
+  font-family: var(--mono);
+  font-size: 28px;
+  line-height: 1.5;
+  background: oklch(0.985 0 0);
+}
+.record .when {
+  font-family: var(--sans);
+  font-size: 26px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.record dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 36px;
+  margin: 0;
+}
+.record dt {
+  color: var(--muted);
+}
+.record dd {
+  margin: 0;
+  font-weight: 600;
+}
+.record .leak {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 30px;
+  line-height: 1.3;
+}
+
+/* Quote */
+.quote {
+  font-size: 58px;
+  line-height: 1.12;
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.cite {
+  margin-top: 26px;
+  font-size: 30px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.cite strong {
+  color: var(--fg);
+  font-weight: 620;
+}
+
+/* Rows quoted from the file */
+.rows {
+  list-style: none;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.rows li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rows .mono {
+  font-size: 30px;
+}
+.rows .what {
+  display: block;
+  margin-top: 6px;
+  font-size: 27px;
+  color: var(--muted);
+}
+
+/* Rulebook table */
+table.rules {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 46px;
+}
+table.rules th {
+  text-align: left;
+  font-size: 25px;
+  font-weight: 520;
+  color: var(--muted);
+  padding: 0 28px 14px 0;
+  border-bottom: 2px solid var(--fg);
+}
+table.rules td {
+  font-size: 30px;
+  line-height: 1.25;
+  padding: 15px 28px 15px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+table.rules td:first-child {
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  width: 430px;
+}
+table.rules td:nth-child(2) {
+  width: 470px;
+}
+table.rules td:nth-child(3) {
+  font-size: 26px;
+  color: var(--muted);
+}
+table.rules td:last-child,
+table.rules th:last-child {
+  padding-right: 0;
+  width: 310px;
+}
+table.rules .rid {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 21px;
+  color: var(--muted);
+}
+
+/* Sources */
+.sources {
+  display: grid;
+  gap: 30px;
+}
+.sources h3 {
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.sources p {
+  margin-top: 6px;
+  font-size: 28px;
+  line-height: 1.35;
+}
+.sources .site {
+  font-family: var(--mono);
+  font-size: 24px;
+  color: var(--blue);
+}
+
+/* Big figures */
+.stat {
+  font-size: 150px;
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+.stat small {
+  font-size: 0.42em;
+  font-weight: 620;
+  letter-spacing: -0.03em;
+}
+.stat-note {
+  margin-top: 14px;
+  font-size: 32px;
+  line-height: 1.3;
+  color: var(--muted);
+  max-width: 760px;
+}
+.stat + .stat-note + .stat {
+  margin-top: 54px;
+}
+
+.finding {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 2px solid var(--fg);
+  font-size: 32px;
+  line-height: 1.32;
+}
+.finding + .finding {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+/* Worked example */
+.sum {
+  display: grid;
+  border-top: 2px solid var(--fg);
+}
+.sum > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 30px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 32px;
+  line-height: 1.25;
+}
+.sum > div span:first-child small {
+  display: block;
+  font-size: 25px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.sum > div span:last-child {
+  font-size: 46px;
+  font-weight: 660;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.sum > div.total span:last-child {
+  color: var(--blue);
+}
+.sum > div.total {
+  border-bottom: 0;
+}
+
+/* Test grid */
+.run {
+  margin-top: 44px;
+}
+.run + .run {
+  margin-top: 40px;
+}
+.run-head {
+  display: flex;
+  align-items: baseline;
+  gap: 26px;
+}
+.run-head .big {
+  font-size: 54px;
+  font-weight: 690;
+  letter-spacing: -0.035em;
+}
+.run-head .sub {
+  font-size: 29px;
+  color: var(--muted);
+}
+.tgrid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(23, 1fr);
+  gap: 9px;
+}
+.cell {
+  height: 76px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 21px;
+  font-weight: 620;
+  box-sizing: border-box;
+}
+.cell.pass {
+  border: 2px solid oklch(0.85 0 0);
+  color: var(--muted);
+}
+.cell.fail {
+  background: var(--red);
+  color: #fff;
+}
+.cell.dnf {
+  color: var(--fg);
+  border: 2px solid oklch(0.6 0 0);
+  background: repeating-linear-gradient(
+    135deg,
+    oklch(0.9 0 0) 0 8px,
+    #fff 8px 16px
+  );
+}
+.cell.ours {
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+}
+.legend {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  font-size: 28px;
+  line-height: 1.32;
+  color: var(--muted);
+}
+.legend strong {
+  color: var(--fg);
+  font-weight: 640;
+}
+
+/* Three across */
+.three {
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 64px;
+}
+.three > div {
+  border-top: 2px solid var(--fg);
+  padding-top: 26px;
+}
+.three h3 {
+  font-size: 40px;
+  font-weight: 660;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+.three p {
+  margin-top: 14px;
+  font-size: 30px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.closing {
+  margin-top: 190px;
+  font-size: 66px;
+  white-space: nowrap;
+  font-weight: 660;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.limits {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 88px;
+  list-style: none;
+}
+.limits li {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 32px;
+  line-height: 1.3;
+}
+.limits li strong {
+  font-weight: 650;
+}
+.limits li span {
+  color: var(--muted);
+}
+
+.below {
+  margin-top: 34px;
+  font-size: 30px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.below strong {
+  color: var(--fg);
+  font-weight: 620;
+}
+
+/* Footer: brand, source, page */
+.foot {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  bottom: 40px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 44px;
+  font-size: 21px;
+  color: var(--muted);
+}
+.foot .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+.foot .brand svg {
+  width: 34px;
+  height: 27px;
+  color: var(--blue);
+}
+.foot .src {
+  font-family: var(--mono);
+  font-size: 19px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.foot .num {
+  font-family: var(--mono);
+  font-size: 19px;
+}
+
+/* Cover */
+.reveal .slides > section.cover {
+  padding: 0 96px;
+}
+.cover-in {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  top: 50%;
+  transform: translateY(-54%);
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  font-size: 168px;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+.wordmark svg {
+  width: 170px;
+  height: 136px;
+  color: var(--blue);
+  flex: none;
+}
+.reveal .cover h1 {
+  margin-top: 56px;
+  font-size: 68px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.cover h1 span {
+  display: inline-block;
+}
+.cover .meta {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  bottom: 72px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 28px;
+  color: var(--muted);
+}
+
+/* Motion. Everything plays by itself when a slide comes on: one click per slide. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pan {
+  0%,
+  12% {
+    transform: translateY(0);
+  }
+  88%,
+  100% {
+    transform: translateY(var(--pan, 0px));
+  }
+}
+
+.reveal section.present > h2 {
+  animation: rise 0.55s var(--ease) both;
+}
+.reveal section.present [data-a] {
+  animation: rise 0.6s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+.reveal section.present .steps > li,
+.reveal section.present table.rules tbody tr,
+.reveal section.present .rows li,
+.reveal section.present .sum > div,
+.reveal section.present .three > div,
+.reveal section.present .limits li,
+.reveal section.present .sources > div {
+  animation: rise 0.55s var(--ease) both;
+}
+.reveal section.present :is(.steps > li, table.rules tbody tr, .rows li, .sum > div, .three > div, .limits li, .sources > div):nth-child(1) {
+  animation-delay: 300ms;
+}
+.reveal section.present :is(.steps > li, table.rules tbody tr, .rows li, .sum > div, .three > div, .limits li, .sources > div):nth-child(2) {
+  animation-delay: 600ms;
+}
+.reveal section.present :is(.steps > li, table.rules tbody tr, .rows li, .sum > div, .three > div, .limits li, .sources > div):nth-child(3) {
+  animation-delay: 900ms;
+}
+.reveal section.present :is(.steps > li, table.rules tbody tr, .rows li, .sum > div, .three > div, .limits li, .sources > div):nth-child(4) {
+  animation-delay: 1200ms;
+}
+.reveal section.present :is(.steps > li, table.rules tbody tr, .rows li, .sum > div, .three > div, .limits li, .sources > div):nth-child(5) {
+  animation-delay: 1500ms;
+}
+.reveal section.present :is(.steps > li, table.rules tbody tr, .rows li, .sum > div, .three > div, .limits li, .sources > div):nth-child(6) {
+  animation-delay: 1800ms;
+}
+.reveal section.present :is(.steps > li, table.rules tbody tr, .rows li, .sum > div, .three > div, .limits li, .sources > div):nth-child(7) {
+  animation-delay: 2100ms;
+}
+
+.reveal section.present .shot.pan img {
+  animation: pan 16s ease-in-out 1.6s infinite alternate both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal section.present *,
+  .reveal section.present {
+    animation: none !important;
+  }
+}
+html.reveal-print .reveal section * {
+  animation: none !important;
+}
+
+/* ---- The app's own components on a slide ---- */
+
+/* Inside this box the app's Tailwind classes rule, as in the app. */
+.app {
+  font-family: var(--font-geist-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  font-feature-settings: normal;
+  color: var(--foreground);
+  text-align: left;
+  pointer-events: none;
+}
+
+.cols.problem {
+  grid-template-columns: 680px 1fr;
+  gap: 110px;
+}
+.island-file {
+  position: relative;
+}
+.reveal-box {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  background: color-mix(in oklch, var(--red) 9%, transparent);
+  box-shadow: inset 0 0 0 2.5px var(--red);
+}
+.reveal-box .chip {
+  position: absolute;
+  left: calc(100% + 20px);
+  height: 50px;
+  font-size: 28px;
+}
+
+.island-row {
+  margin-top: -6px;
+}
+.steps .law {
+  display: block;
+}
+.steps .law b {
+  display: inline-block;
+  width: 62px;
+  color: var(--fg);
+  font-weight: 650;
+}
+
+/* Test grid that flips from the open policy to ours */
+.proof {
+  margin-top: 46px;
+}
+.proof-head {
+  min-height: 72px;
+}
+.tgrid.flip {
+  perspective: 1400px;
+  margin-top: 22px;
+}
+.flipper {
+  position: relative;
+  display: block;
+  height: 76px;
+  transform-style: preserve-3d;
+}
+.flipper .face {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  backface-visibility: hidden;
+}
+.flipper .back {
+  transform: rotateX(180deg);
+}
+.cell.ring {
+  outline: 4px solid var(--fg);
+  outline-offset: 5px;
+}
+.night {
+  margin-top: 54px;
+  display: grid;
+  grid-template-columns: 800px 1fr;
+  gap: 72px;
+  align-items: center;
+}
+.night .record {
+  padding: 28px 34px;
+  font-size: 27px;
+}
+.night .record .leak {
+  margin-top: 18px;
+  padding-top: 18px;
+}
+.night-text p {
+  font-size: 34px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.night-text p + p {
+  margin-top: 24px;
+}
+.night-text strong {
+  color: var(--fg);
+  font-weight: 640;
+}
+.proof .below {
+  margin-top: 48px;
+}
+.reveal .fragment.beat {
+  display: none;
+}
+
+/* Demo clip */
+.reveal .slides > section.demo {
+  padding: 40px 96px 120px;
+}
+.demo video {
+  display: block;
+  width: 1600px;
+  height: 900px;
+  margin: 0 auto;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #fff;
+  object-fit: contain;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 18px 50px rgb(0 0 0 / 0.09);
+}
+.demo .demo-fallback {
+  display: none;
+  padding-top: 44px;
+}
+.demo.no-demo video {
+  display: none;
+}
+.demo.no-demo .demo-fallback {
+  display: block;
+}
+.chips.tall {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 10px;
+}
+.chips.tall .chip {
+  height: 64px;
+  padding: 0 30px;
+  font-size: 36px;
+}
+
+/* Value and close */
+.cols.value {
+  margin-top: 90px;
+  gap: 96px;
+}
+.cols.value + .closing {
+  margin-top: 150px;
+}
+
+.cols.trace {
+  grid-template-columns: 900px 1fr;
+  gap: 80px;
+}
+.value .stat {
+  font-size: 132px;
+  white-space: nowrap;
+}
+
+/* ---- The whole read: rows cross the BRANE line into four outcomes ---- */
+.lanes {
+  position: relative;
+  height: 790px;
+  margin-top: 34px;
+}
+.lanes .file-name,
+.lanes .gate-name {
+  position: absolute;
+  top: 108px;
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lanes .gate-name {
+  top: 0;
+  margin-left: 1px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 680;
+  letter-spacing: 0.02em;
+}
+.lanes .gate {
+  position: absolute;
+  top: 46px;
+  bottom: 60px;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--blue);
+  transform-origin: top;
+}
+.lane-head {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.lane-head .lane-count {
+  font-size: 84px;
+  line-height: 0.82;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  min-width: 1.1em;
+}
+.lane-head .chip {
+  height: 40px;
+  padding: 0 15px;
+  font-size: 21px;
+}
+.row-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 480;
+  white-space: nowrap;
+  background: oklch(0.9 0 0);
+  color: var(--fg);
+}
+.row-pill span {
+  padding: 0 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row-pill.waiting {
+  border-radius: 4px;
+}
+.row-pill.plain {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px oklch(0.85 0 0);
+}
+.row-pill.replaced {
+  background: oklch(0.93 0 0);
+}
+.row-pill.local {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px oklch(0.55 0 0);
+}
+.row-pill.refused {
+  background: color-mix(in oklch, var(--red) 11%, white);
+  color: var(--red);
+  font-weight: 560;
+}
+.lanes-note {
+  position: absolute;
+  left: 372px;
+  bottom: 0;
+  font-size: 26px;
+  color: var(--muted);
+}
+
+/* Headings build word by word */
+.reveal .slides > section > h2 .w {
+  display: inline-block;
+  white-space: pre;
+}
+.reveal section.present > h2 {
+  animation: none;
+}
+.reveal section.present > h2 .w {
+  animation: word 0.6s var(--ease) both;
+  animation-delay: calc(var(--i) * 55ms);
+}
+@keyframes word {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* On stage the footer is only the mark and the page; sources stay on the backup slides and in the README */
+.reveal .slides > section:not([data-backup]) .foot .src {
+  visibility: hidden;
+}
+
+/* ======================= Stage: built for a big projector =======================
+   One idea per frame, nothing under 40px, no footer, no progress bar. */
+.reveal .slides > section.stage {
+  padding: 96px 120px 100px;
+}
+.reveal .slides > section.stage > h2 {
+  font-size: 104px;
+  letter-spacing: -0.045em;
+  max-width: 1680px;
+}
+.scene {
+  position: relative;
+  margin-top: 64px;
+}
+
+/* Problem scene */
+.cases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 96px;
+  row-gap: 52px;
+}
+.case {
+  border-top: 3px solid var(--fg);
+  padding-top: 22px;
+}
+.case-where {
+  font-size: 40px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+.case-where span {
+  font-weight: 450;
+  color: var(--muted);
+}
+.case-line {
+  margin-top: 16px;
+}
+.case-row {
+  font-family: var(--mono);
+  font-size: 47px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.case-key {
+  position: relative;
+  display: inline-block;
+}
+.case-key-bg {
+  position: absolute;
+  inset: -4px -8px;
+  border-radius: 10px;
+  background: var(--red);
+  transform-origin: left;
+}
+.case-key-text {
+  position: relative;
+  color: #fff;
+}
+.case-reveals {
+  margin-top: 14px;
+  font-size: 84px;
+  line-height: 1;
+  font-weight: 720;
+  letter-spacing: -0.045em;
+  color: var(--red);
+}
+.law-bar {
+  margin-top: 60px;
+  font-size: 44px;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.law-bar b {
+  color: var(--fg);
+  font-weight: 650;
+}
+
+/* BRANE flow scene */
+.flow-scene {
+  height: 760px;
+  margin-top: 40px;
+}
+.flow-file {
+  position: absolute;
+  left: 0;
+  top: 100px;
+  font-size: 40px;
+  line-height: 1.15;
+  color: var(--muted);
+}
+.flow-file b {
+  color: var(--fg);
+  font-weight: 680;
+}
+.flow-gate {
+  position: absolute;
+  top: 70px;
+  height: 440px;
+  width: 6px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: var(--blue);
+  transform-origin: top;
+}
+.flow-gate-name {
+  position: absolute;
+  top: 0;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.flow-bin {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.flow-count {
+  font-size: 140px;
+  line-height: 0.85;
+  font-weight: 720;
+  letter-spacing: -0.06em;
+  color: var(--fg);
+}
+.flow-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 270px;
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+.flow-label .swatch {
+  margin-top: 6px;
+}
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  flex: none;
+}
+.tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 42px;
+  height: 34px;
+  border-radius: 7px;
+  box-sizing: border-box;
+}
+.t-waiting {
+  background: var(--line);
+}
+.t-shared {
+  background: var(--blue);
+}
+.flow-count.t-shared {
+  background: none;
+  color: var(--fg);
+}
+.t-hidden {
+  background: color-mix(in oklch, var(--blue) 38%, transparent);
+}
+.flow-count.t-hidden {
+  background: none;
+  color: var(--fg);
+}
+.t-kept {
+  background: transparent;
+  box-shadow: inset 0 0 0 4px var(--fg);
+}
+.flow-count.t-kept {
+  box-shadow: none;
+}
+.t-withheld {
+  background: var(--red);
+}
+.flow-count.t-withheld,
+.t-withheld-text {
+  background: none;
+  color: var(--red);
+}
+.flow-say {
+  position: absolute;
+  left: 420px;
+  right: 0;
+  top: 560px;
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.flow-note {
+  position: absolute;
+  left: 420px;
+  top: 650px;
+  font-size: 34px;
+  color: var(--muted);
+}
+
+
+/* Law chain */
+.chain {
+  list-style: none;
+  margin-top: 70px;
+  border-left: 6px solid var(--blue);
+  padding-left: 56px !important;
+  display: grid;
+  gap: 34px;
+}
+.chain li {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  align-items: baseline;
+  gap: 30px;
+}
+.chain span {
+  font-size: 40px;
+  color: var(--muted);
+}
+.chain b {
+  font-size: 60px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.chain b.mono {
+  font-size: 54px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+/* Tests slide at projector size */
+.stage .proof {
+  margin-top: 40px;
+}
+.stage .run-head .big {
+  font-size: 88px;
+}
+.stage .run-head .sub {
+  font-size: 38px;
+}
+.stage .run-head {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.stage .proof-head {
+  min-height: 150px;
+}
+.stage .flipper {
+  height: 100px;
+}
+.stage .cell {
+  font-size: 30px;
+  border-radius: 14px;
+}
+.stage .proof .below {
+  font-size: 40px;
+  margin-top: 56px;
+}
+.stage .night {
+  margin-top: 56px;
+  grid-template-columns: 820px 1fr;
+}
+.stage .night .record {
+  font-size: 34px;
+}
+.stage .night .record .when {
+  font-size: 32px;
+}
+.stage .night .leak {
+  font-size: 38px;
+}
+.stage .night-text p {
+  font-size: 44px;
+}
+
+/* Close */
+.stage .cols.value {
+  margin-top: 110px;
+}
+.stage .stat-note {
+  font-size: 40px;
+}
+
+.chain b.law-line {
+  font-size: 50px;
+  white-space: nowrap;
+}
+.stage .night {
+  grid-template-columns: 900px 1fr;
+  gap: 64px;
+}
+.stage .night .record {
+  font-size: 30px;
+  padding: 30px 36px;
+}
+.stage .night .record dl {
+  column-gap: 28px;
+}
+.stage .night .leak {
+  font-size: 36px;
+}
+.stage .night-text p {
+  font-size: 40px;
+}
+.stage .cols.value {
+  margin-top: 190px;
+}
+.stage .value .stat {
+  font-size: 160px;
+}
+.stage .cols.value + .closing {
+  margin-top: 190px;
+  font-size: 66px;
+}
+.cover .meta {
+  font-size: 38px;
+}
+
+/* More air on the stage slides (Gleb, 21 Nov) */
+.reveal .slides > section.stage {
+  padding: 110px 150px 110px;
+}
+.reveal .slides > section.stage > h2 {
+  font-size: 96px;
+}
+.problem-scene {
+  margin-top: 84px;
+}
+.cases {
+  column-gap: 130px;
+  row-gap: 76px;
+}
+.case {
+  padding-top: 26px;
+}
+.case-line {
+  margin-top: 20px;
+}
+.case-reveals {
+  margin-top: 18px;
+  font-size: 76px;
+}
+.case-row {
+  font-size: 44px;
+}
+.law-bar {
+  margin-top: 84px;
+  font-size: 40px;
+}
+.chain {
+  margin-top: 96px;
+  gap: 52px;
+}
+.flow-scene {
+  margin-top: 70px;
+}
+.stage .proof {
+  margin-top: 56px;
+}
+.stage .proof-head {
+  min-height: 170px;
+}
+.stage .night {
+  margin-top: 70px;
+}
+.stage .cols.value {
+  margin-top: 200px;
+  gap: 140px;
+}
+.stage .value .stat {
+  font-size: 150px;
+}
+
+/* =====================================================================================
+   STANDARD (STANDARD.md, src/standard.js, checked by `pnpm check`). Last, so it wins.
+   Sizes 150 / 96 / 72 / 56 / 44 / 36. Weights 450 / 560 / 650 / 700. Safe area 150 x 110.
+   ===================================================================================== */
+.reveal .slides section:not(.stack) {
+  box-sizing: border-box;
+  width: 1920px;
+  height: 1080px;
+  padding: 110px 150px !important;
+  top: 0 !important;
+}
+.reveal .slides > section.stack {
+  padding: 0 !important;
+}
+.reveal .slides section:not(.stack) > h2 {
+  font-size: 96px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  max-width: 1620px;
+  margin: 0;
+}
+.foot {
+  display: none !important;
+}
+.chip {
+  height: 60px;
+  padding: 0 24px;
+  font-size: 36px;
+  font-weight: 560;
+}
+
+/* Cover */
+.cover-in {
+  left: 150px;
+  right: 150px;
+}
+.wordmark {
+  font-size: 150px;
+  font-weight: 700;
+}
+.reveal .cover h1 {
+  font-size: 72px;
+  font-weight: 650;
+}
+.cover .meta {
+  left: 150px;
+  right: 150px;
+  bottom: 110px;
+  font-size: 36px;
+  line-height: 1;
+}
+
+/* Problem */
+.problem-scene {
+  margin-top: 64px;
+}
+.cases {
+  column-gap: 128px;
+  row-gap: 64px;
+}
+.case-where {
+  font-size: 36px;
+  font-weight: 650;
+}
+.case-where span {
+  font-weight: 450;
+}
+.case-line {
+  margin-top: 16px;
+  padding-left: 8px;
+}
+.case-row {
+  font-size: 44px;
+  font-weight: 560;
+}
+.case-reveals {
+  margin-top: 16px;
+  font-size: 72px;
+  font-weight: 700;
+}
+.law-bar {
+  margin-top: 64px;
+  font-size: 44px;
+}
+.law-bar b {
+  font-weight: 650;
+}
+
+/* Every row through BRANE */
+.flow-scene {
+  margin-top: 64px;
+  height: 680px;
+}
+.flow-file {
+  font-size: 44px;
+  font-weight: 450;
+}
+.flow-file b {
+  font-weight: 700;
+}
+.flow-gate-name {
+  font-size: 36px;
+  font-weight: 700;
+}
+.flow-count {
+  font-size: 150px;
+  font-weight: 700;
+}
+.flow-label {
+  font-size: 36px;
+  font-weight: 560;
+}
+.flow-say {
+  top: 520px;
+  font-size: 56px;
+  font-weight: 650;
+}
+.flow-say b {
+  font-weight: 700;
+}
+.flow-note {
+  top: 600px;
+  font-size: 36px;
+}
+
+/* Demo clip, inside the safe area */
+.demo video {
+  width: 1528px;
+  height: 860px;
+}
+
+/* Law chain */
+.chain {
+  margin-top: 96px;
+  gap: 48px;
+}
+.chain span {
+  font-size: 36px;
+}
+.chain b,
+.chain b.mono {
+  font-size: 56px;
+  font-weight: 650;
+}
+.chain b.mono {
+  font-weight: 560;
+}
+.chain b.law-line {
+  font-size: 44px;
+  font-weight: 650;
+}
+
+/* Tests */
+.stage .proof {
+  margin-top: 64px;
+}
+.stage .proof-head {
+  min-height: 112px;
+}
+.stage .run-head .big {
+  font-size: 96px;
+  font-weight: 700;
+}
+.stage .run-head .sub {
+  font-size: 36px;
+}
+.tgrid.flip {
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+.stage .flipper {
+  height: 80px;
+}
+.stage .cell {
+  font-size: 36px;
+  font-weight: 560;
+}
+.stage .proof .below {
+  margin-top: 48px;
+  font-size: 44px;
+}
+.stage .proof .below strong {
+  font-weight: 650;
+}
+.stage .night {
+  margin-top: 48px;
+  grid-template-columns: 900px 1fr;
+  gap: 96px;
+}
+.stage .night .record {
+  font-size: 36px;
+  padding: 32px;
+}
+.stage .night .record .when {
+  font-size: 36px;
+  margin-bottom: 16px;
+}
+.stage .night .record dd {
+  font-weight: 650;
+}
+.stage .night .leak {
+  font-size: 44px;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.stage .night .leak strong {
+  font-weight: 700;
+}
+.stage .night-text p {
+  font-size: 44px;
+}
+.stage .night-text strong {
+  font-weight: 650;
+}
+
+/* Close */
+.stage .cols.value {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  margin-top: 0;
+}
+.stage .value .stat {
+  font-size: 150px;
+  font-weight: 700;
+}
+.stage .value .stat-note {
+  margin-top: 16px;
+  font-size: 44px;
+}
+.stage .cols.value + .closing {
+  margin-top: 96px;
+  font-size: 72px;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+/* Backup slides */
+.b-rules {
+  width: 100%;
+  margin-top: 64px;
+  border-collapse: collapse;
+}
+.b-rules td {
+  padding: 16px 32px 16px 0;
+  border-bottom: 2px solid var(--line);
+  font-size: 36px;
+  color: var(--muted);
+  vertical-align: middle;
+}
+.b-rules td:first-child {
+  font-size: 44px;
+  font-weight: 650;
+  color: var(--fg);
+}
+.b-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 96px;
+  margin-top: 96px;
+}
+.b-big {
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.b-three p:not(.b-big),
+.b-list p:not(.b-big) {
+  margin-top: 16px;
+  font-size: 44px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.b-three .b-site {
+  margin-top: 24px;
+  font-family: var(--mono);
+  font-size: 36px;
+  font-weight: 560;
+  color: var(--blue);
+}
+.b-foot {
+  margin-top: 96px;
+  font-size: 36px;
+  color: var(--muted);
+}
+.b-sum {
+  display: grid;
+  margin-top: 64px;
+  border-top: 3px solid var(--fg);
+}
+.b-sum > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 2px solid var(--line);
+}
+.b-sum span {
+  font-size: 44px;
+}
+.b-sum b {
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.b-sum .total b {
+  color: var(--blue);
+}
+.b-list {
+  display: grid;
+  gap: 64px;
+  margin-top: 96px;
+}
+.b-list.two {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 128px;
+}
+
+.reveal .slides section:not(.stack) > h2 .w {
+  line-height: 1.05;
+}
+.stage .value .stat {
+  line-height: 1.1;
+}
+
+/* Fixes from pnpm check */
+.reveal .slides section:not(.stack) > h2,
+.reveal .slides section:not(.stack) > h2 .w {
+  line-height: 1.15;
+}
+.reveal .cover h1 {
+  line-height: 1.25;
+}
+.flow-count {
+  line-height: 1;
+}
+.stage .proof {
+  margin-top: 80px;
+}
+.stage .night {
+  margin-top: 32px;
+}
+.stage .night .record {
+  padding: 24px 32px;
+}
+.stage .night .record .when {
+  margin-bottom: 8px;
+}
+.stage .night .leak {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.reveal section.present > h2 {
+  animation: rise 0.55s var(--ease) both !important;
+}
+.flow-bin {
+  gap: 40px;
+}
+.stage .cols.value + .closing {
+  margin-top: 48px;
+}
+
+/* Fixes from the independent review */
+.law-bar, .stat-note, .closing, .night-text p { text-wrap: balance; }
+.flow-say, .flow-note { left: 460px !important; }
+.b-three .b-site { white-space: nowrap; font-size: 36px; }
+.b-three { gap: 64px; }
+.lbl { display: inline-flex; align-items: center; gap: 14px; font-size: 36px; font-weight: 560; color: var(--fg); white-space: nowrap; }
+.stage .cols.value { grid-template-columns: 1fr 1fr; column-gap: 128px; margin-top: 64px; }
+.stage .value .stat { font-size: 150px; line-height: 1.05; }
+.stage .cols.value + .closing { margin-top: 96px; }
+
+.stage .value .stat { white-space: normal; }
+.b-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.stage .cols.value + .closing { margin-top: 48px; }
+.b-three .b-site { font-family: var(--sans); }

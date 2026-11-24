@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Dossier: pitch deck</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23007ab5' d='M104 162A26 26 0 0 1 130 136H214L246 168H376A32 32 0 0 1 408 200V344A32 32 0 0 1 376 376H136A32 32 0 0 1 104 344Z'/%3E%3Crect x='104' y='206' width='304' height='10' fill='%23fff'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- 1. Cover -->
+        <section data-script="1" class="cover">
+          <div class="cover-in">
+            <div class="wordmark" data-a style="--d: 100">
+              <svg viewBox="96 128 320 256" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M104 162A26 26 0 0 1 130 136H214L246 168H376A32 32 0 0 1 408 200V344A32 32 0 0 1 376 376H136A32 32 0 0 1 104 344Z"
+                />
+                <rect x="104" y="206" width="304" height="10" fill="#fff" />
+              </svg>
+              Dossier
+            </div>
+            <h1>
+              <span data-a style="--d: 600">The agent prepares,</span>
+              <span data-a style="--d: 1000">BRANE protects,</span>
+              <span data-a style="--d: 1400" class="blue">a person decides.</span>
+            </h1>
+          </div>
+          <div class="meta" data-a style="--d: 1900">
+            <span>Team 12, Gruppe Kalinin</span>
+            <span>MAIN AI Hackathon, Maastricht · AI-Z track</span>
+          </div>
+          <aside class="notes">
+            Dossier is an agent for a bank loan officer. It reads a consumer-loan file through BRANE, does the sums,
+            and stops at a person. Germany and the Netherlands, synthetic data only.
+          </aside>
+        </section>
+
+        <!-- 2. The problem: four rows that say too much -->
+        <section data-script="2" class="stage">
+          <h2>The file says more than it should.</h2>
+          <div data-island="problem-scene"></div>
+          <aside class="notes">
+            Every car loan lands on the officer's desk as a file like this. Read the rows: a church-tax line, union
+            dues, a pharmacy payment, a sick note. Since yesterday the new Consumer Credit Directive applies: none of
+            that may be used in a credit check, with no consent exception. So a raw file cannot go into a cloud model.
+          </aside>
+        </section>
+
+        <!-- 3. Every row through BRANE -->
+        <section data-script="3" class="stage">
+          <h2>Every row goes through BRANE first.</h2>
+          <div data-island="flow-scene"></div>
+          <aside class="notes">
+            One real read, replayed faster. The file is cut into 35 rows, because BRANE applies its strictest rule to a
+            whole request: cut small, protection costs one row, not the file. Sent as typed, details replaced, bank's
+            own AI only, or no AI reads it at all. Then plain code does the sums and a person signs off.
+          </aside>
+        </section>
+
+        <!-- 4. From law to setting: one row traced -->
+        <section data-script="4" class="stage">
+          <h2>One row, from the law to a BRANE setting.</h2>
+          <ol class="chain">
+            <li data-a style="--d: 300"><span>The row</span><b class="mono">Rosen-Apotheke 64,90</b></li>
+            <li data-a style="--d: 900"><span>Reveals</span><b class="red">health</b></li>
+            <li data-a style="--d: 1500"><span>The law</span><b class="law-line">Directive Art. 18(3) · BGB § 505b(2) · GDPR Art. 9(1)</b></li>
+            <li data-a style="--d: 2100"><span>BRANE setting</span><b class="mono blue">SPECIAL_CATEGORY_PAYMENT = refuse</b></li>
+            <li data-a style="--d: 2700"><span>BRANE answered</span><b class="mono red">X-Brane-Routed-To: refused</b></li>
+          </ol>
+          <aside class="notes">
+            The same path for every one of the eleven rules: the data, whether the model needs it, the law in Germany
+            and the Netherlands, the BRANE setting, and BRANE's own answer as proof. That a pharmacy payment is health
+            data is our analysis of GDPR Article 9. In the Netherlands the Directive is not transposed yet, so there it
+            is our policy choice. Rule R8, tests E4, E6, E7.
+          </aside>
+        </section>
+
+        <!-- 5. Test protocol and the night of 21 Nov -->
+        <section data-script="5" class="stage">
+          <h2>23 security tests.</h2>
+          <div data-island="proof-grid"></div>
+          <span class="fragment beat"></span>
+          <span class="fragment beat"></span>
+          <span class="fragment beat"></span>
+          <footer class="foot">
+            evidence/: test_evidence_run.csv, repeat_runs.csv, open-baseline/, incident-2026-11-21-0200utc/, raw/
+          </footer>
+          <aside class="notes">
+            Three presses on this slide. First: on an open policy 16 of the 23 do not pass; the tax ID, the sick leave,
+            the union dues and the church tax reach a model. Second: on our rules all 23 pass, three runs in a row.
+            Third: that night BRANE twice sent a synthetic name as typed while its header said redacted. We wrote it
+            up, and the agent now checks first. The guard covers the applicant's name only.
+          </aside>
+        </section>
+
+        <section>
+        <!-- 6. Value and close -->
+        <section data-script="6" class="stage">
+          <h2>What a bank gets.</h2>
+          <div class="cols even value">
+            <div>
+              <p class="stat" data-a style="--d: 200">Half a minute</p>
+              <p class="stat-note" data-a style="--d: 350">to read a file of 35 rows.</p>
+            </div>
+            <div>
+              <p class="stat" data-a style="--d: 700">170 hours a year</p>
+              <p class="stat-note" data-a style="--d: 850">for each minute saved per file. Our estimate.</p>
+            </div>
+          </div>
+          <p class="closing" data-a style="--d: 1700">
+            The agent prepares, BRANE protects, <span class="blue">a person decides.</span>
+          </p>
+          <footer class="foot">docs/pitch/business-case.md · SCHUFA figure via dpa-AFX, 2 Sept 2025 · read time measured in the app · no person was timed</footer>
+          <aside class="notes">
+            The read time is measured. The 170 hours is an estimate and both assumptions are on the slide. We did not
+            time a person, so we name no minutes by hand; the person still checks the work and signs. Thank you.
+          </aside>
+        </section>
+
+        <!-- Backup for questions: Down arrow from the close -->
+        <section data-backup>
+          <h2>What the model needs decides the rule.</h2>
+          <table class="b-rules">
+            <tbody>
+              <tr><td>Income, rent, debts</td><td><span class="lbl"><i class="swatch t-shared"></i>Sent as typed</span></td><td>Directive Art. 18(3)</td></tr>
+              <tr><td>Name, e&#8209;mail, IBAN</td><td><span class="lbl"><i class="swatch t-hidden"></i>Details replaced</span></td><td>GDPR Art. 5(1)(c), 25</td></tr>
+              <tr><td>Wage garnishment</td><td><span class="lbl"><i class="swatch t-kept"></i>Bank’s own AI only</span></td><td>GDPR Art. 32, our judgement</td></tr>
+              <tr><td>Health, religion, union</td><td><span class="lbl"><i class="swatch t-withheld"></i>No AI reads this</span></td><td>BGB §&nbsp;505b(2), GDPR Art.&nbsp;9</td></tr>
+              <tr><td>Tax ID, BSN</td><td><span class="lbl"><i class="swatch t-withheld"></i>No AI reads this</span></td><td>AO §&nbsp;139b, UAVG art.&nbsp;46</td></tr>
+              <tr><td>“Reject her?”</td><td><span class="lbl"><i class="swatch t-withheld"></i>Refused</span></td><td>GDPR Art. 22, BDSG §&nbsp;30(6)</td></tr>
+            </tbody>
+          </table>
+          <aside class="notes">Eleven rules, R1 to R11, in policy/policy.json and evidence/policy_matrix.csv. Also refused: passwords (R7) and conviction data (R9). Every rule notes where BRANE does not yet cover the case.</aside>
+        </section>
+
+        <section data-backup>
+          <h2>Every rule cites a source you can open.</h2>
+          <div class="b-three">
+            <div><p class="b-big">EU</p><p>Directive 2023/2225 Art. 18. GDPR Art. 5, 9, 22. CJEU C&#8209;634/21.</p><p class="b-site">eur-lex.europa.eu</p></div>
+            <div><p class="b-big">Germany</p><p>BGB §&nbsp;505b. KWG §&nbsp;18a. BDSG §&nbsp;30, §&nbsp;37a. AO §&nbsp;139b.</p><p class="b-site">gesetze-im-internet.de</p></div>
+            <div><p class="b-big">Netherlands</p><p>Wft art. 4:34. UAVG art. 22, 46. Bill 36924, not yet law.</p><p class="b-site">wetten.overheid.nl</p></div>
+          </div>
+          <p class="b-foot">Read at the official sites on 20 Nov 2026. Not legal advice; no lawyer reviewed it.</p>
+          <aside class="notes">23 distinct official links behind the 11 rules, in policy/policy.json. Quotes and reading notes in docs/legal/. Germany transposed the Directive on time; the Netherlands has not (bill 36924 in the Senate when read on 20 Nov).</aside>
+        </section>
+
+        <section data-backup>
+          <h2>How the 170 hours are worked out.</h2>
+          <div class="b-sum">
+            <div><span>New instalment loans, Germany 2024</span><b>5.03 million</b></div>
+            <div><span>A bank with 1% of them</span><b>50,300</b></div>
+            <div><span>20% reach a person</span><b>10,060 files</b></div>
+            <div class="total"><span>One minute saved on each</span><b>about 170 hours</b></div>
+          </div>
+          <p class="b-foot">SCHUFA figure via dpa-AFX. 1% and 20% are our assumptions. We did not time a person.</p>
+          <aside class="notes">docs/pitch/business-case.md. 10,060 minutes divided by 60 is about 170 hours. The 20% rests on banks aiming to automate up to 95% of retail decisions (McKinsey 2018); that page could not be reopened today.</aside>
+        </section>
+
+        <section data-backup>
+          <h2>What comes next.</h2>
+          <div class="b-list">
+            <div><p class="b-big">More connections</p><p>Core banking, credit bureau. Every call through BRANE.</p></div>
+            <div><p class="b-big">Rule packs per country</p><p>A third country is a third column.</p></div>
+            <div><p class="b-big">An audit export</p><p>BRANE’s answer per row, for the data protection officer.</p></div>
+          </div>
+          <aside class="notes">None of the three is built. The full list is in docs/roadmap.md. Every action follows the same pattern: offered by the agent, checked by BRANE, done only after a click.</aside>
+        </section>
+
+        <section data-backup>
+          <h2>What is not real yet.</h2>
+          <div class="b-list two">
+            <div><p class="b-big">Synthetic data</p><p>Every person and number is invented.</p></div>
+            <div><p class="b-big">Nothing is sent</p><p>“Send” only records the message.</p></div>
+            <div><p class="b-big">Not legal advice</p><p>No lawyer reviewed it.</p></div>
+            <div><p class="b-big">Name guard is partial</p><p>It covers the applicant’s name only.</p></div>
+          </div>
+          <aside class="notes">README.md, "Honest limits". Also: sign-offs live in memory only; one BRANE policy serves both countries; keyword lists need a bank's own test set.</aside>
+        </section>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

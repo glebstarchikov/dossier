@@ -1,0 +1,25 @@
+{
+  "name": "dossier-deck",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4310",
+    "build": "vite build && cp dist/index.html dossier-deck.html && (cp public/demo.mp4 demo.mp4 2>/dev/null || true)",
+    "preview": "vite preview --port 4310",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "reveal.js": "^6.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "@vitejs/plugin-react": "^6.3.0",
+    "playwright-core": "1.65.1",
+    "tailwindcss": "4.3.3",
+    "vite": "^8.3.8",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

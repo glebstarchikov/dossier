@@ -1,0 +1,8 @@
+/* The app's own theme and utility classes, so its components look on a slide as they do in the app. */
+@import "../../../../web/src/app/globals.css";
+@source "../../../../web/src/components";
+
+:root {
+  --font-geist-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
