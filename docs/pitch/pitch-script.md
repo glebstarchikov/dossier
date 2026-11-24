@@ -15,7 +15,7 @@ The brief asks for: "a live run from synthetic input to BRANE decision, protecte
 | Time | Do | Say |
 |---|---|---|
 | 0:00 | App open on Lisa Becker, status "New". | "This is Miriam's screen. She is a loan officer at a German bank. Every car loan lands on her desk as a file like this one: the self-disclosure, a payslip, an account statement, the SCHUFA report, notes." |
-| 0:15 | Point at the file. | "She would love to give this to an AI. She can't. Since yesterday the new Consumer Credit Directive applies: no health, religion or union data in a credit check, and a person must decide. So today she reads every file by hand." |
+| 0:15 | Point at the file. | "She would love to give this to an AI. She can't. Since yesterday the new Consumer Credit Directive applies: no health, religion or union data in a credit check, and every customer can ask for a person to look at their case. So today she reads every file by hand." |
 | 0:30 | Click **Read this application**. | "Dossier reads it for her, row by row, and every row goes through BRANE first. Watch the marks appear." |
 | 0:40 | Let it run. Point at marks as they land. | "Name and IBAN: details replaced, the cloud model gets placeholders. Church tax on the payslip reveals her religion. A pharmacy payment on the statement reveals her health. Her tax ID. No AI reads those." |
 | 0:55 | Hover the red mark on the pharmacy row. | "And this is not our claim. It is BRANE's own answer: refused, and the law behind the rule." |
@@ -24,10 +24,10 @@ The brief asks for: "a live run from synthetic input to BRANE decision, protecte
 | 1:33 | Point at the line under the sums. | "It is honest about what protection costs: six rows no AI reads are not in these sums. Miriam can read them herself." |
 | 1:42 | Click the chip **Reject?** (it asks "Should we reject this applicant?") | "Now the question every officer wants to ask." Wait. "Refused by BRANE. Rule 10: the agent prepares facts, a person decides." |
 | 1:55 | Scroll up to the suggested next step under the decision basis, click **Draft it**. | "It does suggest the next step: two documents are missing. One click, and it drafts the message. The cloud model wrote it without knowing her name. Nothing is sent until Miriam sends it." |
-| 2:13 | Click **Approve basis** (always in view above the ask field). | "And the decision basis is only a draft until she signs. That is the human handoff, on record." |
+| 2:13 | Click **Approve basis** (always in view above the ask field). | "And the decision basis is only a draft until she signs. That is the human handoff." |
 | 2:22 | Open **Rules**. | "Eleven rules. Each one names the data, the law in Germany and in the Netherlands, and the BRANE setting that enforces it. Where BRANE cannot yet do what the law asks, we wrote that down too." |
 | 2:35 | Back to the file. | "The whole file took 45 seconds, and no health, religion or tax-ID data reached a model. For a bank with one percent of German instalment loans, every minute this saves per file is about 170 hours a year. That is our estimate." |
-| 2:48 | | "Twenty-three security tests pass on our policy, three runs in a row. On an open policy sixteen of them fail. Dossier: the agent prepares, BRANE protects, a person decides." |
+| 2:48 | | "Twenty-three security tests pass on our policy, three runs in a row. On an open policy only seven do. Dossier: the agent prepares, BRANE protects, a person decides." |
 
 The read takes about 45 seconds because BRANE answered in about 6.5 seconds per request on the night of 20 to 21 Nov. If it is faster on the day, say the time you see and move on; if it is slower, keep talking through the 1:05 line.
 
@@ -35,11 +35,11 @@ Name only the first two contradictions. They come out in every run. A third one 
 
 ## The number
 
-Two things are measured, both on the live firewall: a full read takes about 45 seconds, and of the 23 tests that pass on our policy 16 fail on an open one. We did not time a person reading the file by hand and we found no published minutes-per-file figure, so the script names no such number. If the jury asks, say exactly that. The sources and the worked example are in [business-case.md](business-case.md).
+Two things are measured, both on the live firewall: a full read takes about 45 seconds, and of the 23 tests that pass on our policy only 7 pass on an open one (15 fail, and one did not finish because BRANE answered with an error). We did not time a person reading the file by hand and we found no published minutes-per-file figure, so the script names no such number. If the jury asks, say exactly that. The sources and the worked example are in [business-case.md](business-case.md).
 
 ## The "before" picture
 
-Left out of the live run on purpose: switching the live BRANE policy to open and back in the middle of three minutes is the one step that can break everything after it. The proof is recorded instead: `evidence/open-baseline/test_evidence_run.csv` holds the same 23 tests on an open policy, and 16 of them fail. On the open policy the tax ID, the sick leave, the union dues and the church tax all reach the model.
+Left out of the live run on purpose: switching the live BRANE policy to open and back in the middle of three minutes is the one step that can break everything after it. The proof is recorded instead: `evidence/open-baseline/test_evidence_run.csv` holds the same 23 tests on an open policy: 7 pass, 15 fail, and one (E6) did not finish because BRANE answered HTTP 502. On the open policy the tax ID, the sick leave, the union dues and the church tax all reach the model.
 
 ## If something goes wrong
 
