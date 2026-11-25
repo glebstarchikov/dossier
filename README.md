@@ -155,6 +155,10 @@ pnpm --dir web exec tsx scripts/policy.ts restore-open
 - **A keyword list is not a guarantee.** Several protections for real-layout rows (church-tax codes, pharmacy and physiotherapy payments, a court fine) rest on terms we added after seeing them leak. A bank would need that list reviewed and tested on its own documents.
 - **BRANE's own gaps** that we met are written down rule by rule in `policy/policy.json` under "productGap".
 
+## Status
+
+Finished, November 2026. It was built for the MAIN AI Hackathon in Maastricht.
+
 ## Licence
 
 Our own code and documents are under the [MIT licence](LICENSE). Two things in the repo are not ours and keep their own terms:
