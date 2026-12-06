@@ -1,6 +1,6 @@
 # Dossier: narration for the 3-minute video
 
-Two voices: Gleb (problem, number, close) and Evgeny (the live demo). Follows pitch-script.md and the facts in brief-video.md (policy-v7, 21 Nov). No stopwatch figure: the team did not time a person.
+Two voices: Gleb (problem, number, close) and Evgeny (the live demo). Follows pitch-script.md and the facts in the video brief (not included) (policy-v7, 21 Nov). No stopwatch figure: the team did not time a person.
 
 | # | Speaker | Line |
 |---|---|---|

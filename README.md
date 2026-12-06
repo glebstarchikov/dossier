@@ -2,7 +2,23 @@
 
 An agent for a bank loan officer. It reads a consumer-loan application, works out the sums, points out contradictions and missing documents, answers questions about the file and drafts a message to the customer. Every model call goes through BRANE, the AI-Z firewall. The agent never rates, recommends or decides: a person signs off, and a person sends.
 
-Team 12, Gruppe Kalinin. MAIN AI Hackathon, Maastricht, AI-Z track. Germany and the Netherlands. Synthetic data only.
+Team 12, Gruppe Kalinin (also known as HROK). MAIN AI Hackathon, Maastricht, AI-Z track. Germany and the Netherlands. Synthetic data only.
+
+## Result
+
+Dossier won the AI-Z track (Secure Enterprise AI) at the MAIN AI Hackathon in Maastricht, 21 November 2026.
+
+Built by Gleb Starchikov and Evgeny Kalinin (Gruppe Kalinin). Evgeny is a co-author and a copyright holder, see the [licence](LICENSE).
+
+## Pitch video
+
+The video we pitched with on 21 November 2026 (2 min 28 s): [release "Pitch video, MAIN Maastricht 21 Nov 2026"](https://github.com/glebstarchikov/dossier/releases/tag/pitch-2026-11-21). Direct file: [dossier-pitch-v6.mp4](https://github.com/glebstarchikov/dossier/releases/download/pitch-2026-11-21/dossier-pitch-v6.mp4).
+
+The review of that video is in [docs/pitch/video-review-v6.md](docs/pitch/video-review-v6.md). It is a candid review that lists what was still wrong with the video.
+
+## Data
+
+All data in this repo is synthetic. The applicants, payslips, bank statements and credit reports are made up. No real person's data was used.
 
 ## Where the three deliverables are
 
@@ -39,7 +55,7 @@ The rulebook has eleven rules (R1 to R11). Each one names the data it covers, wh
 
 You need Node 20.12 or newer (22 and 24 work) and pnpm 10. If pnpm is missing, `corepack enable pnpm` turns on the copy that ships with Node, or `npm install -g pnpm` installs it. Nothing in the app is specific to one operating system; it was built on macOS with Node 24 and also checked on Node 20.12.
 
-**1. Give it a BRANE key.** Copy the example file and fill in `BRANE_API_KEY` (the base URL is already there). The `.env` file sits in the repo root, not in `web/`, and is git-ignored.
+**1. Give it a BRANE key.** The BRANE key we used at the event has expired, so a live run needs your own BRANE key. Copy the example file and fill in `BRANE_API_KEY` (the base URL is already there). The `.env` file sits in the repo root, not in `web/`, and is git-ignored. Never commit it.
 
 ```bash
 cp .env.example .env
@@ -53,7 +69,7 @@ On Windows: `copy .env.example .env`.
 pnpm --dir web install
 ```
 
-**3. Check which policy is live on that key.** The agent's rules live in BRANE, per team key. Team 12's key already runs this repo's rulebook. Any other key runs that team's own policy, and the app then refuses to read a file: it compares the live policy with [policy/policy.json](policy/policy.json) before it sends anything and stops if they differ.
+**3. Check which policy is live on that key.** The agent's rules live in BRANE, per team key. At the event, Team 12's key ran this repo's rulebook. Any other key runs that team's own policy, and the app then refuses to read a file: it compares the live policy with [policy/policy.json](policy/policy.json) before it sends anything and stops if they differ.
 
 ```bash
 pnpm --dir web exec tsx scripts/policy.ts status
@@ -80,7 +96,7 @@ Open http://localhost:3210, pick an application on the left and press "Read this
 | What you see | What it means |
 |---|---|
 | "BRANE is not set up" in the agent pane | No `.env` in the repo root, or `BRANE_API_KEY` is empty. Fix it and restart the app |
-| "BRANE rejected the API key" | The key is wrong or was switched off after the event |
+| "BRANE rejected the API key" | The key is wrong, or it is the event key, which has expired |
 | "The BRANE policy on this key is not this repo's rulebook" | Step 3: run `push` |
 | "BRANE could not be reached" or "did not answer in time" | Network, or BRANE itself. The agent stops on purpose; there is no second route |
 
@@ -102,11 +118,11 @@ pnpm --dir web build
 pnpm --dir web test
 ```
 
-None of the four needs the BRANE key. `test` runs the offline checks of the plain-code parts: every sample file parses the same with Windows line endings, and the affordability sums count what they should and nothing twice.
+None of the four needs a BRANE key. `test` runs the offline checks of the plain-code parts: every sample file parses the same with Windows line endings, and the affordability sums count what they should and nothing twice.
 
 ## Run the tests
 
-The tests call the live BRANE with the team key. They never change the policy and refuse to run if the live policy is not the one they expect.
+The tests call the live BRANE with a team key, so they need your own BRANE key now that the event key has expired. They never change the policy and refuse to run if the live policy is not the one they expect.
 
 ```bash
 pnpm --dir web exec tsx scripts/policy.ts status
@@ -141,7 +157,7 @@ pnpm --dir web exec tsx scripts/policy.ts restore-open
 | `docs/legal/` | Sources with quotes and links, national law for Germany and the Netherlands, the research write-up |
 | `docs/research/` | The comparison of 18 regulated tasks that led to the loan file |
 | `docs/superpowers/specs/` | The design doc from the morning of 20 Nov, with a note on what changed since |
-| `docs/pitch/` | The 3-minute demo script, the business case, the briefs for the video and deck |
+| `docs/pitch/` | The 3-minute demo script, the narration, the business case, the deck source and the review of the pitch video |
 | `docs/roadmap.md` | What we chose not to build: more actions, connections, other file types |
 | `vendor/az-kit/` | The organisers' starter kit and templates, unchanged |
 
@@ -157,11 +173,11 @@ pnpm --dir web exec tsx scripts/policy.ts restore-open
 
 ## Status
 
-Finished, November 2026. It was built for the MAIN AI Hackathon in Maastricht.
+Finished, November 2026. It was built for the MAIN AI Hackathon in Maastricht and is not maintained.
 
 ## Licence
 
-Our own code and documents are under the [MIT licence](LICENSE). Two things in the repo are not ours and keep their own terms:
+Our own code and documents are under the [MIT licence](LICENSE), copyright Gleb Starchikov and Evgeny Kalinin (Gruppe Kalinin). Two things in the repo are not ours and keep their own terms:
 
 - `vendor/az-kit/` is the organisers' starter kit and brief (AI-Z Group), included unchanged for reference.
 - `web/src/components/ui/` and `web/src/components/ai-elements/` are copied from shadcn/ui and AI Elements under those projects' own open-source licences.
